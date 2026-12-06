@@ -186,6 +186,40 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .preview .sheet{background:#fff;color:#111;box-shadow:0 2px 14px rgba(0,0,0,.18);width:min(100%,8.5in);padding:.4in}
 .preview .sheet.wide{width:min(100%,11in)}
 #printOut{display:none}
+/* print layout builder */
+.view.lbon{display:flex;flex-direction:column;overflow:hidden}
+.lbsplit{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr)}
+.lbsplit .preview{overflow:auto;align-content:start}
+.lbx{overflow:auto;padding:14px 16px 40px;border-right:1px solid var(--line);background:var(--panel);display:grid;gap:16px;align-content:start}
+.lbx h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}
+.lbx section{display:grid;gap:6px}
+.lbx .hint{margin:4px 0 0;font-size:12.5px}
+.lbx-top{display:grid;gap:8px}.lbx-top>input{font-weight:700;font-size:16px}
+.lbgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.lbgrid label{display:grid;gap:3px;font-size:12.5px;color:var(--mute)}
+.lbgrid label output{font-size:12px}
+.lbstrip{display:flex;gap:3px;min-height:46px;padding:4px;border:1.5px dashed var(--line);border-radius:8px;background:var(--field)}
+.lbc{position:relative;min-width:30px;display:grid;align-content:center;padding:4px 8px 4px 5px;border:1px solid var(--line);border-radius:5px;background:var(--panel);cursor:grab;font-size:11px;font-weight:700;line-height:1.15;overflow:hidden;user-select:none}
+.lbc span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbc small{font-weight:400;color:var(--mute);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbc .rz{position:absolute;top:0;right:0;bottom:0;width:7px;cursor:col-resize;border-left:1px solid var(--line);background:var(--field);touch-action:none}
+.lbc .rz:hover{background:var(--acc)}
+.lbc.on,.lbb.on{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}
+.lbzones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.lbzone{display:grid;gap:4px;align-content:start;min-height:64px;padding:4px;border:1.5px dashed var(--line);border-radius:8px;background:var(--field)}
+.lbzone .zl{font-size:10.5px;color:var(--mute);text-align:center}
+.lbb{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12px;cursor:grab;user-select:none;overflow-wrap:anywhere}
+.lbpal{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:8px;background:var(--bg)}
+.lbp{padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--mute);font-size:12px;cursor:grab;user-select:none}
+.lbp:hover{color:var(--ink);border-color:var(--acc)}
+.lbover{border-color:var(--acc)!important;background:var(--accSoft)!important}
+.lbmark{height:3px;border-radius:2px;background:var(--acc);flex:none}.lbmark.x{width:3px;height:auto;align-self:stretch}
+.drag{opacity:.35}
+.lbc small.lbm{display:block;margin-top:2px;padding-top:2px;border-top:1px dotted var(--mute);color:var(--ink);font-weight:600;cursor:grab}
+.lbc small.lbm.on{color:var(--acc)}
+.lbc.lbonto{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accSoft)}
+.lbi{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px;border:1px solid var(--acc);border-radius:8px;font-size:12.5px}
+.lbi label{display:flex;gap:4px;align-items:center}.lbi input:not([type]),.lbi input[data-lbc=t]{width:140px}
+@media(max-width:1100px){.view.lbon{display:block;overflow:auto}.lbsplit{grid-template-columns:minmax(0,1fr)}.lbx{border-right:0;border-bottom:1px solid var(--line)}}
 /* dialog + toast */
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg>div{background:var(--panel);border-radius:12px;padding:20px;max-width:440px;width:100%;display:grid;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -323,6 +357,133 @@ body.viewer td.num{cursor:default}
 .pfoot{display:none}
 .pfoot .foot{display:flex;justify-content:space-between;font:9px/1.2 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;color:#555}
 @media print{.pfoot{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff}.sheet td.tf .foot{visibility:hidden}}
+.sheet.lb>*{zoom:var(--lbz,1)}
+.sheet .lh,.sheet .lf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+.sheet .lh{margin-bottom:8px;padding-bottom:6px}
+.sheet.classic .lh{border-bottom:1.5px solid #111;margin-bottom:4px}
+.sheet .lz{display:grid;gap:3px;align-content:start;min-width:0;font-size:10px;line-height:1.3}
+.sheet .lz.c{text-align:center;justify-items:center}.sheet .lz.r{text-align:right;justify-items:end}
+.sheet .lh .lt{font:700 17px/1.1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}.sheet.classic .lh .lt{font-variant:small-caps}
+.sheet .lh .ls{font:700 19px/1.1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}
+.sheet .lh .lk{font-size:9.5px;letter-spacing:.4px;color:#444}
+.sheet .lh .sub{font-size:10.5px;color:#555;text-transform:uppercase;letter-spacing:.3px}
+.sheet .lh .lo b{text-transform:uppercase}
+.sheet .lh img.slogo{max-height:52px}
+.sheet.lb .sfrom{border:1px solid #111;padding:2px 10px;font-size:10px;text-align:center;display:inline-block}
+.sheet .lf{font-size:9px;color:#555;margin-top:6px;border-top:1px solid #999;padding-top:3px}
+.sheet .lf .lz{font-size:9px}
+.sheet.lb td small{display:block;font-size:9px;line-height:1.15;color:#444;margin-top:2px;overflow-wrap:anywhere;font-weight:400}
+.sheet.lb td.lq{font:700 15px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}
+.sheet.lb td.fr.al{background:#f9cfe0}
+.sheet.lb .sw{display:inline-block;padding:1px 6px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}
+.sheet tr.spt td{background:#333;color:#fff;font:700 13px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;padding:6px;text-transform:uppercase;letter-spacing:.5px}
+.sheet tr.spt{break-after:avoid}
+.sheet.lb .stk+.stk{border-top:1px dotted #aaa;margin-top:2px;padding-top:2px}
+.sheet.lb .stk.chr{font:700 12.5px/1.1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.sheet.lb .stk.int,.sheet.lb .stk.lq{font-weight:700;font-size:12.5px}
+.sheet.lb .stk.al{background:#f9cfe0}
+.sheet.lb .stk.ac svg{display:block;margin:0 auto 1px}.sheet.lb .stk.ac{font-size:8px;font-weight:700;text-transform:uppercase}
+.sheet.lb .stk.nt{font-size:9.5px;color:#333}
+.sheet.lb.d-compact td{padding-top:2px;padding-bottom:2px}.sheet.lb.d-roomy td{padding-top:9px;padding-bottom:9px}
+/* Classic sheets after Spot On: fm = FINAL sheets, bx = boxed (Pattak) */
+.sheet.fm,.sheet.bx{font-family:Arial,Helvetica,sans-serif;color:#111}
+.sheet.fm table,.sheet.bx table{border:0}
+.sheet.fm thead,.sheet.fm tbody,.sheet.bx thead,.sheet.bx tbody{border:0}
+.sheet.fm .fmh{display:grid;grid-template-columns:1fr 1.75fr 1fr;gap:10px;align-items:start;margin-bottom:4px}
+.sheet.fm .fmt{font:700 21px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;font-variant:small-caps;letter-spacing:.5px;text-decoration:underline;text-underline-offset:3px}
+.sheet.fm .fmi{font:11px/1.35 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;margin:6px 0 0 10px}
+.sheet.fm .fmop{font:11px/1.2 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;margin-top:8px}.sheet.fm .fmop b{display:block;font-size:9.5px;border-bottom:1.5px solid #111;width:max-content;letter-spacing:.3px}
+.sheet.fm .fmop div{margin:0 0 4px 8px}
+.sheet.fm .fmc{text-align:center}
+.sheet.fm .fms{font:700 27px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;letter-spacing:1px}
+.sheet.fm .fmk{font:13px/1.1 Arial,Helvetica,sans-serif;margin-bottom:4px}
+.sheet.fm .fmm{font:700 21px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;letter-spacing:.5px;align-self:center;padding-top:22px}
+.sheet.fm .fmbox{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px;align-items:center;border:1.5px solid #999;padding:3px 8px;text-align:left}
+.sheet.fm .fmlb{font:700 8.5px/1.6 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;text-decoration:underline;text-align:center;letter-spacing:.3px}
+.sheet.fm .fmls{font:9.5px/1.25 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;white-space:nowrap}.sheet.fm .fmls span{display:inline-block;min-width:18px;text-align:right}
+.sheet.fm .fmr{display:grid;justify-items:end;gap:6px}.sheet.fm .fmr img.slogo{max-height:52px;max-width:100%}
+.sheet.fm .fmsf{font:12px/1.2 Arial,Helvetica,sans-serif;justify-self:stretch;margin-left:10px}.sheet.fm .fmsf div{border:1.5px solid #111;text-align:center;padding:4px;margin-top:2px;font-size:13px}
+.sheet.fm th{font:400 10.5px/1.1 Arial,Helvetica,sans-serif;color:#555;border:1px solid #999;border-bottom:1.5px solid #111;padding:4px 2px;text-align:center;background:#fff}
+.sheet.fm td{border:0;border-left:1px solid #bbb;border-bottom:1.5px solid #111;text-align:center;padding:3px 3px;font:13px/1.15 Arial,Helvetica,sans-serif;vertical-align:middle;height:.62in}
+.sheet.fm td.cq{border-left:0;padding:3px 2px;text-align:left}
+.sheet.fm .cqb{border:2px solid #111;height:.56in;padding:0 4px;display:grid;align-content:center;position:relative}
+.sheet.fm td.cq b{font:700 17px/1 Arial,Helvetica,sans-serif;display:block}
+.sheet.fm td.cq small{position:absolute;left:3px;bottom:1px;font-size:9px;color:#999}
+.sheet.fm.wide td.cq{position:relative;font-size:15px}.sheet.fm.wide td.cq b{font-weight:400;font-size:16px;padding-left:8px}
+.sheet.fm td.ca{font:700 11.5px/1.05 Arial,Helvetica,sans-serif;vertical-align:bottom;padding-bottom:2px}.sheet.fm td.ca svg{display:block;margin:0 auto 2px}
+.sheet.fm td.ca.bo{background:#f7a8a0}
+.sheet.fm td.ci{font-size:14px}
+.sheet.fm td.cc{font:700 16px/1.05 Arial,Helvetica,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}.sheet.fm td.cc.lg{font-size:14px}.sheet.fm td.cc.xl{font-size:12px}
+.sheet.fm td.fr{background:#f6c9dc}
+.sheet.fm td.cl,.sheet.fm td.cn{font-size:13.5px}
+.sheet.fm td.cn{position:relative}
+.sheet .tick{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border:1px solid #aaa}
+.sheet.fm tr.sc td{height:auto;background:#ffff5c;color:#111;font:16px/1.1 Arial,Helvetica,sans-serif;text-transform:none;padding:2px;border:1.5px solid #111;border-left:1.5px solid #111;text-align:center}
+.sheet.fm tr.sc.song td{background:#99fbff}
+.sheet.fm tr.sc.act td{background:#111;color:#fff;font-weight:700;letter-spacing:1px}
+.sheet.fm tr.fmband td{border:0!important;height:auto;padding:0 6px 4px;text-align:left;vertical-align:bottom}
+.sheet.fm .fmsp{display:grid;grid-template-columns:1fr auto auto 1fr;gap:10px;align-items:center}
+.sheet.fm .fms2{font:700 19px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;text-decoration:underline;text-underline-offset:3px;margin-bottom:4px;text-align:center}
+.sheet.fm .fmsp .fmop{margin:0}
+.sheet.fm.wide th{font-size:8.5px}
+.sheet.fm.wide td{font-size:11.5px;height:.55in;padding:2px}
+.sheet.fm.wide td.ca{font-size:10px}.sheet.fm.wide td.ci{font-size:12px;vertical-align:top;padding-top:10px}
+.sheet.fm.wide td.cc{font-size:12px}.sheet.fm.wide td.cc.lg{font-size:9px}.sheet.fm.wide td.cc.xl{font-size:9px}
+.sheet.fm.wide td.sep{border-left:3px double #111}
+.sheet.fm td.cln{padding:0}.sheet.fm td.cln div{height:.27in;display:grid;align-items:center;padding:0 3px;font-size:11.5px}.sheet.fm td.cln div+div{border-top:1px solid #bbb}
+.sheet.fm td.cln div:empty::after{content:""}
+.sheet.fm tbody tr>td:last-child{border-right:1px solid #111}
+.sheet.classic .cfoot{display:flex;justify-content:space-between;align-items:center;font:10px Arial,Helvetica,sans-serif;margin-top:8px;padding-top:4px;border-top:1px solid #999}
+.sheet.classic .cfoot .so{font:700 11px "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;letter-spacing:1.5px}
+.sheet.bx .bxh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.55fr) minmax(0,1fr);gap:10px;align-items:center;border-bottom:1.5px solid #999;padding-bottom:4px;margin-bottom:6px}
+.sheet.bx .bxlogo img.slogo{max-height:46px}
+.sheet.bx .bxt{text-align:center}.sheet.bx .bxtt{white-space:nowrap;font:40px/1.1 Arial,Helvetica,sans-serif}.sheet.bx .bxk{font:13px/1.2 Arial,Helvetica,sans-serif;margin-top:2px}
+.sheet.bx .bxd span{display:block;border:1.5px solid #111;padding:3px;text-align:center;font-size:12px}
+.sheet.bx .bxr{text-align:right;font:12px/1.6 Arial,Helvetica,sans-serif}
+.sheet.bx .bxband{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:4px}
+.sheet.bx .bxsz{font:10px/0.95 Arial,Helvetica,sans-serif;white-space:nowrap}
+.sheet.bx .bxsp{text-align:center;font-size:11px}.sheet.bx .bxsp b{display:block;font:700 21px/1 Arial,Helvetica,sans-serif}
+.sheet.bx .bxfr{justify-self:end;text-align:center}.sheet.bx .bxlb{font:11px/1.2 Arial,Helvetica,sans-serif}
+.sheet.bx .bxfg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sheet.bx .bxfg span{position:relative;border:1px solid #888;min-width:44px;height:16px;font:9px/15px Arial,Helvetica,sans-serif;padding-left:8px;text-align:center}
+.sheet.bx .bxfg sup{position:absolute;left:1px;top:-1px;font-size:7.5px;line-height:1;border-right:1px solid #888;border-bottom:1px solid #888;padding:0 1px}
+.sheet.bx table.bxo{border-collapse:separate;border-spacing:5px 6px;margin:0 -5px;width:calc(100% + 10px)}
+.sheet.bx table.bxo>*>tr>td,.sheet.bx table.bxo>*>tr>th{padding:0;border:0;height:auto}
+.sheet.bx tr.bxbandr>td{vertical-align:bottom;padding:0 2px 0 0}
+.sheet.bx td.bszc{overflow:visible;white-space:nowrap}.sheet.bx td.bszc .bxsz{width:1.35in;white-space:normal;font-size:8.5px;text-align:left}
+.sheet.bx .bxbs{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.sheet.bx th.bq,.sheet.bx th.bb{border:1px solid #999!important;font:400 11px/1 Arial,Helvetica,sans-serif;color:#888;vertical-align:middle;background:#fff}
+.sheet.bx th.bq{padding:6px 0!important}
+.sheet.bx table.bxi{width:100%;border-collapse:collapse;table-layout:fixed;height:.6in}.sheet.bx th table.bxi{height:auto}
+.sheet.bx table.bxi th{font:400 9px/1.05 Arial,Helvetica,sans-serif;color:#999;border:0;border-left:1px solid #bbb;padding:2px 1px;text-align:center}.sheet.bx table.bxi th:first-child{border-left:0}
+.sheet.bx table.bxi th.b3{font-size:7.5px;line-height:.95}
+.sheet.bx td.cq{border:3px solid #111!important;position:relative;vertical-align:middle;text-align:left;padding:0 6px!important;height:.6in!important}
+.sheet.bx td.cq b{font:400 17px/1.05 Arial,Helvetica,sans-serif;display:block}.sheet.bx td.cq small{position:absolute;left:3px;bottom:1px;font-size:10px;color:#999}
+.sheet.bx td.bb{border:3px solid #111!important;vertical-align:top}
+.sheet.bx td.bb.boff,.sheet.bx td.bb.boff td{background:#bdbdbd}
+.sheet.bx table.bxi td{border:1px solid #aaa;padding:1px 2px;text-align:center;font:12.5px/1.1 Arial,Helvetica,sans-serif;vertical-align:middle;height:.2in}
+.sheet.bx table.bxi tr>td:first-child{border-left:0}.sheet.bx table.bxi tr:first-child>td{border-top:0}
+.sheet.bx table.bxi td:last-child{border-right:0}.sheet.bx table.bxi tr:last-child>td{border-bottom:0}
+.sheet.bx td.bal{font-size:10px!important;height:.18in!important}
+.sheet.bx td.bic{text-align:left!important;vertical-align:bottom!important;padding:0!important;border-right:0!important}.sheet.bx td.bic svg{display:block}
+.sheet.bx td.bin{font-size:14px!important;border-left:0!important;text-align:right!important}
+.sheet.bx td.bch{position:relative;font:700 14px/1.05 Arial,Helvetica,sans-serif!important;text-transform:uppercase;overflow-wrap:anywhere;padding:2px 3px!important}
+.sheet.bx td.bch.lg{font-size:12.5px!important}.sheet.bx td.bch.xl{font-size:11px!important}
+.sheet.bx td.bch .tick{right:auto;left:3px;top:3px;bottom:auto}
+.sheet.bx td.fr{background:#f8c6c6}
+.sheet.bx td.blo,.sheet.bx td.bnt{font-size:13px!important}
+.sheet.bx td.bnt{position:relative}
+.sheet.bx tr.sc>td{background:#ffff5c!important;color:#111;font:15px/1.15 Arial,Helvetica,sans-serif;text-transform:none;padding:1px!important;border:1px solid #111!important;text-align:center;letter-spacing:0}
+.sheet.bx tr.sc.song>td{background:#99fbff!important}.sheet.bx tr.sc.act>td{background:#111!important;color:#fff;font-weight:700}
+.sheet.bx.wide table.bxi td{font-size:11.5px;height:.2in}
+.sheet.bx.wide td.bch{font-size:13px!important}.sheet.bx.wide td.bch.lg{font-size:10px!important}.sheet.bx.wide td.bch.xl{font-size:9.5px!important}
+.sheet.bx.wide td.blo,.sheet.bx.wide td.bnt{font-size:11.5px!important}
+.sheet.bx.wide td.cq b{font-size:17px}
+.sheet.legal{page:legal}
+.preview .sheet.legal{width:min(100%,14in)}
+.sheet table.cband{margin-bottom:0}.sheet.bx table.bxo.cband{border-spacing:5px 0}
+.sheet b.lqn{white-space:nowrap}.sheet b.lqn.q2{zoom:.85}.sheet b.lqn.q3{zoom:.72}.sheet b.lqn.q4{zoom:.6}.sheet b.lqn.q5{zoom:.5}
+.sheet td.lq,.sheet td.cq,.sheet .cqb{overflow:hidden}
 /*SHEETCSS_END*/
 @media print{
  html,body{height:auto;overflow:visible;background:#fff}
@@ -376,12 +537,12 @@ body.viewer td.num{cursor:default}
 <div class="drop" id="drop">Drop a show file to open it</div>
 <input type="file" id="fileIn" accept=".spoton,.spotshow,.json,application/json" hidden>
 <input type="file" id="photoIn" accept="image/*" hidden><input type="file" id="logoIn" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-<input type="file" id="eosIn" accept=".csv,.asc,.txt,text/plain,text/csv" hidden>
+<input type="file" id="eosIn" accept=".esf3d,.esf,.csv,.asc,.txt,text/plain,text/csv" hidden>
 <input type="file" id="fmIn" accept=".fmp12,.mer,.csv,.tab,.txt,.xlsx" multiple hidden>
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.8.0';
+const APP_VERSION = '0.9.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -400,7 +561,7 @@ function newSpot(n){ return {id:uid(), name:'Spot '+n, operator:'', channel:'', 
 function blankShow(){
   return {formatVersion:FORMAT_VERSION, savedBy:'', meta:{...Object.fromEntries(SHOW_FIELDS.map(([k])=>[k,''])), logo:''},
     spots:[newSpot(1),newSpot(2)], characters:[], scenes:[], songs:[], actBreaks:[], actions:[...DEFAULT_ACTIONS], sizes:DEFAULT_SIZES.map(s=>({...s})),
-    recipients:[...DEFAULT_RECIPIENTS], colors:[], cues:[newCue()]};
+    recipients:[...DEFAULT_RECIPIENTS], colors:[], cues:[newCue()], printLayouts:[]};
 }
 function newCue(lq=''){ return {id:uid(), lq, label:'', page:'', scene:'', bookmark:false, callerNote:'', rehNote:'', rehTo:[], rehGiven:false, cells:{}}; }
 function normalize(s){
@@ -416,6 +577,7 @@ function normalize(s){
   s.colors = Array.isArray(s.colors) ? s.colors.filter(c=>c&&c.name!=null).map(c=>({name:String(c.name), hex:c.hex||'', source:c.source||'manual', ...(c.gel?{gel:String(c.gel)}:{})})) : [];
   s.cues.forEach(q => { Object.assign(q, {...newCue(), ...q}); q.cells ||= {}; q.rehTo ||= []; });
   s.characters.forEach(c => { c.id ||= uid(); });
+  s.printLayouts = Array.isArray(s.printLayouts) ? s.printLayouts.map(x=>lbClean(x)) : [];
   if (!s.cues.length) s.cues.push(newCue());
   return s;
 }
@@ -499,10 +661,11 @@ function askText(msg, value='', ok='OK', cancel='Cancel'){
   return new Promise(res=>{ const d=document.createElement('div'); d.className='dlg';
     d.innerHTML=`<form role="dialog" aria-modal="true"><p></p><input autocomplete="off" style="width:100%"><div class="btnrow" style="justify-content:flex-end"><button type="button" data-r="0">${esc(cancel)}</button><button type="submit" class="pri">${esc(ok)}</button></div></form>`;
     d.querySelector('p').textContent=msg; const inp=d.querySelector('input'); inp.value=value; document.body.append(d); inp.focus(); inp.select();
-    const done=v=>{ d.remove(); res(v); };
+    let fin=false; const done=v=>{ if(fin) return; fin=true; d.remove(); res(v); };
+    /* OK and Enter are handled directly: a sandboxed preview window blocks form submits, so the submit event never comes */
     d.querySelector('form').addEventListener('submit',e=>{ e.preventDefault(); done(inp.value); });
-    d.addEventListener('click',e=>{ if(e.target.closest('[data-r]')||e.target===d) done(null); });
-    d.addEventListener('keydown',e=>{ if(e.key==='Escape') done(null); }); });
+    d.addEventListener('click',e=>{ if(e.target.closest('.pri')){ e.preventDefault(); done(inp.value); } else if(e.target.closest('[data-r]')||e.target===d) done(null); });
+    d.addEventListener('keydown',e=>{ if(e.key==='Escape') done(null); else if(e.key==='Enter' && e.target===inp){ e.preventDefault(); done(inp.value); } }); });
 }
 
 /* ---------- derived tracking ---------- */
@@ -557,7 +720,7 @@ let rendering = false;
 function render(){ if (rendering) return; rendering = true; try { renderNow(); } finally { rendering = false; } }   // a blur during re-render must not re-enter
 function renderNow(){
   renderTop(); liveShare(); if (VIEWER) view = 'cues';
-  const m = $('#main'), keep = m.querySelector('.gridwrap')?.scrollTop, keepX = m.querySelector('.gridwrap')?.scrollLeft, keepV = m.querySelector('.view')?.scrollTop;
+  const m = $('#main'), keep = m.querySelector('.gridwrap')?.scrollTop, keepX = m.querySelector('.gridwrap')?.scrollLeft, keepV = m.querySelector('.view')?.scrollTop, keepLb = [...m.querySelectorAll('.lbx, .lbsplit .preview')].map(e=>e.scrollTop);
   if (view==='cues') m.innerHTML = cueView();
   else if (view==='setup') m.innerHTML = `<div class="view"><div class="pad">${setupView()}</div></div>`;
   else if (view==='chars') m.innerHTML = `<div class="view"><div class="pad">${charView()}</div></div>`;
@@ -567,6 +730,7 @@ function renderNow(){
   else if (view==='fm') m.innerHTML = `<div class="view"><div class="pad">${fmView()}</div></div>`;
   if (view==='cues'){ const g=m.querySelector('.gridwrap'); if(keep!=null){ g.scrollTop=keep; g.scrollLeft=keepX; } refreshDerived(); if (LIVE.on){ const f=LIVE.follow; LIVE.follow=false; liveMark(); LIVE.follow=f; } else liveStatus(); }
   else if (keepV!=null && m.querySelector('.view')) m.querySelector('.view').scrollTop = keepV;
+  if (keepLb.length) m.querySelectorAll('.lbx, .lbsplit .preview').forEach((e,i)=>{ if (keepLb[i]!=null) e.scrollTop = keepLb[i]; });
   if (view==='print'){ $('#printOut').innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); }
   cmdSync();
 }
@@ -1138,12 +1302,16 @@ function notesView(){
 /* ---------- print ---------- */
 function printView(){
   printSel ||= new Set(show.spots.map(p=>p.id));
-  return `<div class="view"><div class="printctl"><b>Sheets for</b>${show.spots.map(p=>`<label class="checks"><input type="checkbox" data-ps="${p.id}" ${printSel.has(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}
+  const L = curLayout(), ed = L && lbOpen;
+  return `<div class="view${ed?' lbon':''}"><div class="printctl"><b>Sheets for</b>${show.spots.map(p=>`<label class="checks"><input type="checkbox" data-ps="${p.id}" ${printSel.has(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}
    <select id="pmode"><option value="each" ${printMode==='each'?'selected':''}>One sheet per spot</option><option value="master" ${printMode==='master'?'selected':''}>Master sheet, spots side by side</option></select>
-   <select id="playout" aria-label="Sheet layout"><option value="modern" ${printLayout==='modern'?'selected':''}>Layout: Clean</option><option value="classic" ${printLayout==='classic'?'selected':''}>Layout: Classic (FileMaker style)</option></select>
+   <select id="playout" aria-label="Sheet layout"><option value="modern" ${printLayout==='modern'?'selected':''}>Layout: Clean</option><option value="classic" ${printLayout==='classic'?'selected':''}>Layout: Classic</option><option value="pattak" ${printLayout==='pattak'?'selected':''}>Layout: Classic (Pattak)</option>
+    ${show.printLayouts.length?`<optgroup label="Your layouts">${show.printLayouts.map(l=>`<option value="${esc(l.id)}" ${printLayout===l.id?'selected':''}>Layout: ${esc(l.name)}</option>`).join('')}</optgroup>`:''}
+    ${readOnly||VIEWER?'':`<option value="__new">New custom layout…</option><option value="__imp">Import a layout…</option>`}</select>
+   ${L?`<button data-act="lbToggle" aria-pressed="${lbOpen}">${lbOpen?'Hide layout editor':'Edit layout'}</button><button data-act="lbExport" title="Save this layout as a .spotlayout file to share or use in another show">Export layout</button>`:readOnly||VIEWER?'':'<button data-act="lbNew" title="Start a layout of your own from this one">Customize…</button>'}
    <label class="checks"><input type="checkbox" id="ponoff" ${printOnOff?'checked':''}> Pick ups and outs only (hide level, size and color changes while a spot is up)</label>
    <span class="sp"></span><button class="pri" data-act="print">Print</button><button data-act="dlSheet">Save as HTML</button></div>
-   <div class="preview">${sheetsHTML()}</div></div>`;
+   ${ed?`<div class="lbsplit"><aside class="lbx" aria-label="Layout editor">${lbEditor(L)}</aside><div class="preview">${sheetsHTML()}</div></div>`:`<div class="preview">${sheetsHTML()}</div>`}</div>`;
 }
 function colorName(sp, v){ v=(v||'').trim(); if(!/^\d+(\s*\+\s*\d+)*$/.test(v)) return v;
   const names = v.split('+').map(n=>sp.frames[+n-1]).filter(Boolean); return names.length ? `${v} (${names.join(' + ')})` : v; }
@@ -1179,6 +1347,8 @@ const okLogo = v => /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.t
 const sheetLogo = () => okLogo(show.meta.logo) ? `<img class="slogo" src="${show.meta.logo}" alt="">` : '';
 /* character names on sheets: long single words get a smaller size so they wrap inside their column */
 const chrFit = v => { const w = Math.max(0, ...String(v||'').split(/[\s\/-]+/).map(x=>x.length)); return w>=13 ? ' xl' : w>=10 ? ' lg' : ''; };
+/* cue numbers on sheets never wrap: longer ones (In 19.5) print smaller so they stay inside their box */
+const lqB = v => { const n = String(v||'').length; return `<b class="lqn${n>=9?' q5':n>=8?' q4':n>=6?' q3':n>=5?' q2':''}">${esc(v)}</b>`; };
 const slashWrap = h => h.replace(/\//g, '/<wbr>');   // EDWARD/VALET wraps after the slash, not mid-name
 function sheetHead(title, spots){
   const m = show.meta, sp = spots.length===1 ? spots[0] : null;
@@ -1197,17 +1367,18 @@ const SHEET_ICON = {
   hold:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#c0392b"/>',
   move:'<path d="M1 12l7-7v4h8V5l7 7-7 7v-4H8v4z" fill="#2563eb"/>',
   color:'<circle cx="12" cy="12" r="9" fill="#ffb21f" stroke="#7a4b00" stroke-width="1.3"/>'};
-const sheetIcon = (c, d) => { const k = /^bump (up|out|dn|down)/i.test(c.action||'') ? 'warn' : isOff(c) ? 'off' : ({up:'up',down:'down',iris:'iris',hold:'hold',move:'move',color:'color'}[d.cat] || 'warn');
-  return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${SHEET_ICON[k]}</svg>`; };
+const sheetIcon = (c, d, s=22) => { const k = /^bump (up|out|dn|down)/i.test(c.action||'') ? 'warn' : isOff(c) ? 'off' : ({up:'up',down:'down',iris:'iris',hold:'hold',move:'move',color:'color'}[d.cat] || 'warn');
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${SHEET_ICON[k]}</svg>`; };
 function sheetsHTML(){
   const spots = show.spots.filter(p=>printSel?.has(p.id) ?? true); if(!spots.length) return '<div class="empty">Pick at least one spot.</div>';
   const D = derive(), date = new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
   const foot = `<div class="foot"><span>Printed ${esc(date)}</span><span>${esc(show.meta.title||'')}</span></div>`;
   const tr = (v, t) => v ? esc(v) : t ? `<span class="tr">${esc(t)}</span>` : '';
+  const trw = (v, t) => v ? slashWrap(esc(v)) : t ? `<span class="tr">${slashWrap(esc(t))}</span>` : '';
   const shown = (q,p) => { const c = q.cells[p.id], d = D[q.id][p.id]; return hasAny(c) && (!printOnOff || d.starting || d.ending); };
   const cellTds = (q,p,first) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
     if (!shown(q,p)) return `<td class="ac${first?'':' sep'}"></td><td></td><td></td><td></td><td></td><td></td><td></td>`;
-    return `<td class="ac${first?'':' sep'}">${sheetIcon(c,d)}${esc(c.action)}</td><td class="chr${chrFit(c.character||d.tc)}">${slashWrap(tr(c.character, d.tc))}</td><td class="sz">${tr(c.size, d.ts)}</td><td class="c">${tr(c.frame, d.tf)}</td>`+
+    return `<td class="ac${first?'':' sep'}">${sheetIcon(c,d)}${esc(c.action)}</td><td class="chr${chrFit(c.character||d.tc)}">${trw(c.character, d.tc)}</td><td class="sz">${tr(c.size, d.ts)}</td><td class="c">${tr(c.frame, d.tf)}</td>`+
       `<td class="int">${esc(c.intensity)}</td><td class="tm">${esc(c.time)}</td><td class="nt">${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}</td>`; };
   const colsFor = n => { const w = x => (x/n).toFixed(2)+'%'; return `<col style="width:${n>1?96:120}px">` + Array(n).fill(`<col style="width:${n>1?46:58}px"><col style="width:${w(18)}"><col style="width:${w(6)}"><col style="width:${w(13)}"><col style="width:${w(7)}"><col style="width:${w(6)}"><col>`).join(''); };
   const head = n => `<tr><th>CUE #</th>${Array(n).fill('<th>ACTION</th><th style="text-align:left">CHARACTER</th><th>SIZE</th><th>COLOR</th><th style="text-align:right">INT</th><th style="text-align:right">TIME</th><th style="text-align:left">LOCATION / NOTE</th>').join('')}</tr>`;
@@ -1219,42 +1390,322 @@ function sheetsHTML(){
         const hx = gelHexes(p,col).filter(okHex);
         h+=`<tr class="cc"><td colspan="${ncols}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
       const off = ps.every(p=>{ const c=q.cells[p.id]; return !shown(q,p) || isOff(c); });
-      return h + `<tr class="${off?'off':''}"><td class="lq"><b>${esc(q.lq)}</b>${q.label?`<small>${esc(q.label)}</small>`:''}</td>${ps.map((p,j)=>cellTds(q,p,j===0)).join('')}</tr>`; }).join(''); };
-  if (printLayout==='classic') return classicSheets(spots, D, shown, date);
+      return h + `<tr class="${off?'off':''}"><td class="lq">${lqB(q.lq)}${q.label?`<small>${esc(q.label)}</small>`:''}</td>${ps.map((p,j)=>cellTds(q,p,j===0)).join('')}</tr>`; }).join(''); };
+  const L = curLayout(); if (L) return customSheets(spots, D, shown, date, L);
+  if (isClassic(printLayout)) return classicSheets(spots, D, shown, printLayout);
   if (printMode==='master' && spots.length>1){
     const per = 2, groups = []; for(let i=0;i<spots.length;i+=per) groups.push(spots.slice(i,i+per));
     return groups.map(g=>`<div class="sheet wide">${sheetHead(g.map(p=>p.name).join(' + '), g)}<table><colgroup>${colsFor(g.length)}</colgroup><thead>${head(g.length)}</thead><tbody>${body(g)}</tbody>${tfoot(colsFor(g.length), foot)}</table></div>`).join('') + `<div class="pfoot">${foot}</div>`;
   }
   return spots.map(p=>`<div class="sheet">${sheetHead(p.name, [p])}<table><colgroup>${colsFor(1)}</colgroup><thead>${head(1)}</thead><tbody>${body([p])}</tbody>${tfoot(colsFor(1), foot)}</table></div>`).join('') + `<div class="pfoot">${foot}</div>`;
 }
-function classicSheets(spots, D, shown, date){
-  const SN = spotNums();
-  const m = show.meta;
-  const headFor = (title, ps) => { const sp = ps[0];
-    return `<div class="ch3${okLogo(m.logo)?' hl':''}"><div><div class="ct">${esc(m.title||'Untitled show')}</div><div class="cw">${esc(m.venue)}${m.ld?'<br>LD: '+esc(m.ld):''}${m.ald?'<br>ALD: '+esc(m.ald):''}</div>
-      ${ps.map(p=>`<div class="cop"><b>OPERATOR${ps.length>1?' · '+esc(p.name.toUpperCase()):''}:</b>${esc(p.operator)}${p.channel?' · Ch '+esc(p.channel):''}</div>`).join('')}</div>
-      <div class="cmid"><div class="s">${esc(title)}</div><div class="k">FOLLOWSPOT CUE SHEET</div></div>
-      <div class="cleg"><div class="lb">COLOR<br>FRAMES</div><div>${sp.frames.map((f,i)=>f?`${i+1}: ${esc(f)}`:'').filter(Boolean).join('<br>')||'—'}</div>
-        <div><span class="lb" style="display:inline-block;margin-right:6px">IRIS<br>SIZES</span><span style="display:inline-block;vertical-align:top">${show.sizes.filter(z=>z.code).map(z=>`${esc(z.code)}: ${esc(z.desc).toUpperCase()}`).join('<br>')}</span></div>
-        ${m.sheetsFrom&&!okLogo(m.logo)?`<div class="sfrom">SHEETS FROM:<br><b>${esc(m.sheetsFrom)}</b></div>`:''}</div>
-      ${okLogo(m.logo)?`<div class="clogo">${sheetLogo()}${m.sheetsFrom?`<div class="sfrom">SHEETS FROM:<br><b>${esc(m.sheetsFrom)}</b></div>`:''}</div>`:''}</div>`; };
-  const cols = n => `<col style="width:${n>1?58:66}px">` + Array(n).fill(`<col style="width:${(10/n).toFixed(1)}%"><col style="width:${(6/n).toFixed(1)}%"><col style="width:${(16/n).toFixed(1)}%"><col style="width:${(7/n).toFixed(1)}%"><col style="width:${(6/n).toFixed(1)}%"><col style="width:${(5.5/n).toFixed(1)}%"><col style="width:${(14/n).toFixed(1)}%"><col>`).join('');
-  const head = n => `<tr><th>LQ</th>${Array(n).fill('<th>ACTION</th><th>INT</th><th>CHARACTER</th><th>FRAME</th><th>SIZE</th><th>TIME</th><th>LOCATION</th><th>NOTE</th>').join('')}</tr>`;
-  const body = ps => { let prev = null; const last = {}, n = ps.length*8+1;
-    return show.cues.map((q,i)=>{ if (!ps.some(p=>shown(q,p))) return '';
-      let h = ''; if (q.scene && q.scene!==prev) h += `<tr class="sc${sceneCls(q.scene)}"><td colspan="${n}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev = q.scene;
-      return h + `<tr><td class="lq">${esc(q.lq)}<small>${SN[q.id]||''}</small></td>` + ps.map((p,j)=>{ const c = q.cells[p.id]||{}, d = D[q.id][p.id], sep = j ? ' sep' : '';
-        if (!shown(q,p)) return `<td class="ac${sep}"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>`;
-        const fr = (c.frame||'').trim(), al = fr && fr !== last[p.id]; if (fr) last[p.id] = fr;
-        return `<td class="ac${sep}${/^bump (out|dn)/i.test(c.action||'')?' bo':''}">${c.action?icon(d.cat,22,isBump(c.action))+'<br>':''}${esc(c.action)}</td><td>${esc(c.intensity)}</td><td class="chr${chrFit(c.character)}">${slashWrap(esc(c.character))}</td><td class="fr${al?' al':''}">${esc(c.frame)}</td><td>${esc(c.size)}</td><td>${esc(c.time)}</td><td class="lo">${esc(c.location)}</td><td class="nt">${esc(c.note)}</td>`; }).join('') + '</tr>'; }).join(''); };
-  const foot = `<div class="foot"><span>${esc(date)}</span><span>${esc(m.title||'')}</span></div>`;
-  if (printMode==='master' && spots.length>1){ const groups = []; for (let i=0;i<spots.length;i+=2) groups.push(spots.slice(i,i+2));
-    return groups.map(g=>`<div class="sheet classic wide">${headFor('MASTER', g)}<table><colgroup>${cols(g.length)}</colgroup><thead>${head(g.length)}</thead><tbody>${body(g)}</tbody>${tfoot(cols(g.length), foot)}</table></div>`).join('') + `<div class="pfoot">${foot}</div>`; }
-  return spots.map(p=>`<div class="sheet classic">${headFor(p.name.toUpperCase(), [p])}<table><colgroup>${cols(1)}</colgroup><thead>${head(1)}</thead><tbody>${body([p])}</tbody>${tfoot(cols(1), foot)}</table></div>`).join('') + `<div class="pfoot">${foot}</div>`;
+/* ---------- Classic sheets, after Spot On (FileMaker) ----------
+   Two families of sheet. 'fm' is Spot On's FINAL sheet: one spot on letter portrait, or a master with two spots side by
+   side. 'boxed' is the later layout in Cory Pattak's file: each cue in its own framed box, action and intensity together,
+   used for masters of three or four spots (four go on legal paper). CLASSIC_SETS picks a family for each case:
+   one spot, a master of two, and a master of three or more. Masters list the highest spot on the left, as the originals do. */
+const CLASSIC_SETS = {classic:{one:'fm', two:'fm', more:'boxed'}, pattak:{one:'boxed', two:'fm', more:'boxed'}};
+const isClassic = v => Object.hasOwn(CLASSIC_SETS, v);
+function classicGroups(spots){ if (!(printMode==='master' && spots.length>1)) return spots.map(p=>[p]);
+  const n = Math.ceil(spots.length/4), size = Math.ceil(spots.length/n), out = []; for (let i=0;i<spots.length;i+=size) out.push(spots.slice(i, i+size)); return out; }
+function classicSheets(spots, D, shown, kind){
+  const set = CLASSIC_SETS[kind] || CLASSIC_SETS.classic, m = show.meta, SN = spotNums();
+  const now = new Date(), date = `${now.toLocaleDateString()} &nbsp; ${now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`;
+  const foot = `<div class="cfoot"><span>${date}</span><span class="so">SPOT ON</span><span></span></div>`;
+  const up = v => esc(String(v||'').toUpperCase());
+  const frameList = p => p.frames.map((f,i)=>`<div><span>${i+1}:</span> ${esc(f)}</div>`).join('');
+  const sizeList = () => show.sizes.filter(z=>z.code).map(z=>`<div><span>${esc(z.code)}:</span> ${up(z.desc)}</div>`).join('');
+  const crew = () => [m.ld ? 'LD: '+m.ld : '', m.ald ? 'ALD: '+m.ald : ''].filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
+  const sceneRow = (q, n) => `<tr class="sc${sceneCls(q.scene)}"><td colspan="${n}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`;
+  const rowsOf = (ps, fn, n) => { let prev = null, out = '';
+    for (const q of show.cues){ if (!ps.some(p=>shown(q,p))) continue;
+      if (q.scene && q.scene!==prev) out += sceneRow(q, n); prev = q.scene; out += fn(q); }
+    return out; };
+  const bumpOut = c => /^bump (out|dn|down)/i.test(c.action||'');
+  const lqCell = (q, boxed) => `<td class="cq">${boxed?'<div class="cqb">':''}${lqB(q.lq)}<small>${SN[q.id]||''}</small>${boxed?'</div>':''}</td>`;
+  /* --- Spot On FINAL: one spot --- */
+  const fmTop = (mid, right) => `<div class="fmh"><div class="fml"><div class="fmt">${esc(m.title||'Untitled show')}</div><div class="fmi">${m.venue?`<div>${esc(m.venue)}</div>`:''}${crew()}</div>${right||''}</div>${mid}
+    <div class="fmr">${sheetLogo()}${m.sheetsFrom?`<div class="fmsf">SHEETS FROM:<div>${esc(m.sheetsFrom)}</div></div>`:''}</div></div>`;
+  const fmAction = c => `${c.action ? sheetIcon(c, {cat:actCat(c.action)}, 30) : ''}<div>${up(c.action)}</div>`;
+  const fmOne = p => {
+    const head = fmTop(`<div class="fmc"><div class="fms">${up(p.name)}</div><div class="fmk">FOLLOWSPOT CUE SHEET</div>
+      <div class="fmbox"><div class="fmlb">COLOR<br>FRAMES</div><div class="fmls">${frameList(p)}</div><div class="fmlb">IRIS<br>SIZES</div><div class="fmls">${sizeList()}</div></div></div>`,
+      `<div class="fmop"><b>OPERATOR:</b><div>${esc(p.operator)}</div></div>`);
+    const cols = '<col style="width:8%"><col style="width:12%"><col style="width:6.5%"><col style="width:18%"><col style="width:6.5%"><col style="width:6%"><col style="width:6%"><col style="width:17%"><col>';
+    const row = q => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
+      return `<tr>${lqCell(q, true)}<td class="ca${bumpOut(c)?' bo':''}">${fmAction(c)}</td><td class="ci">${esc(c.intensity)}</td><td class="cc${chrFit(c.character||d.tc)}">${slashWrap(esc(c.character||d.tc))}</td>
+        <td class="${(c.frame||'').trim()?'fr':''}">${esc(c.frame)}</td><td>${esc(c.size)}</td><td>${esc(c.time)}</td><td class="cl">${esc(c.location)}</td><td class="cn">${esc(c.note)}<i class="tick"></i></td></tr>`; };
+    return `<div class="sheet classic fm">${head}<table><colgroup>${cols}</colgroup><thead><tr><th>LQ</th><th>ACTION</th><th>INT</th><th>CHARACTER</th><th>FRAME</th><th>SIZE</th><th>TIME</th><th>LOCATION</th><th>NOTE</th></tr></thead>
+      <tbody>${rowsOf([p], row, 9)}</tbody>${tfoot(cols, foot)}</table></div>`; };
+  /* --- Spot On FINAL: master, spots side by side --- */
+  const fmMaster = g => { const ps = [...g].reverse(), n = 1 + ps.length*7;
+    const head = fmTop('<div class="fmc fmm">MASTER FOLLOWSPOT CUE SHEET</div>');
+    const w = x => (x/ps.length).toFixed(2)+'%';
+    const cols = '<col style="width:5%">' + ps.map(()=>`<col style="width:${w(8)}"><col style="width:${w(4.5)}"><col style="width:${w(15)}"><col style="width:${w(4.5)}"><col style="width:${w(4)}"><col style="width:${w(4)}"><col>`).join('');
+    const band = `<tr class="fmband"><td></td>${ps.map(p=>`<td colspan="7"><div class="fmsp"><div><div class="fms2">${up(p.name)}</div><div class="fmop"><b>OPERATOR:</b><div>${esc(p.operator)}</div><b>LOCATION:</b><div>${esc(p.location)}</div></div></div>
+      <div class="fmlb">COLOR<br>FRAMES</div><div class="fmls">${frameList(p)}</div></div></td>`).join('')}</tr>`;
+    const ths = `<tr><th>LQ</th>${ps.map(()=>'<th class="sep">ACTION</th><th>INT</th><th>CHARACTER</th><th>FRAME</th><th>SIZE</th><th>TIME</th><th>LOCATION<br>NOTE</th>').join('')}</tr>`;
+    const row = q => `<tr>${lqCell(q, false)}${ps.map(p=>{ const c = q.cells[p.id]||{}, d = D[q.id][p.id];
+      if (!shown(q,p)) return `<td class="sep"></td><td></td><td class="cc${chrFit(d.lit?d.tc:'')}">${d.lit?slashWrap(esc(d.tc)):''}</td><td></td><td></td><td></td><td class="cln"><div></div><div></div></td>`;
+      return `<td class="ca sep${bumpOut(c)?' bo':''}">${fmAction(c)}</td><td class="ci">${esc(c.intensity)}</td><td class="cc${chrFit(c.character||d.tc)}">${slashWrap(esc(c.character||d.tc))}</td>
+        <td class="${(c.frame||'').trim()?'fr':''}">${esc(c.frame)}</td><td>${esc(c.size)}</td><td>${esc(c.time)}</td><td class="cln"><div>${esc(c.location)}</div><div>${esc(c.note)}</div></td>`; }).join('')}</tr>`;
+    return `<div class="sheet classic fm wide">${head}<table class="cband"><colgroup>${cols}</colgroup><tbody>${band}</tbody></table><table><colgroup>${cols}</colgroup><thead>${ths}</thead><tbody>${rowsOf(ps, row, n)}</tbody>${tfoot(cols, foot)}</table></div>`; };
+  /* --- boxed (Cory Pattak) --- */
+  const bxTop = () => `<div class="bxh"><div class="bxlogo">${sheetLogo()}</div><div class="bxt"><div class="bxtt">${esc(m.title||'Untitled show')}</div><div class="bxk">FOLLOWSPOT CUE SHEET</div></div>
+    <div class="bxd">${m.sheetsFrom?`<span>${esc(m.sheetsFrom)}</span>`:''}</div><div class="bxr">${crew()}${m.venue?`<div>${esc(m.venue)}</div>`:''}</div></div>`;
+  const bxFrames = p => `<div class="bxfr"><div class="bxlb">COL FRAMES</div><div class="bxfg">${p.frames.map((f,i)=>`<span><sup>${i+1}</sup>${esc(f)}</span>`).join('')}</div></div>`;
+  const bxSpot = p => `<div class="bxsp"><b>${up(p.name)}</b><div>${esc(p.operator)}</div></div>`;
+  const bxSizes = () => `<div class="bxsz">${show.sizes.filter(z=>z.code).map(z=>`<div>${esc(z.code)}: ${esc(z.desc)}</div>`).join('')}</div>`;
+  const pink = c => (c.frame||'').trim() ? ' fr' : '';
+  const bxAct = c => `<td class="bal" colspan="2">${esc(c.action)}</td>`;
+  const bxIcon = (c, d) => c.action ? sheetIcon(c, d, 28) : '';
+  const bxOne = p => { // one spot: LQ | action/int | character | frame | size | time | location | note
+    const inner = '<colgroup><col style="width:9%"><col style="width:9%"><col style="width:20%"><col style="width:6%"><col style="width:6%"><col style="width:5%"><col style="width:17%"><col></colgroup>';
+    const ths = `<tr><th class="bq">LQ</th><th class="bb"><table class="bxi">${inner}<tr><th colspan="2">ACTION / INT</th><th>CHARACTER</th><th>FRAM</th><th>SIZE</th><th>TIME</th><th>LOCATION</th><th>NOTE</th></tr></table></th></tr>`;
+    const row = q => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
+      return `<tr>${lqCell(q, false)}<td class="bb"><table class="bxi">${inner}<tr>${bxAct(c,d)}<td class="bch${chrFit(c.character||d.tc)}" rowspan="2">${slashWrap(esc(c.character||d.tc))}</td><td class="bv${pink(c)}" rowspan="2">${esc(c.frame)}</td>
+        <td class="bv" rowspan="2">${esc(c.size)}</td><td class="bv" rowspan="2">${esc(c.time)}</td><td class="blo" rowspan="2">${esc(c.location)}</td><td class="bnt" rowspan="2">${esc(c.note)}<i class="tick"></i></td></tr>
+        <tr><td class="bic">${bxIcon(c,d)}</td><td class="bin">${esc(c.intensity)}</td></tr></table></td></tr>`; };
+    return `<div class="sheet classic bx">${bxTop()}<div class="bxband">${bxSizes()}${bxSpot(p)}${bxFrames(p)}</div>
+      <table class="bxo"><colgroup><col style="width:8%"><col></colgroup><thead>${ths}</thead><tbody>${rowsOf([p], row, 2)}</tbody>${tfoot('<col><col>', foot)}</table></div>`; };
+  const bxMaster = g => { const ps = [...g].reverse(), legal = ps.length>3;
+    const inner = '<colgroup><col style="width:13%"><col style="width:12%"><col style="width:24%"><col style="width:12%"><col></colgroup>';
+    const band = `<tr class="bxbandr"><td class="bszc">${bxSizes()}</td>${ps.map(p=>`<td><div class="bxbs">${bxSpot(p)}${bxFrames(p)}</div></td>`).join('')}</tr>`;
+    const ths = `<tr><th class="bq">LQ</th>${ps.map(()=>`<th class="bb"><table class="bxi">${inner}<tr><th colspan="2">ACTION<br>INTENSITY</th><th>CHARACTER</th><th class="b3">FRAME<br>SIZE<br>TIME</th><th>LOCATION<br>NOTE</th></tr></table></th>`).join('')}</tr>`;
+    const out = {};   // OFF shows on the next row after a spot goes out
+    const block = (q, p) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], on = shown(q,p), off = !on && !!out[p.id];
+      out[p.id] = on && isOff(c);
+      const ch = on ? slashWrap(esc(c.character||d.tc)) : d.lit && d.tc ? `<span class="tr">${slashWrap(esc(d.tc))}</span>` : '';
+      return `<td class="bb${off?' boff':''}"><table class="bxi">${inner}<tr>${on?bxAct(c,d):'<td class="bal" colspan="2"></td>'}<td class="bch${chrFit(c.character||d.tc)}" rowspan="3"><i class="tick"></i>${ch}</td><td class="bv${on?pink(c):''}">${on?esc(c.frame):''}</td><td class="blo">${on?esc(c.location):''}</td></tr>
+        <tr><td class="bic" rowspan="2">${on?bxIcon(c,d):''}</td><td class="bin" rowspan="2">${on?esc(c.intensity):off?'OFF':''}</td><td class="bv">${on?esc(c.size):''}</td><td class="bnt" rowspan="2">${on?esc(c.note):''}</td></tr>
+        <tr><td class="bv">${on?esc(c.time):''}</td></tr></table></td>`; };
+    const row = q => `<tr>${lqCell(q, false)}${ps.map(p=>block(q,p)).join('')}</tr>`;
+    const cols = '<col style="width:5.5%">' + ps.map(()=>'<col>').join('');
+    return `<div class="sheet classic bx wide${legal?' legal':''}">${bxTop()}<table class="bxo cband"><colgroup>${cols}</colgroup><tbody>${band}</tbody></table><table class="bxo"><colgroup>${cols}</colgroup><thead>${ths}</thead><tbody>${rowsOf(ps, row, 1+ps.length)}</tbody>${tfoot(cols, foot)}</table></div>`; };
+  return classicGroups(spots).map(g=>{ const fam = g.length===1 ? set.one : g.length===2 ? set.two : set.more;
+    return g.length===1 ? (fam==='boxed' ? bxOne(g[0]) : fmOne(g[0])) : (fam==='boxed' ? bxMaster(g) : fmMaster(g)); }).join('');
 }
 
 const tfoot = (cols, foot) => `<tfoot><tr><td class="tf" colspan="${(cols.match(/<col\b/g)||[]).length}">${foot}</td></tr></tfoot>`;
-const pageCSS = () => `@page{size:letter ${printMode==='master'?'landscape':'portrait'};margin:.35in}`;
+const pageCSS = () => { const L = curLayout(); return `@page{size:letter ${(L ? lbLandscape(L) : printMode==='master')?'landscape':'portrait'};margin:.35in}@page legal{size:legal landscape;margin:.35in}`; };
+/* ---------- custom print layouts (layout builder) ----------
+   show.printLayouts holds the layouts made in the builder, saved inside the show file. A layout has columns printed once
+   per cue (cueCols), columns repeated for each spot (spotCols), header and footer blocks in left/center/right zones
+   (l, c, r), and page and row options. Export and import use a .spotlayout file (JSON). */
+const LB_CUE = {
+  lq:{n:'Cue #', h:'CUE #', w:7, a:'center'},
+  lqLabel:{n:'Cue # and label', h:'CUE #', w:9, a:'center'},
+  label:{n:'Cue label', h:'LABEL', w:10, a:'left'},
+  spotNum:{n:'Spot cue count', h:'#', w:4, a:'center'},
+  scene:{n:'Scene', h:'SCENE', w:12, a:'left'},
+  page:{n:'Script page', h:'PAGE', w:5, a:'center'},
+  callerNote:{n:'Caller note', h:'CALLER NOTE', w:14, a:'left'}};
+const LB_SPOT = {
+  action:{n:'Action and icon', h:'ACTION', w:8, a:'center'},
+  actionText:{n:'Action (words)', h:'ACTION', w:8, a:'center'},
+  icon:{n:'Action icon', h:'', w:4, a:'center'},
+  character:{n:'Character', h:'CHARACTER', w:17, a:'left'},
+  size:{n:'Size', h:'SIZE', w:6, a:'center'},
+  color:{n:'Color', h:'COLOR', w:8, a:'center'},
+  colorName:{n:'Color and gel name', h:'COLOR', w:14, a:'left'},
+  swatch:{n:'Color swatch', h:'COLOR', w:8, a:'center'},
+  intensity:{n:'Intensity', h:'INT', w:6, a:'right'},
+  time:{n:'Time', h:'TIME', w:5, a:'right'},
+  location:{n:'Location', h:'LOCATION', w:12, a:'left'},
+  note:{n:'Note', h:'NOTE', w:14, a:'left'},
+  locNote:{n:'Location and note', h:'LOCATION / NOTE', w:20, a:'left'}};
+const LB_BLOCKS = {logo:'Show graphic', title:'Show title', sheet:'Sheet name', kicker:'"Followspot Cue Sheet"', sub:'Info line',
+  venue:'Venue', crew:'LD and ALD', operator:'Operator', frames:'Color frames', sizes:'Iris sizes', from:'Sheets from', date:'Printed date', text:'Your own text'};
+const LB_ZONES = ['l','c','r'], LB_ZN = {l:'Left', c:'Center', r:'Right'};
+function lbPreset(look){
+  const C = f => ({id:uid(), f, w:(LB_CUE[f]||LB_SPOT[f]).w}), B = b => ({id:uid(), b});
+  const L = {id:uid(), name:'My layout', look, orient:'auto', scale:100, dens:'normal', perPage:2, stack:false, scenes:true};
+  if (look==='classic') return {...L, colorRows:false, shadeOff:false, tracked:false, colorAlert:true,
+    cueCols:[C('lq')], spotCols:['action','intensity','character','color','size','time','location','note'].map(C),
+    header:{l:[B('title'),B('venue'),B('crew'),B('operator')], c:[B('sheet'),B('kicker')], r:[B('logo'),B('frames'),B('sizes'),B('from')]},
+    footer:{l:[B('date')], c:[], r:[B('title')]}};
+  return {...L, colorRows:true, shadeOff:true, tracked:true, colorAlert:false,
+    cueCols:[C('lqLabel')], spotCols:['action','character','size','color','intensity','time','locNote'].map(C),
+    header:{l:[B('logo')], c:[B('kicker'),B('sheet'),B('sub')], r:[B('operator'),B('frames'),B('sizes')]},
+    footer:{l:[B('date')], c:[], r:[B('title')]}};
+}
+/* checks a layout from a show file or an imported .spotlayout: unknown fields are dropped and numbers kept in range */
+function lbClean(x, freshIds){
+  const base = lbPreset(x?.look==='classic' ? 'classic' : 'modern'); if (!x || typeof x!=='object') return base;
+  const num = (v,lo,hi,d) => { v = +v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const str = (v,n=200) => typeof v==='string' ? v.slice(0,n) : '';
+  const id = v => !freshIds && typeof v==='string' && /^[\w-]{1,24}$/.test(v) ? v : uid();
+  const cols = (a,F) => Array.isArray(a) ? a.filter(c=>c && Object.hasOwn(F, c.f)).slice(0,24).map(c=>({id:id(c.id), f:c.f, w:num(c.w,1,60,F[c.f].w),
+    ...(typeof c.h==='string'?{h:str(c.h,40)}:{}), ...(['left','center','right'].includes(c.a)?{a:c.a}:{}), ...(c.b?{b:true}:{}),
+    ...(Array.isArray(c.more) && c.more.some(m=>m && Object.hasOwn(F, m.f)) ? {more:c.more.filter(m=>m && Object.hasOwn(F, m.f)).slice(0,4).map(m=>({id:id(m.id), f:m.f}))} : {})})) : null;
+  const blks = a => Array.isArray(a) ? a.filter(b=>b && Object.hasOwn(LB_BLOCKS, b.b)).slice(0,20).map(b=>({id:id(b.id), b:b.b, ...(b.b==='text'?{t:str(b.t)}:{})})) : [];
+  const zones = z => Object.fromEntries(LB_ZONES.map(k=>[k, blks(z?.[k])]));
+  const pick = (v, ok, d) => ok.includes(v) ? v : d, flag = (v, d) => typeof v==='boolean' ? v : d;
+  return {id:id(x.id), name:str(x.name,60).trim() || 'Custom layout', look:base.look, orient:pick(x.orient,['auto','portrait','landscape'],'auto'),
+    scale:num(x.scale,70,140,100), dens:pick(x.dens,['compact','normal','roomy'],'normal'), perPage:Math.round(num(x.perPage,1,4,2)), stack:!!x.stack,
+    scenes:flag(x.scenes,true), colorRows:flag(x.colorRows,base.colorRows), shadeOff:flag(x.shadeOff,base.shadeOff), tracked:flag(x.tracked,base.tracked), colorAlert:flag(x.colorAlert,base.colorAlert),
+    cueCols:cols(x.cueCols,LB_CUE) ?? base.cueCols, spotCols:cols(x.spotCols,LB_SPOT) ?? base.spotCols,
+    header:x.header ? zones(x.header) : base.header, footer:x.footer ? zones(x.footer) : base.footer};
+}
+const curLayout = () => show.printLayouts.find(l=>l.id===printLayout);
+const lbLandscape = L => L.orient==='auto' ? printMode==='master' && !L.stack : L.orient==='landscape';
+function lbBlock(b, title, ps, date){
+  const m = show.meta, crew = [m.ld&&'LD: '+m.ld, m.ald&&'ALD: '+m.ald].filter(Boolean);
+  const frames = p => p.frames.map((f,i)=>f?`${i+1}: ${esc(f)}`:'').filter(Boolean).join(' &nbsp; ');
+  const h = {
+    logo: () => sheetLogo(),
+    title: () => `<div class="lt">${esc(m.title||'Untitled show')}</div>`,
+    sheet: () => `<div class="ls">${esc(title)}</div>`,
+    kicker: () => '<div class="lk">FOLLOWSPOT CUE SHEET</div>',
+    sub: () => `<div class="sub">${[m.title||'Untitled show', m.venue, crew.join(' · '), m.sheetsFrom&&'Sheets from: '+m.sheetsFrom].filter(Boolean).map(esc).join(' | ')}</div>`,
+    venue: () => m.venue ? `<div>${esc(m.venue)}</div>` : '',
+    crew: () => crew.map(c=>`<div>${esc(c)}</div>`).join(''),
+    operator: () => ps.map(p=>`<div class="lo"><b>${esc(p.operator||p.name)}</b>${p.location?' – '+esc(p.location):''}${p.channel?` <i>– Ch ${esc(p.channel)}</i>`:''}</div>`).join(''),
+    frames: () => ps.map(p=>frames(p)?`<div><b>Frames${ps.length>1?' '+esc(p.name):''}</b> ${frames(p)}</div>`:'').join(''),
+    sizes: () => `<div><b>Sizes</b> ${show.sizes.filter(s=>s.code).map(s=>`${esc(s.code)} = ${esc(s.desc)}`).join(' · ')}</div>`,
+    from: () => m.sheetsFrom ? `<div class="sfrom">SHEETS FROM:<br><b>${esc(m.sheetsFrom)}</b></div>` : '',
+    date: () => `<div>Printed ${esc(date)}</div>`,
+    text: () => b.t ? `<div>${esc(b.t)}</div>` : ''}[b.b];
+  const v = h ? h() : ''; return v ? `<div class="lblk lb-${b.b}">${v}</div>` : '';
+}
+const lbZones = (z, cls, title, ps, date) => { const inner = LB_ZONES.map(k=>`<div class="lz ${k}">${(z[k]||[]).map(b=>lbBlock(b,title,ps,date)).join('')}</div>`);
+  return inner.some(x=>!/^<div class="lz \w">\s*<\/div>$/.test(x)) ? `<div class="${cls}">${inner.join('')}</div>` : ''; };
+function customSheets(spots, D, shown, date, L){
+  const SN = spotNums(), classic = L.look==='classic', master = printMode==='master' && spots.length>1;
+  const groups = []; if (!master) spots.forEach(p=>groups.push([p])); else for (let i=0;i<spots.length;i+=L.stack?spots.length:L.perPage) groups.push(spots.slice(i, i+(L.stack?spots.length:L.perPage)));
+  const sum = a => a.reduce((t,c)=>t+c.w, 0);
+  const cols = n => { const t = sum(L.cueCols) + n*sum(L.spotCols) || 1, c = x => `<col style="width:${(x.w/t*100).toFixed(2)}%">`;
+    return L.cueCols.map(c).join('') + Array(n).fill(L.spotCols.map(c).join('')).join(''); };
+  const al = (c,F) => c.a || F[c.f].a, sty = (c,F) => `text-align:${al(c,F)}${c.b?';font-weight:700':''}`;
+  const th = (c,F) => `<th style="text-align:${al(c,F)}">${c.h!=null ? esc(c.h) : [c, ...(c.more||[])].map(x=>F[x.f].h).filter(Boolean).map(esc).join('<br>')}</th>`;
+  const stack = parts => parts.length===1 ? parts[0][1] : parts.map(([cls,v],i)=>`<div class="stk${i?' '+cls:''}">${v||'&nbsp;'}</div>`).join('');
+  const head = n => `<tr>${L.cueCols.map(c=>th(c,LB_CUE)).join('')}${Array(n).fill(L.spotCols.map(c=>th(c,LB_SPOT)).join('')).join('')}</tr>`;
+  const tr = (v, t) => v ? esc(v) : L.tracked && t ? `<span class="tr">${esc(t)}</span>` : '';
+  const trw = (v, t) => v ? slashWrap(esc(v)) : L.tracked && t ? `<span class="tr">${slashWrap(esc(t))}</span>` : '';
+  const cueVal = f => { const v = {lq:()=>lqB(q_.lq), lqLabel:()=>`${lqB(q_.lq)}${q_.label?`<small>${esc(q_.label)}</small>`:''}`, spotNum:()=>SN[q_.id]||''}[f]; return ['lf-'+f, v ? v() : esc(q_[f])]; };
+  let q_;
+  const cueTd = (q, c) => { q_ = q; const parts = [c, ...(c.more||[])].map(x=>cueVal(x.f));
+    return `<td class="lf-${c.f}${c.f.startsWith('lq')?' lq':''}" style="${sty(c,LB_CUE)}">${stack(parts)}</td>`; };
+  let last = {};
+  const spotTds = (q, p, j) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], on = shown(q,p), fr = (c.frame||'').trim(), alert = L.colorAlert && fr && fr!==last[p.id];
+    if (on && fr) last[p.id] = fr;
+    return L.spotCols.map((col,k)=>{ const sep = j && !k ? ' sep' : ''; if (!on) return `<td class="${sep}"></td>`;
+      const hx = () => gelHexes(p, c.frame).filter(okHex);
+      const val = f => ({
+        action: () => ['ac', (classic ? (c.action ? icon(d.cat,22,isBump(c.action))+'<br>' : '') : sheetIcon(c,d)) + esc(c.action)],
+        actionText: () => ['ac', esc(c.action)],
+        icon: () => ['ac', c.action || !classic ? sheetIcon(c,d) : ''],
+        character: () => ['chr'+chrFit(c.character || (L.tracked ? d.tc : '')), trw(c.character, d.tc)],
+        size: () => ['sz', tr(c.size, d.ts)],
+        color: () => ['c fr'+(alert?' al':''), tr(c.frame, d.tf)],
+        colorName: () => ['c fr'+(alert?' al':''), c.frame ? esc(colorName(p, c.frame)) : tr('', d.tf && colorName(p, d.tf))],
+        swatch: () => ['c', hx().length ? `<span class="sw" style="background:${gelBg(hx())};color:${inkFor(hx())}">${esc(c.frame)}</span>` : esc(c.frame)],
+        intensity: () => ['int', esc(c.intensity)], time: () => ['tm', esc(c.time)], location: () => ['lo', esc(c.location)], note: () => ['nt', esc(c.note)],
+        locNote: () => ['nt', `${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}`]}[f]());
+      const parts = [col, ...(col.more||[])].map(x=>val(x.f));
+      return `<td class="${parts.length>1 ? 'stkd' : parts[0][0]}${sep}" style="${sty(col,LB_SPOT)}">${parts.length>1 ? parts.map(([cls,v])=>`<div class="stk ${cls}">${v||'&nbsp;'}</div>`).join('') : parts[0][1]}</td>`; }).join(''); };
+  const body = ps => { let prev = null; const lastCol = {}, n = L.cueCols.length + ps.length*L.spotCols.length; last = {};
+    return show.cues.map(q=>{ if (!ps.some(p=>shown(q,p))) return '';
+      let h = ''; if (L.scenes && q.scene && q.scene!==prev) h += `<tr class="sc${sceneCls(q.scene)}"><td colspan="${n}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev = q.scene;
+      if (L.colorRows) for (const p of ps){ if (!shown(q,p)) continue; const col = (q.cells[p.id]?.frame || D[q.id][p.id].tf || '').trim();
+        if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col; const hx = gelHexes(p,col).filter(okHex);
+        h += `<tr class="cc"><td colspan="${n}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
+      const off = L.shadeOff && ps.every(p=>!shown(q,p) || isOff(q.cells[p.id]));
+      return h + `<tr class="${off?'off':''}">${L.cueCols.map(c=>cueTd(q,c)).join('')}${ps.map((p,j)=>spotTds(q,p,j)).join('')}</tr>`; }).join(''); };
+  const nameOf = g => g.length===1 ? g[0].name : L.stack ? 'All spots' : g.map(p=>p.name).join(' + ');
+  return groups.map(g=>{ const n = L.stack ? 1 : g.length, title = nameOf(g);
+    const rows = L.stack ? g.map(p=>`<tr class="spt"><td colspan="${L.cueCols.length+L.spotCols.length}">${esc(p.name)}${p.operator?' · '+esc(p.operator):''}${p.location?' · '+esc(p.location):''}</td></tr>${body([p])}`).join('') : body(g);
+    return `<div class="sheet lb${classic?' classic':''}${lbLandscape(L)?' wide':''} d-${L.dens}" style="--lbz:${L.scale/100}">${lbZones(L.header,'lh',title,g,date)}<table><colgroup>${cols(n)}</colgroup><thead>${head(n)}</thead><tbody>${rows}</tbody>${tfoot(cols(n), lbZones(L.footer,'lf',title,g,date))}</table></div>`; }).join('');
+}
+
+/* the builder panel, beside the live preview */
+let lbOpen = true, lbSel = null, lbDrag = null;
+function lbFind(L, id){
+  for (const k of ['cueCols','spotCols']){ const i = L[k].findIndex(x=>x.id===id); if (i>=0) return {key:k, list:L[k], i, item:L[k][i]};
+    for (const c of L[k]){ const j = (c.more||[]).findIndex(x=>x.id===id); if (j>=0) return {key:k, list:c.more, i:j, item:c.more[j], parent:c}; } }
+  for (const s of ['header','footer']) for (const z of LB_ZONES){ const list = L[s][z], i = list.findIndex(x=>x.id===id); if (i>=0) return {key:s+'.'+z, list, i, item:list[i]}; }
+  return null; }
+const lbList = (L, key) => key.includes('.') ? L[key.split('.')[0]][key.split('.')[1]] : L[key];
+const lbKind = key => key==='cueCols' ? 'c' : key==='spotCols' ? 's' : 'b';
+function lbEditor(L){
+  const ro = readOnly || VIEWER, drag = ro ? '' : ' draggable="true"';
+  const sel = lbSel && lbFind(L, lbSel);
+  const opt = (k, pairs) => `<select data-lb="${k}">${pairs.map(([v,t])=>`<option value="${v}" ${String(L[k])===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  const chk = (k, t) => `<label class="checks"><input type="checkbox" data-lb="${k}" ${L[k]?'checked':''}> ${esc(t)}</label>`;
+  const colChip = (c, F) => `<div class="lbc${lbSel===c.id?' on':''}"${drag} data-lbid="${c.id}" data-act="lbSel" style="flex:${c.w} 1 0" title="Drag to move. Drop on the middle of another column to stack. Drag the right edge to resize.">
+     <span>${esc((c.h ?? [c, ...(c.more||[])].map(x=>F[x.f].h).filter(Boolean).join(' / ')) || '(icon)')}</span><small>${esc(F[c.f].n)}</small>${(c.more||[]).map(m=>`<small class="lbm${lbSel===m.id?' on':''}"${drag} data-lbid="${m.id}" data-act="lbSel" title="Stacked. Drag it out to make it its own column.">${esc(F[m.f].n)}</small>`).join('')}${ro?'':`<span class="rz" data-lbrz="${c.id}"></span>`}</div>`;
+  const blkChip = b => `<div class="lbb${lbSel===b.id?' on':''}"${drag} data-lbid="${b.id}" data-act="lbSel">${esc(LB_BLOCKS[b.b])}${b.b==='text'&&b.t?`: <i>${esc(b.t)}</i>`:''}</div>`;
+  const pal = (kind, F, to) => `<div class="lbpal" data-lbdrop="trash" data-lbto="${to}">${Object.entries(F).map(([k,v])=>`<div class="lbp"${drag} data-lbnew="${kind}:${k}" data-act="lbAdd" title="Drag onto the layout, or tap to add">${esc(typeof v==='string'?v:v.n)}</div>`).join('')}</div>`;
+  const inspect = keys => { if (!sel || !keys.includes(sel.key)) return '';
+    const it = sel.item, F = sel.key==='cueCols' ? LB_CUE : sel.key==='spotCols' ? LB_SPOT : null;
+    if (F && sel.parent) return `<div class="lbi"><b>${esc(F[it.f].n)}</b><span>stacked under ${esc(F[sel.parent.f].n)}</span><span class="btnrow"><button data-act="lbUnstack">Make it its own column</button><button data-act="lbRm">Remove</button></span></div>`;
+    const move = `<button data-act="lbMv" data-d="-1" title="Move earlier">${F?'◀':'▲'}</button><button data-act="lbMv" data-d="1" title="Move later">${F?'▶':'▼'}</button><button data-act="lbRm">Remove</button>`;
+    if (!F) return `<div class="lbi"><b>${esc(LB_BLOCKS[it.b])}</b>${it.b==='text'?`<input data-lbc="t" value="${esc(it.t||'')}" placeholder="Text to print">`:''}<span class="btnrow">${move}</span></div>`;
+    return `<div class="lbi"><b>${esc(F[it.f].n)}</b><label>Heading <input data-lbc="h" value="${esc(it.h ?? F[it.f].h)}"></label>
+      <label>Width <input type="number" min="1" max="60" data-lbc="w" value="${it.w}" style="width:64px"></label>
+      <label>Align <select data-lbc="a">${[['','Default'],['left','Left'],['center','Center'],['right','Right']].map(([v,t])=>`<option value="${v}" ${(it.a||'')===v?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="checks"><input type="checkbox" data-lbc="b" ${it.b?'checked':''}> Bold</label>
+      <label>Stack below <select data-lbstack="1"><option value="">Add a field…</option>${Object.entries(F).filter(([k])=>k!==it.f && !(it.more||[]).some(m=>m.f===k)).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')}</select></label>
+      <span class="btnrow">${move}</span></div>`; };
+  const zones = s => `<div class="lbzones">${LB_ZONES.map(z=>`<div class="lbzone" data-lbdrop="${s}.${z}" data-lbdir="y"><span class="zl">${LB_ZN[z]}</span>${L[s][z].map(blkChip).join('')}</div>`).join('')}</div>`;
+  return `<div class="lbx-top"><input data-lb="name" value="${esc(L.name)}" aria-label="Layout name">
+     <div class="btnrow"><button data-act="lbDup">Duplicate</button><button data-act="lbExport" title="Save this layout as a file to share or use in another show">Export</button><button data-act="lbImport">Import</button><button data-act="lbDel">Delete</button></div></div>
+   <section><h4>Page</h4><div class="lbgrid">
+     <label>Look ${opt('look',[['modern','Clean'],['classic','Classic']])}</label>
+     <label>Paper ${opt('orient',[['auto','Auto (master sheets landscape)'],['portrait','Portrait'],['landscape','Landscape']])}</label>
+     <label>Text size <input type="range" min="70" max="140" step="5" data-lb="scale" value="${L.scale}"><output>${L.scale}%</output></label>
+     <label>Row spacing ${opt('dens',[['compact','Compact'],['normal','Normal'],['roomy','Roomy']])}</label>
+     <label>Master sheet ${opt('stack',[['false','Spots side by side'],['true','Grouped by spot, one after another']])}</label>
+     ${L.stack?'':`<label>Spots per master page ${opt('perPage',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label>`}</div></section>
+   <section><h4>Rows</h4>${chk('scenes','Scene headings (group rows by scene)')}${chk('colorRows','A row for each color change')}${chk('shadeOff','Shade cues where the spot goes out')}${chk('tracked','Show tracked character, size and color in grey')}${chk('colorAlert','Highlight the color cell when it changes')}</section>
+   <section><h4>Header</h4>${zones('header')}${inspect(LB_ZONES.map(z=>'header.'+z))}${pal('b',LB_BLOCKS,'header.c')}</section>
+   <section><h4>Columns</h4><p class="hint">Once per cue</p><div class="lbstrip" data-lbdrop="cueCols" data-lbdir="x">${L.cueCols.map(c=>colChip(c,LB_CUE)).join('')}</div>${inspect(['cueCols'])}${pal('c',LB_CUE,'cueCols')}
+     <p class="hint">For each spot (repeats across a master sheet)</p><div class="lbstrip" data-lbdrop="spotCols" data-lbdir="x">${L.spotCols.map(c=>colChip(c,LB_SPOT)).join('')}</div>${inspect(['spotCols'])}${pal('s',LB_SPOT,'spotCols')}</section>
+   <section><h4>Footer</h4><p class="hint">Repeats at the bottom of each printed page.</p>${zones('footer')}${inspect(LB_ZONES.map(z=>'footer.'+z))}${pal('b',LB_BLOCKS,'footer.l')}</section>
+   <p class="hint">Drag pieces from the grey lists onto the page, between zones, or back to a grey list to remove them. Saved with the show.</p>`;
+}
+function lbPreview(){ const pv = main.querySelector('.preview'); if (pv) pv.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); }
+function lbSet(t){ const L = curLayout(); if (!L) return; const ds = t.dataset, v = t.type==='checkbox' ? t.checked : t.value;
+  if (ds.lb){ const k = ds.lb;
+    if (k==='scale' || k==='perPage') L[k] = +v; else if (k==='stack') L.stack = v==='true'; else L[k] = k==='name' ? v.slice(0,60) : v;
+    if (k==='scale') t.nextElementSibling.textContent = v+'%'; return; }
+  const it = lbFind(L, lbSel)?.item; if (!it) return; const k = ds.lbc;
+  if (k==='w'){ if (v!=='') it.w = Math.min(60, Math.max(1, +v || 1)); } else if (k==='b'){ if (v) it.b = true; else delete it.b; }
+  else if (k==='a'){ if (v) it.a = v; else delete it.a; } else if (k==='h') it.h = v.slice(0,40); else if (k==='t') it.t = v.slice(0,200);
+}
+function lbNewItem(spec){ const [kind, f] = spec.split(':');
+  return kind==='b' ? {id:uid(), b:f, ...(f==='text'?{t:'Text'}:{})} : {id:uid(), f, w:(kind==='c'?LB_CUE:LB_SPOT)[f].w}; }
+/* move (or add) an item: to is a list key, or 'trash' to remove it */
+function lbMove(drag, to, at, onto){ const L = curLayout(); if (!L) return;
+  const kind = drag.nu ? drag.nu[0] : (()=>{ const f = lbFind(L, drag.id); return f && lbKind(f.key); })();
+  if (to!=='trash' && lbKind(to)!==kind) return;
+  mutate(()=>{ let item;
+    if (drag.nu) item = lbNewItem(drag.nu);
+    else { const f = lbFind(L, drag.id); if (!f) return; item = f.item; if (onto===item.id) return; f.list.splice(f.i, 1); if (f.key===to && !f.parent && f.i<at) at--;
+      if (f.parent && !f.parent.more.length) delete f.parent.more; }
+    if (to==='trash'){ if (lbSel===item.id) lbSel = null; return; }
+    if (onto){ const tgt = lbFind(L, onto)?.item; if (!tgt) return; const F = lbKind(to)==='c' ? LB_CUE : LB_SPOT;
+      const add = [{id:item.id, f:item.f}, ...(item.more||[])].filter(m=>m.f!==tgt.f && !(tgt.more||[]).some(x=>x.f===m.f));
+      tgt.more = [...(tgt.more||[]), ...add].slice(0,4); lbSel = tgt.id; return; }
+    if (item.w==null && item.f) item = {id:item.id, f:item.f, w:(lbKind(to)==='c'?LB_CUE:LB_SPOT)[item.f].w};
+    const list = lbList(L, to); list.splice(Math.max(0, Math.min(at ?? list.length, list.length)), 0, item); lbSel = item.id; });
+}
+async function lbNew(){
+  const from = curLayout(), name = await askText('Name for the new print layout', from ? from.name+' copy' : 'My layout', 'Create'); if (name==null) return;
+  const L = from ? lbClean(JSON.parse(JSON.stringify(from)), true) : lbPreset(isClassic(printLayout) ? 'classic' : 'modern');
+  L.name = name.trim().slice(0,60) || 'My layout';
+  mutate(()=>{ show.printLayouts.push(L); printLayout = L.id; lbOpen = true; lbSel = null; });
+}
+function lbImport(){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.spotlayout,.json,application/json';
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; let x;
+    try { x = JSON.parse(await f.text()); } catch { toast('That file is not a spotONgo print layout'); return; }
+    x = x && x.spotongoLayout ? x.layout : null; if (!x || typeof x!=='object'){ toast('That file is not a spotONgo print layout'); return; }
+    const L = lbClean(x, true); if (show.printLayouts.some(l=>l.name===L.name)) L.name += ' (imported)';
+    mutate(()=>{ show.printLayouts.push(L); printLayout = L.id; lbOpen = true; lbSel = null; }); toast('Imported '+L.name); };
+  inp.click(); }
+function lbExport(L){ const data = JSON.stringify({spotongoLayout:1, app:APP_VERSION, layout:lbClean(JSON.parse(JSON.stringify(L)), true)}, null, 2);
+  saveDownload(L.name.replace(/[\\/:*?"<>|]+/g,'')+'.spotlayout', data, 'application/json'); }
+
 function sheetCSS(){ const t = document.querySelector('style').textContent; return t.slice(t.indexOf('/*SHEETCSS_START*/')+18, t.indexOf('/*SHEETCSS_END*/')); }
 
 /* ===== Eos USITT ASCII parser (streams the file; keeps only what the importer needs) ===== */
@@ -1280,7 +1731,7 @@ async function eosScan(file){
     if (!line || line[0]==='!') continue;
     if (line[0] !== ' ' && line[0] !== '\t'){
       const t = line.trim().split(/\s+/); cur = null;
-      if (t[0]==='$Patch'){ cur = {chan:t[1], pers:'', label:'', op:'', gel:''}; patches.push(cur); }
+      if (t[0]==='$Patch'){ cur = {chan:t[1], pers:'', label:'', op:'', gel:'', texts:{}}; patches.push(cur); }
       else if (t[0]==='$CueList'){ cur = {list:t[1], label:''}; lists.push(cur); }
       else if (t[0]==='$$Title') title = line.slice(7).trim();
       else if (t[0]==='Cue' && lists.length) break;
@@ -1288,7 +1739,7 @@ async function eosScan(file){
     }
     if (!cur) continue;
     const m = line.trim().match(/^(\S+)\s*(.*)$/); if (!m) continue;
-    if (cur.chan){ if (m[1]==='$$Pers') cur.pers = m[2]; else if (m[1]==='Text') cur.label = m[2]; else if (m[1]==='$$Text10') cur.op = m[2]; else if (m[1]==='$$TextGel') cur.gel = m[2]; }
+    if (cur.chan){ if (m[1]==='$$Pers') cur.pers = m[2]; else if (m[1]==='Text') cur.label = m[2]; else if (m[1]==='$$TextGel') cur.gel = m[2]; else { const n = m[1].match(/^\$\$Text(\d\d)$/); if (n){ cur.texts[+n[1]] = m[2].replace(/^_(?=\d)/, ''); if (n[1]==='10') cur.op = cur.texts[10]; } } }
     else if (m[1]==='Text') cur.label = m[2];
   }
   const seen = new Set(); // multi-part patches repeat a channel
@@ -1427,7 +1878,8 @@ async function csvScan(file){
   const lists = [], ls = new Set(); for (const r of sec.TARGETS||[]) if (r.TARGET_TYPE_AS_TEXT==='Cue_List' && !ls.has(r.TARGET_ID)){ ls.add(r.TARGET_ID); lists.push({list:r.TARGET_ID, label:r.LABEL}); }
   const seen = new Set(), patches = [];
   for (const r of sec.CHANNELS||[]){ if (seen.has(r.CHANNEL)) continue; seen.add(r.CHANNEL);
-    patches.push({chan:r.CHANNEL, pers:r.FIXTURE_TYPE, label:r.LABEL, op:r.TEXT10, gel:r.GEL}); }
+    const texts = {}; for (let n = 1; n <= 10; n++) if (r['TEXT'+n]) texts[n] = r['TEXT'+n];
+    patches.push({chan:r.CHANNEL, pers:r.FIXTURE_TYPE, label:r.LABEL, op:r.TEXT10, gel:r.GEL, texts}); }
   return {title: lists[0]?.label || '', lists, patches, fmt:'csv'};
 }
 const CSV_KIND = {Intensity_Palette:'IP', Focus_Palette:'FP', Color_Palette:'CP', Beam_Palette:'BP', Preset:'PR'};
@@ -1482,38 +1934,349 @@ async function csvParse(file, chans, onProgress){
   return out;
 }
 
+/* ===== Eos native show file reader (.esf3d / .esf). Produces the same shapes as eosScan / csvParse. =====
+   PROTOTYPE. The format is undocumented; everything here was worked out from one Eos 3.3.10 show file.
+
+   An .esf3d file is a zip. The show itself is showdat.dat, a stream of tagged values:
+     01 vv ... 02  struct (vv is 0 or 1), children until the closing 02
+     00 null   04 default   03 len16 utf16le  string
+     05 float32   06 float64 (also used for halves of GUIDs)
+     08..0b  unsigned int of 1..4 bytes      f8..f5  negative int of 1..4 bytes
+   Records carry no field names or type ids, so meaning comes from position. Target numbers are
+   stored times 10000 (cue 1.5 = 15000). Levels are percent; Hue is degrees. A null level or time is 0. */
+
+const ESF = (() => {
+  const NUL = null, DEF = {def: 1};
+  const isDef = v => v === DEF;
+
+  /* --- zip: find one entry and inflate it --- */
+  async function unzip(buf, want){
+    const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    let eocd = -1; for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    if (eocd < 0) throw new Error('not a zip file');
+    let p = dv.getUint32(eocd + 16, true); const n = dv.getUint16(eocd + 10, true), dec = new TextDecoder();
+    for (let k = 0; k < n; k++){
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true),
+        xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+      if (name !== want) continue;
+      const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = u8.subarray(start, start + csize);
+      if (method === 0) return raw;
+      if (method !== 8) throw new Error('unsupported zip compression ' + method);
+      if (typeof DecompressionStream !== 'undefined'){
+        const s = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return new Uint8Array(await new Response(s).arrayBuffer());
+      }
+      return new Uint8Array(require('zlib').inflateRawSync(raw)); // node (tests)
+    }
+    throw new Error(want + ' not found in show file');
+  }
+
+  /* --- tagged stream --- */
+  function reader(u8){
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), td = new TextDecoder('utf-16le');
+    const intLen = t => t >= 8 && t <= 11 ? t - 7 : t >= 0xf5 ? 256 - t - 7 : 0;
+    function skip(i){
+      let depth = 0;
+      do {
+        const t = u8[i];
+        if (t === 1){ depth++; i += 2; }
+        else if (t === 2){ depth--; i++; }
+        else if (t === 0 || t === 4) i++;
+        else if (t === 3) i += 3 + 2 * dv.getUint16(i + 1, true);
+        else if (t === 5) i += 5;
+        else if (t === 6) i += 9;
+        else { const n = intLen(t); if (!n) throw new Error('unknown tag ' + t + ' at ' + i); i += 1 + n; }
+      } while (depth > 0);
+      return i;
+    }
+    function read(i){ // -> [value, next]
+      const t = u8[i];
+      if (t === 1){ const a = []; i += 2; while (u8[i] !== 2){ const r = read(i); a.push(r[0]); i = r[1]; } return [a, i + 1]; }
+      if (t === 0) return [NUL, i + 1];
+      if (t === 4) return [DEF, i + 1];
+      if (t === 3){ const n = dv.getUint16(i + 1, true); return [td.decode(u8.subarray(i + 3, i + 3 + 2 * n)), i + 3 + 2 * n]; }
+      if (t === 5) return [dv.getFloat32(i + 1, true), i + 5];
+      if (t === 6) return [dv.getFloat64(i + 1, true), i + 9];
+      const n = intLen(t); if (!n) throw new Error('unknown tag ' + t + ' at ' + i);
+      let v = 0; for (let k = n; k > 0; k--) v = v * 256 + u8[i + k];
+      return [t >= 0xf5 ? -v : v, i + 1 + n];
+    }
+    return {skip, read};
+  }
+
+  /* --- helpers --- */
+  const num = v => typeof v === 'number' ? v : 0;
+  const tnum = v => { const n = num(v) / 10000; return String(+n.toFixed(4)); };   // 15000 -> "1.5"
+  const secs = v => typeof v === 'number' ? String(+(v / 1000).toFixed(3)) : isDef(v) || v === NUL ? '0' : '';   // ms -> "2"; null and default are 0
+  const level = (pid, v) => v === NUL ? 'P0' : typeof v === 'number' ? 'P' + (pid === 7 ? v / 360 * 100 : v) : null;
+  const isHeader = a => Array.isArray(a) && a.length === 6 && typeof a[0] === 'number' && (typeof a[1] === 'string' || a[1] === NUL);
+  const GUID = /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i;
+  const label = h => typeof h[1] === 'string' ? h[1] : '';
+
+  /* Channel data: {count, chan, x, {block}, share, ...shared chans, chan, x, {block}, share, ..., {trailer}}.
+     A block: {nParams, pid, {full value}, k, pid, value, ... (k short values inherit the full one), ..., {trailer}}. */
+  function findVal(full){ // the {value, ?, refType, ?, ?, {refNum, ?, ?}} struct inside a full value
+    let found = null;
+    (function walk(a){ if (found || !Array.isArray(a)) return;
+      if (a.length === 6 && Array.isArray(a[5]) && a[5].length === 3 && !Array.isArray(a[0])) { found = a; return; }
+      a.forEach(walk); })(full);
+    return found;
+  }
+  function findPart(full){ // a cue's full value is {{D D part D N D D D {val} {..}}}
+    const b = Array.isArray(full) && Array.isArray(full[0]) ? full[0] : null;
+    return b && b.length >= 9 && typeof b[2] === 'number' ? b[2] : 1;
+  }
+  function block(b, onParam){
+    const n = num(b[0]); let i = 1, seen = 0;
+    while (seen < n && i < b.length){
+      const pid = b[i], full = b[i + 1]; i += 2; seen++;
+      const v = findVal(full), meta = {ref: v ? num(v[2]) : 0, refNum: v && Array.isArray(v[5]) ? num(v[5][0]) : 0, refKind: v && Array.isArray(v[5]) ? num(v[5][1]) : 0, part: findPart(full)};
+      onParam(pid, v ? v[0] : undefined, meta);
+      const k = num(b[i]); i++;
+      for (let j = 0; j < k && seen < n; j++, seen++){ onParam(b[i], b[i + 1], meta); i += 2; }
+    }
+  }
+  function channels(cd, onChan){
+    if (!Array.isArray(cd)) return;
+    const n = num(cd[0]); let i = 1, seen = 0;
+    while (seen < n && i < cd.length){
+      const ch = cd[i], blk = cd[i + 2]; i += 3; seen++;
+      if (!Array.isArray(blk)) break;
+      onChan(ch, blk);
+      const k = num(cd[i]); i++;
+      for (let j = 0; j < k && seen < n; j++, seen++) onChan(cd[i++], blk);
+    }
+  }
+
+  /* A value's reference: {value, ?, 3 palette | 4 preset, ?, ?, {number, 1 IP | 2 FP | 3 CP | 4 BP, ?}} */
+  const PAL_KIND = {1: 'IP', 2: 'FP', 3: 'CP', 4: 'BP'};
+  const refCode = m => m.ref === 4 ? 'PR' : m.ref === 3 ? PAL_KIND[m.refKind] || '' : '';
+
+  /* --- showlog.log: Eos's index of showdat.dat. A u32 header, then 42-byte entries:
+     f64 number (x10000 for targets), i32 owner (cue list for a cue, 1 IP | 2 FP | 3 CP | 4 BP for a
+     palette, -1 for none), u32 record type (1 cue list, 2 cue, 6 palette, 9 preset, ...), u32 0,
+     u32 byte offset in showdat.dat, u32 length, then fields we do not use. --- */
+  const LOG_CUE = 2, LOG_PALETTE = 6;
+  function parseLog(u8){
+    const log = new Map();
+    if (!u8 || u8.length < 4 || (u8.length - 4) % 42) return log;
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    for (let p = 4; p + 42 <= u8.length; p += 42)
+      log.set(dv.getUint32(p + 20, true), {num: dv.getFloat64(p, true), owner: dv.getInt32(p + 8, true), type: dv.getUint32(p + 12, true)});
+    return log;
+  }
+
+  /* --- record walk: classify top-level records by shape --- */
+  function index(u8, log = new Map()){
+    const R = reader(u8), recs = []; let i = 4;
+    while (i < u8.length){ const j = R.skip(i); recs.push([i, j]); i = j; }
+    const get = k => R.read(recs[k][0])[0];
+    const out = {paramTypes: null, patch: null, fixtures: {}, lists: [], cues: [], palRuns: [], show: null};
+    let curList = null, run = null, lastShape = 0;
+    for (let k = 0; k < recs.length; k++){
+      const r = get(k), shape = r.length;
+      if (!out.paramTypes && typeof r[0] === 'number' && Array.isArray(r[1]) && r[1][0] === 'Intens') out.paramTypes = r;
+      else if (!out.patch && typeof r[0] === 'number' && Array.isArray(r[2]) && typeof r[2][1] === 'number' && typeof r[2][3] === 'string' && GUID.test(r[2][3])) out.patch = r;
+      else if (Array.isArray(r[3]) && Array.isArray(r[3][0]) && typeof r[3][0][0] === 'string' && GUID.test(r[3][0][0]) && typeof r[3][0][4] === 'string'){
+        for (const f of r) if (Array.isArray(f) && Array.isArray(f[0]) && typeof f[0][0] === 'string') out.fixtures[f[0][0]] = f[0][4];
+      }
+      else if (shape === 25 && typeof r[0] === 'number'){ curList = {list: String(r[0]), label: typeof r[2] === 'string' ? r[2] : ''}; out.lists.push(curList); }
+      else if (shape === 29 && isHeader(r[0]) && curList){
+        const e = log.get(recs[k][0]);
+        out.cues.push({list: e && e.type === LOG_CUE && e.owner > 0 ? String(e.owner) : null, r});
+      }
+      else if (shape === 8 && isHeader(r[3]) && !Array.isArray(r[0])){
+        if (lastShape !== 8){ run = []; out.palRuns.push(run); }
+        const e = log.get(recs[k][0]);
+        run.push(e && e.type === LOG_PALETTE && PAL_KIND[e.owner] ? Object.assign(r, {kind: PAL_KIND[e.owner]}) : r);
+      }
+      else if (shape === 9 && typeof r[3] === 'string' && /^\d{4}-\d\d-\d\d/.test(r[4] || '')) out.show = r;
+      lastShape = shape;
+    }
+    // Cues are stored sorted by (number, list) and the cue record itself does not say which list it
+    // is in; showlog.log does. A single list needs no index. Without one, flag it rather than guess.
+    const one = out.lists.length === 1 ? out.lists[0].list : '';
+    out.multiList = out.lists.length > 1 && out.cues.some(c => c.list === null);
+    for (const c of out.cues) if (c.list === null || out.multiList) c.list = one;
+    return out;
+  }
+
+  /* Palettes are stored as one run sorted by (number, kind). The kind comes from showlog.log when it is
+     there. Without it: from the parameter categories a record holds, then from the order within its
+     number (IP, FP, CP, BP), then from which kinds cues reference, then from what is most common. */
+  const KINDS = ['IP', 'FP', 'CP', 'BP'];
+  function fill(p, r){
+    channels(r[4], (ch, b) => block(b, (pid, v) => { const x = level(pid, v); if (x) (p.params[ch] ||= {})[pid] = x; }));
+    return p;
+  }
+  function palettes(run, cat, used){
+    const out = {IP: {}, FP: {}, CP: {}, BP: {}}, groups = new Map();
+    for (const r of run){ const n = tnum(r[3][0]); (groups.get(n) || groups.set(n, []).get(n)).push(r); }
+    for (const [n, rs] of groups){
+      if (rs.every(r => r.kind)){ rs.forEach(r => fill(out[r.kind][n] = {label: label(r[3]), params: {}}, r)); continue; }
+      const info = rs.map(r => {
+        const cats = new Set();
+        for (const slot of [r[4], r[5]]) channels(slot, (ch, b) => block(b, pid => cats.add(cat[pid])));
+        let k = -1;
+        if (cats.has(3)) k = 2; else if (cats.has(2)) k = 1; else if (cats.has(4) || cats.has(5) || cats.has(6)) k = 3; else if (cats.has(1)) k = 0;
+        return {k, bytype: Array.isArray(r[5]) && typeof r[5][0] === 'number' && r[5][0] > 0};
+      });
+      let prev = -1;
+      for (let j = 0; j < rs.length; j++){
+        if (info[j].k >= 0){ prev = info[j].k; continue; }
+        let hi = 4, gap = 0; for (let m = j + 1; m < rs.length; m++){ if (info[m].k >= 0){ hi = info[m].k; break; } gap++; }
+        const max = hi - 1 - gap, allowed = []; for (let k = prev + 1; k <= max; k++) allowed.push(k);
+        const pref = (info[j].bytype ? [3, 2, 1, 0] : [1, 3, 2, 0]).sort((a, b) => used.has(KINDS[b] + n) - used.has(KINDS[a] + n));
+        info[j].k = pref.find(k => allowed.includes(k)) ?? Math.min(prev + 1, 3);
+        prev = info[j].k;
+      }
+      rs.forEach((r, j) => fill(out[KINDS[info[j].k]][n] = {label: label(r[3]), params: {}}, r));
+    }
+    return out;
+  }
+
+  async function load(file){
+    const buf = file.arrayBuffer ? await file.arrayBuffer() : file;
+    let log = null; try { log = await unzip(buf, 'showlog.log'); } catch (e) { /* older or stripped files: fall back */ }
+    let version = ''; try { version = JSON.parse(new TextDecoder().decode(await unzip(buf, 'version.json')).replace(/^\uFEFF/, '')).Version || ''; } catch (e) {}
+    return Object.assign(index(await unzip(buf, 'showdat.dat'), parseLog(log)), {version});
+  }
+
+  async function scan(file){
+    const ix = await load(file);
+    const patches = [], seen = new Set(), str = v => typeof v === 'string' ? v : '';
+    // patch entry positions: 1 chan, 2 label, 3 fixture type, 31..40 Text 1..10, 41 gel.
+    // Eos stores text fields with spaces as _ and a _ before a leading digit ("FOH_High", "_19").
+    const text = v => str(v).replace(/^_(?=\d)/, '').replace(/_/g, ' ');
+    for (const p of (ix.patch || []).slice(1)) if (Array.isArray(p) && typeof p[1] === 'number' && !seen.has(p[1])){
+      seen.add(p[1]);
+      const texts = {}; for (let n = 1; n <= 10; n++) if (text(p[30 + n])) texts[n] = text(p[30 + n]);
+      patches.push({chan: String(p[1]), label: str(p[2]), pers: ix.fixtures[p[3]] || '', op: texts[10] || '', gel: str(p[41]), texts});
+    }
+    return {title: ix.show ? ix.show[3] : (ix.lists[0]?.label || ''), lists: ix.lists, multiList: ix.multiList, version: ix.version, patches, fmt: 'esf', _ix: ix};
+  }
+
+  async function parse(file, chans, onProgress, scanned){
+    const ix = scanned?._ix || await load(file), want = new Set(chans.map(String));
+    const paramTypes = {}, cat = {};
+    for (const t of ix.paramTypes.slice(1)) if (Array.isArray(t)){ paramTypes[t[3]] = {cat: t[2], name: t[0]}; cat[t[3]] = t[2]; }
+    const cues = [], used = new Set(), tracked = {};
+    ix.cues.forEach(({list, r}, k) => {
+      const t = Array.isArray(r[17]) ? r[17] : [], up = secs(t[1]?.[0]), down = secs(t[2]?.[0]);
+      const parts = {}; if (Array.isArray(r[23])) for (let i = 1; i + 1 < r[23].length; i += 2){ const pt = r[23][i + 1]; const tt = Array.isArray(pt?.[6]) ? pt[6] : []; parts[r[23][i]] = {up: secs(tt[1]?.[0]), down: secs(tt[2]?.[0])}; }
+      const q = {type: 'cue', num: tnum(r[0][0]), list, label: label(r[0]), scene: typeof r[25] === 'string' ? r[25] : '', up, down, params: {}, move: {}, time: {}, hs: {}};
+      channels(r[20], (ch, b) => {
+        if (!want.has(String(ch))){ block(b, (pid, v, m) => { const rc = refCode(m); if (rc) used.add(rc + tnum(m.refNum)); }); return; }
+        const p = q.params[ch] = {}, hs = {}; let part = 0;
+        block(b, (pid, v, m) => {
+          if (pid === 1 || !part) part = m.part || 1;
+          const rc = refCode(m);
+          if (rc){ p[pid] = rc + tnum(m.refNum); used.add(p[pid]); }
+          else { const x = level(pid, v); if (x) p[pid] = x; if (x && (pid === 7 || pid === 8)) hs[pid] = typeof v === 'number' ? v : 0; }
+        });
+        if (7 in hs && 8 in hs) q.hs[ch] = `${hs[7].toFixed(4)} / ${hs[8].toFixed(4)}`;   // raw hue / sat, as the CSV reader gives it
+        const pt = parts[part]; q.time[ch] = pt && (pt.up || pt.down) ? {...pt} : {up, down};
+      });
+      // A Block cue (r[11] null) re-asserts every tracked value, and the CSV export lists them all.
+      // Do the same, so a block cue that changes one color parameter still shows its palette.
+      const tr = tracked[list] ||= {};
+      if (r[11] === NUL) for (const ch of Object.keys(tr)){
+        q.params[ch] = {...tr[ch].p, ...(q.params[ch] || {})};
+        if (!q.hs[ch] && tr[ch].hs && !/^[A-Z]{2}/.test(q.params[ch][7] || '')) q.hs[ch] = tr[ch].hs;
+        q.time[ch] ||= {up, down};
+      }
+      for (const ch of Object.keys(q.params)){
+        const o = tr[ch] ||= {p: {}, hs: ''};
+        Object.assign(o.p, q.params[ch]);
+        if (q.hs[ch]) o.hs = q.hs[ch]; else if (/^[A-Z]{2}/.test(q.params[ch][7] || '')) o.hs = '';
+      }
+      cues.push(q);
+      if (onProgress && k % 50 === 0) onProgress(k / ix.cues.length);
+    });
+    const pal = ix.palRuns[0] ? palettes(ix.palRuns[0], cat, used) : {IP: {}, FP: {}, CP: {}, BP: {}};
+    pal.PR = {};
+    for (const r of ix.palRuns[1] || []) fill(pal.PR[tnum(r[3][0])] = {label: label(r[3]), params: {}}, r);
+    onProgress && onProgress(1);
+    return {paramTypes, palettes: pal, cues, fmt: 'esf'};
+  }
+
+  async function isShow(file){
+    if (/\.esf3?d?$/i.test(file.name || '')) return true;
+    const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    return head[0] === 0x50 && head[1] === 0x4b && /\.esf/i.test(file.name || '');
+  }
+
+  return {unzip, reader, parseLog, index, scan, parse, isShow};
+})();
+if (typeof module !== 'undefined') module.exports = ESF;
+
 /* ---------- Eos import ---------- */
-const EI = {file:null, scan:null, parsed:null, busy:0, sel:{}, extra:'', list:'', mode:'merge', map:null, whileOn:false, allCues:false, rawColor:'Manual'};
+const EI = {file:null, scan:null, parsed:null, busy:0, sel:{}, extra:'', list:'', chList:{}, opField:10, mode:'merge', map:null, whileOn:false, allCues:false, rawColor:'Manual'};
 const isSpotPatch = p => /follow|spot/i.test(p.pers + ' ' + p.label) && !/^\[/.test(p.label);
+/* Operator names can sit in any of the channel's Text 1-10 fields (or its label). Suggest the field that
+   holds a different name on each followspot channel: not numbers, and not the same text on every spot. */
+const eiOpVal = (p, f) => (f==='label' ? p.label : p.texts ? p.texts[f] : f==10 ? p.op : '') || '';
+function eiSuggestOp(patches){
+  const spots = patches.filter(p => EI.sel[p.chan] || isSpotPatch(p)); let best = 10, top = 0;
+  for (let f = 10; f >= 1; f--){
+    const named = spots.map(p => eiOpVal(p, f).trim()).filter(v => /[A-Za-z]/.test(v)); if (!named.length) continue;
+    const distinct = new Set(named.map(v => v.toLowerCase())).size;
+    const score = (named.length + 2*distinct) / (distinct===1 && named.length>1 ? 4 : 1);
+    if (score > top){ top = score; best = f; }
+  }
+  return best;
+}
+const eiSetOp = () => { for (const p of EI.scan.patches) p.op = eiOpVal(p, EI.opField); };
 async function eiChoose(f){
   if (!f) return; EI.file = f; EI.scan = null; EI.parsed = null; EI.busy = 0.01; render();
-  try { EI.scan = await eosIsCSV(f) ? await csvScan(f) : await eosScan(f); } catch(e){ EI.busy = 0; toast('Could not read that file: '+e.message); render(); return; }
+  try { EI.scan = await ESF.isShow(f) ? await ESF.scan(f) : await eosIsCSV(f) ? await csvScan(f) : await eosScan(f); } catch(e){ EI.busy = 0; toast('Could not read that file: '+e.message); render(); return; }
   EI.busy = 0;
-  if (!EI.scan.patches.length && !EI.scan.lists.length){ EI.scan = null; toast('That does not look like an Eos ASCII or CSV export.'); render(); return; }
+  if (!EI.scan.patches.length && !EI.scan.lists.length){ EI.scan = null; toast('That does not look like an Eos show file or an ASCII or CSV export.'); render(); return; }
+  if (EI.scan.multiList) EI.scan.lists = [{list:'', label:'all lists mixed (this file has no cue list index)'}];
+  if (EI.scan.fmt==='esf' && !/^3\./.test(EI.scan.version||'')) toast(`This show file is from Eos ${EI.scan.version||'(unknown version)'}. The reader was checked against Eos 3.3, so check the imported cues, or export CSV from Eos instead.`);
   const saved = show.eos?.chans || {}; EI.sel = {};
   const taken = new Set(), free = () => show.spots.find(s=>!s.channel && !taken.has(s.id) && !show.cues.some(q=>hasAny(q.cells[s.id])));
   for (const p of EI.scan.patches){ const sp = show.spots.find(s=>s.channel===p.chan);
     const pick = saved[p.chan] && show.spots.some(s=>s.id===saved[p.chan]) ? saved[p.chan] : sp ? sp.id : (/follow/i.test(p.pers) && isSpotPatch(p) && Object.keys(EI.sel).length < 8) ? (free()?.id || 'new') : '';
     if (pick){ EI.sel[p.chan] = pick; if (pick!=='new') taken.add(pick); } }
+  EI.opField = show.eos?.opField ?? eiSuggestOp(EI.scan.patches); eiSetOp();
   EI.list = show.eos?.list && EI.scan.lists.some(l=>l.list===show.eos.list) ? show.eos.list : (EI.scan.lists[0]?.list || '');
+  EI.chList = Object.fromEntries(Object.entries(show.eos?.chLists || {}).filter(([ch, l]) => EI.sel[ch] && l !== EI.list && EI.scan.lists.some(x=>x.list===l)));
   EI.map = show.eos?.map || null; EI.whileOn = !!show.eos?.whileOn; EI.mode = show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
   render();
 }
 async function eiRead(){
   const chans = Object.keys(EI.sel); if (!chans.length){ toast('Pick at least one followspot channel.'); return; }
   EI.busy = 0.01; render();
-  try { EI.parsed = await (EI.scan.fmt==='csv' ? csvParse : eosParse)(EI.file, chans, f=>{ EI.busy = Math.max(.01,f); const b = main.querySelector('.ei-bar i'); if (b) b.style.width = Math.round(f*100)+'%'; }); }
+  try { EI.parsed = await (EI.scan.fmt==='esf' ? ESF.parse : EI.scan.fmt==='csv' ? csvParse : eosParse)(EI.file, chans, f=>{ EI.busy = Math.max(.01,f); const b = main.querySelector('.ei-bar i'); if (b) b.style.width = Math.round(f*100)+'%'; }, EI.scan); }
   catch(e){ toast('Read failed: '+e.message); }
   EI.busy = 0; EI.mode = show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
   if (EI.parsed && !EI.map){ const seen = eosParamsSeen(EI.parsed, chans), has = c => seen.some(p=>p.cat===c);
     EI.map = {character: has(2)?'cat:2':'', color: has(3)?'cat:3':'', size: (has(4)||has(5)||has(6))?'cat:4,5,6':''}; }
   render();
 }
+/* Each spot can come from its own cue list (list 11 for spot 1, list 12 for spot 2, ...). Those shows keep
+   cue numbers in step across the lists, so the spots' cues meet on one row per cue number. Label and
+   scene come from the main cue list when it has that cue. */
+const eiListOf = ch => EI.chList[ch] || EI.list;
+const eiMixed = () => new Set(Object.keys(EI.sel).map(eiListOf)).size > 1;
 function eiResult(){
-  const chans = Object.keys(EI.sel);
-  return eosBuild(EI.parsed, {chans, map:EI.map, lists:[EI.list], whileOn:EI.whileOn, rawColor:EI.rawColor});
+  const chans = Object.keys(EI.sel), opt = {map:EI.map, whileOn:EI.whileOn, rawColor:EI.rawColor};
+  if (!eiMixed()) return eosBuild(EI.parsed, {...opt, chans, lists:[eiListOf(chans[0])]});
+  const groups = new Map(); for (const ch of chans) (groups.get(eiListOf(ch)) || groups.set(eiListOf(ch), []).get(eiListOf(ch))).push(ch);
+  const rows = new Map(), colors = new Map();
+  for (const [list, cs] of [...groups].sort(([a],[b]) => (b===EI.list) - (a===EI.list))){
+    const r = eosBuild(EI.parsed, {...opt, chans:cs, lists:[list]});
+    for (const c of r.colors) if (!colors.has(c.name)) colors.set(c.name, c);
+    for (const q of r.cues){ const key = String(+q.num);
+      const row = rows.get(key) || rows.set(key, {list:EI.list, num:q.num, label:q.label, scene:q.scene, cells:{}}).get(key);
+      if (!row.label) row.label = q.label; if (!row.scene) row.scene = q.scene;
+      Object.assign(row.cells, q.cells); }
+  }
+  return {cues: [...rows.values()].sort((a,b) => parseFloat(a.num) - parseFloat(b.num)), colors: [...colors.values()]};
 }
-const eiLQ = q => (EI.scan.lists.length>1 ? q.list+'/' : '') + q.num;
+const eiLQ = q => (EI.scan.lists.length>1 && !eiMixed() ? q.list+'/' : '') + q.num;
 
 /* Rosco and Lee gel library. Shared by the app (pasted in verbatim) and tests/gels.test.js.
    The list comes from src/gels.csv: after editing it, run `node tests/gels.test.js --write` to refresh the copies.
@@ -1992,19 +2755,20 @@ async function fmExport(){
 }
 function importView(){
   const s = EI.scan;
-  let h = `<h1 class="vt">Import from Eos</h1><p class="hint">Reads an Eos export: CSV (File › Export › CSV, recommended, it includes cue parts and hue/sat) or USITT ASCII. Large files are fine. Your show file is not changed until you press Import.</p>
-   <div class="btnrow" style="align-items:center;margin:12px 0"><button class="pri" data-act="eiPick">${EI.file?'Choose a different file…':'Choose .csv or .asc file…'}</button>
-   ${EI.file?`<span><b>${esc(EI.file.name)}</b> <span class="hint">${(EI.file.size/1048576).toFixed(1)} MB${EI.scan?' · '+(EI.scan.fmt==='csv'?'CSV':'ASCII'):''}</span></span>`:'<span class="hint">or drop the file anywhere on this page</span>'}</div>`;
+  let h = `<h1 class="vt">Import from Eos</h1><p class="hint">Reads an Eos show file (.esf3d, straight from Eos or its show archive, no export needed), a CSV export (File › Export › CSV) or a USITT ASCII export. Large files are fine. Nothing in this show changes until you press Import.</p>
+   <div class="btnrow" style="align-items:center;margin:12px 0"><button class="pri" data-act="eiPick">${EI.file?'Choose a different file…':'Choose show file, .csv or .asc…'}</button>
+   ${EI.file?`<span><b>${esc(EI.file.name)}</b> <span class="hint">${(EI.file.size/1048576).toFixed(1)} MB${EI.scan?' · '+(EI.scan.fmt==='esf'?'Eos '+(EI.scan.version||'').split('.').slice(0,3).join('.')+' show file':EI.scan.fmt==='csv'?'CSV':'ASCII'):''}</span></span>`:'<span class="hint">or drop the file anywhere on this page</span>'}</div>`;
   if (EI.busy) h += `<div class="ei-bar"><i style="width:${Math.round(EI.busy*100)}%"></i></div><p class="hint">Reading…</p>`;
   if (!s) return h;
   const spotOpts = (cur) => `<option value="">Skip</option><option value="new" ${cur==='new'?'selected':''}>New spot</option>${show.spots.map(p=>`<option value="${p.id}" ${cur===p.id?'selected':''}>${esc(p.name)}${p.channel?' (ch '+esc(p.channel)+')':''}</option>`).join('')}`;
   const shown = s.patches.filter(p => isSpotPatch(p) || EI.sel[p.chan]);
   h += `<h3>1. Followspot channels</h3><p class="hint">Channels whose fixture or label says followspot are listed. Add any other channel by number.</p>
-   <table class="list" style="max-width:900px"><thead><tr><th style="width:80px">Channel</th><th>Label</th><th>Fixture</th><th>Operator (Text 10)</th><th style="width:200px">Goes to</th></tr></thead><tbody>
-   ${shown.map(p=>`<tr><td><b>${esc(p.chan)}</b></td><td>${esc(p.label)}</td><td class="hint">${esc(p.pers)}</td><td>${esc(p.op)}</td><td><select data-eich="${esc(p.chan)}">${spotOpts(EI.sel[p.chan]||'')}</select></td></tr>`).join('')}
+   <table class="list" style="max-width:900px"><thead><tr><th style="width:80px">Channel</th><th>Label</th><th>Fixture</th><th>Operator from <select id="eiOpField" aria-label="Field that holds the operator name">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${EI.opField===n?'selected':''}>Text ${n}</option>`).join('')}<option value="label" ${EI.opField==='label'?'selected':''}>Label</option></select></th><th style="width:200px">Goes to</th>${s.lists.length>1?'<th>Cue list</th>':''}</tr></thead><tbody>
+   ${shown.map(p=>`<tr><td><b>${esc(p.chan)}</b></td><td>${esc(p.label)}</td><td class="hint">${esc(p.pers)}</td><td>${esc(p.op)}</td><td><select data-eich="${esc(p.chan)}">${spotOpts(EI.sel[p.chan]||'')}</select></td>${s.lists.length>1?`<td>${EI.sel[p.chan]?`<select data-eilist="${esc(p.chan)}" aria-label="Cue list for channel ${esc(p.chan)}">${s.lists.map(l=>`<option value="${esc(l.list)}" ${l.list===eiListOf(p.chan)?'selected':''}>${esc(l.list)}${l.label?' · '+esc(l.label):''}</option>`).join('')}</select>`:''}</td>`:''}</tr>`).join('')}
    </tbody></table>
    <div class="btnrow" style="margin-top:8px;align-items:center"><input id="eiAdd" placeholder="Channel #" style="width:110px"><button data-act="eiAddCh">Add channel</button>
-   ${s.lists.length>1?`<label class="hint" for="eiList" style="margin-left:16px">Cue list</label><select id="eiList">${s.lists.map(l=>`<option value="${esc(l.list)}" ${l.list===EI.list?'selected':''}>${esc(l.list)}${l.label?' · '+esc(l.label):''}</option>`).join('')}</select>`:s.lists[0]?`<span class="hint" style="margin-left:16px">Cue list ${esc(s.lists[0].list)}${s.lists[0].label?' · '+esc(s.lists[0].label):''}</span>`:''}</div>
+   ${s.lists.length>1?`<label class="hint" for="eiList" style="margin-left:16px">Cue list for all spots</label><select id="eiList">${s.lists.map(l=>`<option value="${esc(l.list)}" ${l.list===EI.list?'selected':''}>${esc(l.list)}${l.label?' · '+esc(l.label):''}</option>`).join('')}</select>`:s.lists[0]?`<span class="hint" style="margin-left:16px">Cue list ${esc(s.lists[0].list)}${s.lists[0].label?' · '+esc(s.lists[0].label):''}</span>`:''}</div>
+   ${s.lists.length>1?`<p class="hint">${eiMixed()?'Spots come from different cue lists: their cues are lined up by cue number, with label and scene from cue list '+esc(EI.list)+'.':'To take each spot from its own cue list, pick the list on its row.'}</p>`:''}
    <div class="btnrow" style="margin-top:12px"><button class="pri" data-act="eiRead" ${EI.busy?'disabled':''}>${EI.parsed?'Read cues again':'Read cues'}</button></div>`;
   if (!EI.parsed) return h;
   const chans = Object.keys(EI.sel), seen = eosParamsSeen(EI.parsed, chans);
@@ -2058,7 +2822,7 @@ function eiApply(){
       for (const q of show.cues) if (q.eos && !inImport.has(q.eos.list+'/'+q.eos.num)){ q.eosMissing = true; missing++; }
       const blank = show.cues.findIndex(q=>!q.lq && !Object.values(q.cells).some(hasAny) && !q.eos); if (blank>=0 && show.cues.length>1) show.cues.splice(blank,1);
     }
-    show.eos = {chans: Object.fromEntries(chans.map(ch=>[ch, spotFor[ch]])), map: EI.map, whileOn: EI.whileOn, list: EI.list, file: EI.file.name, at: new Date().toISOString()};
+    show.eos = {chans: Object.fromEntries(chans.map(ch=>[ch, spotFor[ch]])), map: EI.map, whileOn: EI.whileOn, list: EI.list, chLists: Object.fromEntries(chans.filter(ch=>EI.chList[ch]).map(ch=>[ch, EI.chList[ch]])), opField: EI.opField, file: EI.file.name, at: new Date().toISOString()};
   }, false);
   for (const ch of chans) EI.sel[ch] = spotFor[ch]; EI.mode = 'merge';
   selCue = show.cues[0].id; view = 'cues'; render();
@@ -2134,11 +2898,37 @@ window.addEventListener('dragleave', ()=>{ if(--dragN<=0){ dragN=0; $('#drop').c
 window.addEventListener('dragover', e=>e.preventDefault());
 window.addEventListener('drop', async e=>{ e.preventDefault(); dragN=0; $('#drop').classList.remove('on'); const all=[...e.dataTransfer.files], f=all[0];
   if(all.length>1 || (f && (/\.(fmp12|mer|xlsx|tab)$/i.test(f.name) || (view==='fm' && /\.(csv|txt)$/i.test(f.name)) || (/\.csv$/i.test(f.name) && !await eosIsCSV(f) && /setup|charac|track|scene/i.test(f.name))))){ fmChoose(all); return; }
-  if(f && /\.(asc|csv)$/i.test(f.name)){ view='eos'; eiChoose(f); return; }
+  if(f && /\.(asc|csv|esf3d|esf)$/i.test(f.name)){ view='eos'; eiChoose(f); return; }
   if(f && !/^image\//.test(f.type)){ if (dirty && !await ask('Discard unsaved changes to this show?','Discard')) return; await loadText(await f.text(), f.name); } });
 
 const main = $('#main');
 const cueOf = el => show.cues.find(q=>q.id===el.closest('[data-c]')?.dataset.c);
+/* drag and drop in the builder, and resizing columns by their right edge */
+function lbDropAt(zone, e){ const horiz = zone.dataset.lbdir==='x', kids = [...zone.querySelectorAll(':scope > [data-lbid]')];
+  if (horiz){ const k = kids.find(k=>{ const r = k.getBoundingClientRect(); return e.clientX > r.left + r.width*.3 && e.clientX < r.right - r.width*.3; });
+    if (k && k.dataset.lbid!==lbDrag?.id) return {onto:k, kids, horiz}; }
+  const i = kids.findIndex(k=>{ const r = k.getBoundingClientRect(); return horiz ? e.clientX < r.left + r.width/2 : e.clientY < r.top + r.height/2; });
+  return {i: i<0 ? kids.length : i, kids, horiz}; }
+function lbMarkClear(){ main.querySelectorAll('.lbmark').forEach(m=>m.remove()); main.querySelectorAll('.lbover,.lbonto').forEach(z=>z.classList.remove('lbover','lbonto')); }
+main.addEventListener('dragstart', e=>{ const c = e.target.closest?.('[data-lbid],[data-lbnew]'); if (!c || !main.querySelector('.lbx')) return;
+  lbDrag = {id:c.dataset.lbid, nu:c.dataset.lbnew}; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.textContent.trim()); setTimeout(()=>c.classList.add('drag')); });
+main.addEventListener('dragend', ()=>{ lbDrag = null; lbMarkClear(); main.querySelectorAll('.drag').forEach(c=>c.classList.remove('drag')); });
+main.addEventListener('dragover', e=>{ if (!lbDrag) return; const z = e.target.closest('[data-lbdrop]'); lbMarkClear(); if (!z) return;
+  const to = z.dataset.lbdrop, L = curLayout(), kind = lbDrag.nu ? lbDrag.nu[0] : lbKind(lbFind(L, lbDrag.id)?.key || '');
+  if (to==='trash' ? !!lbDrag.nu : lbKind(to)!==kind) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move'; z.classList.add('lbover'); if (to==='trash') return;
+  const {i, kids, horiz, onto} = lbDropAt(z, e); if (onto){ onto.classList.add('lbonto'); return; } const m = document.createElement('div'); m.className = 'lbmark'+(horiz?' x':''); kids[i] ? z.insertBefore(m, kids[i]) : z.append(m); });
+main.addEventListener('drop', e=>{ if (!lbDrag) return; e.preventDefault(); e.stopPropagation(); const z = e.target.closest('[data-lbdrop]'), d = lbDrag; lbMarkClear(); lbDrag = null;
+  if (!z || readOnly || VIEWER) return; const to = z.dataset.lbdrop; if (to==='trash' && d.nu) return;
+  if (to==='trash'){ lbMove(d, to, 0); return; } const at = lbDropAt(z, e); lbMove(d, to, at.i, at.onto?.dataset.lbid); });
+main.addEventListener('pointerdown', e=>{ const h = e.target.closest?.('[data-lbrz]'); if (!h || readOnly || VIEWER) return;
+  e.preventDefault(); e.stopPropagation(); const L = curLayout(), f = L && lbFind(L, h.dataset.lbrz); if (!f) return;
+  const chip = h.parentElement, strip = chip.parentElement, W = strip.getBoundingClientRect().width, T = f.list.reduce((t,c)=>t+c.w,0), x0 = e.clientX, w0 = f.item.w, before = mark();
+  chip.draggable = false; h.setPointerCapture(e.pointerId);
+  const mv = ev => { const w = Math.round(Math.min(60, Math.max(1, w0 + (ev.clientX-x0)/W*T))); if (w===f.item.w) return; f.item.w = w; chip.style.flex = `${w} 1 0`; lbPreview(); };
+  const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+    if (f.item.w!==w0){ undo.push(before); redo = []; lbSel = f.item.id; markDirty(); } render(); };
+  h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up); });
 main.addEventListener('focusin', e=>{
   const t = e.target; if (!t.matches('input,textarea,select')) return;
   if (!COLLAB.refocus) pending = mark();
@@ -2159,6 +2949,7 @@ main.addEventListener('input', e=>{
   else if (ds.szf){ show.sizes[+t.closest('[data-sz]').dataset.sz][ds.szf] = t.value; }
   else if (ds.cf){ show.characters.find(c=>c.id===t.closest('[data-ch]').dataset.ch)[ds.cf] = ds.cf==='character' ? t.value.toUpperCase() : t.value; }
   else if (ds.lst){ const lines = t.value.split('\n').map(s=>s.trim()).filter(Boolean); show[ds.lst] = lines; }
+  else if (ds.lb || ds.lbc){ lbSet(t); lbPreview(); }
   else return;
   if (!dirty) markDirty(); else { clearTimeout(recTimer); recTimer=setTimeout(saveRecovery,800); liveShare(); }
 });
@@ -2169,9 +2960,14 @@ main.addEventListener('change', e=>{
   if (t.id==='nf'){ noteFilter = t.value; render(); return; }
   if (t.id==='pmode'){ printMode = t.value; render(); return; }
   if (t.id==='ponoff'){ printOnOff = t.checked; render(); return; }
-  if (t.id==='playout'){ printLayout = t.value; render(); return; }
+  if (t.id==='playout'){ if (t.value==='__new'){ t.value = printLayout; lbNew(); return; } if (t.value==='__imp'){ t.value = printLayout; lbImport(); return; }
+    printLayout = t.value; lbSel = null; render(); return; }
+  if (ds.lbstack){ const f = t.value, L = curLayout(), it = L && lbFind(L, lbSel)?.item; if (f && it) mutate(()=>{ it.more = [...(it.more||[]), {id:uid(), f}]; }); return; }
+  if (ds.lb || ds.lbc){ lbSet(t); if (pending && pending.s !== snap()){ undo.push(pending); redo = []; } pending = mark(); markDirty(); render(); return; }
   if (ds.eich!==undefined){ if (t.value) EI.sel[ds.eich] = t.value; else delete EI.sel[ds.eich]; EI.parsed && (EI.parsed = null); render(); return; }
-  if (t.id==='eiList'){ EI.list = t.value; render(); return; }
+  if (t.id==='eiList'){ EI.list = t.value; EI.chList = {}; render(); return; }
+  if (ds.eilist){ if (t.value===EI.list) delete EI.chList[ds.eilist]; else EI.chList[ds.eilist] = t.value; render(); return; }
+  if (t.id==='eiOpField'){ EI.opField = t.value==='label' ? 'label' : +t.value; eiSetOp(); render(); return; }
   if (ds.eimap){ EI.map[ds.eimap] = t.value; render(); return; }
   if (t.id==='eiWhileOn'){ EI.whileOn = t.checked; render(); return; }
   if (t.id==='eiAll'){ EI.allCues = t.checked; render(); return; }
@@ -2234,7 +3030,22 @@ main.addEventListener('click', async e=>{
     saveDownload((show.meta.title||'Show').replace(/[\\/:*?"<>|]+/g,'')+' spot sheets.html', html, 'text/html'); return; }
   if (act==='goto'){ selCue = cueOf(b).id; view='cues'; render(); main.querySelector(`tr.cue[data-c="${selCue}"]`)?.scrollIntoView({block:'center'}); return; }
   if (connAct(act)) return;
+  if (act==='lbToggle'){ lbOpen = !lbOpen; render(); return; }
+  if (act==='lbSel'){ lbSel = lbSel===b.dataset.lbid ? null : b.dataset.lbid; render(); return; }
+  if (act==='lbExport'){ const L = curLayout(); if (L) lbExport(L); return; }
   if (readOnly || VIEWER){ if (!VIEWER) toast('Read-only'); return; }
+  if (act==='lbNew' || act==='lbDup'){ lbNew(); return; }
+  if (act==='lbImport'){ lbImport(); return; }
+  if (act==='lbAdd'){ const to = b.closest('[data-lbto]')?.dataset.lbto; if (to) lbMove({nu:b.dataset.lbnew}, to); return; }
+  if (act==='lbUnstack' && lbSel){ const L = curLayout(), f = L && lbFind(L, lbSel); if (f?.parent) lbMove({id:lbSel}, f.key, lbList(L, f.key).indexOf(f.parent)+1); return; }
+  if (act==='lbRm' && lbSel){ lbMove({id:lbSel}, 'trash'); return; }
+  if (act==='lbMv' && lbSel){ const L = curLayout(), f = L && lbFind(L, lbSel); if (!f) return; const d = +b.dataset.d;
+    if (f.key.includes('.')){ const [s, z] = f.key.split('.'), zi = LB_ZONES.indexOf(z), j = f.i + d;   // blocks move down a zone, then into the next zone
+      if (j>=0 && j<f.list.length){ lbMove({id:lbSel}, f.key, j + (d>0?1:0)); return; }
+      const nz = LB_ZONES[zi+d]; if (nz) lbMove({id:lbSel}, s+'.'+nz, d>0 ? 0 : L[s][nz].length); return; }
+    const j = f.i + d; if (j>=0 && j<f.list.length) lbMove({id:lbSel}, f.key, j + (d>0?1:0)); return; }
+  if (act==='lbDel'){ const L = curLayout(); if (!L || !await ask(`Delete the print layout "${L.name}" from this show?`, 'Delete')) return;
+    mutate(()=>{ show.printLayouts = show.printLayouts.filter(l=>l!==L); printLayout = L.look; lbSel = null; }); return; }
   const qi = show.cues.findIndex(q=>q.id===selCue);
   const spId = b.closest('[data-sp]')?.dataset.sp, sp = show.spots.find(p=>p.id===spId);
   const chId = b.closest('[data-ch]')?.dataset.ch, ci = show.characters.findIndex(c=>c.id===chId);
