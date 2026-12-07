@@ -65,11 +65,12 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 - Live Eos follow over OSC (TCP, SLIP) with cue highlight and cue/label pull
 - Show setup (File › Show setup, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes,
   scenes and songs, and actions, with edits showing on the cue sheet behind it
-- Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back) and Eos sync. Tools are off in Show mode
-- Eos sync (Tools › Eos sync): map each spot to its Eos channel, cue list and cue part, and every character, color and iris size to a palette, then
-  push a cue, a scene or the whole show to the console (intensity as a level, everything else as palettes) after a preview.
-  Compare as we run reads the spot channels back on each Go and while in the cue, flags differences on the cue sheet, and can
-  fill blank cells (and add missing cues) from the console
+- Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back), Eos sync and Eos sync setup. Tools are off in Show mode
+- Eos sync, in two screens. Tools › Eos sync setup: each spot's Eos channel, cue list and cue part, every character, color and iris
+  size mapped to a palette, optional part labels from a template like `Spot <n> | <who> | <where> | <size>`, and the palette values
+  the compare checks against (from an Eos CSV export, show file or ASCII export). Tools › Eos sync: push one spot, one cue or every
+  cue after a preview. Compare as we run reads the spot channels' live levels on each Go and while in the cue, flags differences on
+  the cue sheet, and can fill blank cells (and add missing cues) from the console
 - Operator screens for iPad and iPhone served by the helper on the show network
 - Show/Edit switch in the status bar (Cmd+E / Ctrl+E): Show locks the sheet while Follow Eos and Compare as we run keep going.
   The host can lock every other computer to Show
