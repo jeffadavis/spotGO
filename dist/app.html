@@ -48,7 +48,7 @@ header.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:
 .fname{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 .fname b{color:var(--ink);font-weight:600}
 .fname .fnt{border:0;background:none;padding:2px 4px;margin:-2px 0 -2px -4px;border-radius:6px;font:inherit;color:var(--ink);font-weight:600;cursor:pointer}
-.fname .fnt:hover{background:var(--field)}.fname .fnt:hover::after{content:" · Show settings";color:var(--acc);font-weight:500}
+.fname .fnt:hover{background:var(--field)}.fname .fnt:hover::after{content:" · Show setup";color:var(--acc);font-weight:500}
 body.viewer .fname .fnt{pointer-events:none}
 .dirty{color:var(--acc);font-weight:700}
 .sp{flex:1}
@@ -78,7 +78,7 @@ table.grid{border-collapse:separate;border-spacing:0}
 .grid .lq{left:44px;width:150px;min-width:150px;padding:4px}
 .grid .lq input{width:100%;font:700 19px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif;text-align:center;padding:4px 2px;background:transparent;border-color:transparent}
 .grid .lq input.pg{font:13px Cabin,Calibri,"Trebuchet MS",sans-serif;color:var(--mute);margin-top:2px}
-.spoth{min-width:330px;width:330px}
+.spoth{min-width:350px;width:350px}
 /* drag the right edge of a spot heading to resize that column (per device); double-click resets it */
 .spoth .colrs{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;z-index:1}
 .spoth .colrs::after{content:"";position:absolute;top:5px;bottom:5px;right:2px;width:3px;border-radius:2px;background:var(--acc);opacity:0;transition:opacity .12s}
@@ -155,6 +155,8 @@ tr.dragging td{opacity:.45}
 .setpanel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.35);width:min(1180px,100%);height:min(100%,980px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .setpanel>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.setpanel>header h2{margin:0;font-size:22px;flex:1}.setpanel .seti{display:inline-flex;color:var(--mute)}
 .setmain{display:grid;grid-template-columns:210px 1fr;min-height:0}
+/* a tool (Tools › Eos sync…) uses the same pop-over without the sidebar; its title is in the header */
+.settool .setmain{grid-template-columns:1fr;grid-template-rows:1fr}.settool .setbody>h1.vt:first-child{display:none}
 .setnav{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg,var(--panel)) 60%,var(--panel));overflow:auto}
 .setnav button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;border-radius:8px;padding:9px 12px;font-size:15px;color:var(--ink);min-height:40px}
 .setnav button:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.setnav button[aria-current]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-weight:600}
@@ -174,12 +176,12 @@ td.cell.eosdiff::after{content:'≠ Eos';position:absolute;top:-7px;left:50%;tra
 .marks .bm{background:var(--color)}.marks .rn{background:var(--acc)}.marks .cn{background:var(--move)}
 td.cell{position:relative}
 /* a spot entry reads as its values; its fields take over while the cell has focus (or the command line is previewing into it) */
-.vals{display:grid;grid-template-columns:minmax(0,1fr) 58px 46px;grid-auto-rows:minmax(22px,auto);gap:1px 6px;padding:5px 6px 5px 10px;cursor:text;min-height:30px}
+.vals{display:grid;grid-template-columns:minmax(0,1fr) 74px 60px;grid-auto-rows:minmax(22px,auto);gap:1px 6px;padding:5px 6px 5px 10px;cursor:text;min-height:30px}
 .vals>span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums}
 .vals .n{justify-content:flex-end}
 .vals .a{font-size:15px;font-weight:600}.vals .a.auto{font-weight:500;font-style:italic;color:var(--mute)}
 .vals .c{font:700 16px/1.15 Cabin,Calibri,"Trebuchet MS",sans-serif;text-transform:uppercase;letter-spacing:.2px}
-.vals .l{font-weight:400;font-size:13px;color:var(--mute)}.vals .nt{grid-column:2 / span 2;justify-content:flex-end}
+.vals .l{font-weight:400;font-size:13px;color:var(--ink)}.vals .nt{justify-content:flex-end}
 .vals .ic{cursor:grab;display:flex;flex:none}
 .vals .sw{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .vals .al{background:var(--alert);border-radius:3px;padding:0 5px}
@@ -201,7 +203,8 @@ body.viewer .vals{cursor:default}
 .dlg.imp.narrow>div{max-width:720px}
 .impfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 /* File menu */
-#bFile{display:inline-flex;align-items:center;gap:6px;font-weight:600}#bFile svg{flex:none;color:var(--mute)}
+#bFile,#bTools{display:inline-flex;align-items:center;gap:6px;font-weight:600}#bFile svg,#bTools svg{flex:none;color:var(--mute)}
+#toolswrap{margin-left:-6px}
 .filemenu{right:auto;left:0;width:300px;padding:6px}
 .filemenu [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;background:none;padding:6px 10px;min-height:32px;font-size:14.5px;text-align:left;color:var(--ink)}
 .filemenu [role=menuitem]:not(:disabled):hover,.filemenu [role=menuitem]:not(:disabled):focus-visible{background:var(--acc);color:#fff;outline:0}
@@ -211,6 +214,7 @@ body.viewer .vals{cursor:default}
 .filemenu kbd{border:0;background:none;padding:0;font:500 13px/1 system-ui,sans-serif;color:var(--mute)}
 .filemenu [role=separator]{height:1px;background:var(--line);margin:5px 4px}
 .filemenu .foot{border-top:0;padding:4px 10px 2px}
+.filemenu .setbadge{margin-left:0}
 .viewpop .seg3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .viewpop .seg3 button{border:0;border-radius:0;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--field)}
 .viewpop .seg3 button+button{border-left:1px solid var(--line)}
@@ -236,7 +240,9 @@ tr.cue.sel td.cell input:placeholder-shown:not(.trk)::placeholder{color:var(--mu
 .blk input.al{background:var(--alert)}
 .blk .lbl{display:none}
 /* the edit fields sit exactly on the values: same grid, same row heights, same text positions, so a cell never changes size */
-.vals,.blk{grid-template-columns:minmax(0,1fr) 58px 46px;grid-template-rows:repeat(3,22px);grid-auto-rows:22px;gap:1px 6px;padding:5px 6px 5px 10px;min-height:0}
+/* four tracks: action/character | a track that is 0 at the default width and takes 60% of any extra width | level/frame | time/size.
+   Location sits in the first track and the note spans the rest, so widening a spot column mostly widens the note */
+.vals,.blk{grid-template-columns:minmax(0,1fr) max(0px,(100% - 334px) * .6) 74px 60px;grid-template-rows:repeat(3,22px);grid-auto-rows:22px;gap:1px 6px;padding:5px 6px 5px 10px;min-height:0}
 .vals>span{padding:0 4px}
 .blk input{height:22px;padding:0 4px;line-height:20px;font-size:14.5px;border-radius:3px}
 .blk .act{grid-column:auto;height:22px;gap:6px;padding-left:4px;border-radius:3px}
@@ -244,7 +250,12 @@ tr.cue.sel td.cell input:placeholder-shown:not(.trk)::placeholder{color:var(--mu
 .blk .ch{grid-column:auto;font:700 16px/20px Cabin,Calibri,"Trebuchet MS",sans-serif;padding:0 4px}
 .blk [data-f=intensity],.blk [data-f=time],.blk [data-f=frame],.blk [data-f=size]{text-align:right}
 .blk .lo{grid-column:auto;font-size:13px}
-.blk .nt{grid-column:2 / span 2;font-size:13px;text-align:right}
+.blk .nt{font-size:13px;text-align:right}
+.vals>[data-f=action],.vals>[data-f=character],.blk>.act,.blk>[data-f=character]{grid-column:1 / span 2}
+.vals>[data-f=location],.blk>[data-f=location]{grid-column:1}
+.vals>[data-f=note],.blk>[data-f=note]{grid-column:2 / -1}
+.vals>[data-f=location]:has(+ [data-f=note]:empty){grid-column:1 / -1}
+.vals>[data-f=location]:has(+ [data-f=note]:empty)+[data-f=note]{display:none}
 /* detail */
 aside.detail{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
 aside.detail h2{margin:0;font:700 22px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif}
@@ -318,6 +329,13 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg>div{background:var(--panel);border-radius:12px;padding:20px;max-width:440px;width:100%;display:grid;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .dlg p{margin:0}
+.aib{display:inline-grid;place-items:center;width:44px;height:36px;padding:0}.aib svg{display:block}.aib:not(.set){opacity:.85}.aib.set{border-color:var(--acc)}
+.ainone{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.dlg>div.aipick{max-width:600px;max-height:88vh;overflow:auto}
+.aigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:6px}
+.aiopt{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;min-height:72px;font-size:12px;line-height:1.2;text-align:center}
+.aiopt svg{display:block;height:26px}.aiopt .ainone{height:26px;line-height:26px;font-size:15px}
+.aiopt[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft);box-shadow:inset 0 0 0 1px var(--acc)}
 .toast{position:fixed;bottom:44px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .drop{position:fixed;inset:0;border:4px dashed var(--acc);background:rgba(10,108,255,.08);z-index:40;display:none;place-items:center;font:700 26px Cabin,Calibri,"Trebuchet MS",sans-serif}
@@ -626,6 +644,8 @@ body.viewer td.num{cursor:default}
   <div class="brand"><svg width="30" height="30" viewBox="6 0 94 98" aria-hidden="true"><defs><linearGradient id="brandBeam" x1="1" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#bcd9ff"/><stop offset=".5" stop-color="#2f86ff" stop-opacity=".75"/><stop offset="1" stop-color="#2f86ff" stop-opacity=".3"/></linearGradient><linearGradient id="brandPool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86ff"/><stop offset="1" stop-color="#0a5ce0"/></linearGradient><clipPath id="brandClip"><rect width="100" height="88"/></clipPath></defs><path d="M90 4L97 11L82 86L14 86Z" fill="url(#brandBeam)"/><ellipse cx="48" cy="86" rx="35" ry="9" fill="url(#brandPool)"/><g clip-path="url(#brandClip)"><circle cx="48" cy="48" r="12.5" fill="var(--mute)"/><path d="M23 104C23 74 37 64 48 64S73 74 73 104Z" fill="var(--mute)"/></g></svg><span class="bn">spot<b>ON</b><i>go</i></span></div>
   <div class="connwrap" id="filewrap"><button id="bFile" class="ghost" aria-haspopup="menu" aria-expanded="false" aria-controls="filemenu">File<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
    <div class="connpop filemenu" id="filemenu" role="menu" aria-label="File" hidden></div></div>
+  <div class="connwrap" id="toolswrap"><button id="bTools" class="ghost" aria-haspopup="menu" aria-expanded="false" aria-controls="toolsmenu">Tools<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+   <div class="connpop filemenu" id="toolsmenu" role="menu" aria-label="Tools" hidden></div></div>
   <div class="fname" id="fname"></div>
   <div class="sp"></div>
   <div class="connwrap" id="connwrap"><button class="conn" id="conn" aria-haspopup="dialog" aria-expanded="false" aria-controls="connpop" title="Follow Eos, share this show, or join a show on another computer"></button><div class="connpop" id="connpop" role="dialog" aria-label="Connections" hidden></div></div>
@@ -669,7 +689,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.13.0';
+const APP_VERSION = '0.14.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -682,12 +702,71 @@ const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,10);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inFrame = (() => { try { return window.self !== window.top; } catch { return true; } })();
+/* Action icons: the icons a show can give its actions (Show setup > Actions). The same block is pasted into
+   src/app.html and src/operator.html (tests/actionicons.test.js checks that all three match).
+   A show keeps its picks in show.actionIcons: {"<action name, lower case>": "<key>" or "none"}.
+   An action with no pick gets its icon from its name, as before. Each entry: [key, label, screen, print].
+   screen is drawn on an 18 x 18 grid (null: use print, on 24 x 24); print is on 24 x 24. */
+var ActionIcons = (function(){
+  var LIST = [
+    ['up', 'Up / pick up', '<path d="M9 2l7 9h-4v5H6v-5H2z" fill="var(--up,#1f9d55)"/>', '<path d="M12 2l9 10h-5v10H8V12H3z" fill="#2ee06a" stroke="#0b6b2c" stroke-width="1.3"/>'],
+    ['down', 'Down', '<path d="M9 16L2 7h4V2h6v5h4z" fill="var(--down,#d63031)"/>', '<path d="M12 22L3 12h5V2h8v10h5z" fill="#ff8a7a" stroke="#a3221a" stroke-width="1.3"/>'],
+    ['off', 'Out', null, '<path d="M5 3l7 7 7-7 2.5 2.5-7 7 7 7L19 22l-7-7-7 7-2.5-2.5 7-7-7-7z" fill="#e8261e"/>'],
+    ['lvlup', 'Level up', '<path d="M9 2.5l6 7.5h-3.5v5.5h-5V10H3z" fill="none" stroke="var(--up,#1f9d55)" stroke-width="1.8" stroke-linejoin="round"/>', '<path d="M12 3l8 10h-4.5v8h-7v-8H4z" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>'],
+    ['lvldn', 'Level down', '<path d="M9 15.5L3 8h3.5V2.5h5V8H15z" fill="none" stroke="var(--down,#d63031)" stroke-width="1.8" stroke-linejoin="round"/>', '<path d="M12 21l-8-10h4.5V3h7v8H20z" fill="none" stroke="#d63031" stroke-width="2.2" stroke-linejoin="round"/>'],
+    ['bump', 'Bump / caution', null, '<path d="M12 2.5L22.5 21h-21z" fill="#ffd21f" stroke="#111" stroke-width="1.3"/><path d="M11 9h2l-.3 6h-1.4zM11 16.5h2v2h-2z" fill="#111"/>'],
+    ['iris', 'Iris', '<circle cx="9" cy="9" r="6.5" fill="none" stroke="var(--iris,#8e44ad)" stroke-width="3"/>', '<circle cx="12" cy="12" r="8.5" fill="none" stroke="#8e44ad" stroke-width="3.5"/>'],
+    ['hold', 'Stay with', '<path d="M6 1.5h6L16.5 6v6L12 16.5H6L1.5 12V6z" fill="var(--hold,#c0392b)"/>', '<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#c0392b"/>'],
+    ['move', 'Swap / slide', '<path d="M1 9l5-5v3h6V4l5 5-5 5v-3H6v3z" fill="var(--move,#2563eb)"/>', '<path d="M1 12l7-7v4h8V5l7 7-7 7v-4H8v4z" fill="#2563eb"/>'],
+    ['color', 'Color change', '<circle cx="9" cy="9" r="7" fill="var(--color,#e08a00)"/><circle cx="9" cy="9" r="3" fill="#fff" opacity=".7"/>', '<circle cx="12" cy="12" r="9" fill="#ffb21f" stroke="#7a4b00" stroke-width="1.3"/>'],
+    ['dip', 'Dip', null, '<path d="M3 5l9 14 9-14" fill="none" stroke="#d63031" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['restore', 'Restore / repeat', null, '<path d="M19.5 13A7.5 7.5 0 1 1 17 6.4" fill="none" stroke="#0e8a9a" stroke-width="2.4" stroke-linecap="round"/><path d="M20 2.5V8h-5.5z" fill="#0e8a9a"/>'],
+    ['ballyhoo', 'Ballyhoo / sweep', null, '<path d="M12 12c-2-3-3.5-4.5-5.5-4.5a4.5 4.5 0 0 0 0 9c2 0 3.5-1.5 5.5-4.5s3.5-4.5 5.5-4.5a4.5 4.5 0 0 1 0 9c-2 0-3.5-1.5-5.5-4.5z" fill="none" stroke="#2563eb" stroke-width="2.4"/>'],
+    ['both', 'Two performers', null, '<circle cx="8" cy="7.5" r="3.2" fill="#7c4dbe"/><path d="M2.5 20.5c0-3.8 2.5-6.7 5.5-6.7s5.5 2.9 5.5 6.7z" fill="#7c4dbe"/><circle cx="16.6" cy="8.6" r="2.8" fill="#a77be0"/><path d="M13 20.5c.4-3.2 1.8-5.6 3.6-5.6 2.9 0 4.9 2.6 4.9 5.6z" fill="#a77be0"/>'],
+    ['target', 'Mark / target', null, '<circle cx="12" cy="12" r="9" fill="none" stroke="#e8261e" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#e8261e" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#e8261e"/>'],
+    ['eye', 'Watch / standby', null, '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="#0e8a9a" stroke-width="2"/><circle cx="12" cy="12" r="3.3" fill="#0e8a9a"/>'],
+    ['clock', 'Timed / wait', null, '<circle cx="12" cy="12" r="9" fill="none" stroke="#5b6abf" stroke-width="2.2"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="#5b6abf" stroke-width="2.2" stroke-linecap="round"/>'],
+    ['pause', 'Hold / pause', null, '<rect x="5.5" y="4" width="4.5" height="16" rx="1" fill="#7a7f88"/><rect x="14" y="4" width="4.5" height="16" rx="1" fill="#7a7f88"/>'],
+    ['bolt', 'Flash / strobe', null, '<path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="#ffd21f" stroke="#8a6200" stroke-width="1.2" stroke-linejoin="round"/>'],
+    ['sparkle', 'Effect', null, '<path d="M10 2l1.8 5.7 5.7 1.8-5.7 1.8L10 17l-1.8-5.7-5.7-1.8 5.7-1.8z" fill="#e08a00"/><path d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z" fill="#e08a00"/>'],
+    ['star', 'Star / special', null, '<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="#f5b400" stroke="#8a6200" stroke-width="1"/>'],
+    ['music', 'Music / song', null, '<path d="M9 18V5l11-2v13" fill="none" stroke="#c2187a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#c2187a"/><circle cx="17.5" cy="16" r="3" fill="#c2187a"/>'],
+    ['flag', 'Flag / note', null, '<path d="M5.5 22V3" stroke="#8a929c" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 3.5h12l-3 4.5 3 4.5h-12z" fill="#e8261e"/>'],
+    ['check', 'Check', null, '<path d="M3.5 12.5l5.5 5.5L20.5 6" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['other', 'Dot', '<circle cx="9" cy="9" r="4" fill="var(--other,#7a7f88)"/>', '<circle cx="12" cy="12" r="5.5" fill="#7a7f88"/>']
+  ];
+  var BY = {}; LIST.forEach(function(e){ BY[e[0]] = e; });
+  var BAD = {'__proto__':1, 'constructor':1, 'prototype':1};
+  var norm = function(a){ return String(a == null ? '' : a).trim().toLowerCase(); };
+  var ok = function(k){ return k === 'none' || Object.prototype.hasOwnProperty.call(BY, k); };
+  /* the pick for an action: a key from LIST, 'none' for text only, or '' for automatic (from the name) */
+  function pick(map, action){
+    var a = norm(action); if (!a || !map || typeof map !== 'object' || !Object.prototype.hasOwnProperty.call(map, a)) return '';
+    return ok(map[a]) ? map[a] : '';
+  }
+  /* keep only well-formed picks, keyed by lower-case name */
+  function clean(map){
+    var out = {}; if (!map || typeof map !== 'object' || Array.isArray(map)) return out;
+    Object.keys(map).forEach(function(k){ var a = norm(k); if (a && !BAD[a] && typeof map[k] === 'string' && ok(map[k])) out[a] = map[k]; });
+    return out;
+  }
+  /* set (k truthy) or clear (k '') the pick for an action, in place */
+  function set(map, action, k){ var a = norm(action); if (!a || BAD[a]) return map; if (k && ok(k)) map[a] = k; else delete map[a]; return map; }
+  /* the SVG for a key. mode 'screen' uses the on-screen drawing where there is one. size null: 1em, for text-sized icons */
+  function svg(k, size, mode){
+    var e = BY[k]; if (!e) return '';
+    var scr = mode === 'screen' && e[2], vb = scr ? 18 : 24, sz = size == null ? 'style="width:1em;height:1em"' : 'width="' + size + '" height="' + size + '"';
+    return '<svg ' + sz + ' viewBox="0 0 ' + vb + ' ' + vb + '" aria-hidden="true">' + (scr ? e[2] : e[3]) + '</svg>';
+  }
+  function label(k){ return k === 'none' ? 'None (text only)' : BY[k] ? BY[k][1] : 'Automatic'; }
+  return { list: LIST.map(function(e){ return e[0]; }), pick: pick, clean: clean, set: set, svg: svg, label: label, norm: norm };
+})();
 
 /* ---------- show model ---------- */
 function newSpot(n){ return {id:uid(), name:'Spot '+n, operator:'', channel:'', location:'', type:'', note:'', permColor:'', frontFrame:'', diffusion:'', frames:['','','','','','']}; }
 function blankShow(){
   return {formatVersion:FORMAT_VERSION, savedBy:'', meta:{...Object.fromEntries(SHOW_FIELDS.map(([k])=>[k,''])), logo:''},
-    spots:[newSpot(1),newSpot(2)], characters:[], scenes:[], songs:[], actBreaks:[], actions:[...DEFAULT_ACTIONS], sizes:DEFAULT_SIZES.map(s=>({...s})),
+    spots:[newSpot(1),newSpot(2)], characters:[], scenes:[], songs:[], actBreaks:[], actions:[...DEFAULT_ACTIONS], actionIcons:{}, sizes:DEFAULT_SIZES.map(s=>({...s})),
     recipients:[...DEFAULT_RECIPIENTS], colors:[], cues:[newCue()], printLayouts:[]};
 }
 function newCue(lq=''){ return {id:uid(), lq, label:'', page:'', scene:'', bookmark:false, callerNote:'', rehNote:'', rehTo:[], rehGiven:false, cells:{}}; }
@@ -698,6 +777,7 @@ function normalize(s){
   s.spots = Array.isArray(s.spots) && s.spots.length ? s.spots : b.spots;
   s.spots.forEach((p,i)=>{ Object.assign(p, {...newSpot(i+1), ...p}); if(!Array.isArray(p.frames)) p.frames = String(p.frames||'').split(',').map(x=>x.replace(/^\s*\d+\s*:\s*/,'').trim()); while(p.frames.length<6) p.frames.push(''); });
   s.actions = Array.isArray(s.actions) && s.actions.length ? s.actions : b.actions;
+  s.actionIcons = ActionIcons.clean(s.actionIcons);
   s.sizes = Array.isArray(s.sizes) && s.sizes.length ? s.sizes : b.sizes;
   s.recipients = Array.isArray(s.recipients) ? s.recipients : b.recipients;
   for (const k of ['songs','actBreaks']) s[k] = Array.isArray(s[k]) ? s[k].filter(x=>typeof x==='string' && x) : [];
@@ -833,10 +913,13 @@ const ICON = {
   other:'<circle cx="9" cy="9" r="4" fill="var(--other,#7a7f88)"/>'};
 const isBump = a => /^bump\b/i.test((a||'').trim());
 const icon = (cat,sz=18,bump=false) => cat ? `<svg width="${bump?Math.round(sz*26/18):sz}" height="${sz}" viewBox="0 0 ${bump?26:18} 18" aria-hidden="true">${ICON[cat]}${bump?'<rect x="21" y="2" width="3.2" height="9.5" rx="1.2" fill="#f59e0b"/><circle cx="22.6" cy="15" r="1.9" fill="#f59e0b"/>':''}</svg>` : `<svg width="${sz}" height="${sz}" aria-hidden="true"></svg>`;
+/* the icon picked for an action in Show setup > Actions ('' = automatic, from its name; 'none' = text only) */
+const actPick = a => ActionIcons.pick(show.actionIcons, a);
+const scrIcon = (a, cat, sz=18) => { const k = actPick(a); return !k ? icon(cat, sz, isBump(a)) : k==='none' ? icon('', sz) : ActionIcons.svg(k, sz, 'screen'); };
 
 /* ---------- top / status ---------- */
 function renderTop(){
-  $('#fname').innerHTML = `<button class="fnt" data-setopen title="Show settings: production, spots, characters, colors, sizes, scenes, actions and Eos sync">${esc(show.meta.title||'Untitled show')}</button> · ${esc(fileName)} ${dirty?'<span class="dirty" title="Unsaved changes">●</span>':''}`;
+  $('#fname').innerHTML = `<button class="fnt" data-setopen title="Show setup: production, spots, characters, colors, sizes, scenes and actions">${esc(show.meta.title||'Untitled show')}</button> · ${esc(fileName)} ${dirty?'<span class="dirty" title="Unsaved changes">●</span>':''}`;
   document.title = (dirty?'• ':'') + (show.meta.title||'Untitled') + ' · spotONgo';
   $('#bUndo').disabled = !undo.length; $('#bRedo').disabled = !redo.length;
   const st = $('#status'), lock = modeLocked(), mac = /Mac|iPhone|iPad/.test(navigator.platform), key = mac ? '⌘E' : 'Ctrl+E';
@@ -872,7 +955,7 @@ function renderNow(){
 function spotsRTL(){ try { return localStorage.getItem('spotongo.spotOrder') === 'rtl'; } catch { return false; } }
 const orderedSpots = () => spotsRTL() ? [...show.spots].reverse() : show.spots;
 const visSpots = () => orderedSpots().filter(p=>!hidden.has(p.id));
-const SPOTW = {key:'spotongo.spotWidths', def:330, min:230, max:900};
+const SPOTW = {key:'spotongo.spotWidths', def:350, min:250, max:900};
 function spotWidths(){ try { return JSON.parse(localStorage.getItem(SPOTW.key) || '{}') || {}; } catch { return {}; } }
 const clampW = w => Math.min(SPOTW.max, Math.max(SPOTW.min, Math.round(w)));
 function spotW(id){ const w = +spotWidths()[id]; return w ? clampW(w) : SPOTW.def; }
@@ -908,7 +991,7 @@ function cueView(){
       <td class="lq stk"><input data-q="lq" value="${esc(q.lq)}" aria-label="LQ" placeholder="LQ"><input class="pg" data-q="label" value="${esc(q.label)}" aria-label="Cue label" placeholder="label"></td>`;
     for (const p of vs){ const c = q.cells[p.id] || {}, v = f => esc(c[f]||'');
       h += `<td class="cell${syDiffCls(q.id,p.id)}" data-s="${p.id}"${syDiffTip(q.id,p.id)}><div class="vals" aria-hidden="true"></div><div class="blk">
-        <div class="act${c.auto&&c.action?' auto':''}"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${icon(actCat(c.action),18,isBump(c.action))}</span><input data-f="action" list="dlA" value="${v('action')}" placeholder="Action" aria-label="Action"></div>
+        <div class="act${c.auto&&c.action?' auto':''}"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${scrIcon(c.action, actCat(c.action))}</span><input data-f="action" list="dlA" value="${v('action')}" placeholder="Action" aria-label="Action"></div>
         <input data-f="intensity" value="${v('intensity')}" placeholder="Int" aria-label="Intensity">
         <input data-f="time" value="${v('time')}" placeholder="Time" aria-label="Time">
         <input class="ch" data-f="character" list="dlC" value="${v('character')}" aria-label="Character">
@@ -1308,7 +1391,7 @@ function opSnapshot(){
       cells: Object.fromEntries(show.spots.map(p=>{ const c = q.cells[p.id]||{}, d = D[q.id][p.id], o = {};
         for (const f of F) if ((c[f]||'').trim()) o[f] = c[f].trim();
         const fr = o.frame || d.tf; if (fr){ o.frameName = colorName(p, fr); o.hex = gelHexes(p, fr).filter(okHex); }
-        o.cat = d.cat; o.tc = d.tc; o.ts = d.ts; o.tf = d.tf; o.lit = d.lit; o.ending = d.ending;
+        o.cat = d.cat; const ik = actPick(c.action); if (ik) o.ik = ik; o.tc = d.tc; o.ts = d.ts; o.tf = d.tf; o.lit = d.lit; o.ending = d.ending;
         return [p.id, o]; })) })) };
 }
 function livePull(){
@@ -1367,7 +1450,7 @@ function valsHTML(c, d, hx){
   const v = f => (c[f]||'').trim(), a = v('action'), on = d.lit || !!a;
   if (!a && !on && !hasAny(c)) return '';
   const cell = (f, cls, val, tr, extra='') => val ? `<span class="${cls}${tr?' t':''}" data-f="${f}">${extra}${esc(val)}</span>` : `<span data-f="${f}"></span>`;
-  const act = a ? `<span class="a${c.auto?' auto':''}" data-f="action"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${icon(d.cat,18,isBump(a))}</span>${esc(a)}</span>` : '<span data-f="action"></span>';
+  const act = a ? `<span class="a${c.auto?' auto':''}" data-f="action"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${scrIcon(a, d.cat)}</span>${esc(a)}</span>` : '<span data-f="action"></span>';
   const lvl = v('intensity') ? `<span class="n${d.dir?' '+d.dir:''}" data-f="intensity">${esc(v('intensity'))}</span>` : cell('intensity','n', on ? d.ti : '', true);
   const frv = v('frame') || (on ? d.tf : ''), frT = !v('frame');
   const fr = !frv ? '<span data-f="frame"></span>' : `<span class="n${frT?' t':''}" data-f="frame">${hx.length && !frT ? `<i class="sw" style="background:${gelBg(hx)}"></i>` : ''}<span class="${d.alert && !hx.length ? 'al' : ''}">${esc(frv)}</span></span>`;
@@ -1388,7 +1471,7 @@ function refreshDerived(){
       const sp = show.spots.find(p=>p.id===td.dataset.s), hx = d.alert ? gelHexes(sp, fi.value).filter(okHex) : [];
       fi.style.background = hx.length ? gelBg(hx) : ''; fi.style.color = hx.length ? inkFor(hx) : '';
       bk.querySelector('[data-f=character]').classList.toggle('trk', !!d.tc); bk.querySelector('[data-f=size]').classList.toggle('trk', !!d.ts); fi.classList.toggle('trk', !!d.tf);
-      bk.querySelector('.ic').innerHTML = icon(d.cat,18,isBump(bk.querySelector('[data-f=action]').value));
+      bk.querySelector('.ic').innerHTML = scrIcon(bk.querySelector('[data-f=action]').value, d.cat);
       const v = td.querySelector('.vals'); if (v) v.innerHTML = valsHTML(Q[tr.dataset.c]?.cells[td.dataset.s] || {}, d, hx); });
   });
   viewerClean();
@@ -1404,7 +1487,7 @@ function missingColors(){ const have = new Set(show.colors.map(c=>c.name.toLower
   show.spots.forEach(p=>p.frames.forEach(f=>{ f=(f||'').trim(); if(f) out.add(f); }));
   show.cues.forEach(q=>Object.values(q.cells).forEach(c=>{ const v=(c.frame||'').trim(); if(v && !/^\d+(\s*\+\s*\d+)*$/.test(v)) out.add(v); }));
   return [...out].filter(n=>!have.has(n.toLowerCase())); }
-/* Show settings sections (the Show settings pop-over over the cue sheet) */
+/* Show setup sections (the Show setup pop-over over the cue sheet) */
 function setProduction(){
   return `<h1 class="vt">Production</h1><p class="hint">Information saved with this show.</p><div class="formgrid">${SHOW_FIELDS.map(([k,l])=>`<label class="f">${l}<input data-m="${k}" value="${esc(show.meta[k])}"></label>`).join('')}</div>
   <h3>Show graphic</h3><p class="hint">The show's logo or title art, printed at the top of the Clean and Classic sheets. It comes in from Spot On's Logo Small (or Logo Large) field and is saved inside the show file.</p>
@@ -1433,13 +1516,36 @@ function setSizes(){
   </tbody></table><button class="ghost" data-act="szAdd">+ Size</button>`;
 }
 function setActions(){
-  return `<h1 class="vt">Actions</h1><p class="hint">These feed the dropdowns on the cue sheet.</p>
-    <div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-   <div><h3 style="margin-top:0">Actions</h3><label class="f">One per line<textarea data-lst="actions" rows="12">${esc(show.actions.join('\n'))}</textarea></label></div>
+  const n = show.actions.length;
+  return `<h1 class="vt">Actions</h1><p class="hint">These feed the dropdowns on the cue sheet. Click an icon to choose the one shown with that action on the cue sheet, operator screens and printed sheets. Automatic picks one from the action's name, so actions you add get an icon too.</p>
+    <div class="formgrid" style="grid-template-columns:minmax(320px,1.5fr) minmax(220px,1fr);align-items:start">
+   <div><h3 style="margin-top:0">Actions</h3><table class="list acts"><thead><tr><th style="width:64px">Icon</th><th>Action</th><th style="width:118px"></th></tr></thead><tbody>
+   ${show.actions.map((a,i)=>{ const k = actPick(a); return `<tr data-ai="${i}"><td><button class="ghost aib${k?' set':''}" data-act="aiOpen" aria-label="Icon for ${esc(a)}: ${esc(ActionIcons.label(k))}" title="${esc(ActionIcons.label(k))}. Click to change">${aiFace(a, k)}</button></td><td><input data-actn value="${esc(a)}" aria-label="Action name"></td>
+     <td style="white-space:nowrap"><button class="ghost" data-act="actUp" aria-label="Move action up" title="Move up"${i?'':' disabled'}>↑</button><button class="ghost" data-act="actDown" aria-label="Move action down" title="Move down"${i<n-1?'':' disabled'}>↓</button><button class="ghost" data-act="actDel" aria-label="Remove action"${n>1?'':' disabled'}>✕</button></td></tr>`; }).join('')}
+   <tr><td></td><td colspan="2"><input id="actNew" placeholder="New action, then Enter" aria-label="New action"></td></tr></tbody></table></div>
    <div><h3 style="margin-top:0">Note recipients</h3><label class="f">Spots are added automatically<textarea data-lst="recipients" rows="12">${esc(show.recipients.join('\n'))}</textarea></label></div>
   </div>`;
 }
-/* Show settings: a pop-over over the cue sheet with a sidebar of sections. It is rendered inside #main, so the
+/* the face of an action's icon button: its pick, or the automatic icon, or "Aa" for text only */
+const aiFace = (a, k, sz=22) => k==='none' ? '<span class="ainone">Aa</span>' : k ? ActionIcons.svg(k, sz, 'screen') : (actCat(a) ? icon(actCat(a), sz, isBump(a)) : '<span class="ainone">Aa</span>');
+/* the icon picker for one action */
+function aiPicker(i){
+  const a = show.actions[i]; if (a==null) return;
+  const cur = actPick(a), d = document.createElement('div'); d.className = 'dlg';
+  const opt = (k, face, label) => `<button type="button" class="aiopt" data-k="${k}" aria-pressed="${cur===k}" title="${esc(label)}">${face}<span>${esc(label)}</span></button>`;
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Icon for ${esc(a)}" class="aipick">
+   <h2 style="margin:0">Icon for “${esc(a)}”</h2>
+   <div class="aigrid">${opt('', actCat(a) ? icon(actCat(a), 26, isBump(a)) : '<span class="ainone">Aa</span>', 'Automatic')}${opt('none', '<span class="ainone">Aa</span>', 'None (text only)')}${ActionIcons.list.map(k=>opt(k, ActionIcons.svg(k, 26, 'screen'), ActionIcons.label(k))).join('')}</div>
+   <p class="hint">Shown with “${esc(a)}” on the cue sheet, operator screens and printed sheets. Saved in the show file.</p>
+   <div class="btnrow" style="justify-content:flex-end"><button type="button" data-r="0">Cancel</button></div></div>`;
+  document.body.append(d); d.querySelector('[aria-pressed=true]')?.focus();
+  const close = () => { d.remove(); main.querySelector(`tr[data-ai="${i}"] .aib`)?.focus(); };
+  d.addEventListener('keydown', e=>{ if (e.key==='Escape'){ e.stopPropagation(); close(); } });
+  d.addEventListener('click', e=>{ const b = e.target.closest('[data-k],[data-r]'); if (!b && e.target!==d) return;
+    if (b?.dataset.k!=null){ const k = b.dataset.k; if (k!==cur) mutate(()=>{ show.actionIcons ||= {}; ActionIcons.set(show.actionIcons, a, k); }); }
+    close(); });
+}
+/* Show setup: a pop-over over the cue sheet with a sidebar of sections. It is rendered inside #main, so the
    cue sheet's own input and click handlers serve it, and edits show on the sheet behind it straight away. */
 const SET = {open:false, sec:'production'};
 const SI = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1451,17 +1557,21 @@ const SET_SECS = [
   ['sizes','Beam sizes', SI('<circle cx="12" cy="12" r="8" fill="currentColor" opacity=".5"/>'), ()=>setSizes()],
   ['scenes','Scenes & songs', SI('<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'), ()=>scenesSetup()],
   ['actions','Actions', SI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'), ()=>setActions()],
+];
+/* tools that open in the same pop-over, without the sidebar (Tools › Eos sync…) */
+const SET_TOOLS = [
   ['eos','Eos sync', SI('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/>'), ()=>syncView()],
 ];
 function settingsHTML(){
-  const cur = SET_SECS.find(s=>s[0]===SET.sec) || SET_SECS[0];
-  return `<div class="setov" data-act="setBackdrop"><div class="setpanel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-   <header><span class="seti">${SI('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')}</span><h2 id="setTitle">Show settings</h2><button class="ghost setx" data-act="setClose" aria-label="Close show settings">✕</button></header>
-   <div class="setmain"><nav class="setnav" aria-label="Settings sections">${SET_SECS.map(([k,l,ic])=>`<button data-act="setSec" data-sec="${k}" ${k===cur[0]?'aria-current="page"':''}>${ic}<span>${esc(l)}</span>${k==='eos'&&SY.mism.length?`<span class="setbadge">${SY.mism.length}</span>`:''}</button>`).join('')}</nav>
+  const tool = SET_TOOLS.find(s=>s[0]===SET.sec), cur = tool || SET_SECS.find(s=>s[0]===SET.sec) || SET_SECS[0];
+  const title = tool ? tool[1] : 'Show setup', icon = tool ? tool[2] : SI('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>');
+  return `<div class="setov" data-act="setBackdrop"><div class="setpanel${tool?' settool':''}" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+   <header><span class="seti">${icon}</span><h2 id="setTitle">${esc(title)}</h2><button class="ghost setx" data-act="setClose" aria-label="Close ${esc(title.toLowerCase())}">✕</button></header>
+   <div class="setmain">${tool ? '' : `<nav class="setnav" aria-label="Show setup sections">${SET_SECS.map(([k,l,ic])=>`<button data-act="setSec" data-sec="${k}" ${k===cur[0]?'aria-current="page"':''}>${ic}<span>${esc(l)}</span></button>`).join('')}</nav>`}
    <div class="setbody" data-sec="${cur[0]}">${cur[3]()}</div></div>
    <footer><span class="hint">Stored in the show file</span><button class="pri" data-act="setClose">Done</button></footer></div></div>`;
 }
-function setOpen(sec){ SET.open = true; if (sec) SET.sec = sec; render(); main.querySelector('.setnav [aria-current]')?.focus(); }
+function setOpen(sec){ SET.open = true; if (sec) SET.sec = sec; else if (SET_TOOLS.some(t=>t[0]===SET.sec)) SET.sec = 'production'; render(); (main.querySelector('.setnav [aria-current]') || main.querySelector('.setx'))?.focus(); }
 function setClose(){ if (!SET.open) return; document.activeElement?.blur?.(); SET.open = false; render(); }
 const setShowing = sec => SET.open && SET.sec===sec;
 function scenesSetup(){
@@ -1565,7 +1675,8 @@ const SHEET_ICON = {
   hold:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#c0392b"/>',
   move:'<path d="M1 12l7-7v4h8V5l7 7-7 7v-4H8v4z" fill="#2563eb"/>',
   color:'<circle cx="12" cy="12" r="9" fill="#ffb21f" stroke="#7a4b00" stroke-width="1.3"/>'};
-const sheetIcon = (c, d, s=22) => { const k = /^bump (up|out|dn|down)/i.test(c.action||'') ? 'warn' : isOff(c) ? 'off' : ({up:'up',down:'down',iris:'iris',hold:'hold',move:'move',color:'color'}[d.cat] || 'warn');
+const sheetIcon = (c, d, s=22) => { const p = actPick(c.action); if (p) return p==='none' ? '' : ActionIcons.svg(p, s, 'print');
+  const k = /^bump (up|out|dn|down)/i.test(c.action||'') ? 'warn' : isOff(c) ? 'off' : ({up:'up',down:'down',iris:'iris',hold:'hold',move:'move',color:'color'}[d.cat] || 'warn');
   return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${SHEET_ICON[k]}</svg>`; };
 function sheetsHTML(){
   const spots = show.spots.filter(p=>printSel?.has(p.id) ?? true); if(!spots.length) return '<div class="empty">Pick at least one spot.</div>';
@@ -1790,7 +1901,7 @@ function customSheets(spots, D, shown, date, L){
     return L.spotCols.map((col,k)=>{ const sep = j && !k ? ' sep' : ''; if (!on) return `<td class="${sep}"></td>`;
       const hx = () => gelHexes(p, c.frame).filter(okHex);
       const val = f => ({
-        action: () => ['ac', (classic ? (c.action ? icon(d.cat,22,isBump(c.action))+'<br>' : '') : sheetIcon(c,d)) + esc(c.action)],
+        action: () => ['ac', (classic ? (c.action && actPick(c.action)!=='none' ? scrIcon(c.action,d.cat,22)+'<br>' : '') : sheetIcon(c,d)) + esc(c.action)],
         actionText: () => ['ac', esc(c.action)],
         icon: () => ['ac', c.action || !classic ? sheetIcon(c,d) : ''],
         character: () => ['chr'+chrFit(c.character || (L.tracked ? d.tc : '')), trw(c.character, d.tc)],
@@ -2411,7 +2522,7 @@ if (typeof module !== 'undefined') module.exports = ESF;
 /* ===== Eos sync: push spot data to Eos cues, and compare the console with the show as it runs =====
    Pure logic (no page, no network), pasted into src/app.html; node tests/eossync.test.js checks the copy matches.
 
-   Each spot is one Eos channel (the spot's "Eos channel" in Show settings). Intensity goes to the console as an absolute
+   Each spot is one Eos channel (the spot's "Eos channel" in Show setup). Intensity goes to the console as an absolute
    level. Everything else goes as a palette reference: color always as a Color Palette, and character, iris size and
    (optionally) location as whichever palette type the show chooses. Settings live in show.eosSync:
      {list, user, cueOnly, fields:{character:{on,kind}, frame:{on,kind}, size:{on,kind}, location:{on,kind}},
@@ -2709,7 +2820,7 @@ const EosSync = (() => {
   return {FIELDS, KIND, KEYWORD, GET, key, okNum, defaults, normalize, parseLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
 })();
 if (typeof module !== 'undefined') module.exports = EosSync;
-/* ---------- Eos sync tab: palette mapping, push to Eos (preview, then write), compare as we run ----------
+/* ---------- Eos sync (Tools › Eos sync…): palette mapping, push to Eos (preview, then write), compare as we run ----------
    Everything that reaches the console goes through the helper as OSC. Pushes and readbacks use a dedicated OSC user
    (show.eosSync.user), so the programmer's command line and Live/Blind display are never touched. */
 const SY = {labels:{}, fetch:null, scope:'cue', full:false, compare:false, settle:1, every:5, watch:null, unrec:[], fill:false, filled:[], mism:[], reads:{}, raw:{}, log:[], run:null, query:null, wait:null, dlg:null};
@@ -2783,7 +2894,7 @@ function syncView(){
 const syDiffs = (c, s) => SY.mism.filter(m=>m.cue===c && m.spot===s);
 const syShow = m => m.field==='level' ? `${m.want}% here, ${m.got}% on console` : `${m.want||'—'}${m.wantPal?' ('+m.kind+' '+m.wantPal+')':''} here, ${m.got?m.kind+' '+m.got+(m.gotValue?' ('+m.gotValue+')':''):'no palette'} on console`;
 const syDiffCls = (c, s) => { const d = syDiffs(c, s); return !d.length ? '' : d.every(m=>m.state==='live') ? ' eosdiff live' : ' eosdiff'; };
-const syDiffTip = (c, s) => { const d = syDiffs(c, s); return d.length ? ` title="${esc((d.every(m=>m.state==='live') ? 'Changed on the console during this cue, not recorded yet. ' : 'Differs from Eos. ')+d.map(m=>syField(m.field)+': '+syShow(m)).join('. ')+'. See the Eos sync tab.')}"` : ''; };
+const syDiffTip = (c, s) => { const d = syDiffs(c, s); return d.length ? ` title="${esc((d.every(m=>m.state==='live') ? 'Changed on the console during this cue, not recorded yet. ' : 'Differs from Eos. ')+d.map(m=>syField(m.field)+': '+syShow(m)).join('. ')+'. See Tools › Eos sync.')}"` : ''; };
 const SY_STATE = {go:'<span class="sy-st go">At the Go</span>', live:'<span class="sy-st live" title="Changed on the console during the cue. Not recorded yet.">Live, not recorded</span>', recorded:'<span class="sy-st rec" title="Changed during the cue and recorded or updated on the console">Recorded on console</span>'};
 function syMark(q){ const n = SY.mism.filter(m=>m.cue===q.id).length; return n ? `<i class="eosmm" title="${n} difference${n>1?'s':''} from the console (Eos sync)"></i>` : ''; }
 
@@ -3695,13 +3806,13 @@ async function newShow(){
   if (dirty && !await ask('Discard unsaved changes and start a new show?','Start new')) return;
   if (!await confirmReplaceForAll()) return;
   show = blankShow(); fileName = 'Not saved yet'; fileHandle=null; dirty=false; isSample=false; readOnly=false; undo=[]; redo=[]; selCue=show.cues[0].id; hidden=new Set(); printSel=null;
-  setBanner(''); view='cues'; SET.open = true; SET.sec = 'production'; render(); collabLoad(); toast('New show. Start with the show settings.');
+  setBanner(''); view='cues'; SET.open = true; SET.sec = 'production'; render(); collabLoad(); toast('New show. Start with the show setup.');
 }
 
 /* ---------- events ---------- */
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button[data-v]'); if(b){ view=b.dataset.v; render(); } });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && SET.open && !document.querySelector('.dlg') && !CONN.open){ e.preventDefault(); setClose(); $('#fname .fnt')?.focus(); } });
-/* Show settings opens from File › Show settings…, the show name in the header, or a [data-setopen] link */
+/* Show setup opens from File › Show setup…, the show name in the header, or a [data-setopen] link */
 document.addEventListener('click', e=>{ if (e.target.closest?.('[data-setopen]') && !VIEWER){ e.preventDefault(); SET.open ? setClose() : setOpen(); } });
 /* resize a spot column by dragging the right edge of its heading */
 $('#main').addEventListener('pointerdown', e=>{ const h = e.target.closest?.('.colrs'); if (!h || e.button !== 0) return; e.preventDefault(); e.stopPropagation();
@@ -3725,7 +3836,7 @@ function setMode(showMode){
   render(); connRender();
 }
 $('#status').addEventListener('click', e=>{ if (e.target.closest('#modeSw')) setMode(!VIEWER); });
-/* File menu: the same items in the page and, in the desktop app, in its menu bar (which then owns the shortcuts) */
+/* File and Tools menus: the same items in the page and, in the desktop app, in its menu bar (which then owns the shortcuts) */
 const NATIVE_MENU = !!DESK?.menuState;
 const FILE_MENU = [
   {id:'new', label:'New show', key:'N', run:newShow, edit:true},
@@ -3733,41 +3844,70 @@ const FILE_MENU = [
   {id:'save', label:'Save', key:'S', run:()=>save(false)},
   {id:'saveAs', label:'Save as…', key:'S', shift:true, run:()=>save(true), edit:true},
   null,
-  {id:'settings', label:'Show settings…', run:()=>{ view = 'cues'; setOpen(); }, edit:true},
+  {id:'settings', label:'Show setup…', run:()=>{ view = 'cues'; setOpen(); }, edit:true},
   null,
   {id:'eosImport', label:'Import from Eos…', run:()=>fileImport('eos'), edit:true},
   {id:'fmImport', label:'Import from FileMaker Spot On…', run:()=>fileImport('fm'), edit:true},
   {id:'fmExport', label:'Export for FileMaker Spot On…', run:fmExport, edit:true}];
-const fileItem = id => FILE_MENU.find(i=>i?.id===id);
+/* Tools: show-wide clean-up and console tools. New tools go here (and in TOOLS_ITEMS in desktop/main.js) */
+const TOOLS_MENU = [
+  {id:'emptyRows', label:'Delete empty cue rows…', run:deleteEmptyRows, edit:true},
+  null,
+  {id:'eosSync', label:'Eos sync…', run:()=>{ view = 'cues'; setOpen('eos'); }, edit:true, badge:()=>SY.mism.length}];
+const MENUS = {file:{items:FILE_MENU, btn:'#bFile', pop:'#filemenu', wrap:'#filewrap',
+    foot:'Show mode: switch to Edit to start a new show, save a copy, import or export.'},
+  tools:{items:TOOLS_MENU, btn:'#bTools', pop:'#toolsmenu', wrap:'#toolswrap', foot:'Show mode: switch to Edit to use the tools.'}};
+const menuItems = () => [...FILE_MENU, ...TOOLS_MENU].filter(Boolean);
+const fileItem = id => menuItems().find(i=>i.id===id);
 const fileOn = i => !(i.edit && VIEWER);
 const fileKey = i => i.key ? (MAC ? (i.shift?'⇧':'')+'⌘'+i.key : 'Ctrl+'+(i.shift?'Shift+':'')+i.key) : '';
 /* Eos and FileMaker imports start with the file picker; the pop-over opens only once files are picked */
 function fileImport(kind){ const inp = $(kind==='eos' ? '#eosIn' : '#fmIn'); inp.value = ''; inp.click(); }
 function fileMenuSync(){
-  const m = $('#filemenu'); if (!m) return;
-  if (!m.hidden) fileMenuRender();
-  if (!NATIVE_MENU) return; const st = Object.fromEntries(FILE_MENU.filter(Boolean).map(i=>[i.id, fileOn(i)])), k = JSON.stringify(st);
+  for (const k in MENUS) if (!$(MENUS[k].pop).hidden) menuRender(k);
+  if (!NATIVE_MENU) return; const st = Object.fromEntries(menuItems().map(i=>[i.id, fileOn(i)])), k = JSON.stringify(st);
   if (k !== fileMenuSync.last){ fileMenuSync.last = k; DESK.menuState(st); }
 }
-function fileMenuRender(){
-  $('#filemenu').innerHTML = FILE_MENU.map(i => i ? `<button role="menuitem" data-file="${i.id}" tabindex="-1" ${fileOn(i)?'':'disabled'}><span>${esc(i.label)}</span>${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>` : '<div role="separator"></div>').join('')
-    + (VIEWER ? '<div class="foot">Show mode: switch to Edit to start a new show, save a copy, import or export.</div>' : '');
+function menuRender(k){
+  const M = MENUS[k];
+  $(M.pop).innerHTML = M.items.map(i => { if (!i) return '<div role="separator"></div>'; const n = i.badge?.();
+    return `<button role="menuitem" data-file="${i.id}" tabindex="-1" ${fileOn(i)?'':'disabled'}><span>${esc(i.label)}</span>${n?`<span class="setbadge" title="${n} difference${n>1?'s':''} from the console">${n}</span>`:''}${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>`; }).join('')
+    + (VIEWER ? `<div class="foot">${esc(M.foot)}</div>` : '');
 }
-function fileMenuOpen(on, focus){
-  const m = $('#filemenu'); if (on) fileMenuRender(); m.hidden = !on; $('#bFile').setAttribute('aria-expanded', on);
+function menuOpen(k, on, focus){
+  if (on) for (const o in MENUS) if (o!==k) menuOpen(o, false);
+  const M = MENUS[k], m = $(M.pop); if (on) menuRender(k); m.hidden = !on; $(M.btn).setAttribute('aria-expanded', on);
   if (on){ const b = [...m.querySelectorAll('[role=menuitem]:not(:disabled)')]; (focus==='last' ? b.at(-1) : b[0])?.focus(); }
 }
 function fileRun(id){ const i = fileItem(id); if (!i || !fileOn(i)) return; i.run(); }
-$('#bFile').onclick = e => { e.stopPropagation(); fileMenuOpen($('#filemenu').hidden); };
-$('#bFile').addEventListener('keydown', e => { if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); fileMenuOpen(true, e.key==='ArrowUp' ? 'last' : 'first'); } });
-$('#filemenu').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-file]'); if (!b || b.disabled) return; fileMenuOpen(false); fileRun(b.dataset.file); });
-$('#filemenu').addEventListener('keydown', e => {
-  const b = [...$('#filemenu').querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
-  if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); b[(i + (e.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
-  else if (e.key==='Home' || e.key==='End'){ e.preventDefault(); (e.key==='Home' ? b[0] : b.at(-1))?.focus(); }
-  else if (e.key==='Escape' || e.key==='Tab'){ if (e.key==='Escape') e.preventDefault(); fileMenuOpen(false); if (e.key==='Escape') $('#bFile').focus(); }
-});
-document.addEventListener('click', e => { if (!$('#filemenu').hidden && !e.target.closest?.('#filewrap')) fileMenuOpen(false); });
+for (const k in MENUS){ const M = MENUS[k], keys = Object.keys(MENUS);
+  $(M.btn).onclick = e => { e.stopPropagation(); menuOpen(k, $(M.pop).hidden); };
+  $(M.btn).addEventListener('keydown', e => { if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); menuOpen(k, true, e.key==='ArrowUp' ? 'last' : 'first'); } });
+  $(M.pop).addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-file]'); if (!b || b.disabled) return; menuOpen(k, false); fileRun(b.dataset.file); });
+  $(M.pop).addEventListener('keydown', e => {
+    const b = [...$(M.pop).querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
+    if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); b[(i + (e.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
+    else if (e.key==='ArrowLeft' || e.key==='ArrowRight'){ e.preventDefault(); const o = keys[(keys.indexOf(k) + (e.key==='ArrowRight' ? 1 : -1) + keys.length) % keys.length]; menuOpen(o, true, 'first'); }
+    else if (e.key==='Home' || e.key==='End'){ e.preventDefault(); (e.key==='Home' ? b[0] : b.at(-1))?.focus(); }
+    else if (e.key==='Escape' || e.key==='Tab'){ if (e.key==='Escape') e.preventDefault(); menuOpen(k, false); if (e.key==='Escape') $(M.btn).focus(); }
+  });
+  document.addEventListener('click', e => { if (!$(M.pop).hidden && !e.target.closest?.(M.wrap)) menuOpen(k, false); });
+}
+/* Tools › Delete empty cue rows: rows with nothing typed in them (a scene name alone does not count). Undo brings them back */
+const cueEmpty = q => !q.eos && !q.bookmark && !(q.rehTo||[]).length && !['lq','label','page','callerNote','rehNote'].some(f=>String(q[f]||'').trim())
+  && !Object.values(q.cells||{}).some(hasAny);
+async function deleteEmptyRows(){
+  const gone = show.cues.filter(cueEmpty);
+  if (gone.length === show.cues.length) gone.shift();   // a show keeps at least one row
+  if (!gone.length){ toast('No empty cue rows'); return; }
+  const n = gone.length, rows = n===1 ? 'empty cue row' : n+' empty cue rows';
+  if (!await ask(`Delete ${n===1?'1 '+rows:rows}? These rows have no cue number, label, page, notes or spot tracking. Undo brings them back.`, 'Delete')) return;
+  const ids = new Set(gone.map(q=>q.id));
+  mutate(()=>{ show.cues = show.cues.filter(q=>!ids.has(q.id)); });
+  SY.mism = SY.mism.filter(m=>!ids.has(m.cue));
+  if (ids.has(selCue)){ selCue = show.cues[0]?.id; render(); }
+  toast(`Deleted ${n===1?'1 '+rows:rows}. ${MAC?'⌘Z':'Ctrl+Z'} brings ${n===1?'it':'them'} back.`);
+}
 if (NATIVE_MENU) window.spotongoMenu = id => fileRun(String(id));   // the desktop menu bar runs items through this
 $('#bUndo').onclick = doUndo; $('#bRedo').onclick = doRedo;
 $('#eosIn').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) eiChoose(f); });
@@ -3845,6 +3985,9 @@ main.addEventListener('input', e=>{
     else { const v = t.value.trim(); if (ds.colf==='hex' || okHex(v)) { c.hex = v.toLowerCase(); c.source='manual'; const row=t.closest('tr'); if(ds.colf==='hex') row.querySelector('[data-colf=hextxt]').value=c.hex; else row.querySelector('[data-colf=hex]').value=c.hex; } } }
   else if (ds.szf){ show.sizes[+t.closest('[data-sz]').dataset.sz][ds.szf] = t.value; }
   else if (ds.cf){ show.characters.find(c=>c.id===t.closest('[data-ch]').dataset.ch)[ds.cf] = ds.cf==='character' ? t.value.toUpperCase() : t.value; }
+  else if (ds.actn!==undefined){ const i = +t.closest('[data-ai]').dataset.ai, old = show.actions[i], k = actPick(old), v = t.value.trim();
+    show.actions[i] = v;
+    if (k && v && ActionIcons.norm(old)!==ActionIcons.norm(v)){ if (!show.actions.some((a,j)=>j!==i && ActionIcons.norm(a)===ActionIcons.norm(old))) ActionIcons.set(show.actionIcons, old, ''); if (!actPick(v)) ActionIcons.set(show.actionIcons, v, k); } }
   else if (ds.lst){ const lines = t.value.split('\n').map(s=>s.trim()).filter(Boolean); show[ds.lst] = lines; }
   else if (ds.lb || ds.lbc){ lbSet(t); lbPreview(); }
   else return;
@@ -3888,7 +4031,8 @@ main.addEventListener('change', e=>{
   if (ds.f && view==='cues'){ autoRefreshGrid(); refreshDerived(); }
   if (pending && pending.s !== snap()){ undo.push(pending); redo=[]; pending = mark(); renderTop(); }
   if ((ds.colf || ds.fr!==undefined || gel) && SET.open){ renderSoon(); return; }
-  if (ds.q==='scene' || ds.q==='rehNote' || ds.q==='callerNote' || ds.q==='lq' || ds.q==='label' || ds.p==='name' || ds.fr!==undefined || ds.p==='operator' || ds.p==='location' || ds.lst==='actions'){
+  if (ds.q==='scene' || ds.q==='rehNote' || ds.q==='callerNote' || ds.q==='lq' || ds.q==='label' || ds.p==='name' || ds.fr!==undefined || ds.p==='operator' || ds.p==='location' || ds.lst==='actions' || ds.actn!==undefined){
+    if (ds.actn!==undefined && !t.value.trim()){ const i = +t.closest('[data-ai]').dataset.ai; if (show.actions.length>1) mutate(()=>show.actions.splice(i,1)); else t.value = show.actions[i]; return; }
     if (view==='cues') { renderSoon(); } }
 });
 /* Leaving a field by pressing a button (the + bubble, insert, etc.) used to re-render the sheet between mouse down and
@@ -3914,6 +4058,9 @@ main.addEventListener('keydown', e=>{
   if (t.id==='jump' && e.key==='Enter'){ const v = t.value.trim().toLowerCase(); const q = show.cues.find(q=>q.lq.toLowerCase()===v) || show.cues.find(q=>q.lq.toLowerCase().replace(/^in\s*/,'')===v);
     if (!q){ toast('No cue '+t.value); return; } selCue=null; selectCue(q.id); const tr=main.querySelector(`tr.cue[data-c="${q.id}"]`); tr.scrollIntoView({block:'center'}); tr.querySelector('.blk [data-f]')?.focus(); }
   if (e.key==='Enter' && t.matches('.ph')) t.click();
+  if (t.id==='actNew' && e.key==='Enter' && !readOnly && !VIEWER){ const v = t.value.trim(); e.preventDefault(); if (!v) return;
+    if (show.actions.some(a=>ActionIcons.norm(a)===ActionIcons.norm(v))){ toast(v+' is already in the list'); return; }
+    mutate(()=>show.actions.push(v)); main.querySelector('#actNew')?.focus(); return; }
   if (t.id==='scNew' && e.key==='Enter' && !readOnly && !VIEWER){ const v = t.value.trim(); if (!v) return; e.preventDefault();
     mutate(()=>{ show.scenes = [...new Set([...sceneList(), v])]; }); main.querySelector('#scNew')?.focus(); }
 });
@@ -3984,6 +4131,11 @@ main.addEventListener('click', async e=>{
       if (j>=0 && j<show.colors.length) mutate(()=>{ [show.colors[i], show.colors[j]] = [show.colors[j], show.colors[i]]; }); break; }
     case 'colFill': mutate(()=>missingColors().forEach(name=>{ const c = {name,hex:'',source:'manual'}, g = Gels.find(name); if (g) gelColor(c, g); show.colors.push(c); })); break;
     case 'szAdd': mutate(()=>show.sizes.push({code:'',desc:''})); break;
+    case 'aiOpen': aiPicker(+b.closest('[data-ai]').dataset.ai); break;
+    case 'actDel': { const i = +b.closest('[data-ai]').dataset.ai, a = show.actions[i]; if (show.actions.length<2) break;
+      mutate(()=>{ show.actions.splice(i,1); if (!show.actions.some(x=>ActionIcons.norm(x)===ActionIcons.norm(a))) ActionIcons.set(show.actionIcons, a, ''); }); break; }
+    case 'actUp': case 'actDown': { const i = +b.closest('[data-ai]').dataset.ai, j = act==='actUp' ? i-1 : i+1;
+      if (j>=0 && j<show.actions.length) mutate(()=>{ [show.actions[i], show.actions[j]] = [show.actions[j], show.actions[i]]; }); break; }
     case 'szDel': mutate(()=>show.sizes.splice(+b.closest('[data-sz]').dataset.sz,1)); break;
     case 'chAdd': mutate(()=>show.characters.push({id:uid(),character:'',actor:'',costume:'',photo:''})); main.querySelector('tr[data-ch]:last-child [data-cf=character]')?.focus(); break;
     case 'chDel': if (await ask(`Remove ${show.characters[ci].character||'this character'} from the list? Cue rows keep the name.`,'Remove')) mutate(()=>show.characters.splice(ci,1)); break;
@@ -4365,7 +4517,7 @@ function setCmd(on, typed=''){
 function cmdKeys(){
   const k = MAC ? '⌃' : 'Ctrl';
   const rows = [['A 75 or @ 75','Intensity. One digit is tens, like Eos: A 7 is 70%, A 07 is 7%'],['A A, AF or F','Full'],['A . or O','Out'],['I 3','Time in seconds, or 1:30. I 0 makes it a bump'],
-    ['W name',`Character, with suggestions. ${k}+1–9 (or Alt+1–9) for the first 9 in Show settings › Characters`],['L text','Location'],['C 1+5','Color frame'],['S HB','Size'],['N text','Note'],
+    ['W name',`Character, with suggestions. ${k}+1–9 (or Alt+1–9) for the first 9 in Show setup › Characters`],['L text','Location'],['C 1+5','Color frame'],['S HB','Size'],['N text','Note'],
     ['! text','Set the action by hand. ! alone goes back to working it out'],['Ldsr Enter','No space needed after a key. Enter ends the text, like a label on Eos; Enter again commits'],
     ['L alone','Any text key with nothing after it clears that field'],['a5i3','Keys can run together'],['2 A 50','A leading number picks the spot. 1 + 2 or 1 T 3 for several'],
     ['Q 22','Go to a cue, or make it if it is new'],['Q 17 T 19 I 2','Thru: changes every entry of this spot in the range'],['+','Add a point cue after this one'],
@@ -4477,7 +4629,7 @@ if (DESK) DESK.onOpenFile(async f => { if (dirty && !await ask('Discard unsaved 
 if (!(SERVED && remoteClient())) try { const r = JSON.parse(localStorage.getItem('fst-recovery')||'null');
   if (r && r.show){ setBanner(`Unsaved work found: <b>${esc(r.show.meta?.title||'Untitled')}</b> from ${esc(new Date(r.at).toLocaleString())}. <button data-rec="1" class="pri">Recover it</button><button data-rec="0">Discard</button>`);
     $('#banner').onclick = e=>{ const b=e.target.closest('[data-rec]'); if(!b) return; if(b.dataset.rec==='1'){ const m=migrate(r.show); show=m.show; fileName=(r.name||'Recovered')+' (recovered)'; isSample=false; selCue=show.cues[0].id; dirty=true; render(); collabLoad(); } else clearRecovery(); setBanner(''); $('#banner').onclick=null; }; }
-  else setBanner('<span>New show. Fill in <a href="#" data-setopen>Show settings</a>, import from Eos, or Open an existing show file.</span>');
+  else setBanner('<span>New show. Fill in the <a href="#" data-setopen>Show setup</a>, import from Eos, or Open an existing show file.</span>');
 } catch {}
 }
 try { localStorage.removeItem('spotongo.booting'); } catch(e) {}   // tells the launcher this version started fine

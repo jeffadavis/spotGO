@@ -51,7 +51,7 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 - Command line for fast cue entry with Eos keyboard habits (`A 75 I 3 W nell L DSR`). Press `~` to turn it on,
   `?` for the keys. As you type, each key reads as its full name (A reads Level, I Time, Q Cue). Leave the action off and it is
   worked out from what changed (pick up, fade out, bump, swap, iris)
-- Scenes and songs: tick Song or Act break on a scene in Show settings to color its heading differently on the cue sheet and
+- Scenes and songs: tick Song or Act break on a scene in Show setup to color its heading differently on the cue sheet and
   printed sheets. These come in from, and go back to, Spot On's SceneList file. Jump to scene scrolls the cue sheet to a scene's first cue
 - Eos import from ASCII (USITT) or CSV exports, with palette names and color swatches
 - Gel swatches: type a gel number in a spot's color frames, perm color or the Colors table (`R02`, `r2`, `L201`) and the swatch
@@ -60,12 +60,13 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 - FileMaker Spot On import and export: open a show straight from its setup, characters and tracking FileMaker files
   (`.fmp12`), plus its SceneList file, or from File › Export Records exports (Merge `.mer`, Excel, or `.csv`). Export writes four Merge files
   that FileMaker's Import Records lines up by field name
-- Clean and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show settings
+- Clean and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show setup
   at the top. It comes in from Spot On's Logo Small field, and export saves it as a picture file to insert back into FileMaker
 - Live Eos follow over OSC (TCP, SLIP) with cue highlight and cue/label pull
-- Show settings (File › Show settings, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes, scenes and songs,
-  actions and Eos sync, with edits showing on the cue sheet behind it
-- Eos sync: map each spot to its Eos channel, cue list and cue part, and every character, color and iris size to a palette, then
+- Show setup (File › Show setup, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes,
+  scenes and songs, and actions, with edits showing on the cue sheet behind it
+- Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back) and Eos sync. Tools are off in Show mode
+- Eos sync (Tools › Eos sync): map each spot to its Eos channel, cue list and cue part, and every character, color and iris size to a palette, then
   push a cue, a scene or the whole show to the console (intensity as a level, everything else as palettes) after a preview.
   Compare as we run reads the spot channels back on each Go and while in the cue, flags differences on the cue sheet, and can
   fill blank cells (and add missing cues) from the console
