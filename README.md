@@ -66,7 +66,8 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
   Compare as we run reads the spot channels back on each Go and while in the cue, flags differences on the cue sheet, and can
   fill blank cells (and add missing cues) from the console
 - Operator screens for iPad and iPhone served by the helper on the show network
-- Read-only Viewer mode for the spot caller
+- Show/Edit switch in the status bar (Cmd+E / Ctrl+E): Show locks the sheet while Follow Eos and Compare as we run keep going.
+  The host can lock every other computer to Show
 - Shared editing: other computers open the host's address, view the show live, and can switch to Edit
   (optionally behind an edit PIN). The helper keeps the master copy and passes changes to everyone.
 

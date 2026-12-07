@@ -162,16 +162,16 @@ td.cell.eosdiff::after{content:'≠ Eos';position:absolute;top:-7px;left:50%;tra
 td.cell{position:relative}
 /* a spot entry reads as its values; its fields take over while the cell has focus (or the command line is previewing into it) */
 .vals{display:grid;grid-template-columns:minmax(0,1fr) 58px 46px;grid-auto-rows:minmax(22px,auto);gap:1px 6px;padding:5px 6px 5px 10px;cursor:text;min-height:30px}
-.vals>span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:15px;color:var(--ink)}
+.vals>span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums}
 .vals .n{justify-content:flex-end}
-.vals .a{font-size:15px}.vals .a.auto{font-weight:600;font-style:italic;color:var(--mute)}
+.vals .a{font-size:15px;font-weight:600}.vals .a.auto{font-weight:500;font-style:italic;color:var(--mute)}
 .vals .c{font:700 16px/1.15 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;text-transform:uppercase;letter-spacing:.2px}
-.vals .l{font-weight:500;font-size:13.5px;color:var(--mute)}.vals .nt{grid-column:2 / span 2;justify-content:flex-end}
+.vals .l{font-weight:400;font-size:13px;color:var(--mute)}.vals .nt{grid-column:2 / span 2;justify-content:flex-end}
 .vals .ic{cursor:grab;display:flex;flex:none}
 .vals .sw{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .vals .al{background:var(--alert);border-radius:3px;padding:0 5px}
-.vals .t{font-style:italic;font-weight:600;color:color-mix(in srgb,var(--mute) 75%,transparent)}
-body.eoscol .vals .t{font-style:normal;font-weight:700;color:var(--trk)}
+.vals .t{font-style:italic;color:color-mix(in srgb,var(--mute) 75%,transparent)}.vals .c.t{font-weight:600}
+body.eoscol .vals .t{font-style:normal;color:var(--trk)}
 body.eoscol .vals .up{color:var(--lvUp)}body.eoscol .vals .dn{color:var(--lvDn)}
 .vals:empty::after{content:"+";align-self:center;justify-self:start;padding-left:2px;color:var(--mute);opacity:0;font-weight:400}
 td.cell:hover .vals:empty::after{opacity:.6}
@@ -203,6 +203,16 @@ td.cell:not(:hover):not(:focus-within) input:placeholder-shown:not(.trk)::placeh
 tr.cue.sel td.cell input:placeholder-shown:not(.trk)::placeholder{color:var(--mute)}
 .blk input.al{background:var(--alert)}
 .blk .lbl{display:none}
+/* the edit fields sit exactly on the values: same grid, same row heights, same text positions, so a cell never changes size */
+.vals,.blk{grid-template-columns:minmax(0,1fr) 58px 46px;grid-template-rows:repeat(3,22px);grid-auto-rows:22px;gap:1px 6px;padding:5px 6px 5px 10px;min-height:0}
+.vals>span{padding:0 4px}
+.blk input{height:22px;padding:0 4px;line-height:20px;font-size:14.5px;border-radius:3px}
+.blk .act{grid-column:auto;height:22px;gap:6px;padding-left:4px;border-radius:3px}
+.blk .act input{padding:0;font-size:15px}
+.blk .ch{grid-column:auto;font:700 16px/20px "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;padding:0 4px}
+.blk [data-f=intensity],.blk [data-f=time],.blk [data-f=frame],.blk [data-f=size]{text-align:right}
+.blk .lo{grid-column:auto;font-size:13px}
+.blk .nt{grid-column:2 / span 2;font-size:13px;text-align:right}
 /* detail */
 aside.detail{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
 aside.detail h2{margin:0;font:700 22px/1.1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}
@@ -317,13 +327,28 @@ body.viewer .cmdbar{display:none}
 .brand .bn b{color:var(--acc);font-weight:800}
 .brand .bn i{font-style:italic;font-weight:600;margin-left:.5px}
 footer.st .credit{opacity:.85}
+/* Show/Edit switch, bottom left of the status bar. Show locks the sheet; the whole bar turns solid so it reads from across the booth */
+footer.st{align-items:center}
+.modesw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--field);min-height:0;cursor:pointer;font:700 12px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.modesw::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:var(--acc);transition:transform .15s ease}
+.modesw[aria-checked=false]::before{transform:translateX(100%)}
+.modesw span{position:relative;padding:5px 12px;text-align:center}
+.modesw[aria-checked=true] .m-show,.modesw[aria-checked=false] .m-edit{color:#fff}
+.modesw .lk{display:none}
+.modesw.locked{cursor:not-allowed}.modesw.locked .lk{display:inline;margin-left:3px}
+.modehint{font-weight:600}
+footer.st.showing{background:var(--acc);border-top-color:var(--acc);color:#fff}
+footer.st.showing a{color:#fff}
+footer.st.showing .modesw{background:#fff;border-color:#fff}
+footer.st.showing .modesw::before{background:var(--acc)}
+footer.st.showing .modesw .m-edit{color:#3d4a66}
 /* add-cue bubble under the last row */
 .addend{position:sticky;left:0;width:194px;display:flex;justify-content:center;padding:10px 0 24px}
 .addq{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1.5px dashed var(--acc);background:var(--panel);color:var(--acc);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.75}
 .addq:hover,.addq:focus-visible{opacity:1;background:var(--accSoft);border-style:solid}
 body.viewer .addend{display:none}
-/* viewer mode: read-only sheet for the spot caller */
-body.viewer #bNew,body.viewer #bSave,body.viewer #bSaveAs,body.viewer #bUndo,body.viewer #bRedo,body.viewer #tabs,body.viewer aside.detail,body.viewer td.num .ins,body.viewer [data-act=add],body.viewer [data-act=livePull]{display:none!important}
+/* Show mode (body.viewer): the sheet is locked for running the show. Edit mode is everything else */
+body.viewer #bNew,body.viewer #bSaveAs,body.viewer #bUndo,body.viewer #bRedo,body.viewer #tabs,body.viewer aside.detail,body.viewer td.num .ins,body.viewer [data-act=add],body.viewer [data-act=livePull]{display:none!important}
 body.viewer .cueview{grid-template-columns:minmax(0,1fr)}
 body.viewer .grid input,body.viewer .blk .act{cursor:default;background:transparent;border-color:transparent}
 body.viewer .grid input:focus{outline:none;box-shadow:none}
@@ -562,7 +587,6 @@ body.viewer td.num{cursor:default}
      <div class="eg" id="eosColEg"></div></div>
     <div class="foot">Saved on this device only, not in the show file.</div>
    </div></div>
-  <button id="bViewer" class="ghost" title="Read-only view for the spot caller: follows Eos and still feeds the iPads">Viewer</button>
   <button id="bNew">New</button>
   <button id="bOpen">Open…</button>
   <button id="bSave" class="pri">Save</button>
@@ -600,7 +624,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.10.0';
+const APP_VERSION = '0.10.1';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -690,7 +714,7 @@ function sampleShow(){
 }
 
 /* ---------- state ---------- */
-const VIEWER_URL = /[?#&]viewer\b/.test(location.search+location.hash) || /\/viewer\/?$/.test(location.pathname);
+const VIEWER_URL = /[?#&](viewer|show)(?=$|&)/.test(location.search+location.hash) || /\/viewer\/?$/.test(location.pathname);   // Show mode from the address
 let VIEWER = VIEWER_URL;
 let show = blankShow(), fileName = 'Not saved yet', fileHandle = null, dirty = false, readOnly = false, isSample = false;
 let view = 'cues', selCue = show.cues[0].id, hidden = new Set(), printSel = null, printMode = 'each', printOnOff = false, printLayout = 'modern';
@@ -770,7 +794,9 @@ function renderTop(){
   $('#fname').innerHTML = `<b>${esc(show.meta.title||'Untitled show')}</b> · ${esc(fileName)} ${dirty?'<span class="dirty" title="Unsaved changes">●</span>':''}`;
   document.title = (dirty?'• ':'') + (show.meta.title||'Untitled') + ' · spotONgo';
   $('#bUndo').disabled = !undo.length; $('#bRedo').disabled = !redo.length;
-  $('#status').innerHTML = `<span>${show.cues.length} cues</span><span>${show.spots.length} spots</span><span>${show.characters.length} characters</span><span class="sp"></span><span class="credit">spotONgo by Davis Entertainment, LLC · Based on the FileMaker solution by Cory Pattak</span><span>Show file v${show.formatVersion} · app ${APP_VERSION}${window.SPOTONGO_LAUNCHER ? ` · <a href="#" id="autoUpd" title="Check GitHub for a newer spotONgo each time this file opens">auto-update ${localStorage.getItem('spotongo.autoupdate')==='off'?'off':'on'}</a>` : ''}</span>`;
+  const st = $('#status'), lock = modeLocked(), mac = /Mac|iPhone|iPad/.test(navigator.platform), key = mac ? '⌘E' : 'Ctrl+E';
+  st.classList.toggle('showing', VIEWER);
+  st.innerHTML = `<button class="modesw${lock?' locked':''}" id="modeSw" role="switch" aria-checked="${VIEWER}" aria-label="Show mode" title="${lock ? 'The host has locked everyone to Show' : VIEWER ? 'Show: editing is locked. Switch to Edit ('+key+')' : 'Edit: switch to Show to lock the sheet for the run ('+key+')'}"><span class="m-show">Show</span><span class="m-edit">Edit<span class="lk" aria-hidden="true">🔒</span></span></button>${VIEWER ? `<span class="modehint">${lock ? 'Locked to Show by the host' : 'Editing locked'}</span>` : ''}${COLLAB.lock && COLLAB.role==='host' ? '<span class="modehint">🔒 Others locked to Show</span>' : ''}<span>${show.cues.length} cues</span><span>${show.spots.length} spots</span><span>${show.characters.length} characters</span><span class="sp"></span><span class="credit">spotONgo by Davis Entertainment, LLC · Based on the FileMaker solution by Cory Pattak</span><span>Show file v${show.formatVersion} · app ${APP_VERSION}${window.SPOTONGO_LAUNCHER ? ` · <a href="#" id="autoUpd" title="Check GitHub for a newer spotONgo each time this file opens">auto-update ${localStorage.getItem('spotongo.autoupdate')==='off'?'off':'on'}</a>` : ''}</span>`;
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===view));
 }
 function setBanner(html){ const b=$('#banner'); b.innerHTML = html||''; b.hidden = !html; }
@@ -955,9 +981,9 @@ function connRender(){
     h += `<div class="sec"><h5>Sharing</h5><div class="st ${c.share.tone}">${esc(c.share.long)}</div>
     ${ips.length ? ips.map(ip=>`<div class="addr"><div class="row"><span class="hint">Cue sheet on other computers</span><button data-act="connCopy" data-u="http://${esc(ip)}:${port}/app">Copy</button></div><code>http://${esc(ip)}:${port}/app</code><div class="opq">${qrSVG(`http://${ip}:${port}/`, 96)}<div><span class="hint">Operator screens: scan on a phone or iPad</span><code>http://${esc(ip)}:${port}/</code><button data-act="connCopy" data-u="http://${esc(ip)}:${port}/">Copy</button></div></div></div>`).join('')
       : c.up ? '<div class="hint">Other computers open the address shown in the helper window.</div>' : ''}
-    ${collabUp() && COLLAB.role==='host' ? `<div class="row"><button data-act="sharePin">${COLLAB.pinReq ? 'Edit PIN on' : 'Edit PIN'}</button></div>` : ''}
-    ${COLLAB.peers.filter(p=>p.id!==COLLAB.id).length ? `<ul class="peers">${COLLAB.peers.filter(p=>p.id!==COLLAB.id).map(p=>`<li>${esc(p.ip)} · ${esc(p.role)}</li>`).join('')}</ul>` : ''}</div>`; }
-  if (c.join) h += `<div class="sec"><h5>Joined a host</h5><div class="st ${c.join.tone}">${esc(c.join.long)}</div><div class="row">${VIEWER && COLLAB.base ? '<button data-act="connEdit">Ask to edit</button>' : ''}<button data-act="joinLeave">Leave host</button></div></div>`;
+    ${collabUp() && COLLAB.role==='host' ? `<div class="row"><button data-act="sharePin">${COLLAB.pinReq ? 'Edit PIN on' : 'Edit PIN'}</button>${tg('shareLock','Lock everyone to Show',COLLAB.lock)}</div>` : ''}
+    ${COLLAB.peers.filter(p=>p.id!==COLLAB.id).length ? `<ul class="peers">${COLLAB.peers.filter(p=>p.id!==COLLAB.id).map(p=>`<li>${esc(p.ip)} · ${p.role==='editor' ? 'can edit' : 'Show only'}</li>`).join('')}</ul>` : ''}</div>`; }
+  if (c.join) h += `<div class="sec"><h5>Joined a host</h5><div class="st ${c.join.tone}">${esc(c.join.long)}</div>${modeLocked() ? '<div class="hint">The host has locked everyone to Show.</div>' : ''}<div class="row">${VIEWER && COLLAB.base && !canEdit() && !COLLAB.lock ? '<button data-act="connEdit">Ask to edit</button>' : ''}<button data-act="joinLeave">Leave host</button></div></div>`;
   else if (CONN.joining) h += `<div class="sec"><h5>Join a host</h5><div class="hint">Work on a show shared by another computer running the helper.</div><div class="row"><input id="connHost" placeholder="192.168.1.20" style="width:170px" value="${esc(LIVE.server.replace(/:\d+$/,''))}" aria-label="Host address"><button class="pri" data-act="joinGo">Join</button></div></div>`;
   if (!parts.length && !CONN.joining) h += `<div class="sec"><div class="hint">Follow Eos highlights the live cue. Share lets iPads and other computers open this show. Join host works on a show shared by another computer.</div></div>`;
   if (!SERVED) h += `<div class="foot">Uses the helper on this computer (Start spotONgo).</div>`;
@@ -966,7 +992,7 @@ function connRender(){
 function connOpen(on){ CONN.open = on; if (!on) CONN.joining = false; connRender(); }
 function collabLeave(){
   LIVE.server = ''; try { localStorage.removeItem('spotongo.host'); } catch {}
-  COLLAB.key = ''; COLLAB.base = null; COLLAB.role = null; COLLAB.peers = []; VIEWER = VIEWER_URL;
+  COLLAB.key = ''; COLLAB.base = null; COLLAB.role = null; COLLAB.peers = []; COLLAB.lock = false; VIEWER = VIEWER_URL;
   LIVE.ws?.close(); LIVE.ws = null; LIVE.share = false; if (wantConn()) liveConnect();
   toast('Left the host. The show stays open here; save it to keep a copy.'); render();
 }
@@ -988,6 +1014,7 @@ function connAct(act, b){
   if (act==='livePull'){ livePull(); return true; }
   if (act==='shareJoin'){ collabJoin(); return true; }
   if (act==='sharePin'){ collabSetPin(); return true; }
+  if (act==='shareLock'){ collabSetLock(!COLLAB.lock); return true; }
   return false;
 }
 $('#conn').addEventListener('click', e=>{ e.stopPropagation(); connOpen(!CONN.open); });
@@ -1107,9 +1134,10 @@ var Collab = (function(){
    The helper keeps the master copy. This app sends its own changes as field-level ops and applies everyone else's.
    Local changes that the helper has not confirmed yet stay on top of the master copy (so a field you are typing in
    isn't overwritten under you), and the helper's order decides: the later edit to the same field wins everywhere. */
-const COLLAB = {id:null, role:null, pinReq:false, key:'', rev:0, base:null, shadow:null, pend:[], seq:0, log:[], n:0, peers:[], hold:false, t:null, rt:null, asked:false};
+const COLLAB = {id:null, role:null, lock:false, pinReq:false, key:'', rev:0, base:null, shadow:null, pend:[], seq:0, log:[], n:0, peers:[], hold:false, t:null, rt:null, asked:false};
 const remoteClient = () => !!LIVE.server && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(LIVE.server);
 const canEdit = () => COLLAB.role==='host' || COLLAB.role==='editor';
+const modeLocked = () => remoteClient() && !!COLLAB.base && COLLAB.lock && !canEdit();   // the host locked everyone to Show
 const collabUp = () => !!COLLAB.base && LIVE.ws?.readyState===1;
 const othersOn = () => COLLAB.peers.filter(p=>p.id!==COLLAB.id).length;
 const plain = s => { const o = Collab.clone(s); delete o.savedAt; delete o.savedBy; return JSON.stringify(o); };
@@ -1147,11 +1175,14 @@ function collabAdopt(name, keepFile){
   dirty = false; isSample = false; readOnly = false; selCue = show.cues[0]?.id; setBanner(''); render();
 }
 function collabMessage(m){
-  if (m.type==='welcome'){ const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin;
-    if (m.denied){ COLLAB.pin = ''; toast(m.denied==='wrong-pin' ? 'That edit PIN is not right.' : 'The host needs an edit PIN.'); if (m.denied==='need-pin') setTimeout(()=>collabRequestEdit(), 50); }
-    if (remoteClient()){ VIEWER = !canEdit(); if (canEdit() && was!=='editor') toast('Editing on. Your changes go to the host and everyone connected.'); if (was==='editor' && !canEdit()) toast('The host turned editing off for other computers.'); }
+  if (m.type==='welcome'){ const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock;
+    if (m.denied==='locked') toast('The host has locked everyone to Show.');
+    else if (m.denied){ COLLAB.pin = ''; toast(m.denied==='wrong-pin' ? 'That edit PIN is not right.' : 'The host needs an edit PIN.'); if (m.denied==='need-pin') setTimeout(()=>collabRequestEdit(), 50); }
+    if (remoteClient()){ VIEWER = !canEdit(); if (canEdit() && was!=='editor') toast('Edit mode. Your changes go to the host and everyone connected.'); if (was==='editor' && !canEdit()) toast(m.lock ? 'The host locked everyone to Show for the run.' : 'The host turned editing off for other computers.'); }
     render(); return; }
-  if (m.type==='peers'){ COLLAB.peers = m.list || []; COLLAB.pinReq = !!m.pin; liveStatus(); return; }
+  if (m.type==='peers'){ const lk = COLLAB.lock; COLLAB.peers = m.list || []; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock; liveStatus();
+    if (lk !== COLLAB.lock){ if (remoteClient() && !COLLAB.lock) toast('The host turned off the Show lock. Switch to Edit to make changes.'); renderTop(); }
+    return; }
   if (m.type==='doc'){
     setTimeout(liveStatus);   // Edit PIN and the share status depend on having the shared show
     if (!m.show){ COLLAB.key = ''; if (canEdit() && !remoteClient()) collabLoad(); else if (canEdit()) setTimeout(()=>{ if (!COLLAB.key) collabLoad(); }, 1500); return; }
@@ -1184,6 +1215,10 @@ async function collabRequestEdit(){
   if (!LIVE.ws || LIVE.ws.readyState!==1){ toast('Not connected to the host.'); return; }
   if (COLLAB.pinReq && !COLLAB.pin){ const v = await askText('Edit PIN (ask whoever runs the host computer):', '', 'Edit'); if (v==null) return; COLLAB.pin = v.trim(); }
   collabSend({type:'edit', want:'edit', pin: COLLAB.pin||''});
+}
+function collabSetLock(on){
+  collabSend({type:'showlock', on: !!on}); COLLAB.lock = !!on; connRender(); renderTop();
+  toast(on ? 'Everyone else is locked to Show until you turn this off.' : 'Other computers can switch to Edit again.');
 }
 async function collabSetPin(){
   const v = await askText('Edit PIN for other computers. Leave it blank to let anyone on the show network edit:', '', 'Set PIN'); if (v==null) return;
@@ -1244,7 +1279,7 @@ function livePullApply(p){
 }
 
 const GENERIC = new Set(['Action','Int','Time','Character','Color','Size','Location','Note','LQ','label']);
-function viewerClean(){ document.body.classList.toggle('viewer', VIEWER); const b = $('#bViewer'); if (b) b.textContent = VIEWER ? (remoteClient() && COLLAB.base ? 'Edit' : 'Exit viewer') : 'Viewer';
+function viewerClean(){ document.body.classList.toggle('viewer', VIEWER);
   if (!VIEWER) return; main.querySelectorAll('.grid input').forEach(i => { i.readOnly = true; if (GENERIC.has(i.placeholder)) i.placeholder = ''; });
   main.querySelectorAll('[draggable=true]').forEach(e => e.draggable = false); }
 function addCueAtEnd(focusSel){
@@ -3603,8 +3638,19 @@ async function newShow(){
 /* ---------- events ---------- */
 $('#tabs').addEventListener('click', e=>{ if (e.target.closest('#bSettings')){ SET.open ? setClose() : setOpen(); return; } const b=e.target.closest('button[data-v]'); if(b){ view=b.dataset.v; render(); } });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && SET.open && !document.querySelector('.dlg') && !CONN.open){ e.preventDefault(); setClose(); $('#bSettings')?.focus(); } });
-$('#bViewer').onclick = () => { if (remoteClient() && COLLAB.base && VIEWER && !canEdit()){ collabRequestEdit(); return; }
-  VIEWER = !VIEWER; if (VIEWER){ view = 'cues'; if (!LIVE.on && !inFrame){ LIVE.on = true; liveConnect(); } } history.replaceState(null, '', location.pathname + (VIEWER ? '#viewer' : '')); render(); };
+/* Show/Edit: per computer. A client can edit while the host runs in Show, unless the host locks everyone to Show */
+function setMode(showMode){
+  if (showMode === VIEWER) return;
+  if (!showMode && remoteClient() && COLLAB.base && !canEdit()){
+    if (COLLAB.lock) toast('The host has locked everyone to Show. Editing comes back when the host turns the lock off.'); else collabRequestEdit();
+    return; }
+  VIEWER = showMode;
+  if (VIEWER){ view = 'cues'; if (CMD.on) setCmd(false); const a = document.activeElement; if (a && a.matches?.('input,textarea,select')) a.blur();
+    if (!LIVE.on && !inFrame){ LIVE.on = true; liveConnect(); } }
+  history.replaceState(null, '', location.pathname + location.search + (VIEWER ? '#show' : ''));
+  render(); connRender();
+}
+$('#status').addEventListener('click', e=>{ if (e.target.closest('#modeSw')) setMode(!VIEWER); });
 $('#bNew').onclick = newShow; $('#bOpen').onclick = openFile; $('#bSave').onclick = ()=>save(false); $('#bSaveAs').onclick = ()=>save(true);
 $('#bUndo').onclick = doUndo; $('#bRedo').onclick = doRedo;
 $('#eosIn').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) eiChoose(f); });
@@ -3612,7 +3658,8 @@ $('#fmIn').addEventListener('change', e=>fmChoose(e.target.files));
 $('#fileIn').addEventListener('change', async e=>{ const f=e.target.files[0]; if(f) await loadText(await f.text(), f.name); });
 document.addEventListener('keydown', e=>{
   const mod = e.metaKey||e.ctrlKey;
-  if (mod && e.key.toLowerCase()==='s'){ e.preventDefault(); save(e.shiftKey); }
+  if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase()==='e'){ e.preventDefault(); setMode(!VIEWER); }
+  else if (mod && e.key.toLowerCase()==='s'){ e.preventDefault(); save(e.shiftKey); }
   else if (mod && e.key.toLowerCase()==='o'){ e.preventDefault(); openFile(); }
   else if (mod && e.key.toLowerCase()==='z' && !e.target.matches('textarea')){ e.preventDefault(); e.shiftKey?doRedo():doUndo(); }
 });

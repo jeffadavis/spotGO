@@ -24,7 +24,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.10.0';
+const BRIDGE_VERSION = '0.10.1';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotONgo/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -87,8 +87,9 @@ const isLocal = sock => /^(127\.|::1$|::ffff:127\.)/.test(sock.remoteAddress || 
    The helper holds the master copy of the show. Every editing app (this computer's app, plus other computers that open
    http://<this computer>:8742/app) sends its changes here as field-level ops. The helper applies them in the order they
    arrive and passes them to everyone else, so all copies end up identical. Two edits to the same field: the later one wins.
-   Edits to different fields of the same cue both survive. Other computers start as viewers; editing needs the edit PIN
-   when one is set (set it from the app on this computer). */
+   Edits to different fields of the same cue both survive. Other computers start in Show mode (role 'viewer'); editing
+   needs the edit PIN when one is set (set it from the app on this computer). The app on this computer can also lock
+   everyone else to Show for a run (SHOW_LOCK); nobody else can edit until it turns the lock off. */
 /* collab-core: field-level diff and apply for shared editing. The same block is pasted into src/app.html and
    src/eos-bridge.src.js (tests/collab.test.js checks that all three match). Keep it Node 6 compatible:
    no object spread, no optional chaining. Ops:
@@ -165,18 +166,19 @@ var Collab = (function(){
 })();
 /* collab-core end */
 
+let SHOW_LOCK = false;   // the host locked other computers to Show (not saved: a restart clears it)
 const meta = new Map();   // socket -> {id, local, role: 'host' | 'editor' | 'viewer', collab}
 let shared = null, sharedRev = 0, sharedKey = '', sharedName = '';
 const sendTo = (sock, obj) => wsSend(sock, JSON.stringify(obj));
 const broadcastCollab = obj => { const t = JSON.stringify(obj); for (const c of clients){ const m = meta.get(c); if (m && m.collab) wsSend(c, t); } };
 const canEdit = m => m && (m.role === 'host' || m.role === 'editor');
 const peerList = () => { const out = []; for (const c of clients){ const m = meta.get(c); if (m && m.collab) out.push({id: m.id, role: m.role, ip: m.ip}); } return out; };
-const sendPeers = () => broadcastCollab({type: 'peers', list: peerList(), pin: !!EDIT_PIN});
+const sendPeers = () => broadcastCollab({type: 'peers', list: peerList(), pin: !!EDIT_PIN, lock: SHOW_LOCK});
 function setRole(sock, m, want, pin){
   const before = m.role;
-  m.role = m.local ? 'host' : want === 'edit' && (!EDIT_PIN || String(pin || '') === EDIT_PIN) ? 'editor' : 'viewer';
-  const denied = want === 'edit' && m.role === 'viewer' ? (pin ? 'wrong-pin' : 'need-pin') : undefined;
-  sendTo(sock, {type: 'welcome', id: m.id, role: m.role, pin: !!EDIT_PIN, denied: denied});
+  m.role = m.local ? 'host' : want === 'edit' && !SHOW_LOCK && (!EDIT_PIN || String(pin || '') === EDIT_PIN) ? 'editor' : 'viewer';
+  const denied = want === 'edit' && m.role === 'viewer' ? (SHOW_LOCK ? 'locked' : pin ? 'wrong-pin' : 'need-pin') : undefined;
+  sendTo(sock, {type: 'welcome', id: m.id, role: m.role, pin: !!EDIT_PIN, lock: SHOW_LOCK, denied: denied});
   if (before !== m.role && m.role === 'editor') log(`Editing turned on for ${m.ip}`);
 }
 function collabMessage(sock, m, msg){
@@ -191,6 +193,10 @@ function collabMessage(sock, m, msg){
   if (msg.type === 'ops'){ if (!canEdit(m) || !shared || !Array.isArray(msg.ops)) return true;
     try { Collab.apply(shared, msg.ops); } catch (e) { log('Could not apply an edit:', e.message); return true; }
     sharedRev++; broadcastCollab({type: 'ops', rev: sharedRev, key: sharedKey, from: m.id, seq: msg.seq, ops: msg.ops}); return true; }
+  if (msg.type === 'showlock'){ if (!m.local) return true; SHOW_LOCK = !!msg.on;
+    log(SHOW_LOCK ? 'Other computers locked to Show.' : 'Show lock off. Other computers can switch to Edit.');
+    if (SHOW_LOCK) for (const c of clients){ const cm = meta.get(c); if (cm && cm.collab && cm.role === 'editor') setRole(c, cm, 'view'); }
+    sendPeers(); return true; }
   if (msg.type === 'pin'){ if (!m.local) return true; EDIT_PIN = String(msg.pin || '').trim(); saveSettings();
     log(EDIT_PIN ? 'Edit PIN set. Other computers need it to edit.' : 'Edit PIN cleared. Any computer on the network can edit.');
     for (const c of clients){ const cm = meta.get(c); if (cm && cm.collab && cm.role === 'editor' && EDIT_PIN) setRole(c, cm, 'view'); } sendPeers(); return true; }
