@@ -181,6 +181,17 @@ td.cell:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
 body.viewer .vals{cursor:default}
 /* View pop-over (theme, tracking colours): per device, never saved in the show */
 .viewpop{width:320px}
+/* File menu */
+#bFile{display:inline-flex;align-items:center;gap:6px;font-weight:600}#bFile svg{flex:none;color:var(--mute)}
+.filemenu{right:auto;left:0;width:300px;padding:6px}
+.filemenu [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;background:none;padding:6px 10px;min-height:32px;font-size:14.5px;text-align:left;color:var(--ink)}
+.filemenu [role=menuitem]:not(:disabled):hover,.filemenu [role=menuitem]:not(:disabled):focus-visible{background:var(--acc);color:#fff;outline:0}
+.filemenu [role=menuitem]:not(:disabled):hover kbd,.filemenu [role=menuitem]:not(:disabled):focus-visible kbd{color:#fff;opacity:.85}
+.filemenu [role=menuitem]:disabled{opacity:.4;cursor:default}
+.filemenu [role=menuitem] span{flex:1}
+.filemenu kbd{border:0;background:none;padding:0;font:500 13px/1 system-ui,sans-serif;color:var(--mute)}
+.filemenu [role=separator]{height:1px;background:var(--line);margin:5px 4px}
+.filemenu .foot{border-top:0;padding:4px 10px 2px}
 .viewpop .seg3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .viewpop .seg3 button{border:0;border-radius:0;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--field)}
 .viewpop .seg3 button+button{border-left:1px solid var(--line)}
@@ -364,7 +375,7 @@ footer.st.showing .modesw .m-edit{color:#3d4a66}
 .addq:hover,.addq:focus-visible{opacity:1;background:var(--accSoft);border-style:solid}
 body.viewer .addend{display:none}
 /* Show mode (body.viewer): the sheet is locked for running the show. Edit mode is everything else */
-body.viewer #bNew,body.viewer #bSaveAs,body.viewer #bUndo,body.viewer #bRedo,body.viewer #tabs,body.viewer aside.detail,body.viewer td.num .ins,body.viewer [data-act=add],body.viewer [data-act=livePull]{display:none!important}
+body.viewer #bUndo,body.viewer #bRedo,body.viewer #tabs,body.viewer aside.detail,body.viewer td.num .ins,body.viewer [data-act=add],body.viewer [data-act=livePull]{display:none!important}
 body.viewer .cueview{grid-template-columns:minmax(0,1fr)}
 body.viewer .grid input,body.viewer .blk .act{cursor:default;background:transparent;border-color:transparent}
 body.viewer .grid input:focus{outline:none;box-shadow:none}
@@ -592,6 +603,8 @@ body.viewer td.num{cursor:default}
 <div class="app" id="app">
  <header class="top">
   <div class="brand"><svg width="30" height="30" viewBox="6 0 94 98" aria-hidden="true"><defs><linearGradient id="brandBeam" x1="1" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#bcd9ff"/><stop offset=".5" stop-color="#2f86ff" stop-opacity=".75"/><stop offset="1" stop-color="#2f86ff" stop-opacity=".3"/></linearGradient><linearGradient id="brandPool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86ff"/><stop offset="1" stop-color="#0a5ce0"/></linearGradient><clipPath id="brandClip"><rect width="100" height="88"/></clipPath></defs><path d="M90 4L97 11L82 86L14 86Z" fill="url(#brandBeam)"/><ellipse cx="48" cy="86" rx="35" ry="9" fill="url(#brandPool)"/><g clip-path="url(#brandClip)"><circle cx="48" cy="48" r="12.5" fill="var(--mute)"/><path d="M23 104C23 74 37 64 48 64S73 74 73 104Z" fill="var(--mute)"/></g></svg><span class="bn">spot<b>ON</b><i>go</i></span></div>
+  <div class="connwrap" id="filewrap"><button id="bFile" class="ghost" aria-haspopup="menu" aria-expanded="false" aria-controls="filemenu">File<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+   <div class="connpop filemenu" id="filemenu" role="menu" aria-label="File" hidden></div></div>
   <div class="fname" id="fname"></div>
   <div class="sp"></div>
   <div class="connwrap" id="connwrap"><button class="conn" id="conn" aria-haspopup="dialog" aria-expanded="false" aria-controls="connpop" title="Follow Eos, share this show, or join a show on another computer"></button><div class="connpop" id="connpop" role="dialog" aria-label="Connections" hidden></div></div>
@@ -603,10 +616,6 @@ body.viewer td.num{cursor:default}
      <div class="eg" id="trkHlEg"></div></div>
     <div class="foot">Saved on this device only, not in the show file.</div>
    </div></div>
-  <button id="bNew">New</button>
-  <button id="bOpen">Open…</button>
-  <button id="bSave" class="pri">Save</button>
-  <button id="bSaveAs">Save as…</button>
   <button id="bUndo" class="ghost" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
   <button id="bRedo" class="ghost" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
  </header>
@@ -617,8 +626,6 @@ body.viewer td.num{cursor:default}
    <button role="tab" data-v="cues">Cue sheet</button>
    <button role="tab" data-v="notes">Notes</button>
    <button role="tab" data-v="print">Print sheets</button>
-   <button role="tab" data-v="eos">Eos import</button>
-   <button role="tab" data-v="fm">FileMaker</button>
   </nav>
  </div>
  <main id="main"></main>
@@ -640,7 +647,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.11.0';
+const APP_VERSION = '0.12.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -814,6 +821,7 @@ function renderTop(){
   st.classList.toggle('showing', VIEWER);
   st.innerHTML = `<button class="modesw${lock?' locked':''}" id="modeSw" role="switch" aria-checked="${VIEWER}" aria-label="Show mode" title="${lock ? 'The host has locked everyone to Show' : VIEWER ? 'Show: editing is locked. Switch to Edit ('+key+')' : 'Edit: switch to Show to lock the sheet for the run ('+key+')'}"><span class="m-show">Show</span><span class="m-edit">Edit<span class="lk" aria-hidden="true">🔒</span></span></button>${VIEWER ? `<span class="modehint">${lock ? 'Locked to Show by the host' : 'Editing locked'}</span>` : ''}${COLLAB.lock && COLLAB.role==='host' ? '<span class="modehint">🔒 Others locked to Show</span>' : ''}<span>${show.cues.length} cues</span><span>${show.spots.length} spots</span><span>${show.characters.length} characters</span><span class="sp"></span><span class="credit">spotONgo by Davis Entertainment, LLC · Based on the FileMaker solution by Cory Pattak</span><span>Show file v${show.formatVersion} · app ${APP_VERSION}${window.SPOTONGO_LAUNCHER ? ` · <a href="#" id="autoUpd" title="Check GitHub for a newer spotONgo each time this file opens">auto-update ${localStorage.getItem('spotongo.autoupdate')==='off'?'off':'on'}</a>` : ''}</span>`;
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===view));
+  fileMenuSync();
 }
 function setBanner(html){ const b=$('#banner'); b.innerHTML = html||''; b.hidden = !html; }
 
@@ -1315,7 +1323,7 @@ function gridNav(e, t){
   const rowsOf = () => [...main.querySelectorAll('tr.cue')], ri = rowsOf().indexOf(tr);
   let find;
   if (k==='ArrowLeft' || k==='ArrowRight'){ const fi = navInputs(tr).indexOf(t) + (k==='ArrowLeft' ? -1 : 1); find = () => { const r = rowsOf()[ri]; return r && fi >= 0 ? navInputs(r)[fi] : null; }; }
-  else { const sel = t.dataset.f ? `td.cell[data-s="${t.closest('td.cell').dataset.s}"] [data-f="${t.dataset.f}"]` : `[data-q="${t.dataset.q}"]`;
+  else { const sel = t.dataset.f ? `td.cell[data-s="${t.closest('td.cell').dataset.s}"] .blk [data-f="${t.dataset.f}"]` : `[data-q="${t.dataset.q}"]`;
     const ti = ri + (k==='ArrowUp' ? -1 : 1); find = () => ti >= 0 ? rowsOf()[ti]?.querySelector(sel) : null; }
   if (!find()) return false;
   e.preventDefault(); t.dispatchEvent(new Event('change',{bubbles:true}));
@@ -1342,15 +1350,15 @@ function refreshDerived(){
   document.querySelectorAll('#main tr.cue').forEach(tr=>{
     const sn = tr.querySelector('td.num .sn'); if (sn) sn.textContent = SN[tr.dataset.c]||'';
     const dq = D[tr.dataset.c]; if(!dq) return;
-    tr.querySelectorAll('td.cell').forEach(td=>{ const d = dq[td.dataset.s]; if(!d) return;
+    tr.querySelectorAll('td.cell').forEach(td=>{ const d = dq[td.dataset.s]; if(!d) return; const bk = td.querySelector('.blk');   // the edit fields (the values above them carry data-f too)
       td.classList.toggle('lit', d.lit || d.ending); td.classList.toggle('ending', d.ending);
-      td.querySelector('[data-f=character]').placeholder = d.tc || 'Character';
-      td.querySelector('[data-f=size]').placeholder = d.ts || 'Size';
-      const fi = td.querySelector('[data-f=frame]'); fi.placeholder = d.tf || 'Color'; fi.classList.toggle('al', d.alert);
+      bk.querySelector('[data-f=character]').placeholder = d.tc || 'Character';
+      bk.querySelector('[data-f=size]').placeholder = d.ts || 'Size';
+      const fi = bk.querySelector('[data-f=frame]'); fi.placeholder = d.tf || 'Color'; fi.classList.toggle('al', d.alert);
       const sp = show.spots.find(p=>p.id===td.dataset.s), hx = d.alert ? gelHexes(sp, fi.value).filter(okHex) : [];
       fi.style.background = hx.length ? gelBg(hx) : ''; fi.style.color = hx.length ? inkFor(hx) : '';
-      td.querySelector('[data-f=character]').classList.toggle('trk', !!d.tc); td.querySelector('[data-f=size]').classList.toggle('trk', !!d.ts); fi.classList.toggle('trk', !!d.tf);
-      td.querySelector('.ic').innerHTML = icon(d.cat,18,isBump(td.querySelector('[data-f=action]').value));
+      bk.querySelector('[data-f=character]').classList.toggle('trk', !!d.tc); bk.querySelector('[data-f=size]').classList.toggle('trk', !!d.ts); fi.classList.toggle('trk', !!d.tf);
+      bk.querySelector('.ic').innerHTML = icon(d.cat,18,isBump(bk.querySelector('[data-f=action]').value));
       const v = td.querySelector('.vals'); if (v) v.innerHTML = valsHTML(Q[tr.dataset.c]?.cells[td.dataset.s] || {}, d, hx); });
   });
   viewerClean();
@@ -2961,7 +2969,7 @@ async function syCheck(q, phase='now'){
 function syRefresh(q, force){
   const a = document.activeElement, cell = a?.closest?.('td.cell'), row = a?.closest?.('tr.cue');
   if (force && view==='cues' && a?.dataset?.f && cell && row){   // keep the cursor where it was across the re-render
-    const sel = `tr.cue[data-c="${row.dataset.c}"] td.cell[data-s="${cell.dataset.s}"] [data-f="${a.dataset.f}"]`, pos = a.selectionStart;
+    const sel = `tr.cue[data-c="${row.dataset.c}"] td.cell[data-s="${cell.dataset.s}"] .blk [data-f="${a.dataset.f}"]`, pos = a.selectionStart;
     a.blur(); render(); const b = main.querySelector(sel); if (b){ b.focus(); try { b.setSelectionRange(pos, pos); } catch {} } return; }
   if ((setShowing('eos') || view==='cues') && (force || !main.contains(document.activeElement))) render();
   else { const tr = main.querySelector(`tr.cue[data-c="${q.id}"] .marks`); if (tr){ tr.querySelector('.eosmm')?.remove(); tr.insertAdjacentHTML('beforeend', syMark(q)); } }
@@ -3456,11 +3464,11 @@ var FileMaker = (function(){
 })();
 
 /* ---------- FileMaker Spot On import and export ---------- */
-const FM = {tables:[], err:[], busy:false};
+const FM = {tables:[], err:[], busy:false, mode:'import'};
 const FM_KINDS = [['setup','Setup','show info, spots and colors'],['characters','Characters','character list'],['tracking','Tracking','the cue sheet'],['scenes','Scene list','scenes in order, songs and act breaks']];
 async function fmChoose(files){
   files = [...files]; if (!files.length) return;
-  FM.err = []; FM.busy = true; view = 'fm'; render();
+  FM.err = []; FM.busy = true; FM.mode = 'import'; view = 'fm'; render();
   for (const f of files){
     try { const list = await FileMaker.readFile(f.name, new Uint8Array(await f.arrayBuffer()));
       for (const t of list){ if (!t.kind){ if (list.length===1) FM.err.push(`${f.name} is not a Spot On setup, characters, tracking or scene list table.`); continue; }
@@ -3471,8 +3479,8 @@ async function fmChoose(files){
 }
 function fmView(){
   const got = k => FM.tables.find(t=>t.kind===k);
-  let h = `<h1 class="vt">FileMaker Spot On</h1><p class="hint">Bring a show from the FileMaker Spot On solution into spotONgo, or send this show back to FileMaker.</p>
-   <h3>Import from FileMaker</h3>
+  if (FM.mode==='export') return fmExportView();
+  let h = `<h1 class="vt">Import from FileMaker Spot On</h1>
    <p class="hint">Choose the show's Spot On FileMaker file (.fmp12). The one-file version (FS_Track) holds everything; with separate setup, characters, tracking and SceneList files, choose them all together. Exports of each table from File › Export Records work too (Merge .mer, Excel .xlsx, or .csv). You can also drop the files anywhere on this page.</p>
    <div class="btnrow" style="align-items:center;margin:12px 0"><button class="pri" data-act="fmPick">Choose files…</button>${FM.tables.length?'<button class="ghost" data-act="fmClear">Start over</button>':''}${FM.busy?'<span class="hint">Reading…</span>':''}</div>
    <table class="list" style="max-width:760px"><thead><tr><th style="width:120px">Table</th><th>File</th><th class="num-r" style="width:90px">Records</th></tr></thead><tbody>
@@ -3488,13 +3496,15 @@ function fmView(){
       <div class="btnrow" style="margin-top:8px"><button class="pri" data-act="fmOpen">Open as a new show</button></div>
       <p class="hint">Opens as a new, unsaved show, with actor photos and the show logo (as the show graphic) stored in the FileMaker file. Page breaks stay in FileMaker. Save it to keep it.</p>`;
   }
-  h += `<h3 style="margin-top:28px">Export to FileMaker</h3>
+  return h;
+}
+function fmExportView(){
+  return `<h1 class="vt">Export for FileMaker Spot On</h1>
    <p class="hint">Saves four Merge files (.mer) for this show: setup, characters, tracking and scenes (for the SceneList file, with Song? and Act Break?)${okLogo(show.meta.logo)?', plus the show graphic as a picture file, since Merge files cannot carry pictures':''}. Spot On has room for 4 spots${show.spots.length>FileMaker.SPOTS?`, so only the first 4 of this show's ${show.spots.length} go out`:''}.</p>
    <div class="btnrow" style="margin:10px 0"><button class="pri" data-act="fmExport">Export ${okLogo(show.meta.logo)?5:4} files for FileMaker…</button></div>
    <p class="hint" style="max-width:760px">In FileMaker, for each Spot On file: choose File › Import Records › File… and pick the matching .mer file. In the dialog, set Arrangement to <b>Matching names</b> and Character set to <b>Unicode (UTF-8)</b>.<br>
    • <b>Setup:</b> choose <b>Update existing records in found set</b>, so the logos stay. To send a new show graphic, click Spot On's Logo Small field (and Logo Large, if you use it), choose Insert › Picture… and pick the exported logo file. If FileMaker says there are no records to update (the one-file Spot On keeps setup in global fields), use <b>Add new records</b>.<br>
    • <b>Characters</b>, <b>Tracking</b> and <b>Scenes:</b> first show all records and choose Records › Delete All Records (or start from an empty copy of Spot On), then import with <b>Add new records</b>.</p>`;
-  return h;
 }
 async function fmOpen(){
   if (dirty && !await ask('Discard unsaved changes to this show?','Discard')) return;
@@ -3656,7 +3666,51 @@ function setMode(showMode){
   render(); connRender();
 }
 $('#status').addEventListener('click', e=>{ if (e.target.closest('#modeSw')) setMode(!VIEWER); });
-$('#bNew').onclick = newShow; $('#bOpen').onclick = openFile; $('#bSave').onclick = ()=>save(false); $('#bSaveAs').onclick = ()=>save(true);
+/* File menu: the same items in the page and, in the desktop app, in its menu bar (which then owns the shortcuts) */
+const NATIVE_MENU = !!DESK?.onMenu;
+const FILE_MENU = [
+  {id:'new', label:'New show', key:'N', run:newShow, edit:true},
+  {id:'open', label:'Open…', key:'O', run:openFile},
+  {id:'save', label:'Save', key:'S', run:()=>save(false)},
+  {id:'saveAs', label:'Save as…', key:'S', shift:true, run:()=>save(true), edit:true},
+  null,
+  {id:'eosImport', label:'Import from Eos…', run:()=>fileImport('eos'), edit:true},
+  {id:'fmImport', label:'Import from FileMaker Spot On…', run:()=>fileImport('fm'), edit:true},
+  {id:'fmExport', label:'Export for FileMaker Spot On…', run:()=>{ FM.mode = 'export'; view = 'fm'; SET.open = false; render(); }, edit:true}];
+const fileItem = id => FILE_MENU.find(i=>i?.id===id);
+const fileOn = i => !(i.edit && VIEWER);
+const fileKey = i => i.key ? (MAC ? (i.shift?'⇧':'')+'⌘'+i.key : 'Ctrl+'+(i.shift?'Shift+':'')+i.key) : '';
+/* Eos and FileMaker imports open their page, and the file picker when nothing is loaded there yet */
+function fileImport(kind){
+  SET.open = false; view = kind; if (kind==='fm') FM.mode = 'import'; render();
+  if (kind==='eos' ? !EI.file : !FM.tables.length){ const inp = $(kind==='eos' ? '#eosIn' : '#fmIn'); inp.value = ''; inp.click(); }
+}
+function fileMenuSync(){
+  const m = $('#filemenu'); if (!m) return;
+  if (!m.hidden) fileMenuRender();
+  if (!NATIVE_MENU) return; const st = Object.fromEntries(FILE_MENU.filter(Boolean).map(i=>[i.id, fileOn(i)])), k = JSON.stringify(st);
+  if (k !== fileMenuSync.last){ fileMenuSync.last = k; DESK.menuState(st); }
+}
+function fileMenuRender(){
+  $('#filemenu').innerHTML = FILE_MENU.map(i => i ? `<button role="menuitem" data-file="${i.id}" tabindex="-1" ${fileOn(i)?'':'disabled'}><span>${esc(i.label)}</span>${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>` : '<div role="separator"></div>').join('')
+    + (VIEWER ? '<div class="foot">Show mode: switch to Edit to start a new show, save a copy, import or export.</div>' : '');
+}
+function fileMenuOpen(on, focus){
+  const m = $('#filemenu'); if (on) fileMenuRender(); m.hidden = !on; $('#bFile').setAttribute('aria-expanded', on);
+  if (on){ const b = [...m.querySelectorAll('[role=menuitem]:not(:disabled)')]; (focus==='last' ? b.at(-1) : b[0])?.focus(); }
+}
+function fileRun(id){ const i = fileItem(id); if (!i || !fileOn(i)) return; i.run(); }
+$('#bFile').onclick = e => { e.stopPropagation(); fileMenuOpen($('#filemenu').hidden); };
+$('#bFile').addEventListener('keydown', e => { if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); fileMenuOpen(true, e.key==='ArrowUp' ? 'last' : 'first'); } });
+$('#filemenu').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-file]'); if (!b || b.disabled) return; fileMenuOpen(false); fileRun(b.dataset.file); });
+$('#filemenu').addEventListener('keydown', e => {
+  const b = [...$('#filemenu').querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
+  if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); b[(i + (e.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
+  else if (e.key==='Home' || e.key==='End'){ e.preventDefault(); (e.key==='Home' ? b[0] : b.at(-1))?.focus(); }
+  else if (e.key==='Escape' || e.key==='Tab'){ if (e.key==='Escape') e.preventDefault(); fileMenuOpen(false); if (e.key==='Escape') $('#bFile').focus(); }
+});
+document.addEventListener('click', e => { if (!$('#filemenu').hidden && !e.target.closest?.('#filewrap')) fileMenuOpen(false); });
+if (NATIVE_MENU) DESK.onMenu(fileRun);
 $('#bUndo').onclick = doUndo; $('#bRedo').onclick = doRedo;
 $('#eosIn').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) eiChoose(f); });
 $('#fmIn').addEventListener('change', e=>fmChoose(e.target.files));
@@ -3664,8 +3718,7 @@ $('#fileIn').addEventListener('change', async e=>{ const f=e.target.files[0]; if
 document.addEventListener('keydown', e=>{
   const mod = e.metaKey||e.ctrlKey;
   if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase()==='e'){ e.preventDefault(); setMode(!VIEWER); }
-  else if (mod && e.key.toLowerCase()==='s'){ e.preventDefault(); save(e.shiftKey); }
-  else if (mod && e.key.toLowerCase()==='o'){ e.preventDefault(); openFile(); }
+  else if (mod && !e.altKey && /^[nos]$/i.test(e.key)){ e.preventDefault(); if (!NATIVE_MENU) fileRun({n:'new', o:'open', s:e.shiftKey?'saveAs':'save'}[e.key.toLowerCase()]); }   // the desktop menu bar handles these itself
   else if (mod && e.key.toLowerCase()==='z' && !e.target.matches('textarea')){ e.preventDefault(); e.shiftKey?doRedo():doUndo(); }
 });
 window.addEventListener('beforeunload', e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
@@ -3793,7 +3846,7 @@ main.addEventListener('keydown', e=>{
   if (/^Arrow(Up|Down|Left|Right)$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && gridNav(e, t)) return;
   if (e.key==='Enter' && t.matches('input:not([type=checkbox])') && (t.dataset.f || t.dataset.q==='lq' || t.dataset.q==='label') && t.closest('tr.cue')){
     e.preventDefault();
-    const sel = t.dataset.f ? `td.cell[data-s="${t.closest('td.cell').dataset.s}"] [data-f="${t.dataset.f}"]` : `[data-q="${t.dataset.q}"]`;
+    const sel = t.dataset.f ? `td.cell[data-s="${t.closest('td.cell').dataset.s}"] .blk [data-f="${t.dataset.f}"]` : `[data-q="${t.dataset.q}"]`;
     const at = [...main.querySelectorAll('tr.cue')].indexOf(t.closest('tr.cue'));   // before the change event may re-render
     t.dispatchEvent(new Event('change',{bubbles:true}));
     const rows = [...main.querySelectorAll('tr.cue')]; const i = at + (e.shiftKey?-1:1);
@@ -3801,7 +3854,7 @@ main.addEventListener('keydown', e=>{
     rows[i]?.querySelector(sel)?.focus();
   }
   if (t.id==='jump' && e.key==='Enter'){ const v = t.value.trim().toLowerCase(); const q = show.cues.find(q=>q.lq.toLowerCase()===v) || show.cues.find(q=>q.lq.toLowerCase().replace(/^in\s*/,'')===v);
-    if (!q){ toast('No cue '+t.value); return; } selCue=null; selectCue(q.id); const tr=main.querySelector(`tr.cue[data-c="${q.id}"]`); tr.scrollIntoView({block:'center'}); tr.querySelector('[data-f]')?.focus(); }
+    if (!q){ toast('No cue '+t.value); return; } selCue=null; selectCue(q.id); const tr=main.querySelector(`tr.cue[data-c="${q.id}"]`); tr.scrollIntoView({block:'center'}); tr.querySelector('.blk [data-f]')?.focus(); }
   if (e.key==='Enter' && t.matches('.ph')) t.click();
   if (t.id==='scNew' && e.key==='Enter' && !readOnly && !VIEWER){ const v = t.value.trim(); if (!v) return; e.preventDefault();
     mutate(()=>{ show.scenes = [...new Set([...sceneList(), v])]; }); main.querySelector('#scNew')?.focus(); }
@@ -3986,7 +4039,7 @@ function autoActions(sh=show){
 /* after typing in the grid: re-work auto actions and update just those fields, so focus stays put */
 function autoRefreshGrid(){
   for (const [qid, sid] of autoActions()){ const td = cellTd(qid, sid); if (!td) continue; const c = show.cues.find(q=>q.id===qid).cells[sid];
-    const a = td.querySelector('[data-f=action]'); if (a && document.activeElement!==a) a.value = c.action || ''; td.querySelector('.act')?.classList.toggle('auto', !!(c.auto && c.action)); }
+    const a = td.querySelector('.blk [data-f=action]'); if (a && document.activeElement!==a) a.value = c.action || ''; td.querySelector('.act')?.classList.toggle('auto', !!(c.auto && c.action)); }
 }
 
 /* --- parser --- */
@@ -4132,7 +4185,7 @@ function cmdPreview(){
     for (const qi of tg.qs) for (const sid of tg.ss){ const q = show.cues[qi], td = q && cellTd(q.id, sid); if (!td) continue;
       const before = q.cells[sid] || {}, after = sh.cues[qi].cells[sid] || {}; if (tg.range && !hasAny(before)) continue;
       if (tg.qs.length > 1 || tg.ss.length > 1) td.classList.add('tgt');
-      for (const f of CELL_FIELDS){ if ((before[f]||'') === (after[f]||'')) continue; const inp = td.querySelector(`[data-f="${f}"]`); if (!inp) continue;
+      for (const f of CELL_FIELDS){ if ((before[f]||'') === (after[f]||'')) continue; const inp = td.querySelector(`.blk [data-f="${f}"]`); if (!inp) continue;
         inp.dataset.orig = inp.value; inp.value = after[f] || ''; inp.classList.add('pend'); } }
     if (tg.qs.length===1 && tg.ss.length===1){ const a = sh.cues[tg.qs[0]].cells[tg.ss[0]] || {}; if (a.action) ch.push(`<span class="cc a">${a.auto ? 'Action → ' : 'Action '}${esc(a.action)}${a.auto ? ' (auto)' : ''}</span>`); }
     if (tg.range) ch.push('<span class="h">Only cues where the spot already has an entry</span>');
@@ -4302,6 +4355,10 @@ document.addEventListener('keydown', e => {
   if (CMD.on){ cl.focus(); return; }                                                                   // typing goes to the line
   if (/[@!+0-9aAiIlLwWcCsSnNqQ]/.test(e.key)){ e.preventDefault(); setCmd(true, e.key); cmdPreview(); }   // off: a key with no field in use turns it on
 }, true);
+main.addEventListener('mousedown', e => {   // editing a spot entry, a click in the gaps between its fields keeps the entry open
+  if (CMD.on || e.button!==0) return; const td = e.target.closest?.('td.cell');
+  if (td && td.contains(document.activeElement) && !e.target.closest('input, select, textarea, button, [draggable=true]')) e.preventDefault();
+});
 main.addEventListener('mousedown', e => {   // with the command line on, a click picks a cell; a double-click edits the field
   if (!CMD.on || !cmdAllowed() || e.button!==0) return;
   const tr = e.target.closest('tr.cue'); if (!tr || e.target.closest('button, td.num, .ic')) return;

@@ -33,7 +33,7 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 | `spotONgo-<version>-windows-setup.exe` | Windows 10 or later |
 
 - **Same files everywhere.** The desktop app and the browser read and write the same `.spoton` files.
-  On an iPad, use the browser version and its Open button.
+  On an iPad, use the browser version and File › Open.
 - **Updates.** Each time the app opens online it checks GitHub, the same as `spotONgo.html` in a
   browser, and downloads a newer show editor and Eos helper. It uses its own certificates, so this
   works on old macOS too. A version that fails to start is set aside and the previous one runs. When a new version of the desktop
