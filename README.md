@@ -47,12 +47,13 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 
 - Cue sheet with tracking for character, color, size and intensity per spot
 - Command line for fast cue entry with Eos keyboard habits (`A 75 I 3 W nell L DSR`). Press `~` to turn it on,
-  `?` for the keys. Leave the action off and it is worked out from what changed (pick up, fade out, bump, swap, iris)
+  `?` for the keys. As you type, each key reads as its full name (A reads Level, I Time, Q Cue). Leave the action off and it is
+  worked out from what changed (pick up, fade out, bump, swap, iris)
 - Scenes and songs: tick Song or Act break on a scene in Show settings to color its heading differently on the cue sheet and
   printed sheets. These come in from, and go back to, Spot On's SceneList file. Jump to scene scrolls the cue sheet to a scene's first cue
 - Eos import from ASCII (USITT) or CSV exports, with palette names and color swatches
-- Built-in Rosco and Lee gel list: type a gel number in a spot's color frames, perm color or the Colors table (`R02`, `r2`, `L201`,
-  `Lee 201`) or pick one by name, and its color and name fill in. Change either to anything you like
+- Built-in gel swatches: type a Rosco or Lee gel number in a spot's color frames, perm color or the Colors table (`R02`, `r2`, `L201`,
+  `Lee 201`) and its color swatch fills in. Change it to anything you like, and give it your own name under Description
 - FileMaker Spot On import and export: open a show straight from its setup, characters and tracking FileMaker files
   (`.fmp12`), plus its SceneList file, or from File › Export Records exports (Merge `.mer`, Excel, or `.csv`). Export writes four Merge files
   that FileMaker's Import Records lines up by field name

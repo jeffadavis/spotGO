@@ -87,7 +87,7 @@ tr.cue.live-a td{background:var(--liveFill)}tr.cue.live-a td.num{box-shadow:inse
 :root{--ok:#1f9d55;--warn:#c77700;--okSoft:light-dark(#e2f5ea,#123222);--warnSoft:light-dark(#fdf0dc,#3a2a10)}
 @supports not (color: light-dark(#000,#fff)){:root{--okSoft:#e2f5ea;--warnSoft:#fdf0dc}@media (prefers-color-scheme:dark){:root{--okSoft:#123222;--warnSoft:#3a2a10}}}
 :root[data-theme=light]{--okSoft:#e2f5ea;--warnSoft:#fdf0dc}:root[data-theme=dark]{--okSoft:#123222;--warnSoft:#3a2a10}
-/* cue sheet values: live row tint, and Eos-style tracking colours (tracked magenta, level up blue, level down green) */
+/* cue sheet values: live row tint, and tracking highlight colours (tracked magenta, level up blue, level down green) */
 :root{--liveFill:light-dark(#c9ecd6,#1d4a31);--liveInk:light-dark(#0d5a2f,#9fe3b9);--trk:light-dark(#a3266c,#cf4a95);--lvUp:light-dark(#1559d6,#4b95ff);--lvDn:light-dark(#11803f,#39d27a)}
 @supports not (color: light-dark(#000,#fff)){:root{--liveFill:#c9ecd6;--liveInk:#0d5a2f;--trk:#a3266c;--lvUp:#1559d6;--lvDn:#11803f}@media (prefers-color-scheme:dark){:root{--liveFill:#1d4a31;--liveInk:#9fe3b9;--trk:#cf4a95;--lvUp:#4b95ff;--lvDn:#39d27a}}}
 :root[data-theme=light]{--liveFill:#c9ecd6;--liveInk:#0d5a2f;--trk:#a3266c;--lvUp:#1559d6;--lvDn:#11803f}:root[data-theme=dark]{--liveFill:#1d4a31;--liveInk:#9fe3b9;--trk:#cf4a95;--lvUp:#4b95ff;--lvDn:#39d27a}
@@ -171,8 +171,8 @@ td.cell{position:relative}
 .vals .sw{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .vals .al{background:var(--alert);border-radius:3px;padding:0 5px}
 .vals .t{font-style:italic;color:color-mix(in srgb,var(--mute) 75%,transparent)}.vals .c.t{font-weight:600}
-body.eoscol .vals .t{font-style:normal;color:var(--trk)}
-body.eoscol .vals .up{color:var(--lvUp)}body.eoscol .vals .dn{color:var(--lvDn)}
+body.trkhl .vals .t{font-style:normal;color:var(--trk)}
+body.trkhl .vals .up{color:var(--lvUp)}body.trkhl .vals .dn{color:var(--lvDn)}
 .vals:empty::after{content:"+";align-self:center;justify-self:start;padding-left:2px;color:var(--mute);opacity:0;font-weight:400}
 td.cell:hover .vals:empty::after{opacity:.6}
 td.cell:not(:focus-within):not(:has(.pend)) .blk{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;clip-path:inset(50%)}
@@ -302,10 +302,26 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .cmdrow{display:flex;align-items:center;gap:8px}
 .cmdp{font:700 14px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--acc);white-space:nowrap}
 #cl{flex:1;font:600 18px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:7px 10px}
+/* the line shows keys as their full names (A reads Level), drawn over the input: command words in teal key caps, what you type in ink */
+:root{--cmdK:light-dark(#0b6e75,#6fd6db);--cmdKBg:light-dark(#dcf1f1,#123a3c)}
+@supports not (color: light-dark(#000,#fff)){:root{--cmdK:#0b6e75;--cmdKBg:#dcf1f1}@media (prefers-color-scheme:dark){:root{--cmdK:#6fd6db;--cmdKBg:#123a3c}}}
+:root[data-theme=light]{--cmdK:#0b6e75;--cmdKBg:#dcf1f1}:root[data-theme=dark]{--cmdK:#6fd6db;--cmdKBg:#123a3c}
+.clwrap{position:relative;flex:1;display:flex}
+.clwrap #cl{color:transparent;caret-color:transparent}.clwrap #cl::selection{background:transparent;color:transparent}.clwrap #cl::placeholder{color:var(--mute)}
+.clshow{position:absolute;inset:0;padding:7px 10px;border:1px solid transparent;pointer-events:none;white-space:pre;overflow:hidden;font:600 18px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink)}
+.clshow .k{display:inline-block;font:700 14px/1 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;letter-spacing:.03em;color:var(--cmdK);background:var(--cmdKBg);border-radius:4px;padding:3px 6px 2px;vertical-align:2px}
+.clshow .j{margin-left:.35em}.clshow .k.pre{margin-right:.35em}.clshow .k.end{background:none;padding:0 2px;font-weight:400;opacity:.8}
+.clshow .x{color:var(--down);text-decoration:underline wavy var(--down);text-underline-offset:3px}
+.clshow .sel{background:var(--accSoft)}.clshow .k.sel{box-shadow:0 0 0 2px var(--acc)}
+.clshow .caret{display:inline-block;width:0;height:1.15em;vertical-align:-.2em;margin-right:-2px;border-left:2px solid var(--ink);visibility:hidden}
+.clwrap:focus-within .caret{visibility:visible;animation:clBlink 1.05s steps(1) infinite}
+@keyframes clBlink{50%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.clwrap:focus-within .caret{animation:none}}
+.cmdp .k{color:var(--cmdK)}.cmdp .v{color:var(--ink)}.cmdp .n{color:var(--mute);font-weight:600}
 #cl.bad{border-color:#d63031}
 .cmdpv{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;min-height:22px;font-size:12.5px;align-items:center}
 .cmdpv .cc{border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--field);white-space:nowrap}
-.cmdpv .cc b{color:var(--mute);font-weight:600;margin-right:4px}
+.cmdpv .cc b{color:var(--cmdK);font-weight:600;margin-right:4px}
 .cmdpv .cc.a{border-color:var(--acc);color:var(--acc);font-weight:600}
 .cmdpv .e{color:#d63031;font-weight:600}.cmdpv .h{color:var(--mute);margin-right:4px}
 .cmdsugg{position:absolute;left:12px;bottom:100%;margin-bottom:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);min-width:220px;max-width:420px;overflow:hidden;z-index:10}
@@ -583,8 +599,8 @@ body.viewer td.num{cursor:default}
    <div class="connpop viewpop" id="viewpop" role="dialog" aria-label="View" hidden>
     <div class="sec"><h5>Appearance</h5><div class="seg3" role="group" aria-label="Appearance"><button data-theme-set="auto">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div></div>
     <div class="sec"><h5>Cue sheet</h5>
-     <button class="tg" id="eosColTg" role="switch" aria-checked="true"><span>Eos tracking colors</span><span class="sw"></span></button>
-     <div class="eg" id="eosColEg"></div></div>
+     <button class="tg" id="trkHlTg" role="switch" aria-checked="true"><span>Highlight tracking values</span><span class="sw"></span></button>
+     <div class="eg" id="trkHlEg"></div></div>
     <div class="foot">Saved on this device only, not in the show file.</div>
    </div></div>
   <button id="bNew">New</button>
@@ -608,7 +624,7 @@ body.viewer td.num{cursor:default}
  <main id="main"></main>
  <div class="cmdbar off" id="cmd" hidden>
   <div class="cmdsugg" id="cmdSugg" hidden></div>
-  <div class="cmdrow"><span class="cmdp" id="cmdP"></span><input id="cl" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Command line" placeholder="A 7 I 2 W nell L DSR"><button class="ghost" data-cmd="keys" title="Command line keys (?)">Keys</button><button class="ghost" data-cmd="off" title="Turn the command line off (~)">Off <kbd>~</kbd></button></div>
+  <div class="cmdrow"><span class="cmdp" id="cmdP"></span><span class="clwrap"><input id="cl" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Command line" placeholder="A 7 I 2 W nell L DSR"><span class="clshow" id="clShow" aria-hidden="true"></span></span><button class="ghost" data-cmd="keys" title="Command line keys (?)">Keys</button><button class="ghost" data-cmd="off" title="Turn the command line off (~)">Off <kbd>~</kbd></button></div>
   <div class="cmdpv" id="cmdPv"></div>
   <div class="cmdoff">Type cues like Eos: press <kbd>~</kbd> or click here for the command line (<kbd>A</kbd> level, <kbd>I</kbd> time, <kbd>W</kbd> who, <kbd>L</kbd> location).</div>
  </div>
@@ -624,7 +640,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.10.1';
+const APP_VERSION = '0.11.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1358,18 +1374,18 @@ function setProduction(){
    <div class="btnrow"><button data-act="logo">${okLogo(show.meta.logo)?'Change…':'Choose image…'}</button>${okLogo(show.meta.logo)?'<button class="ghost" data-act="logoDel">Remove</button>':''}</div></div>`;
 }
 function setSpots(){
-  return `<h1 class="vt">Followspots</h1>${gelList()}<div class="cards">${show.spots.map((p,i)=>`<div class="card" data-sp="${p.id}">
+  return `<h1 class="vt">Followspots</h1><div class="cards">${show.spots.map((p,i)=>`<div class="card" data-sp="${p.id}">
     <div class="hd"><input data-p="name" value="${esc(p.name)}" aria-label="Spot name"><button data-act="spotUp" ${i?'':'disabled'} aria-label="Move left">←</button><button data-act="spotDel">Remove</button></div>
-    <div class="formgrid" style="grid-template-columns:1fr 1fr">${SPOT_FIELDS.map(([k,l])=>`<label class="f">${l}<input data-p="${k}" value="${esc(p[k])}"${GEL_FIELDS.includes(k)?` list="dlGels" title="${esc(gelTip(p[k]))}"`:''}></label>`).join('')}</div>
-    <div><div class="hint">Color frames</div><div class="fr6">${p.frames.map((f,j)=>`<label>${j+1}<input data-fr="${j}" value="${esc(f)}" placeholder="—" list="dlGels" title="${esc(gelTip(f))}" style="${okHex(colorEntry(f)?.hex)?`box-shadow:inset 6px 0 0 ${colorEntry(f).hex}`:''}"></label>`).join('')}</div>
+    <div class="formgrid" style="grid-template-columns:1fr 1fr">${SPOT_FIELDS.map(([k,l])=>`<label class="f">${l}<input data-p="${k}" value="${esc(p[k])}"${GEL_FIELDS.includes(k)?` title="${esc(gelTip(p[k]))}"`:''}></label>`).join('')}</div>
+    <div><div class="hint">Color frames</div><div class="fr6">${p.frames.map((f,j)=>`<label>${j+1}<input data-fr="${j}" value="${esc(f)}" placeholder="—" title="${esc(gelTip(f))}" style="${okHex(colorEntry(f)?.hex)?`box-shadow:inset 6px 0 0 ${colorEntry(f).hex}`:''}"></label>`).join('')}</div>
     <button class="ghost" data-act="frameAdd" style="justify-self:start;margin-top:4px">+ Frame</button></div>
     <label class="f">Spot note<textarea data-p="note">${esc(p.note)}</textarea></label></div>`).join('')}
     <button data-act="spotAdd" style="min-height:120px;border-style:dashed">+ Add a followspot</button></div>`;
 }
 function setColors(){
-  return `<h1 class="vt">Color frames</h1>  <p class="hint">Every gel or palette name used in this show, with the color shown on screen and in the color change bands. Type a Rosco or Lee number (R02, r2, L201, Lee 201) or pick a gel by name, and its color fills in from the built-in gel list; change it to anything you like. The Eos import will fill these in from each palette's HSI values.</p>
-  ${gelList()}<table class="list" style="max-width:860px"><thead><tr><th style="width:170px">Gel / palette name</th><th>Description</th><th style="width:70px">Color</th><th style="width:110px">Hex</th><th style="width:90px">Source</th><th style="width:50px"></th></tr></thead><tbody>
-  ${show.colors.map((c,i)=>`<tr data-col="${i}"><td><input data-colf="name" value="${esc(c.name)}" list="dlGels"></td><td><input data-colf="gel" value="${esc(c.gel)}" placeholder="—"></td><td><input type="color" data-colf="hex" value="${okHex(c.hex)?esc(c.hex):'#ffffff'}" aria-label="Pick color" style="width:52px;height:34px;padding:2px"></td>
+  return `<h1 class="vt">Color frames</h1>  <p class="hint">Every gel or palette name used in this show, with the color shown on screen and in the color change bands. Type a Rosco or Lee number (R02, r2, L201, Lee 201) and its swatch fills in from the built-in gel list; change it to anything you like. Add your own name for a color under Description. The Eos import will fill these in from each palette's HSI values.</p>
+  <table class="list" style="max-width:860px"><thead><tr><th style="width:170px">Gel / palette name</th><th>Description</th><th style="width:70px">Color</th><th style="width:110px">Hex</th><th style="width:90px">Source</th><th style="width:50px"></th></tr></thead><tbody>
+  ${show.colors.map((c,i)=>`<tr data-col="${i}"><td><input data-colf="name" value="${esc(c.name)}"></td><td><input data-colf="gel" value="${esc(c.gel)}" placeholder="Your name for it"></td><td><input type="color" data-colf="hex" value="${okHex(c.hex)?esc(c.hex):'#ffffff'}" aria-label="Pick color" style="width:52px;height:34px;padding:2px"></td>
     <td><input data-colf="hextxt" value="${esc(c.hex)}" placeholder="#rrggbb"></td><td class="hint">${c.source==='eos'?'Eos':c.source==='gel'?'Gel list':'Typed'}</td><td><button class="ghost" data-act="colDel" aria-label="Remove color">✕</button></td></tr>`).join('')}
   </tbody></table><div class="btnrow" style="margin-top:6px"><button class="ghost" data-act="colAdd">+ Color</button>${missingColors().length?`<button data-act="colFill">Add ${missingColors().length} name${missingColors().length>1?'s':''} used in frames or cues</button>`:''}</div>`;
 }
@@ -1460,16 +1476,15 @@ function printView(){
 }
 function colorName(sp, v){ v=(v||'').trim(); if(!/^\d+(\s*\+\s*\d+)*$/.test(v)) return v;
   const names = v.split('+').map(n=>sp.frames[+n-1]).filter(Boolean); return names.length ? `${v} (${names.join(' + ')})` : v; }
-/* Built-in Rosco and Lee gel list (Gels, from src/gels.js). A gel typed as r2 or Lee 201 becomes its number (R02, L201),
-   and the show's color list gets an entry with its color and name. A color someone set by hand or from Eos is kept. */
+/* Built-in gel swatch list (Gels, from src/gels.js). A gel typed as r2 or Lee 201 becomes its number (R02, L201),
+   and the show's color list gets an entry with its swatch. It carries no manufacturer color names: the Description is
+   whatever the user types, and names already saved in a show are kept. A color someone set by hand or from Eos is kept. */
 const GEL_FIELDS = ['permColor','frontFrame','diffusion'];
-let gelDL = '';
-const gelList = () => gelDL ||= `<datalist id="dlGels">${Gels.list.map(g=>`<option value="${esc(g.code+' '+g.name)}">`).join('')}</datalist>`;
-const gelTip = v => { const g = Gels.find(v), c = colorEntry(v); return c?.gel || (g ? g.name : ''); };
-function gelColor(c, g){ if (!c.hex || c.source==='gel'){ c.hex = g.hex; c.source = 'gel'; } if (!c.gel || c.source==='gel') c.gel = g.name; }
+const gelTip = v => colorEntry(v)?.gel || '';
+function gelColor(c, g){ if (!c.hex || c.source==='gel'){ c.hex = g.hex; c.source = 'gel'; } }
 function useGel(v){ const g = Gels.find(v); if (!g) return v;
   let c = colorEntry(g.code); if (!c) show.colors.push(c = {name:g.code, hex:'', source:'gel'}); gelColor(c, g); return g.code; }
-function gelChange(t){   // on change: true if a gel number or name filled something in
+function gelChange(t){   // on change: true if a gel number filled something in
   const ds = t.dataset, v = t.value, before = JSON.stringify(show.colors);
   if (ds.colf==='name'){ const c = show.colors[+t.closest('[data-col]').dataset.col], g = Gels.find(c.name);
     if (g){ c.name = t.value = g.code; gelColor(c, g); } else if (c.source==='gel') c.source = 'manual';
@@ -3037,33 +3052,24 @@ function eiResult(){
 }
 const eiLQ = q => (EI.scan.lists.length>1 && !eiMixed() ? q.list+'/' : '') + q.num;
 
-/* Rosco and Lee gel library. Shared by the app (pasted in verbatim) and tests/gels.test.js.
+/* Gel swatch library: gel number to an on-screen color. Shared by the app (pasted in verbatim) and tests/gels.test.js.
    The list comes from src/gels.csv: after editing it, run `node tests/gels.test.js --write` to refresh the copies.
-   Gels.find('r2'), ('Rosco 2'), ('L201'), ('Lee 201'), ('R02 Bastard Amber') or ('Lee Full CT Blue') give
-   {code:'R02', name:'Bastard Amber', hex:'#ffd1ac'}; a name that both makers use needs the maker or number. */
+   It holds numbers and swatch colors only (worked out from published x/y chromaticity), no manufacturer color names.
+   Gels.find('r2'), ('R02'), ('Rosco 2'), ('L201') or ('Lee 201') give {code:'R02', hex:'#ffd1ac'}. */
 var Gels = (function(){
   'use strict';
-  var DATA = /*GEL-DATA*/"R01|Light Bastard Amber|FBB39A\nR02|Bastard Amber|FFD1AC\nR03|Dark Bastard Amber|FBBA9A\nR04|Medium Bastard Amber|F9B09A\nR05|Rose Tint|FFD7D3\nR06|No Color Straw|FCFADB\nR07|Pale Yellow|FDFAD1\nR08|Pale Gold|FFE0B8\nR09|Pale Amber Gold|FFCB86\nR10|Medium Yellow|FFF200\nR11|Light Straw|FFD21A\nR12|Straw|FFF64D\nR13|Straw Tint|FFD88F\nR14|Medium Straw|FCD419\nR15|Deep Straw|FECB00\nR16|Light Amber|FFC47D\nR17|Light Flame|FF934B\nR18|Flame|FF9343\nR19|Fire|FF390B\nR20|Medium Amber|FF871C\nR21|Golden Amber|FF6613\nR22|Deep Amber|FF430A\nR23|Orange|FF5A00\nR24|Scarlet|F50014\nR25|Orange Red|E51F00\nR26|Light Red|D70229\nR27|Medium Red|B00202\nR30|Light Salmon Pink|FF7A59\nR31|Salmon Pink|FF847F\nR32|Medium Salmon Pink|FF413C\nR33|No Color Pink|FFC2D0\nR34|Floral Pink|FF8D8D\nR35|Light Pink|FFA7BB\nR36|Medium Pink|FF6D96\nR37|Pale Rose Pink|F7B1CB\nR38|Light Rose|FFBBE2\nR39|Skelton Exotic Sangria|E800BC\nR40|Light Salmon|FF4F1F\nR41|Salmon|FF5D30\nR42|Deep Salmon|FF1C26\nR43|Deep Pink|FF3E93\nR44|Middle Rose|FF33B5\nR45|Rose|EB016D\nR46|Magenta|BD045D\nR47|Light Rose Purple|CC4EB9\nR48|Rose Purple|C800CF\nR49|Medium Purple|C900E6\nR50|Mauve|BB002C\nR51|Surprise Pink|E6CBFF\nR52|Light Lavender|DDBFFF\nR53|Pale Lavender|E4DCFF\nR54|Special Lavender|E6C7FF\nR55|Lilac|C0AAFD\nR56|Dark Amethyst|8C2FFF\nR57|Lavender|B482FF\nR58|Deep Lavender|933FFD\nR59|Indigo|7200FF\nR60|No Color Blue|CCD8FF\nR61|Mist Blue|D3EAFF\nR62|Booster Blue|A1CEFF\nR63|Pale Blue|A4D3FF\nR64|Light Steel Blue|50AEFD\nR65|Daylight Blue|00A9FF\nR66|Cool Blue|94AEFF\nR67|Light Sky Blue|14A9FF\nR68|Parry Sky Blue|447DFF\nR69|Brilliant Blue|00A3F7\nR70|Nile Blue|6CE5FF\nR71|Sea Blue|0096C7\nR72|Azure Blue|55CCFF\nR73|Peacock Blue|00A4B8\nR74|Night Blue|4200FF\nR75|Twilight Blue|007AAC\nR76|Light Green Blue|005773\nR77|Green Blue|014E95\nR78|Trudy Blue|6F6FFF\nR79|Bright Blue|1626FF\nR80|Primary Blue|0048FF\nR81|Urban Blue|486FFF\nR82|Surprise Blue|4F34F8\nR83|Medium Blue|0228EC\nR84|Zephyr Blue|5767FF\nR85|Deep Blue|0049CE\nR86|Pea Green|89FA19\nR87|Pale Yellow Green|F0FFBA\nR88|Light Green|DCFE92\nR89|Moss Green|51F655\nR90|Dark Yellow Green|007F06\nR91|Primary Green|005E2C\nR92|Turquoise|19FFC1\nR93|Blue Green|01A3A0\nR94|Kelly Green|00985D\nR95|Medium Blue Green|009C91\nR96|Lime|F3FF6B\nR97|Light Grey|C0BFC0\nR98|Medium Grey|8F8989\nR99|Chocolate|D08864\nR302|Pale Bastard Amber|FEE5CF\nR303|Warm Peach|FF8A4A\nR304|Pale Apricot|FABCA9\nR305|Rose Gold|F5BAB8\nR310|Daffodil|FFEF4F\nR312|Canary|FFEA00\nR313|Light Relief Yellow|FFE462\nR316|Gallo Gold|F7AA4F\nR317|Apricot|FF7418\nR318|Mayan Sun|FF6F29\nR321|Soft Golden Amber|FF943C\nR324|Cherry|F50F39\nR325|Henna Sky|E32B0C\nR331|Shell Pink|FF9D8D\nR332|Cherry Rose|FF2957\nR333|Blush Pink|F9C5D8\nR336|Billington Pink|FF73B7\nR337|True Pink|FFAFC2\nR339|Broadway Pink|FF1283\nR342|Rose Pink|FF1562\nR343|Neon Pink|FF397F\nR344|Follies Pink|FF05D3\nR346|Tropical Magenta|FF2DD5\nR347|Belladonna Rose|D101DD\nR348|Purple Jazz|DA2DFF\nR349|Fisher Fuchsia|F000FF\nR351|Lavender Mist|EFDCFF\nR353|Lilly Lavender|C4ADFF\nR355|Pale Violet|A590FF\nR356|Middle Lavender|C38DFF\nR357|Royal Lavender|8A2BFF\nR358|Rose Indigo|8E0AEA\nR359|Medium Violet|683FFF\nR360|Clearwater|C9D1FF\nR361|Hemsley Blue|669EFC\nR362|Tipton Blue|A7BCFF\nR363|Aquamarine|ABE9FF\nR364|Blue Bell|8CA9FF\nR365|Tharon Delft Blue|909FFF\nR366|Jordan Blue|29C0F9\nR367|Slate Blue|44A5FF\nR368|Winkler Blue|448AFF\nR369|Tahitian Blue|00C6FF\nR370|Italian Blue|01CDDF\nR371|Theatre Booster 1|A3A8FF\nR372|Theatre Booster 2|D9DCFF\nR373|Theatre Booster 3|E0E9FD\nR374|Sea Green|01A4A6\nR375|Cerulean Blue|00B5DE\nR376|Bermuda Blue|0087B1\nR377|Iris Purple|7124FF\nR378|Alice Blue|8474FD\nR381|Baldassari Blue|391DE6\nR382|Congo Blue|250070\nR383|Sapphire Blue|0022D1\nR384|Midnight Blue|0500D0\nR385|Royal Blue|4F02CF\nR386|Leaf Green|7BD300\nR388|Gaslight Green|D0F54E\nR389|Chroma Green|29F433\nR392|Pacific Green|009493\nR393|Emerald Green|007150\nR395|Teal Green|00726A\nR3202|Full Blue CTB|909FFF\nR3203|Three Quarter Blue CTB|B4BEFF\nR3204|Half Blue CTB|C9D1FF\nR3206|Third Blue CTB|D6DCFF\nR3208|Quarter Blue CTB|E8ECFF\nR3216|Eighth Blue CTB|EEF1FF\nR3220|Double Blue CTB|3A54FF\nL002|Rose Pink|FF6EF5\nL003|Lavender Tint|EFE2FF\nL004|Medium Bastard Amber|FFC0BA\nL007|Pale Yellow|FFF7D5\nL008|Dark Salmon|FF7461\nL009|Pale Amber Gold|FFD4AB\nL010|Medium Yellow|FFFB00\nL013|Straw Tint|FFD396\nL015|Deep Straw|FFA600\nL017|Surprise Peach|FFA47A\nL019|Fire|FF0002\nL020|Medium Amber|FF8F0F\nL021|Gold Amber|FF6800\nL022|Dark Amber|FF1200\nL024|Scarlet|FF1F57\nL025|Sunset Red|FF5A31\nL026|Bright Red|FF0000\nL027|Medium Red|FF0016\nL029|Plasa Red|FF0000\nL035|Light Pink|FFBEE5\nL036|Medium Pink|FF94D0\nL046|Dark Magenta|FF006A\nL048|Rose Purple|DD5AFF\nL049|Medium Purple|DA00FF\nL052|Light Lavender|B69EFF\nL053|Paler Lavender|D2D5FF\nL058|Lavender|8D1DFF\nL061|Mist Blue|B9D7FF\nL063|Pale Blue|A0CDFF\nL068|Sky Blue|0071FF\nL071|Tokyo Blue|3800FF\nL075|Evening Blue|0064FF\nL079|Just Blue|0033FF\nL085|Deeper Blue|0026FF\nL088|Lime Green|B9FF55\nL089|Moss Green|00FF68\nL090|Dark Yellow Green|00FF47\nL100|Spring Yellow|F8FF2B\nL101|Yellow|FFE500\nL102|Light Amber|FFCE5A\nL103|Straw|FFF8D9\nL104|Deep Amber|FFB200\nL105|Orange|FF8200\nL106|Primary Red|FF0000\nL107|Light Rose|FF7EAA\nL108|English Rose|FFAA94\nL109|Light Salmon|FF92B2\nL110|Middle Rose|FF8BDB\nL111|Dark Pink|FF44C2\nL113|Magenta|FF006F\nL115|Peacock Blue|00E9FF\nL116|Medium Blue-Green|00E0FF\nL117|Steel Blue|57D6FF\nL118|Light Blue|0064FF\nL119|Dark Blue|0000FF\nL120|Deep Blue|1300FF\nL121|LEE Green|5CFF5F\nL122|Fern Green|00FF73\nL124|Dark Green|00FF7B\nL126|Mauve|DF00FF\nL127|Smokey Pink|FF75B4\nL128|Bright Pink|FF00C4\nL130|Clear|FBF3FF\nL131|Marine Blue|00EDFF\nL132|Medium Blue|0066FF\nL134|Golden Amber|FF8154\nL135|Deep Golden Amber|FF0000\nL136|Pale Lavender|DAB9FF\nL137|Special Lavender|967FFF\nL138|Pale Green|C8FFA1\nL139|Primary Green|00FF00\nL140|Summer Blue|00C0FF\nL141|Bright Blue|0090FF\nL142|Pale Violet|7A6DFF\nL143|Pale Navy Blue|00A8FF\nL144|No Colour Blue|00B6FF\nL147|Apricot|FFA572\nL148|Bright Rose|FF008B\nL151|Gold Tint|FFBEC6\nL152|Pale Gold|FFBEBB\nL153|Pale Salmon|FFAFC8\nL154|Pale Rose|FFC6D1\nL156|Chocolate|FFCAAA\nL157|Pink|FF528F\nL158|Deep Orange|FF6A00\nL159|No Colour Straw|FFF4EC\nL161|Slate Blue|0091FF\nL162|Bastard Amber|FFD0D1\nL164|Flame Red|FF0019\nL165|Daylight Blue|0088FF\nL169|Lilac Tint|E1D1FF\nL170|Deep Lavender|D092FF\nL172|Lagoon Blue|00B7FF\nL174|Dark Steel Blue|53A1FF\nL176|Loving Amber|FF99A1\nL179|Chrome Orange|FFA400\nL180|Dark Lavender|7600FF\nL181|Congo Blue|4800FF\nL182|Light Red|FF0000\nL183|Moonlight Blue|0097FF\nL184|Cosmetic Peach|FFE8E9\nL186|Cosmetic Silver Rose|FFDDF2\nL187|Cosmetic Rouge|FFDEDF\nL188|Cosmetic Highlight|FFE4E6\nL189|Cosmetic Silver Moss|FFFAE7\nL191|Cosmetic Aqua Blue|EAF4FF\nL192|Flesh Pink|FF4FB1\nL194|Surprise Pink|A184FF\nL195|Zenith Blue|0000FF\nL196|True Blue|00A1FF\nL197|Alice Blue|0063FF\nL198|Palace Blue|3308FF\nL199|Regal Blue|3718FF\nL200|Double C.T. Blue|207FFF\nL201|Full C.T. Blue|7EB2FF\nL202|Half C.T. Blue|AFCEFF\nL203|Quarter C.T. Blue|D3DEFF\nL204|Full C.T. Orange|FFB173\nL205|Half C.T. Orange|FFD1AF\nL206|Quarter C.T. Orange|FFDCD1\nL207|Full C.T. Orange + .3ND|FFAF77\nL208|Full C.T. Orange + .6ND|FFAF6F\nL209|0.3ND|FAF5FF\nL210|0.6ND|F7F3FF\nL211|0.9ND|FAF8FF\nL212|L.C.T.Yellow (Y1)|FFF6D3\nL213|White Flame Green|EAFFE1\nL218|Eighth C.T. Blue|E9E9FF\nL219|LEE Fluorescent Green|00FFFB\nL223|Eighth C.T. Orange|FFEBE8\nL226|LEE U.V.|FFF5FE\nL230|Super Correction L.C.T. Yellow|FFDAB4\nL232|Super Correction W.F. Green|FFB680\nL236|H.M.I. (to Tungsten)|FFAF82\nL237|C.I.D. (to Tungsten)|FFA583\nL238|C.S.I. (to Tungsten)|FFBBB9\nL241|LEE Fluorescent 5700 Kelvin|68DFFF\nL242|LEE Fluorescent 4300 Kelvin|94FFF0\nL243|LEE Fluorescent 3600 Kelvin|B0FFDB\nL244|LEE Plus Green|DEFFC7\nL245|Half Plus Green|F1FFE5\nL246|Quarter Plus Green|FBFFF7\nL247|LEE Minus Green|FFC0F2\nL248|Half Minus Green|FFDAFB\nL249|Quarter Minus Green|FCE8FF\nL278|Eighth Plus Green|FFFDFF\nL279|Eighth Minus Green|FDECFF\nL281|Three Quarter C.T. Blue|8BC4FF\nL283|One and a Half C.T. Blue|5694FF\nL285|Three Quarter C.T. Orange|FFC991\nL286|One and a Half C.T. Orange|FFA842\nL287|Double C.T. Orange|FF9616\nL298|0.15ND|FCF5FF\nL299|1.2ND|F7F1FF\nL322|Soft Green|00FFE5\nL323|Jade|00FFE5\nL327|Forest Green|00FF9E\nL328|Follies Pink|FF44F0\nL332|Special Rose Pink|FF009C\nL343|Special Medium Lavender|6416FF\nL345|Fuchsia Pink|B561FF\nL352|Glacier Blue|009DFF\nL353|Lighter Blue|00C2FF\nL354|Special Steel Blue|00D2FF\nL363|Special Medium Blue|0033FF\nL366|Cornflower|3998FF\nL441|Full C.T. Straw|FFC174\nL442|Half C.T. Straw|FFDEAF\nL443|Quarter C.T. Straw|FFEDD9\nL444|Eighth C.T. Straw|FFF2EF\nL500|Double New Colour Blue|5493FF\nL501|New Colour Blue (Robertson Blue)|9BBCFF\nL502|Half New Colour Blue|C6D3FF\nL503|Quarter New Colour Blue|DFE2FF\nL504|Waterfront Green|B8F4FF\nL505|Sally Green|C4FF3F\nL506|Marlene|FFD2C3\nL507|Madge|FF0000\nL508|Midnight Maya|4700FF\nL525|Argent Blue|0077FF\nL550|ALD Gold|FFC010\nL599|Nocturnal Blue|62ABFF\nL600|– Arctic White|86AAFF\nL601|– Silver|98BBFF\nL602|– Platinum|B0C9FF\nL603|– Moonlight White|BBCBFF\nL642|Half Mustard Yellow|FFBF00\nL650|Industry Sodium|FFE383\nL651|HI Sodium|FFAE6C\nL652|Urban Sodium|FF7F23\nL653|LO Sodium|FF9300\nL700|Perfect Lavender|5F00FF\nL702|Special Pale Lavender|CFC8FF\nL703|Cold Lavender|B67CFF\nL704|Lily|C09FFF\nL705|Lily Frost|BD9CFF\nL706|King Fals Lavender|672EFF\nL707|Ultimate Violet|5E00FF\nL708|Cool Lavender|ABC3FF\nL709|Electric Lilac|96ACFF\nL710|Spir Special Blue|406BFF\nL711|Cold Blue|8296FF\nL712|Bedford Blue|3780FF\nL713|J.Winter Blue|2600FF\nL714|Elysian Blue|0055FF\nL715|Cabana Blue|0032FF\nL716|Mikkel Blue|0000FF\nL719|Colour Wash Blue|398AFF\nL721|Berry Blue|0044FF\nL722|Bray Blue|004BFF\nL723|Virgin Blue|0052FF\nL724|Ocean Blue|00B1FF\nL725|Old Steel Blue|86CEFF\nL727|QFD Blue|00B5FF\nL728|Steel Green|9FE7FF\nL729|Scuba Blue|00C8FF\nL730|Liberty Green|C0FFFE\nL731|Dirty Ice|D5FFF5\nL733|Damp Squib|EAFFE9\nL735|Velvet Green|00FF95\nL736|Twickenham Green|00FF00\nL738|JAS Green|53FF06\nL740|Aurora Borealis Green|6AFF00\nL741|Mustard Yellow|FFB900\nL742|Bram Brown|FFC768\nL744|Dirty White|FFC775\nL746|Brown|FFA416\nL747|Easy White|FFB6A8\nL748|Seedy Pink|FF87C8\nL749|Hampshire Rose|FFD2DD\nL763|Wheat|FFEDD1\nL764|Sun Colour Straw|FFE5B3\nL765|LEE Yellow|FFE390\nL767|Oklahoma Yellow|FFCD00\nL768|Egg Yolk Yellow|FFA700\nL770|Burnt Yellow|\nL773|Cardbox Amber|FFB29D\nL774|Soft Amber Key 1|FFCDBB\nL775|Soft Amber Key 2|FFB393\nL776|Nectarine|FFAB86\nL777|Rust|FF7600\nL778|Millennium Gold|FF5700\nL779|Bastard Pink|FF6B64\nL780|AS Golden Amber|FF4B00\nL787|Marius Red|FF0000\nL789|Blood Red|FF0000\nL790|Moroccan Pink|FFB1B6\nL791|Moroccan Frost|FFB1B8\nL793|Vanity Fair|FF00B7\nL794|Pretty n Pink|FFA1EB\nL795|Magical Magenta|FF00FE\nL797|Deep Purple|AE00FF\nL798|Chrysalis Pink|7A00FF\nL799|Special KH Lavender|4800FF"/*END-GEL-DATA*/;
-  var list = [], byKey = {}, byName = {};
+  var DATA = /*GEL-DATA*/"R01|FBB39A\nR02|FFD1AC\nR03|FBBA9A\nR04|F9B09A\nR05|FFD7D3\nR06|FCFADB\nR07|FDFAD1\nR08|FFE0B8\nR09|FFCB86\nR10|FFF200\nR11|FFD21A\nR12|FFF64D\nR13|FFD88F\nR14|FCD419\nR15|FECB00\nR16|FFC47D\nR17|FF934B\nR18|FF9343\nR19|FF390B\nR20|FF871C\nR21|FF6613\nR22|FF430A\nR23|FF5A00\nR24|F50014\nR25|E51F00\nR26|D70229\nR27|B00202\nR30|FF7A59\nR31|FF847F\nR32|FF413C\nR33|FFC2D0\nR34|FF8D8D\nR35|FFA7BB\nR36|FF6D96\nR37|F7B1CB\nR38|FFBBE2\nR39|E800BC\nR40|FF4F1F\nR41|FF5D30\nR42|FF1C26\nR43|FF3E93\nR44|FF33B5\nR45|EB016D\nR46|BD045D\nR47|CC4EB9\nR48|C800CF\nR49|C900E6\nR50|BB002C\nR51|E6CBFF\nR52|DDBFFF\nR53|E4DCFF\nR54|E6C7FF\nR55|C0AAFD\nR56|8C2FFF\nR57|B482FF\nR58|933FFD\nR59|7200FF\nR60|CCD8FF\nR61|D3EAFF\nR62|A1CEFF\nR63|A4D3FF\nR64|50AEFD\nR65|00A9FF\nR66|94AEFF\nR67|14A9FF\nR68|447DFF\nR69|00A3F7\nR70|6CE5FF\nR71|0096C7\nR72|55CCFF\nR73|00A4B8\nR74|4200FF\nR75|007AAC\nR76|005773\nR77|014E95\nR78|6F6FFF\nR79|1626FF\nR80|0048FF\nR81|486FFF\nR82|4F34F8\nR83|0228EC\nR84|5767FF\nR85|0049CE\nR86|89FA19\nR87|F0FFBA\nR88|DCFE92\nR89|51F655\nR90|007F06\nR91|005E2C\nR92|19FFC1\nR93|01A3A0\nR94|00985D\nR95|009C91\nR96|F3FF6B\nR97|C0BFC0\nR98|8F8989\nR99|D08864\nR302|FEE5CF\nR303|FF8A4A\nR304|FABCA9\nR305|F5BAB8\nR310|FFEF4F\nR312|FFEA00\nR313|FFE462\nR316|F7AA4F\nR317|FF7418\nR318|FF6F29\nR321|FF943C\nR324|F50F39\nR325|E32B0C\nR331|FF9D8D\nR332|FF2957\nR333|F9C5D8\nR336|FF73B7\nR337|FFAFC2\nR339|FF1283\nR342|FF1562\nR343|FF397F\nR344|FF05D3\nR346|FF2DD5\nR347|D101DD\nR348|DA2DFF\nR349|F000FF\nR351|EFDCFF\nR353|C4ADFF\nR355|A590FF\nR356|C38DFF\nR357|8A2BFF\nR358|8E0AEA\nR359|683FFF\nR360|C9D1FF\nR361|669EFC\nR362|A7BCFF\nR363|ABE9FF\nR364|8CA9FF\nR365|909FFF\nR366|29C0F9\nR367|44A5FF\nR368|448AFF\nR369|00C6FF\nR370|01CDDF\nR371|A3A8FF\nR372|D9DCFF\nR373|E0E9FD\nR374|01A4A6\nR375|00B5DE\nR376|0087B1\nR377|7124FF\nR378|8474FD\nR381|391DE6\nR382|250070\nR383|0022D1\nR384|0500D0\nR385|4F02CF\nR386|7BD300\nR388|D0F54E\nR389|29F433\nR392|009493\nR393|007150\nR395|00726A\nR3202|909FFF\nR3203|B4BEFF\nR3204|C9D1FF\nR3206|D6DCFF\nR3208|E8ECFF\nR3216|EEF1FF\nR3220|3A54FF\nL002|FF6EF5\nL003|EFE2FF\nL004|FFC0BA\nL007|FFF7D5\nL008|FF7461\nL009|FFD4AB\nL010|FFFB00\nL013|FFD396\nL015|FFA600\nL017|FFA47A\nL019|FF0002\nL020|FF8F0F\nL021|FF6800\nL022|FF1200\nL024|FF1F57\nL025|FF5A31\nL026|FF0000\nL027|FF0016\nL029|FF0000\nL035|FFBEE5\nL036|FF94D0\nL046|FF006A\nL048|DD5AFF\nL049|DA00FF\nL052|B69EFF\nL053|D2D5FF\nL058|8D1DFF\nL061|B9D7FF\nL063|A0CDFF\nL068|0071FF\nL071|3800FF\nL075|0064FF\nL079|0033FF\nL085|0026FF\nL088|B9FF55\nL089|00FF68\nL090|00FF47\nL100|F8FF2B\nL101|FFE500\nL102|FFCE5A\nL103|FFF8D9\nL104|FFB200\nL105|FF8200\nL106|FF0000\nL107|FF7EAA\nL108|FFAA94\nL109|FF92B2\nL110|FF8BDB\nL111|FF44C2\nL113|FF006F\nL115|00E9FF\nL116|00E0FF\nL117|57D6FF\nL118|0064FF\nL119|0000FF\nL120|1300FF\nL121|5CFF5F\nL122|00FF73\nL124|00FF7B\nL126|DF00FF\nL127|FF75B4\nL128|FF00C4\nL130|FBF3FF\nL131|00EDFF\nL132|0066FF\nL134|FF8154\nL135|FF0000\nL136|DAB9FF\nL137|967FFF\nL138|C8FFA1\nL139|00FF00\nL140|00C0FF\nL141|0090FF\nL142|7A6DFF\nL143|00A8FF\nL144|00B6FF\nL147|FFA572\nL148|FF008B\nL151|FFBEC6\nL152|FFBEBB\nL153|FFAFC8\nL154|FFC6D1\nL156|FFCAAA\nL157|FF528F\nL158|FF6A00\nL159|FFF4EC\nL161|0091FF\nL162|FFD0D1\nL164|FF0019\nL165|0088FF\nL169|E1D1FF\nL170|D092FF\nL172|00B7FF\nL174|53A1FF\nL176|FF99A1\nL179|FFA400\nL180|7600FF\nL181|4800FF\nL182|FF0000\nL183|0097FF\nL184|FFE8E9\nL186|FFDDF2\nL187|FFDEDF\nL188|FFE4E6\nL189|FFFAE7\nL191|EAF4FF\nL192|FF4FB1\nL194|A184FF\nL195|0000FF\nL196|00A1FF\nL197|0063FF\nL198|3308FF\nL199|3718FF\nL200|207FFF\nL201|7EB2FF\nL202|AFCEFF\nL203|D3DEFF\nL204|FFB173\nL205|FFD1AF\nL206|FFDCD1\nL207|FFAF77\nL208|FFAF6F\nL209|FAF5FF\nL210|F7F3FF\nL211|FAF8FF\nL212|FFF6D3\nL213|EAFFE1\nL218|E9E9FF\nL219|00FFFB\nL223|FFEBE8\nL226|FFF5FE\nL230|FFDAB4\nL232|FFB680\nL236|FFAF82\nL237|FFA583\nL238|FFBBB9\nL241|68DFFF\nL242|94FFF0\nL243|B0FFDB\nL244|DEFFC7\nL245|F1FFE5\nL246|FBFFF7\nL247|FFC0F2\nL248|FFDAFB\nL249|FCE8FF\nL278|FFFDFF\nL279|FDECFF\nL281|8BC4FF\nL283|5694FF\nL285|FFC991\nL286|FFA842\nL287|FF9616\nL298|FCF5FF\nL299|F7F1FF\nL322|00FFE5\nL323|00FFE5\nL327|00FF9E\nL328|FF44F0\nL332|FF009C\nL343|6416FF\nL345|B561FF\nL352|009DFF\nL353|00C2FF\nL354|00D2FF\nL363|0033FF\nL366|3998FF\nL441|FFC174\nL442|FFDEAF\nL443|FFEDD9\nL444|FFF2EF\nL500|5493FF\nL501|9BBCFF\nL502|C6D3FF\nL503|DFE2FF\nL504|B8F4FF\nL505|C4FF3F\nL506|FFD2C3\nL507|FF0000\nL508|4700FF\nL525|0077FF\nL550|FFC010\nL599|62ABFF\nL600|86AAFF\nL601|98BBFF\nL602|B0C9FF\nL603|BBCBFF\nL642|FFBF00\nL650|FFE383\nL651|FFAE6C\nL652|FF7F23\nL653|FF9300\nL700|5F00FF\nL702|CFC8FF\nL703|B67CFF\nL704|C09FFF\nL705|BD9CFF\nL706|672EFF\nL707|5E00FF\nL708|ABC3FF\nL709|96ACFF\nL710|406BFF\nL711|8296FF\nL712|3780FF\nL713|2600FF\nL714|0055FF\nL715|0032FF\nL716|0000FF\nL719|398AFF\nL721|0044FF\nL722|004BFF\nL723|0052FF\nL724|00B1FF\nL725|86CEFF\nL727|00B5FF\nL728|9FE7FF\nL729|00C8FF\nL730|C0FFFE\nL731|D5FFF5\nL733|EAFFE9\nL735|00FF95\nL736|00FF00\nL738|53FF06\nL740|6AFF00\nL741|FFB900\nL742|FFC768\nL744|FFC775\nL746|FFA416\nL747|FFB6A8\nL748|FF87C8\nL749|FFD2DD\nL763|FFEDD1\nL764|FFE5B3\nL765|FFE390\nL767|FFCD00\nL768|FFA700\nL770|\nL773|FFB29D\nL774|FFCDBB\nL775|FFB393\nL776|FFAB86\nL777|FF7600\nL778|FF5700\nL779|FF6B64\nL780|FF4B00\nL787|FF0000\nL789|FF0000\nL790|FFB1B6\nL791|FFB1B8\nL793|FF00B7\nL794|FFA1EB\nL795|FF00FE\nL797|AE00FF\nL798|7A00FF\nL799|4800FF"/*END-GEL-DATA*/;
+  var list = [], byKey = {};
   DATA.split('\n').forEach(function(line){
     var f = line.split('|'); if (!f[0]) return;
-    var g = {code: f[0], name: f[1], hex: f[2] ? '#' + f[2].toLowerCase() : ''};
+    var g = {code: f[0], hex: f[1] ? '#' + f[1].toLowerCase() : ''};
     list.push(g); byKey[key(g.code)] = g;
-    [g.name, g.code.charAt(0) + ' ' + g.name].forEach(function(n){ n = plain(n); byName[n] = n in byName && byName[n] !== g ? null : g; });
   });
-  function plain(n){ return n.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim(); }   // "Full C.T. Blue" = "full ct blue"
   function key(code){ var m = /^([RL])0*(\d+)$/i.exec(code); return m ? m[1].toUpperCase() + m[2] : ''; }
-  var MAKER = '(roscolux|rosco|r|lee|l)';
+  var NUMBER = /^(roscolux|rosco|r|lee|l) ?[-#]? ?0*(\d+)$/i;
   function find(text){
-    var t = String(text || '').trim().replace(/\s+/g, ' '); if (!t) return null;
-    var m = new RegExp('^' + MAKER + ' ?[-#]? ?0*(\\d+)(?![\\d.])(?: (.*))?$', 'i').exec(t);
-    if (m){
-      var g = byKey[m[1].charAt(0).toUpperCase() + m[2]];
-      if (g && (!m[3] || plain(m[3]) === plain(g.name))) return g;
-      if (g || !m[3]) return null;   // a number the list doesn't have, or a number with some other gel's name
-    }
-    var n = /^(roscolux|rosco|lee) (.+)$/i.exec(t);
-    return byName[plain(n ? n[1].charAt(0) + ' ' + n[2] : t)] || null;
+    var m = NUMBER.exec(String(text || '').trim().replace(/\s+/g, ' '));
+    return m && byKey[m[1].charAt(0).toUpperCase() + m[2]] || null;
   }
   return {list: list, find: find};
 })();
@@ -3645,8 +3651,7 @@ function setMode(showMode){
     if (COLLAB.lock) toast('The host has locked everyone to Show. Editing comes back when the host turns the lock off.'); else collabRequestEdit();
     return; }
   VIEWER = showMode;
-  if (VIEWER){ view = 'cues'; if (CMD.on) setCmd(false); const a = document.activeElement; if (a && a.matches?.('input,textarea,select')) a.blur();
-    if (!LIVE.on && !inFrame){ LIVE.on = true; liveConnect(); } }
+  if (VIEWER){ view = 'cues'; if (CMD.on) setCmd(false); const a = document.activeElement; if (a && a.matches?.('input,textarea,select')) a.blur(); }   // Follow Eos and Share stay as the user set them
   history.replaceState(null, '', location.pathname + location.search + (VIEWER ? '#show' : ''));
   render(); connRender();
 }
@@ -3938,6 +3943,7 @@ const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const TEXTK = {L:'location', C:'frame', S:'size', W:'character', N:'note', '!':'action'};
 const TEXT_FIELDS = new Set(Object.values(TEXTK));
 const KEYNAME = {intensity:'A', time:'I', character:'W', location:'L', frame:'C', size:'S', note:'N', action:'!'};
+const FIELDNAME = {intensity:'Level', time:'Time', character:'Character', location:'Location', frame:'Frame', size:'Size', note:'Note', action:'Action'};   // what a key reads as on the line
 const DRIVERS = ['intensity','character','size','frame'];
 const OFF_ACTION = /^(fade out|bump out|iris\/fade out|up & out)$/i;
 const pctOf = v => { v = String(v||'').trim().toUpperCase(); if (!v) return null; if (v==='FL' || v==='FULL') return 100; const n = parseFloat(v); return isNaN(n) ? null : n; };
@@ -3987,18 +3993,22 @@ function autoRefreshGrid(){
 const isNumTok = t => t && !t.q && /^(\d+(\.\d*)?|\.\d+)$/.test(t.w);
 const isTimeTok = t => t && !t.q && /^(\d+(\.\d*)?|\.\d+|\d+:\d{0,2}(\.\d+)?)$/.test(t.w);
 const KEYRUN = /@@?|[QITAFOqitafo+]|\d[\d:]*(?:\.\d*)?|\.\d+|\./g;
-function cmdTokens(s){
+function cmdTokens(s){   // each token keeps where it sits in the line (a..b), so the line can be drawn with full names
   const out = [], re = /"([^"]*)"?|(\S+)/g; let m;
+  const run = (w, at) => { for (const x of w.matchAll(KEYRUN)) out.push({w:x[0], a:at+x.index, b:at+x.index+x[0].length}); };
   while ((m = re.exec(s))){
-    if (m[2] === undefined){ out.push({w:m[1], q:true}); continue; }
+    const a = m.index, b = re.lastIndex;
+    if (m[2] === undefined){ out.push({w:m[1], q:true, a, b}); continue; }
     const w = m[2];
-    if (w === '↵'){ out.push({w, end:true}); continue; }                                       // Enter mark: ends a label
-    if ((/\d/.test(w) || /^[a@][fo.a@]/i.test(w)) && /^(?:@@?|[QITAFOqitafo+]|\d[\d:]*(?:\.\d*)?|\.\d+|\.)+$/.test(w)){ for (const x of w.match(KEYRUN)) out.push({w:x}); continue; }   // a5i3, af, q12t14i2
+    if (w === '↵'){ out.push({w, end:true, a, b}); continue; }                                       // Enter mark: ends a label
+    if ((/\d/.test(w) || /^[a@][fo.a@]/i.test(w)) && /^(?:@@?|[QITAFOqitafo+]|\d[\d:]*(?:\.\d*)?|\.\d+|\.)+$/.test(w)){ run(w, a); continue; }   // a5i3, af, q12t14i2
     const kt = w.match(/^((?:@@?|[QITAFOqitafo+]|\d[\d:]*(?:\.\d*)?|\.\d+|\.)*\d[\d.:]*|[aA@][fFoOaA@.])([LWCSNlwcsn!].*)$/);   // a5Ldsr
-    if (kt){ for (const x of kt[1].match(KEYRUN)) out.push({w:x}); out.push({w:kt[2]}); continue; }
+    if (kt){ run(kt[1], a); out.push({w:kt[2], a:a+kt[1].length, b}); continue; }
+    let p = a;
     for (let part of w.split(/(@@?)/).filter(Boolean)){
-      if (part.length > 1 && part[0]==='!'){ out.push({w:'!'}); part = part.slice(1); }
-      out.push({w:part});
+      const pb = p + part.length;
+      if (part.length > 1 && part[0]==='!'){ out.push({w:'!', a:p, b:p+1}); part = part.slice(1); p++; }
+      out.push({w:part, a:p, b:pb}); p = pb;
     }
   }
   return out;
@@ -4012,38 +4022,39 @@ function cmdBreaks(T, i){   // inside free text, a key ends the text only when i
   return false;
 }
 function cmdParse(s){
-  const T = cmdTokens(s), r = {cue:null, thru:null, spots:[], set:{}, errs:[], open:null, add:false};
-  if (s.trim()==='+'){ r.add = true; return r; }
+  const T = cmdTokens(s), r = {cue:null, thru:null, spots:[], set:{}, errs:[], open:null, add:false, T};
+  if (s.trim()==='+'){ r.add = true; T[0].k = 'Add Cue'; return r; }
   let i = 0, head = true;
   const num = () => isNumTok(T[i]) ? T[i++].w : null;
   while (i < T.length){
     const t = T[i++]; let U = t.q ? '' : t.w.toUpperCase();
-    if (t.end) continue;
+    if (t.end){ t.k = '↵'; continue; }
     const lg = !t.q && !(U in TEXTK) && t.w.match(/^([LWCSNlwcsn!])(.+)$/);                         // Ldsr: text key with no space
-    if (lg && !['AA','@@','FULL','OUT','FL'].includes(U)){ U = lg[1].toUpperCase(); T.splice(i, 0, {w:lg[2]}); head = false; }
-    if (U==='Q'){ const n = isTimeTok(T[i]) ? T[i++].w : null; if (n==null){ r.errs.push('Q needs a cue number'); r.open = {k:'q'}; continue; }
-      r.cue = n; if (T[i] && !T[i].q && T[i].w.toUpperCase()==='T'){ i++; const m = num(); if (m==null){ r.errs.push('Thru needs a cue number'); r.open = {k:'q'}; } else r.thru = m; } continue; }
+    if (lg && !['AA','@@','FULL','OUT','FL'].includes(U)){ U = lg[1].toUpperCase(); T.splice(i, 0, {w:lg[2], a:t.a+1, b:t.b}); t.b = t.a+1; head = false; }
+    if (U==='Q'){ t.k = 'Cue'; const n = isTimeTok(T[i]) ? T[i++].w : null; if (n==null){ r.errs.push('Q needs a cue number'); r.open = {k:'q'}; continue; }
+      r.cue = n; if (T[i] && !T[i].q && T[i].w.toUpperCase()==='T'){ T[i++].k = 'Thru'; const m = num(); if (m==null){ r.errs.push('Thru needs a cue number'); r.open = {k:'q'}; } else r.thru = m; } continue; }
     if (head && !t.q && /^\d+$/.test(t.w)){
+      if (!r.spots.length) t.pre = 'Spot';
       r.spots.push(+t.w);
-      while (T[i] && !T[i].q && (T[i].w==='+' || T[i].w.toUpperCase()==='T')){ const op = T[i++].w, m = num(); if (m==null){ r.errs.push('Which spot?'); r.open = {k:'spot'}; break; }
+      while (T[i] && !T[i].q && (T[i].w==='+' || T[i].w.toUpperCase()==='T')){ T[i].k = T[i].w==='+' ? '+' : 'Thru'; const op = T[i++].w, m = num(); if (m==null){ r.errs.push('Which spot?'); r.open = {k:'spot'}; break; }
         if (op==='+') r.spots.push(+m); else { const a = r.spots[r.spots.length-1]; for (let k = a+1; k <= +m; k++) r.spots.push(k); } }
       continue; }
     head = false;
-    if (U==='@' || U==='A'){
+    if (U==='@' || U==='A'){ t.k = 'Level';
       const nx = T[i], NU = nx && !nx.q ? nx.w.toUpperCase() : '';
-      if (NU==='@' || NU==='A' || NU==='F' || NU==='FL' || NU==='FULL'){ i++; r.set.intensity = '100%'; continue; }
-      if (NU==='.' || NU==='O' || NU==='OUT'){ i++; r.set.intensity = '0%'; continue; }
+      if (NU==='@' || NU==='A' || NU==='F' || NU==='FL' || NU==='FULL'){ T[i++].k = 'Full'; r.set.intensity = '100%'; continue; }
+      if (NU==='.' || NU==='O' || NU==='OUT'){ T[i++].k = 'Out'; r.set.intensity = '0%'; continue; }
       const n = num(); if (n==null){ r.errs.push(U+' needs a level'); r.open = {k:'int'}; continue; }
       r.set.intensity = lvlText(/^\d$/.test(n) ? +n*10 : parseFloat(n));                                 // like Eos: one digit means tens
       continue; }
-    if (U==='@@' || U==='AA' || U==='F' || U==='FULL'){ r.set.intensity = '100%'; continue; }
-    if (U==='O' || U==='OUT'){ r.set.intensity = '0%'; continue; }
-    if (U==='I'){ const n = isTimeTok(T[i]) ? T[i++].w : null; if (n==null){ r.errs.push('I needs a time'); r.open = {k:'time'}; continue; }
+    if (U==='@@' || U==='AA' || U==='F' || U==='FULL'){ t.k = 'Full'; r.set.intensity = '100%'; continue; }
+    if (U==='O' || U==='OUT'){ t.k = 'Out'; r.set.intensity = '0%'; continue; }
+    if (U==='I'){ t.k = 'Time'; const n = isTimeTok(T[i]) ? T[i++].w : null; if (n==null){ r.errs.push('I needs a time'); r.open = {k:'time'}; continue; }
       r.set.time = n.includes(':') ? n : (+n)+'s'; continue; }
-    if (U in TEXTK){ const f = TEXTK[U], w = [];
+    if (U in TEXTK){ const f = TEXTK[U], w = []; t.k = FIELDNAME[f];
       while (i < T.length && !cmdBreaks(T, i)) w.push(T[i++].w);
       r.set[f] = w.join(' '); if (i >= T.length && !/\s$/.test(s)) r.open = {k:f, text:r.set[f]}; continue; }
-    r.errs.push(`"${t.w}" is not a key. Press ? for the list`);
+    t.x = true; r.errs.push(`"${t.w}" is not a key. Press ? for the list`);
   }
   return r;
 }
@@ -4095,7 +4106,7 @@ function cmdSync(){
   if (!CMD.on) return;
   const td = cellTd(selCue, CMD.spot); td?.classList.add('on');
   const q = show.cues.find(x=>x.id===selCue), si = show.spots.findIndex(p=>p.id===CMD.spot);
-  $('#cmdP').textContent = `Q ${q?.lq||'—'} · ${si+1} ${show.spots[si]?.name||''} ›`;
+  $('#cmdP').innerHTML = `<span class="k">Cue</span> <span class="v">${esc(q?.lq||'—')}</span> · <span class="k">Spot</span> <span class="v">${si+1}</span>${(nm => nm && nm.toLowerCase()!=='spot '+(si+1) ? ` <span class="n">${esc(nm)}</span>` : '')((show.spots[si]?.name||'').trim())} ›`;
   cmdPreview();
   if (td){ const g = main.querySelector('.gridwrap'), r = td.getBoundingClientRect(), gr = g.getBoundingClientRect(), head = g.querySelector('thead')?.offsetHeight || 0, left = (g.querySelector('td.lq')?.getBoundingClientRect().right || gr.left) - gr.left;
     if (r.top < gr.top + head) g.scrollTop -= gr.top + head - r.top + 30; else if (r.bottom > gr.bottom) g.scrollTop += r.bottom - gr.bottom + 30;
@@ -4108,13 +4119,14 @@ function cmdUnpreview(){
 function cmdPreview(){
   cmdUnpreview();
   const s = cl.value, pv = $('#cmdPv'); CMD.r = null;
-  if (!CMD.on || !s.trim()){ cl.classList.remove('bad'); pv.innerHTML = cmdLegend(); cmdSuggest(); return; }
+  if (!CMD.on || !s.trim()){ cl.classList.remove('bad'); pv.innerHTML = cmdLegend(); cmdSuggest(); cmdDraw(); return; }
   const r = CMD.r = cmdParse(s);
+  cmdDraw();
   if (r.add){ pv.innerHTML = '<span class="cc a">Add a point cue after this one</span><span class="h">Enter to add</span>'; cmdSuggest(); return; }
   const tg = cmdTargets(r), set = cmdResolve(r.set), ch = [];
   if (r.cue!=null) ch.push(r.thru!=null ? `<span class="cc"><b>Cues</b>${esc(r.cue)} thru ${esc(r.thru)} · ${tg.qs.length}</span>` : cueIndexOf(r.cue)>=0 ? `<span class="cc"><b>Cue</b>${esc(r.cue)}</span>` : `<span class="cc a">New cue ${esc(r.cue)}</span>`);
   if (r.spots.length) ch.push(`<span class="cc"><b>Spot${r.spots.length>1?'s':''}</b>${r.spots.join(', ')}</span>`);
-  for (const [f,v] of Object.entries(set)) ch.push(`<span class="cc"><b>${KEYNAME[f]}</b>${v ? esc(v) : f==='action' ? '<i>auto</i>' : '<i>clear</i>'}</span>`);
+  for (const [f,v] of Object.entries(set)) ch.push(`<span class="cc"><b>${FIELDNAME[f]}</b>${v ? esc(v) : f==='action' ? '<i>auto</i>' : '<i>clear</i>'}</span>`);
   if (Object.keys(set).length && !tg.err && tg.qs.length){
     const sh = {spots: show.spots, cues: JSON.parse(JSON.stringify(show.cues))}; cmdApply(sh, tg, set);
     for (const qi of tg.qs) for (const sid of tg.ss){ const q = show.cues[qi], td = q && cellTd(q.id, sid); if (!td) continue;
@@ -4131,6 +4143,48 @@ function cmdPreview(){
   pv.innerHTML = ch.join('') || '<span class="h">…</span>';
   cmdSuggest();
 }
+/* draw the line: keys as their full names in key caps, what was typed as it was typed, anything that is not a key underlined.
+   The input underneath keeps the raw keys (that is what is parsed and edited); its text is hidden and the caret is drawn here. */
+function cmdDraw(){
+  const el = $('#clShow'), s = cl.value, T = (s.trim() && CMD.r?.T) || [];
+  const p0 = cl.selectionStart ?? s.length, p1 = cl.selectionEnd ?? p0, caret = '<span class="caret"></span>';
+  const seg = []; let at = 0;
+  for (const t of T){
+    if (t.a > at) seg.push({a:at, b:t.a, txt:true});
+    if (t.pre) seg.push({a:t.a, b:t.a, k:t.pre, pre:true});
+    seg.push(t.k ? {a:t.a, b:t.b, k:t.k, j:t.a===at && at>0 && !t.pre} : {a:t.a, b:t.b, txt:true, x:t.x, j:t.a===at && at>0 && seg.at(-1)?.k && !seg.at(-1).pre});
+    at = t.b;
+  }
+  if (at < s.length) seg.push({a:at, b:s.length, txt:true});
+  let h = '', placed = false;
+  const put = () => { if (!placed && p0===p1){ h += caret; placed = true; } };
+  for (const g of seg){
+    const sel = p0 < p1 && g.a < p1 && g.b > p0;
+    if (g.k){
+      if (!g.pre && p0 <= g.a) put();
+      h += `<span class="k${g.j?' j':''}${g.pre?' pre':''}${g.k==='↵'?' end':''}${sel?' sel':''}" data-a="${g.a}" data-b="${g.b}">${esc(g.k)}</span>`;
+      continue; }
+    const raw = s.slice(g.a, g.b), cls = (g.x ? 'x' : '') + (g.j ? ' j' : ''), o = `<span${cls ? ` class="${cls.trim()}"` : ''} data-a="${g.a}" data-b="${g.b}">`;
+    if (p0 < p1){ const x = Math.max(p0, g.a) - g.a, y = Math.min(p1, g.b) - g.a;
+      h += o + (sel ? esc(raw.slice(0, x)) + `<span class="sel">${esc(raw.slice(x, y))}</span>` + esc(raw.slice(y)) : esc(raw)) + '</span>'; continue; }
+    if (!placed && p0 >= g.a && p0 < g.b){ h += o + esc(raw.slice(0, p0-g.a)) + caret + esc(raw.slice(p0-g.a)) + '</span>'; placed = true; }
+    else h += o + esc(raw) + '</span>';
+  }
+  put(); el.innerHTML = h;
+  const c = el.querySelector('.caret'); if (!c) return;
+  const x = c.offsetLeft, w = el.clientWidth;
+  if (x - el.scrollLeft > w - 24) el.scrollLeft = x - w + 40; else if (x < el.scrollLeft + 10) el.scrollLeft = Math.max(0, x - 40);
+}
+/* a click on the line puts the caret where the drawn text is, not where the hidden raw keys are */
+function cmdPosAt(x){
+  const el = $('#clShow'), s = cl.value; let best = s.length;
+  for (const sp of el.querySelectorAll('[data-a]')){ const r = sp.getBoundingClientRect(), a = +sp.dataset.a, b = +sp.dataset.b;
+    if (x < r.left) return Math.min(best, a);
+    if (x <= r.right){ if (sp.classList.contains('k')) return x < (r.left + r.right)/2 ? a : b; return a + Math.round((x - r.left) / (r.width || 1) * (b - a)); }
+    best = s.length; }
+  return best;
+}
+
 function cmdLegend(){
   const k = MAC ? '⌃' : 'Ctrl+';
   return `<span class="h">Enter: next cue · Tab: next spot · ? keys · ~ off</span>` + show.characters.slice(0,9).filter(c=>c.character).map((c,i)=>`<span class="cc"><b>${k}${i+1}</b>${esc(c.character)}</span>`).join('');
@@ -4208,7 +4262,7 @@ function cmdKeys(){
   const ded = [['Spot was off, gets a level or a character','Pick Up (Bump Up with I 0)'],['Goes to 0','Fade Out (Bump Out with I 0)'],['Higher or lower than before','Fade Up / Fade Down (Bump with I 0)'],
     ['New character while up','Swap to'],['Bigger or smaller size','Iris Out / Iris In'],['New frame','Change Color'],['Only the location changes','Stay with']];
   const d = document.createElement('div'); d.className = 'dlg';
-  d.innerHTML = `<div role="dialog" aria-modal="true" class="keysdlg"><h2>Command line keys</h2><p class="hint">Borrowed from the Eos keyboard. Leave the action off and spotONgo works it out from what changed; those show an <b>auto</b> tag and update when earlier cues change.</p>
+  d.innerHTML = `<div role="dialog" aria-modal="true" class="keysdlg"><h2>Command line keys</h2><p class="hint">Borrowed from the Eos keyboard. As you type, each key shows as its full name (A reads <b>Level</b>, I <b>Time</b>, W <b>Character</b>) in a teal key cap, and what you type after it stays in plain text. Leave the action off and spotONgo works it out from what changed; those show an <b>auto</b> tag and update when earlier cues change.</p>
     <table class="list"><tbody>${rows.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
     <h3>How the action is worked out</h3><table class="list"><tbody>${ded.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</tbody></table>
     <div class="btnrow" style="justify-content:flex-end"><button class="pri" data-r="1">Done</button></div></div>`;
@@ -4219,6 +4273,9 @@ function cmdKeys(){
 }
 
 cl.addEventListener('input', ()=>{ CMD.si = 0; cmdPreview(); });
+for (const ev of ['keyup','select','focus','blur']) cl.addEventListener(ev, ()=>cmdDraw());
+document.addEventListener('selectionchange', ()=>{ if (document.activeElement===cl) cmdDraw(); });
+cl.addEventListener('mousedown', e => { if (e.button!==0 || !CMD.on) return; e.preventDefault(); cl.focus(); const p = cmdPosAt(e.clientX); cl.setSelectionRange(p, p); cmdDraw(); });
 cl.addEventListener('keydown', e => {
   const empty = !cl.value.trim(), mod = e.ctrlKey || e.metaKey;
   if ((e.ctrlKey || e.altKey) && !e.metaKey && /^Digit[1-9]$/.test(e.code)){ e.preventDefault(); cmdChar(+e.code.slice(5)-1); return; }
@@ -4270,29 +4327,31 @@ function applyTheme(t){
   const b = $('#bTheme'); if (!b) return;
   const name = {auto:'Auto', light:'Light', dark:'Dark'}[t];
   b.innerHTML = THEME_ICON[t] + '<span>View</span>';
-  b.title = `View: appearance ${name}${t==='auto'?' (follows the system)':''}, Eos tracking colors ${eosColors()?'on':'off'}`;
+  b.title = `View: appearance ${name}${t==='auto'?' (follows the system)':''}, tracking highlights ${trackHighlight()?'on':'off'}`;
   b.setAttribute('aria-label', 'View settings');
   document.querySelectorAll('#viewpop [data-theme-set]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.themeSet===t));
 }
-/* Eos tracking colours on the cue sheet: a per-device preference (on unless turned off) */
-const EOSCOL_KEY = 'spotongo.eosColors';
-function eosColors(){ try { return localStorage.getItem(EOSCOL_KEY) !== 'off'; } catch { return true; } }
-function applyEosColors(){ const on = eosColors(); document.body.classList.toggle('eoscol', on);
-  const tg = $('#eosColTg'); if (tg) tg.setAttribute('aria-checked', on);
-  const eg = $('#eosColEg'); if (eg) eg.innerHTML = on ? '<span><b style="color:var(--trk)">Tracked</b></span><span><b style="color:var(--lvUp)">Level up</b></span><span><b style="color:var(--lvDn)">Level down</b></span>' : '<span>Tracked values show in <i>grey italic</i>.</span>'; }
+/* Tracking highlights on the cue sheet: a per-device preference (on unless turned off) */
+const TRKHL_KEY = 'spotongo.trackHighlight';
+/* carry over the setting saved under its earlier key */
+try { const old = localStorage.getItem('spotongo.eosColors');
+  if (old !== null){ if (localStorage.getItem(TRKHL_KEY) === null) localStorage.setItem(TRKHL_KEY, old); localStorage.removeItem('spotongo.eosColors'); } } catch {}
+function trackHighlight(){ try { return localStorage.getItem(TRKHL_KEY) !== 'off'; } catch { return true; } }
+function applyTrackHighlight(){ const on = trackHighlight(); document.body.classList.toggle('trkhl', on);
+  const tg = $('#trkHlTg'); if (tg) tg.setAttribute('aria-checked', on);
+  const eg = $('#trkHlEg'); if (eg) eg.innerHTML = on ? '<span><b style="color:var(--trk)">Tracked</b></span><span><b style="color:var(--lvUp)">Level up</b></span><span><b style="color:var(--lvDn)">Level down</b></span>' : '<span>Tracked values show in <i>grey italic</i>.</span>'; }
 function viewOpen(on){ $('#viewpop').hidden = !on; $('#bTheme').setAttribute('aria-expanded', on); }
 $('#bTheme').onclick = e => { e.stopPropagation(); viewOpen($('#viewpop').hidden); };
 $('#viewpop').addEventListener('click', e=>{ e.stopPropagation();
   const s = e.target.closest('[data-theme-set]');
   if (s){ const t = s.dataset.themeSet; try { if (t === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch {} applyTheme(t); return; }
-  if (e.target.closest('#eosColTg')){ try { localStorage.setItem(EOSCOL_KEY, eosColors() ? 'off' : 'on'); } catch {} applyEosColors(); applyTheme(getTheme()); } });
+  if (e.target.closest('#trkHlTg')){ try { localStorage.setItem(TRKHL_KEY, trackHighlight() ? 'off' : 'on'); } catch {} applyTrackHighlight(); applyTheme(getTheme()); } });
 document.addEventListener('click', e=>{ if (!$('#viewpop').hidden && !e.target.closest?.('#viewwrap') && e.target.isConnected) viewOpen(false); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && !$('#viewpop').hidden){ viewOpen(false); $('#bTheme').focus(); } });
-applyEosColors(); applyTheme(getTheme());
+applyTrackHighlight(); applyTheme(getTheme());
 document.addEventListener('click', e=>{ if (e.target.id==='autoUpd'){ e.preventDefault(); const off = localStorage.getItem('spotongo.autoupdate')==='off';
   localStorage.setItem('spotongo.autoupdate', off ? 'on' : 'off'); renderTop(); toast(off ? 'Auto-update on: newer versions load when this file opens online.' : 'Auto-update off: this file keeps running the version it has.'); } });
 if (SERVED && !inFrame){ LIVE.share = true; liveConnect(); }
-if (VIEWER && !inFrame){ LIVE.on = true; liveConnect(); }
 render();
 if (DESK) DESK.onOpenFile(async f => { if (dirty && !await ask('Discard unsaved changes to this show?','Discard')) return; await loadText(f.text, f.name, deskHandle(f)); });
 if (!(SERVED && remoteClient())) try { const r = JSON.parse(localStorage.getItem('fst-recovery')||'null');
