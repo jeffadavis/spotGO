@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /*
-  spotONgo - Eos helper   (Davis Entertainment, LLC)
-  Connects to an ETC Eos console (or Nomad) with OSC over TCP, SLIP framing (OSC 1.1),
+  spotONgo helper   (Davis Entertainment, LLC)
+  Shares the show with other computers, phones and iPads, and connects to an ETC Eos console (or Nomad) with OSC over TCP, SLIP framing (OSC 1.1),
   and relays messages to the Followspot Tracking app on this computer over a local WebSocket.
   No installs needed beyond Node.js. Easiest: double-click "Start spotONgo (Mac).command" or
   "Start spotONgo (Windows).bat" in this folder. The console IP is set from the app (Eos > Console)
   and remembered. From a terminal you can also run:   node eos-bridge.js 10.101.100.101   (add --open to open the app)
   Options:  --port 3037 (Eos TCP port for OSC 1.1/SLIP)   --ws 8742 (port the app and operator screens use)
             --local  (only this computer: no operator screens on phones/iPads)
+            --no-discovery  (don't advertise this computer to nearby copies of spotONgo with Bonjour)
   Operator screens: on a phone or iPad on the same network, open the http:// address printed at startup.
   On the console: Setup > System > Show Control > OSC: turn on OSC RX and OSC TX, and set
   "OSC TCP Format" to "OSC 1.1 (SLIP)".
@@ -24,7 +25,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.21.2';
+const BRIDGE_VERSION = '0.22.0';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotONgo/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -166,6 +167,216 @@ var Collab = (function(){
 })();
 /* collab-core end */
 
+/* mdns: find spotONgo hosts on the local network with no address to type (Bonjour / DNS-SD over multicast DNS, RFC 6762/6763).
+   build.py pastes this file into the spotONgo helper in place of its mdns placeholder; tests/mdns.test.js loads it directly.
+   No installs: Node's own dgram only.
+
+   Each helper that serves the network advertises one service:
+     type      _spotongo._tcp            (a native app lists it with NWBrowser / NSNetServiceBrowser; on iOS put
+                                          "_spotongo._tcp" in NSBonjourServices and add NSLocalNetworkUsageDescription)
+     instance  the computer's name       ("Stage Left MacBook"; "(2)" is added if another host already uses it)
+     SRV       port 8742 on spotongo-<id>.local, with A records for this computer's IPv4 addresses
+     TXT       txtvers=1   format of these records
+               id=<hex>    stays the same while the helper runs
+               v=0.22.0    helper version
+               host=...    computer name          show=...  title of the shared show (blank: nothing shared yet)
+               pin=0|1     editing needs a PIN    lock=0|1  host has locked everyone to Show
+               app=/app    cue sheet page         op=/      operator screen page      ws=/  WebSocket path
+   To join: open ws://<address>:<port><ws> (the same connection the cue sheet makes), or load http://<address>:<port><app>. */
+var Mdns = (function(){
+  var dgram = require('dgram'), os = require('os'), crypto = require('crypto');
+  var GROUP = '224.0.0.251', PORT = 5353, TYPE = '_spotongo._tcp.local', META = '_services._dns-sd._udp.local';
+  var A = 1, PTR = 12, TXT = 16, SRV = 33, ANY = 255, TTL = 120;
+
+  /* ---------- DNS messages ---------- */
+  function lc(n){ return String(n).toLowerCase(); }
+  function encName(n){
+    var parts = String(n).split('.').filter(function(s){ return s; }), out = [];
+    parts.forEach(function(p){ var b = Buffer.from(p, 'utf8').slice(0, 63); out.push(Buffer.from([b.length]), b); });
+    out.push(Buffer.from([0])); return Buffer.concat(out);
+  }
+  function u16(n){ var b = Buffer.alloc(2); b.writeUInt16BE(n & 0xffff, 0); return b; }
+  function u32(n){ var b = Buffer.alloc(4); b.writeUInt32BE(n >>> 0, 0); return b; }
+  function rdata(r){
+    if (r.type === PTR) return encName(r.data);
+    if (r.type === A) return Buffer.from(String(r.data).split('.').map(Number));
+    if (r.type === SRV) return Buffer.concat([u16(0), u16(0), u16(r.data.port), encName(r.data.target)]);
+    if (r.type === TXT){ var items = Object.keys(r.data).map(function(k){ var b = Buffer.from(k + '=' + String(r.data[k]), 'utf8').slice(0, 255); return Buffer.concat([Buffer.from([b.length]), b]); });
+      return items.length ? Buffer.concat(items) : Buffer.from([0]); }
+    return Buffer.alloc(0);
+  }
+  // instance names are a single label that may hold dots and spaces: keep the first label whole
+  function encInstance(inst, type){ var b = Buffer.from(inst, 'utf8').slice(0, 63); return Buffer.concat([Buffer.from([b.length]), b, encName(type)]); }
+  function encode(msg){
+    var parts = [u16(msg.id || 0), u16(msg.response ? 0x8400 : 0), u16((msg.questions || []).length), u16((msg.answers || []).length), u16(0), u16((msg.additionals || []).length)];
+    (msg.questions || []).forEach(function(q){ parts.push(q.instance ? encInstance(q.instance, q.name) : encName(q.name), u16(q.type), u16(1)); });
+    (msg.answers || []).concat(msg.additionals || []).forEach(function(r){
+      var nm = r.instance ? encInstance(r.instance, r.name) : encName(r.name), d = r.type === PTR && r.dataInstance ? encInstance(r.dataInstance, r.data) : rdata(r);
+      parts.push(nm, u16(r.type), u16(r.flush ? 0x8001 : 1), u32(r.ttl === undefined ? TTL : r.ttl), u16(d.length), d); });
+    return Buffer.concat(parts);
+  }
+  function readName(buf, o){
+    var labels = [], jumped = false, end = o, hops = 0;
+    for (;;){
+      if (o >= buf.length) throw new Error('bad name');
+      var len = buf[o];
+      if (len === 0){ if (!jumped) end = o + 1; break; }
+      if ((len & 0xc0) === 0xc0){ if (++hops > 20) throw new Error('name loop'); if (!jumped) end = o + 2; o = ((len & 0x3f) << 8) | buf[o + 1]; jumped = true; continue; }
+      labels.push(buf.toString('utf8', o + 1, o + 1 + len)); o += 1 + len;
+    }
+    return [labels, end];
+  }
+  function decode(buf){
+    var flags = buf.readUInt16BE(2), qd = buf.readUInt16BE(4), n = buf.readUInt16BE(6) + buf.readUInt16BE(8) + buf.readUInt16BE(10), o = 12, r;
+    var msg = {id: buf.readUInt16BE(0), response: !!(flags & 0x8000), questions: [], records: []};
+    for (var i = 0; i < qd; i++){ r = readName(buf, o); o = r[1]; msg.questions.push({labels: r[0], name: r[0].join('.'), type: buf.readUInt16BE(o)}); o += 4; }
+    for (var j = 0; j < n; j++){
+      r = readName(buf, o); o = r[1];
+      var rec = {labels: r[0], name: r[0].join('.'), type: buf.readUInt16BE(o), ttl: buf.readUInt32BE(o + 4)}, len = buf.readUInt16BE(o + 8), d = o + 10;
+      if (d + len > buf.length) throw new Error('short record');
+      if (rec.type === A && len === 4) rec.data = [buf[d], buf[d + 1], buf[d + 2], buf[d + 3]].join('.');
+      else if (rec.type === PTR){ rec.dataLabels = readName(buf, d)[0]; rec.data = rec.dataLabels.join('.'); }
+      else if (rec.type === SRV) rec.data = {port: buf.readUInt16BE(d + 4), target: readName(buf, d + 6)[0].join('.')};
+      else if (rec.type === TXT){ var t = {}, p = d; while (p < d + len){ var l = buf[p], s = buf.toString('utf8', p + 1, p + 1 + l), eq = s.indexOf('=');
+          if (s) t[eq < 0 ? s : s.slice(0, eq)] = eq < 0 ? '' : s.slice(eq + 1); p += 1 + l; } rec.data = t; }
+      msg.records.push(rec); o = d + len;
+    }
+    return msg;
+  }
+  // the service instance a name points at: "<instance>._spotongo._tcp.local" with the instance label kept whole
+  function instanceOf(labels){ return labels.length === 4 && lc(labels.slice(1).join('.')) === TYPE ? labels[0] : null; }
+
+  /* ---------- advertise this helper and find the others ---------- */
+  function lanIps(){ var out = [], nets = os.networkInterfaces();
+    Object.keys(nets).forEach(function(k){ (nets[k] || []).forEach(function(n){ if (n && (n.family === 'IPv4' || n.family === 4) && !n.internal) out.push(n.address); }); });
+    return out; }
+  function cleanName(s){ s = String(s || '').replace(/[\x00-\x1f]/g, '').trim(); while (Buffer.byteLength(s, 'utf8') > 58) s = s.slice(0, -1); return s || 'spotONgo'; }
+
+  /* opts: {port, name: computer name, txt: function returning extra TXT values, log, advertise: false to only browse,
+            ips: function returning this computer's addresses (tests), mport/group (tests)} */
+  function create(opts){
+    opts = opts || {};
+    var id = crypto.randomBytes(4).toString('hex'), base = cleanName(opts.name), inst = base, host = 'spotongo-' + id + '.local';
+    var mport = opts.mport || PORT, group = opts.group || GROUP, getIps = opts.ips || lanIps, log = opts.log || function(){};
+    var sock = null, ifs = [], found = Object.create(null), lastQuery = 0, tick = null, closed = false, txtNow = null, advertise = opts.advertise !== false;
+
+    function txt(){ var t = {txtvers: 1, id: id, v: '', host: base, show: '', pin: 0, lock: 0, app: '/app', op: '/', ws: '/'}, x = opts.txt ? opts.txt() : {};
+      Object.keys(x || {}).forEach(function(k){ t[k] = typeof x[k] === 'boolean' ? (x[k] ? 1 : 0) : String(x[k] == null ? '' : x[k]).slice(0, 120); }); return t; }
+    function records(ttl){
+      var ips = getIps();
+      return {ptr: {name: TYPE, type: PTR, data: TYPE, dataInstance: inst, ttl: ttl},
+        srv: {instance: inst, name: TYPE, type: SRV, data: {port: opts.port, target: host}, flush: true, ttl: ttl},
+        txt: {instance: inst, name: TYPE, type: TXT, data: txt(), flush: true, ttl: ttl},
+        a: ips.map(function(ip){ return {name: host, type: A, data: ip, flush: true, ttl: ttl}; })};
+    }
+    function send(msg, to){
+      if (!sock) return; var buf; try { buf = encode(msg); } catch (e) { log('mDNS: ' + e.message); return; }
+      if (to){ sock.send(buf, 0, buf.length, to.port, to.address, function(){}); return; }
+      // once out of each network the computer is on; one at a time, because the outgoing network is a socket setting
+      var list = ifs.length ? ifs.slice() : [null], s = sock;
+      (function next(){ if (!list.length || s !== sock) return; var ip = list.shift();
+        try { if (ip) s.setMulticastInterface(ip); s.send(buf, 0, buf.length, mport, group, next); } catch (e) { next(); } })();
+    }
+    function announce(ttl){ if (!advertise) return; var r = records(ttl); txtNow = JSON.stringify(r.txt.data);
+      send({response: true, answers: [r.ptr, r.srv, r.txt].concat(r.a)}); }
+    function query(){ lastQuery = Date.now(); send({questions: [{name: TYPE, type: PTR}]}); }
+
+    function onQuery(msg, rinfo){
+      if (!advertise || probing) return;
+      var r = records(TTL), ans = [], add = [], legacy = rinfo.port !== mport;
+      msg.questions.forEach(function(q){
+        var n = lc(q.name), mine = instanceOf(q.labels);
+        if (n === lc(TYPE) && (q.type === PTR || q.type === ANY)){ ans.push(r.ptr); add.push(r.srv, r.txt); add = add.concat(r.a); }
+        else if (n === lc(META) && (q.type === PTR || q.type === ANY)) ans.push({name: META, type: PTR, data: TYPE});
+        else if (mine !== null && lc(mine) === lc(inst)){ if (q.type === SRV || q.type === ANY){ ans.push(r.srv); add = add.concat(r.a); } if (q.type === TXT || q.type === ANY) ans.push(r.txt); }
+        else if (n === lc(host) && (q.type === A || q.type === ANY)) ans = ans.concat(r.a);
+      });
+      if (!ans.length) return;
+      // a one-shot query from another port gets its answer straight back, with its question repeated (RFC 6762 section 6.7)
+      if (legacy) send({id: msg.id, response: true, questions: msg.questions.map(function(q){ return {name: q.name, type: q.type}; }),
+        answers: ans.map(function(x){ return Object.assign({}, x, {flush: false, ttl: 10}); }), additionals: add.map(function(x){ return Object.assign({}, x, {flush: false, ttl: 10}); })}, rinfo);
+      else setTimeout(function(){ send({response: true, answers: ans, additionals: add}); }, 20 + Math.floor(Math.random() * 80));
+    }
+    function onResponse(msg, rinfo){
+      var now = Date.now(), byInst = Object.create(null), addrs = Object.create(null);
+      msg.records.forEach(function(rec){ if (rec.type === A) (addrs[lc(rec.name)] = addrs[lc(rec.name)] || []).push(rec.data); });
+      msg.records.forEach(function(rec){
+        var name = rec.type === PTR && lc(rec.name) === lc(TYPE) ? instanceOf(rec.dataLabels || []) : instanceOf(rec.labels);
+        if (name === null) return;
+        var e = byInst[lc(name)] = byInst[lc(name)] || {name: name};
+        if (rec.type === PTR) e.ttl = rec.ttl; else if (rec.type === SRV){ e.srv = rec.data; if (e.ttl === undefined) e.ttl = rec.ttl; } else if (rec.type === TXT) e.txt = rec.data;
+      });
+      Object.keys(byInst).forEach(function(k){
+        var e = byInst[k], self = e.txt ? e.txt.id === id : (e.srv ? lc(e.srv.target) === lc(host) : false);
+        if (self) return;
+        if (advertise && k === lc(inst) && e.srv && lc(e.srv.target) !== lc(host)){ clash(e); return; }   // another host has this name
+        if (e.ttl === 0){ delete found[k]; return; }
+        var f = found[k] || (found[k] = {name: e.name});
+        if (e.srv){ f.port = e.srv.port; f.target = e.srv.target; }
+        if (e.txt) f.txt = e.txt;
+        var ips = f.target && addrs[lc(f.target)] || [];
+        f.address = ips.indexOf(rinfo.address) >= 0 || !ips.length ? rinfo.address : ips[0];   // the address it answered from is on this network
+        f.exp = now + 1000 * (e.ttl || TTL);
+        if (!f.port && !e.srv && !f.asked){ f.asked = true; send({questions: [{instance: e.name, name: TYPE, type: SRV}, {instance: e.name, name: TYPE, type: TXT}]}); }
+      });
+    }
+    /* two hosts with one name: a host still starting up takes the next free name; if two running hosts meet (two networks
+       joined), the one with the higher id moves and the other answers again so everyone ends up with its records */
+    var renames = 0, probing = false, defended = 0;
+    function clash(e){
+      var other = e.txt && e.txt.id;
+      if (!probing && (!other || other < id)){ if (Date.now() - defended > 1000){ defended = Date.now(); announce(TTL); } return; }
+      if (++renames > 20) return;
+      if (!probing) announce(0);
+      inst = base + ' (' + (renames + 1) + ')'; log('Another computer on the network is also called "' + base + '"; this one shows as "' + inst + '".');
+      if (!probing) announce(TTL);
+    }
+
+    function joinGroups(){
+      var now = getIps(), changed = now.join() !== ifs.join();
+      now.forEach(function(ip){ if (ifs.indexOf(ip) < 0) try { sock.addMembership(group, ip); } catch (e) {} });
+      ifs = now; return changed;
+    }
+    function start(cb){
+      if (sock || closed) return;
+      sock = dgram.createSocket({type: 'udp4', reuseAddr: true});
+      sock.on('error', function(e){ log('Nearby-show discovery is off: ' + e.message); try { sock.close(); } catch (x) {} sock = null; clearInterval(tick); });
+      sock.on('message', function(buf, rinfo){ var msg; try { msg = decode(buf); } catch (e) { return; }
+        if (msg.response) onResponse(msg, rinfo); else onQuery(msg, rinfo); });
+      sock.bind(mport, function(){
+        try { sock.setMulticastTTL(255); sock.setMulticastLoopback(true); } catch (e) {}
+        if (!getIps().length) try { sock.addMembership(group); } catch (e) {}
+        joinGroups();
+        // ask whether the name is taken before claiming it, then say we are here (twice, a second apart, as Bonjour does)
+        var probe = function(){ if (advertise) send({questions: [{instance: inst, name: TYPE, type: SRV}]}); };
+        probing = advertise; probe(); setTimeout(probe, 250);
+        setTimeout(function(){ probing = false; announce(TTL); setTimeout(function(){ announce(TTL); }, 1000); query(); if (cb) cb(); }, 500);
+        // new networks (a laptop moved from house Wi-Fi to the show network): join them and say we are here
+        tick = setInterval(function(){ if (joinGroups()) announce(TTL); if (Date.now() - lastQuery > 50000) query(); }, 10000);
+        if (tick.unref) tick.unref();
+      });
+    }
+    return {
+      start: start,
+      // the show, PIN or lock changed: tell everyone listening
+      update: function(){ if (sock && advertise && JSON.stringify(txt()) !== txtNow) announce(TTL); },
+      // nearby hosts, newest answers first; asks the network again (at most every 3 seconds) so the list stays fresh
+      list: function(){ if (sock && Date.now() - lastQuery > 3000) query(); var now = Date.now(), out = [];
+        Object.keys(found).forEach(function(k){ var f = found[k]; if (f.exp <= now){ delete found[k]; return; } if (!f.port) return; var t = f.txt || {};
+          out.push({name: f.name, id: t.id || '', computer: t.host || f.name, show: t.show || '', version: t.v || '', pin: t.pin === '1', lock: t.lock === '1',
+            address: f.address, port: f.port, app: t.app || '/app', ws: t.ws || '/'}); });
+        return out.sort(function(a, b){ return (a.show || a.computer).localeCompare(b.show || b.computer); }); },
+      name: function(){ return inst; },
+      id: id,
+      // say goodbye so other computers drop this host right away, then close
+      stop: function(cb){ closed = true; clearInterval(tick); if (!sock){ if (cb) cb(); return; } announce(0);
+        var s = sock; setTimeout(function(){ try { s.close(); } catch (e) {} sock = null; if (cb) cb(); }, 50); }
+    };
+  }
+  return {create: create, encode: encode, decode: decode, TYPE: TYPE};
+})();
+if (typeof module === 'object' && module && module.exports && require.main !== module) module.exports = Mdns;
+
 let SHOW_LOCK = false;   // the host locked other computers to Show (not saved: a restart clears it)
 const meta = new Map();   // socket -> {id, local, role: 'host' | 'editor' | 'viewer', collab}
 let shared = null, sharedRev = 0, sharedKey = '', sharedName = '';
@@ -196,21 +407,38 @@ function collabMessage(sock, m, msg){
   if (msg.type === 'load'){ if (!canEdit(m) || !msg.show || typeof msg.show !== 'object' || !Array.isArray(msg.show.cues)) return true;
     shared = msg.show; sharedRev++; sharedKey = crypto.randomBytes(6).toString('hex'); sharedName = String(msg.name || '');
     log(`Shared show ${m.local ? 'opened on this computer' : 'replaced from ' + m.ip}: ${(shared.meta && shared.meta.title) || 'Untitled'}`);
-    broadcastCollab({type: 'doc', rev: sharedRev, key: sharedKey, name: sharedName, show: shared, from: m.id}); return true; }
+    broadcastCollab({type: 'doc', rev: sharedRev, key: sharedKey, name: sharedName, show: shared, from: m.id}); nearbyNow(); return true; }
   if (msg.type === 'ops'){ if (!canEdit(m) || !shared || !Array.isArray(msg.ops)) return true;
     try { Collab.apply(shared, msg.ops); } catch (e) { log('Could not apply an edit:', e.message); return true; }
-    sharedRev++; broadcastCollab({type: 'ops', rev: sharedRev, key: sharedKey, from: m.id, seq: msg.seq, ops: msg.ops}); return true; }
+    sharedRev++; broadcastCollab({type: 'ops', rev: sharedRev, key: sharedKey, from: m.id, seq: msg.seq, ops: msg.ops});
+    if (msg.ops.some(o => o && Array.isArray(o.p) && o.p[0] === 'meta')) nearbyNow(); return true; }
   if (msg.type === 'showlock'){ if (!m.local) return true; SHOW_LOCK = !!msg.on;
     log(SHOW_LOCK ? 'Other computers locked to Show.' : 'Show lock off. Other computers can switch to Edit.');
     if (SHOW_LOCK) for (const c of clients){ const cm = meta.get(c); if (cm && cm.collab && cm.role === 'editor') setRole(c, cm, 'view'); }
-    sendPeers(); return true; }
+    sendPeers(); nearbyNow(); return true; }
   if (msg.type === 'pin'){ if (!m.local) return true; EDIT_PIN = String(msg.pin || '').trim(); saveSettings();
     log(EDIT_PIN ? 'Edit PIN set. Other computers need it to edit.' : 'Edit PIN cleared. Any computer on the network can edit.');
-    for (const c of clients){ const cm = meta.get(c); if (cm && cm.collab && cm.role === 'editor' && EDIT_PIN) setRole(c, cm, 'view'); } sendPeers(); return true; }
+    for (const c of clients){ const cm = meta.get(c); if (cm && cm.collab && cm.role === 'editor' && EDIT_PIN) setRole(c, cm, 'view'); } sendPeers(); nearbyNow(); return true; }
   return false;
 }
 let lastShow = null, lastActive = null, lastPending = null;   // replayed to screens that join late
+/* nearby: this helper says it is here with Bonjour (mDNS), so other copies of spotONgo (and a native app) can list it
+   without typing an address. The app on this computer asks GET /nearby for the other hosts on the network. */
+let nearby = null;
+const sharedTitle = () => String((shared && shared.meta && shared.meta.title) || (shared ? 'Untitled show' : ''));
+const nearbyNow = () => { if (nearby) nearby.update(); };
+function startNearby(){
+  if (LOCAL_ONLY || nearby || args.includes('--no-discovery')) return;
+  try { nearby = Mdns.create({port: WS_PORT, name: whoAmI().computer, log: log,
+    txt: () => ({v: BRIDGE_VERSION, show: sharedTitle(), pin: !!EDIT_PIN, lock: SHOW_LOCK})}); nearby.start(() => log(`Nearby computers can find this one as "${nearby.name()}".`)); }
+  catch (e) { nearby = null; log('Nearby-show discovery is off:', e.message); }
+}
+const CORS = {'access-control-allow-origin': '*', 'access-control-allow-private-network': 'true', 'cache-control': 'no-store'};
 const server = http.createServer((req, res) => {
+  if (/^\/nearby(\?.*)?$/.test(req.url) && req.method === 'OPTIONS'){ res.writeHead(204, Object.assign({'access-control-allow-methods': 'GET'}, CORS)); res.end(); return; }
+  if (req.method === 'GET' && /^\/nearby(\?.*)?$/.test(req.url)){
+    res.writeHead(200, Object.assign({'content-type': 'application/json'}, CORS));
+    res.end(JSON.stringify({on: !!nearby, self: nearby ? {name: nearby.name(), id: nearby.id} : null, hosts: nearby ? nearby.list() : []})); return; }
   if (req.method === 'GET' && /^\/(op|operator)?(\.html)?(\?.*)?$/.test(req.url)){ res.writeHead(200, {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}); res.end(OP_HTML); return; }
   if (req.method === 'GET' && /^\/(app|viewer)(\.html)?\/?(\?.*)?$/.test(req.url)){ const f = APP_FILES.find(x => fs.existsSync(x));
     if (!f || (LOCAL_ONLY && !isLocal(req.socket))){ res.writeHead(404, {'content-type': 'text/plain'}); res.end(f ? 'The editing app only opens on the computer running the bridge.\n' : 'Put "spotONgo.html" in the same folder as eos-bridge.js.\n'); return; }
@@ -222,7 +450,7 @@ server.on('upgrade', (req, sock) => {
   sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
   const local = isLocal(sock), ip = String(sock.remoteAddress || '').replace('::ffff:', ''); clients.add(sock); log(local ? 'App connected' : `Screen connected (${ip})`);
   const me = {id: crypto.randomBytes(4).toString('hex'), local: local, ip: local ? 'this computer' : ip, role: local ? 'host' : 'viewer', collab: false}; meta.set(sock, me);
-  wsSend(sock, JSON.stringify({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps(), who: local ? whoAmI() : undefined}));
+  wsSend(sock, JSON.stringify({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps(), version: BRIDGE_VERSION, who: local ? whoAmI() : undefined}));
   for (const m of [lastShow, lastActive, lastPending]) if (m) wsSend(sock, m);
   let buf = Buffer.alloc(0), frag = null, fragOp = 0, fragLen = 0;   // browsers send big messages in pieces; frag collects them
   sock.on('data', d => { buf = Buffer.concat([buf, d]);
@@ -254,6 +482,7 @@ server.listen(WS_PORT, LOCAL_ONLY ? '127.0.0.1' : '0.0.0.0', () => {
   if (hasApp) log(`Editing app: ${appUrl}`); else log(`Waiting for the app on ws://localhost:${WS_PORT}`);
   if (OPEN_APP && hasApp){ const c = process.platform === 'darwin' ? `open "${appUrl}"` : process.platform === 'win32' ? `start "" "${appUrl}"` : `xdg-open "${appUrl}"`; cp.exec(c, () => {}); }
   if (LOCAL_ONLY) return;
+  startNearby();
   const ips = [].concat.apply([], Object.keys(os.networkInterfaces()).map(k => os.networkInterfaces()[k])).filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address);
   log('Operator screens: open one of these on a phone or iPad on the same network:');
   for (const ip of ips) console.log(`      http://${ip}:${WS_PORT}/`);
@@ -267,7 +496,7 @@ server.on('error', e => { if (e.code === 'EADDRINUSE'){ log(`The bridge is alrea
 let eos = null, eosUp = false, pingT = null;
 function sendEos(address, list){ if (eos && eosUp) eos.write(slipEncode(oscEncode(address, list))); }
 let gen = 0, retryT = null;
-const status = () => broadcast({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps()});
+const status = () => broadcast({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps(), version: BRIDGE_VERSION});
 function lanIps(){ if (LOCAL_ONLY) return []; try { return [].concat.apply([], Object.values(os.networkInterfaces())).filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address); } catch (e){ return []; } }
 function connectEos(){
   const my = ++gen; clearTimeout(retryT); clearInterval(pingT);
@@ -288,6 +517,8 @@ function connectEos(){
 }
 if (EOS_HOST && EOS_HOST !== saved.host) saveSettings();
 function start(){ listenServer(); connectEos(); }
+// closing: tell nearby computers this host is gone, so it drops off their lists straight away
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { const done = () => process.exit(0); if (nearby) nearby.stop(done); else done(); setTimeout(done, 300); });
 
 
 /* ---------- self-update: check GitHub at start, replace files, restart ---------- */

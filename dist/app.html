@@ -114,7 +114,8 @@ tr.cue.live-a td{background:var(--liveFill)}tr.cue.live-a td.num{box-shadow:inse
 body.edhl .vals>span.ed,body.edhl .grid .lq input.ed{background:var(--edFill);border-radius:3px}
 body.edhl #main td.cell.ed{background-image:linear-gradient(225deg,var(--edMk) 0 8px,transparent 8px)}
 body:not(.edhl) .marks .edm{display:none}
-.dlg>div.hist{max-width:620px;max-height:84vh;overflow:auto}.hist h2{margin:0;font-size:20px}
+.dlg>div.hist{max-width:620px;max-height:84vh;overflow:auto}
+.dlg>div.dbg{max-width:960px;width:100%;max-height:90vh}.dbg h2{margin:0;font-size:20px}.dbg textarea{width:100%;height:55vh;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;resize:vertical}.hist h2{margin:0;font-size:20px}
 .hist table{border-collapse:collapse;width:100%;font-size:14px}.hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .hist th{font-size:12.5px;color:var(--mute);font-weight:600}.hist .when{white-space:nowrap;color:var(--mute);font-size:13px}.hist .chg s{color:var(--mute)}.hist .chg b{font-weight:600;background:var(--edFill);border-radius:3px;padding:0 3px}
 .viewpop input#devName{width:100%}
@@ -150,6 +151,9 @@ body:not(.edhl) .marks .edm{display:none}
 .connpop .addr .row{justify-content:space-between;flex-wrap:nowrap}
 .connpop .opq{display:flex;gap:10px;align-items:center;margin-top:4px}.connpop .opq>div{display:grid;gap:4px;justify-items:start}.connpop .qr{flex:none;border-radius:4px}
 .connpop .peers{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
+.connpop .near{display:grid;gap:6px}.connpop .near .hint{font-size:13px}
+.connpop .sec button.nearh{display:grid;gap:1px;justify-items:start;text-align:left;width:100%;padding:7px 11px;border-radius:8px;background:var(--field)}
+.connpop .nearh b{font-weight:600}.connpop .nearh span{font-size:12.5px;color:var(--mute);font-weight:400}
 .connpop .foot{padding:8px 16px 6px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
 tr.cue.sel td.cell .blk{background:var(--panel)}
 .marks{display:flex;justify-content:center;gap:3px;margin-top:4px}
@@ -221,8 +225,8 @@ body.viewer .vals{cursor:default}
 .dlg.imp.narrow>div{max-width:720px}
 .impfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 /* File menu */
-#bFile,#bTools{display:inline-flex;align-items:center;gap:6px;font-weight:600}#bFile svg,#bTools svg{flex:none;color:var(--mute)}
-#toolswrap{margin-left:-6px}
+#bFile,#bTools,#bHelp{display:inline-flex;align-items:center;gap:6px;font-weight:600}#bFile svg,#bTools svg,#bHelp svg{flex:none;color:var(--mute)}
+#toolswrap,#helpwrap{margin-left:-6px}
 .filemenu{right:auto;left:0;width:300px;padding:6px}
 .ctxmenu{position:fixed;top:0;left:0;width:auto;min-width:240px;max-width:360px;z-index:60}.ctxmenu .foot{font-size:12.5px;color:var(--mute);padding:4px 10px 2px}
 .filemenu [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;background:none;padding:6px 10px;min-height:32px;font-size:14.5px;text-align:left;color:var(--ink)}
@@ -689,6 +693,8 @@ body.viewer td.num{cursor:default}
    <div class="connpop filemenu" id="filemenu" role="menu" aria-label="File" hidden></div></div>
   <div class="connwrap" id="toolswrap"><button id="bTools" class="ghost" aria-haspopup="menu" aria-expanded="false" aria-controls="toolsmenu">Tools<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
    <div class="connpop filemenu" id="toolsmenu" role="menu" aria-label="Tools" hidden></div></div>
+  <div class="connwrap" id="helpwrap"><button id="bHelp" class="ghost" aria-haspopup="menu" aria-expanded="false" aria-controls="helpmenu">Help<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+   <div class="connpop filemenu" id="helpmenu" role="menu" aria-label="Help" hidden></div></div>
   <div class="fname" id="fname"></div>
   <div class="sp"></div>
   <div class="connwrap" id="connwrap"><button class="conn" id="conn" aria-haspopup="dialog" aria-expanded="false" aria-controls="connpop" title="Connect to Eos, share this show, or join a show on another computer"></button><div class="connpop" id="connpop" role="dialog" aria-label="Connections" hidden></div></div>
@@ -702,7 +708,7 @@ body.viewer td.num{cursor:default}
      <div class="lbl" id="spOrdL">Spot order</div><div class="seg3 seg2" role="group" aria-labelledby="spOrdL"><button data-spot-order="ltr" title="Spot 1 on the left">Left to right</button><button data-spot-order="rtl" title="Spot 1 on the right">Right to left</button></div>
      <div class="eg">Drag the edge of a spot heading to make it wider. Double-click the edge to reset.</div></div>
     <div class="sec"><h5>Edit history</h5><label class="f">Your name on this device<input id="devName" maxlength="40" placeholder="e.g. Jeff, or Booth laptop" autocomplete="off"></label>
-     <div class="eg">Stamped on each edit you make, for right-click › View edit history. Filled in from this computer's account and name where spotONgo can read them (the desktop app, or the Eos helper on this computer), otherwise the kind of device. Type over it to change it; clear it to go back.</div></div>
+     <div class="eg">Stamped on each edit you make, for right-click › View edit history. Filled in from this computer's account and name where spotONgo can read them (the desktop app, or the spotONgo helper on this computer), otherwise the kind of device. Type over it to change it; clear it to go back.</div></div>
     <div class="foot">Saved on this device only, not in the show file.</div>
    </div></div>
   <button id="bUndo" class="ghost" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
@@ -735,7 +741,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.21.2';
+const APP_VERSION = '0.22.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -747,6 +753,106 @@ const SPOT_FIELDS = [['operator','Operator'],['channel','Eos channel'],['locatio
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,10);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ===== Debug log: a rolling record of what the app did, for support =====
+   Pure logic (no page, no storage), pasted into src/app.html; node tests/debuglog.test.js checks the copy matches.
+   The page keeps one log in localStorage on this device. Nothing is sent anywhere: Help › Debug log shows it,
+   and the user copies or saves it to send it on.
+
+   Each entry is [time ms, category, text, repeats]. Categories: 'app' (start, open, save, import results), 'note'
+   (messages shown on screen), 'error' (uncaught errors), 'conn' (helper and console connection), 'osc>' (sent to
+   Eos), 'osc<' (received from Eos), 'sync' (Eos sync pushes, reads and palette fetches).
+   The same entry twice in a row counts up instead of adding a line. Eos sends a steady stream of encoder, wheel and
+   softkey updates while someone works at the console: those are left out (QUIET) so the log keeps what matters. */
+var DebugLog = (function(){
+  'use strict';
+  var MAX = 3000, MAXLEN = 400;
+  var QUIET = /^\/eos\/out\/(ping|active\/wheel\/|wheel\/|softkey\/|fader\/|color\/hs$|pantilt$|xyz$|encoder\/|ds\/|switch\/|direct_select|focus\/|beam\/|form\/|image\/|shutter\/|active\/cue$|pending\/cue$)/;   // active/cue alone is fade progress, many times a second
+  // the console's command line is kept (it shows what Eos made of each command), but only when it changes: see add()
+  var CMDLINE = /^\/eos\/out\/(cmd|user\/\d+\/cmd)$/;
+
+  function clip(s, n){ s = String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' '); n = n || MAXLEN; return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function arg(a){
+    if (typeof a === 'string') return JSON.stringify(a.length > 80 ? a.slice(0, 79) + '…' : a);
+    if (typeof a === 'number') return String(Math.round(a * 10000) / 10000);
+    if (a === null || a === undefined) return 'nil';
+    if (typeof a === 'boolean') return a ? 'T' : 'F';
+    return clip(JSON.stringify(a), 40);
+  }
+  // one OSC message as one line: address then its arguments (strings quoted, so "8" and 8 look different)
+  function osc(address, args){
+    args = Array.isArray(args) ? args : [];
+    var shown = args.slice(0, 24).map(arg).join(' ');
+    return clip(address + (args.length ? ' ' + shown : '') + (args.length > 24 ? ' …(' + args.length + ' args)' : ''));
+  }
+  // an OSC message from the console worth keeping (wheel and softkey chatter is not)
+  function keep(address){ return !QUIET.test(String(address || '')); }
+
+  function create(saved){
+    var entries = Array.isArray(saved) ? saved.filter(function(e){ return Array.isArray(e) && e.length >= 3; }).slice(-MAX) : [];
+    var lastCmd = {};
+    function add(cat, text, now){
+      text = clip(text); now = now || Date.now();
+      var last = entries[entries.length - 1];
+      if (last && last[1] === cat && last[2] === text && now - last[0] < 600000){ last[3] = (last[3] || 1) + 1; last[4] = now; return last; }
+      var e = [now, cat, text]; entries.push(e);
+      if (entries.length > MAX) entries.splice(0, entries.length - MAX);
+      return e;
+    }
+    function oscIn(address, args, now){
+      if (!keep(address)) return null;
+      if (CMDLINE.test(address)){ var t = osc(address, args); if (lastCmd[address] === t) return null; lastCmd[address] = t; return add('osc<', t, now); }
+      return add('osc<', osc(address, args), now);
+    }
+    function oscOut(address, args, now){ return add('osc>', osc(address, args), now); }
+    function clear(){ entries.length = 0; lastCmd = {}; }
+    return {add: add, oscIn: oscIn, oscOut: oscOut, clear: clear, entries: entries,
+      // for localStorage: the newest entries that fit in about maxChars
+      save: function(maxChars){ maxChars = maxChars || 600000; var out = entries, s = JSON.stringify(out);
+        while (s.length > maxChars && out.length > 10){ out = out.slice(Math.floor(out.length / 4)); s = JSON.stringify(out); }
+        return s; }};
+  }
+
+  function pad(n, w){ n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+  // local date and time, with milliseconds: OSC timing problems are often a few hundred ms
+  function stamp(ms){ var d = new Date(ms);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.' + pad(d.getMilliseconds(), 3); }
+  function zone(ms){ var o = -new Date(ms).getTimezoneOffset(), s = o < 0 ? '-' : '+'; o = Math.abs(o); return 'UTC' + s + pad(Math.floor(o / 60)) + ':' + pad(o % 60); }
+
+  // the whole report: a header of facts (label: value, or a nested object as indented lines), then the entries oldest first
+  function report(facts, entries, now){
+    now = now || Date.now();
+    var lines = ['spotONgo debug log', 'Made ' + stamp(now) + ' ' + zone(now), ''];
+    Object.keys(facts || {}).forEach(function(k){ var v = facts[k];
+      if (v === undefined || v === null || v === '') return;
+      if (typeof v === 'object' && !Array.isArray(v)){ lines.push(k + ':'); Object.keys(v).forEach(function(j){ if (v[j] !== undefined && v[j] !== null && v[j] !== '') lines.push('  ' + j + ': ' + clip(typeof v[j] === 'object' ? JSON.stringify(v[j]) : v[j], 1000)); }); }
+      else lines.push(k + ': ' + clip(Array.isArray(v) ? v.join(', ') : v, 1000));
+    });
+    lines.push('', '---- ' + entries.length + ' entr' + (entries.length === 1 ? 'y' : 'ies') + ', oldest first ----');
+    entries.forEach(function(e){ lines.push(stamp(e[0]) + '  ' + (e[1] + '      ').slice(0, 6) + ' ' + e[2] + (e[3] > 1 ? '  (×' + e[3] + ', last ' + stamp(e[4] || e[0]).slice(11) + ')' : '')); });
+    return lines.join('\n') + '\n';
+  }
+
+  return {create: create, osc: osc, keep: keep, report: report, stamp: stamp, MAX: MAX};
+})();
+if (typeof module !== 'undefined') module.exports = DebugLog;
+/* debuglog end */
+/* Debug log for support (Help › Debug log). Kept in this device's browser storage only: the app never sends it anywhere.
+   dlog(category, text) adds a line; the OSC traffic to and from Eos, messages shown on screen and uncaught errors go in by themselves. */
+const DBG_KEY = 'spotongo.debuglog';
+const DBG = DebugLog.create((()=>{ try { return JSON.parse(localStorage.getItem(DBG_KEY) || '[]'); } catch { return []; } })());
+let dbgT = null;
+function dbgStore(){ clearTimeout(dbgT); dbgT = null; try { localStorage.setItem(DBG_KEY, DBG.save()); } catch { try { localStorage.setItem(DBG_KEY, DBG.save(120000)); } catch {} } }
+const dbgSoon = e => { if (e && !dbgT) dbgT = setTimeout(dbgStore, 1500); };
+function dlog(cat, text){ try { dbgSoon(DBG.add(cat, text)); } catch {} }
+function dlogOsc(out, address, args){ try { dbgSoon(out ? DBG.oscOut(address, args) : DBG.oscIn(address, args)); } catch {} }
+// file paths in error stacks name the user's folders: keep only the file name
+const dbgPaths = s => String(s ?? '').replace(/(?:file|https?|app):\/\/[^\s)]*\//g, '').replace(/[A-Za-z]:\\[^\s)]*\\/g, '');
+const dbgStack = e => e?.stack ? dbgPaths(String(e.stack).split('\n').slice(0, 5).map(s=>s.trim()).join(' | ')) : dbgPaths(e?.message ?? e);
+window.addEventListener('error', e => dlog('error', e.error ? dbgStack(e.error) : dbgPaths(`${e.message} at ${e.filename}:${e.lineno}:${e.colno}`)));
+window.addEventListener('unhandledrejection', e => dlog('error', 'Unhandled: ' + dbgStack(e.reason)));
+window.addEventListener('pagehide', dbgStore);
+document.addEventListener('visibilitychange', () => { if (document.hidden) dbgStore(); });
+dlog('app', `---- spotONgo ${APP_VERSION} started${window.SPOTONGO_LAUNCHER ? ` (installed ${window.SPOTONGO_LAUNCHER.version || '?'}${window.SPOTONGO_LAUNCHER.from ? ', '+window.SPOTONGO_LAUNCHER.from : ''})` : ''}`);
 /* a level with no unit is a percentage (80 -> 80%), a time with no unit is in seconds (3 -> 3s, 3/5 -> 3s/5s).
    Anything else (Full, 1:30, FL, a palette) stays as typed. */
 const NUM_RE = /^\d+(?:\.\d+)?$/;
@@ -914,7 +1020,7 @@ function saveRecovery(){ if (remoteClient() && COLLAB.base) return; try{ localSt
 function clearRecovery(){ try{ localStorage.removeItem('fst-recovery'); }catch{} }
 
 let toastT;
-function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+function toast(m){ dlog('note', m); const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
 function ask(msg, ok='OK', cancel='Cancel'){
   return new Promise(res=>{ const d=document.createElement('div'); d.className='dlg';
     d.innerHTML=`<div role="dialog" aria-modal="true"><p></p><div class="btnrow" style="justify-content:flex-end"><button data-r="0">${esc(cancel)}</button><button class="pri" data-r="1">${esc(ok)}</button></div></div>`;
@@ -971,7 +1077,7 @@ const edSince = () => { const t = show.editsFrom && new Date(show.editsFrom); re
 const HIST = {max:5000, cell:20, text:200};
 const DEVNAME_KEY = 'spotongo.deviceName';
 function savedName(){ try { return (localStorage.getItem(DEVNAME_KEY) || '').trim().slice(0, 40); } catch { return ''; } }
-/* with no name typed in, the computer's own: the user account and computer name from the desktop app or the Eos helper on this
+/* with no name typed in, the computer's own: the user account and computer name from the desktop app or the spotONgo helper on this
    computer, or else the kind of device the browser reports (iPad, iPhone, Mac, Windows PC...) */
 const WHO = {v:null};
 const whoText = w => { const u = String(w?.user||'').trim(), c = String(w?.computer||'').trim(); return (u && c ? u+' on '+c : u || c).slice(0, 60); };
@@ -1064,7 +1170,7 @@ function renderTop(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===view));
   fileMenuSync();
 }
-function setBanner(html){ const b=$('#banner'); delete b.dataset.pull; b.innerHTML = html||''; b.hidden = !html; }
+function setBanner(html){ if (html) dlog('note', String(html).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")); const b=$('#banner'); delete b.dataset.pull; b.innerHTML = html||''; b.hidden = !html; }
 
 /* ---------- render ---------- */
 let rendering = false;
@@ -1275,12 +1381,34 @@ function connRender(){
     ${collabUp() && COLLAB.role==='host' ? `<div class="row"><button data-act="sharePin">${COLLAB.pinReq ? 'Edit PIN on' : 'Edit PIN'}</button>${tg('shareLock','Lock everyone to Show',COLLAB.lock)}</div>` : ''}
     ${COLLAB.peers.filter(p=>p.id!==COLLAB.id).length ? `<ul class="peers">${COLLAB.peers.filter(p=>p.id!==COLLAB.id).map(p=>`<li>${esc(p.ip)} · ${p.role==='editor' ? 'can edit' : 'Show only'}</li>`).join('')}</ul>` : ''}</div>`; }
   if (c.join) h += `<div class="sec"><h5>Joined a host</h5><div class="st ${c.join.tone}">${esc(c.join.long)}</div>${modeLocked() ? '<div class="hint">The host has locked everyone to Show.</div>' : ''}<div class="row">${VIEWER && COLLAB.base && !canEdit() && !COLLAB.lock ? '<button data-act="connEdit">Ask to edit</button>' : ''}<button data-act="joinLeave">Leave host</button></div></div>`;
-  else if (CONN.joining) h += `<div class="sec"><h5>Join a host</h5><div class="hint">Work on a show shared by another computer running the helper.</div><div class="row"><input id="connHost" placeholder="192.168.1.20" style="width:170px" value="${esc(LIVE.server.replace(/:\d+$/,''))}" aria-label="Host address"><button class="pri" data-act="joinGo">Join</button></div></div>`;
+  else if (CONN.joining) h += `<div class="sec"><h5>Join a host</h5><div class="hint">Work on a show shared by another computer running the helper.</div><div class="near" id="connNear" aria-live="polite">${nearHTML()}</div><div class="row"><input id="connHost" placeholder="192.168.1.20" style="width:170px" value="${esc(LIVE.server.replace(/:\d+$/,''))}" aria-label="Host address"><button class="pri" data-act="joinGo">Join</button></div></div>`;
   if (!parts.length && !CONN.joining) h += `<div class="sec"><div class="hint">Eos connects to the console and highlights the live cue. Share lets iPads and other computers open this show. Join host works on a show shared by another computer.</div></div>`;
   if (!SERVED) h += `<div class="foot">Uses the helper on this computer (Start spotONgo).</div>`;
   pop.innerHTML = h;
 }
-function connOpen(on){ CONN.open = on; if (!on) CONN.joining = false; connRender(); }
+/* Join a host: other computers running the helper on this network, found by the helper on this computer (Bonjour) */
+const NEAR = {hosts:[], state:'', t:null};
+function nearHTML(){
+  const label = h => h.show || 'No show shared yet', where = h => [h.computer, h.address].filter(Boolean).join(' · ') + (h.lock ? ' · locked to Show' : h.pin ? ' · PIN to edit' : '');
+  if (NEAR.hosts.length) return `<span class="hint">On this network</span>${NEAR.hosts.map(h=>`<button class="nearh" data-act="joinNear" data-h="${esc(h.address+':'+h.port)}" title="Join ${esc(h.computer)}"><b>${esc(label(h))}</b><span>${esc(where(h))}</span></button>`).join('')}<span class="hint">Or type the host's address:</span>`;
+  if (NEAR.state==='down') return `<span class="hint">${DESK ? 'The helper on this computer is not answering, so shows nearby can\'t be listed. Type the host\'s address instead.' : 'To list shows on this network, run Start spotONgo on this computer. Or type the host\'s address:'}</span>`;
+  if (NEAR.state==='off') return '<span class="hint">The helper on this computer is not looking for shows nearby. Type the host\'s address instead.</span>';
+  if (NEAR.state==='none') return '<span class="hint">No other shows found on this network yet. Type the host\'s address instead.</span>';
+  return '<span class="hint">Looking for shows on this network…</span>';
+}
+function nearPoll(){
+  clearTimeout(NEAR.t); NEAR.t = null;
+  if (!CONN.open || !CONN.joining || SERVED || remoteClient()) return;
+  const ctl = new AbortController(), cut = setTimeout(()=>ctl.abort(), 2500), started = Date.now();
+  fetch(`http://localhost:${LIVE.port}/nearby`, {cache:'no-store', signal: ctl.signal}).then(r=>r.json()).then(d=>{
+    NEAR.hosts = (Array.isArray(d.hosts) ? d.hosts : []).filter(h=>h && /^[\w.:\-\[\]]+$/.test(String(h.address||'')) && +h.port>0).map(h=>({show:String(h.show||''), computer:String(h.computer||h.name||''), address:String(h.address), port:+h.port, pin:!!h.pin, lock:!!h.lock}));
+    NEAR.state = d.on===false ? 'off' : NEAR.hosts.length ? 'ok' : (NEAR.state==='wait' || NEAR.state==='none') && Date.now()-NEAR.since > 2500 ? 'none' : 'wait';
+  }, ()=>{ NEAR.hosts = []; NEAR.state = 'down'; }).finally(()=>{ clearTimeout(cut);
+    const box = $('#connNear'); if (box) box.innerHTML = nearHTML();
+    if (CONN.open && CONN.joining) NEAR.t = setTimeout(nearPoll, Math.max(500, 3000 - (Date.now()-started))); });
+}
+function nearStart(){ NEAR.hosts = []; NEAR.state = 'wait'; NEAR.since = Date.now(); nearPoll(); }
+function connOpen(on){ CONN.open = on; if (!on) CONN.joining = false; connRender(); if (on && CONN.joining) nearStart(); }
 function collabLeave(){
   LIVE.server = ''; try { localStorage.removeItem('spotongo.host'); } catch {}
   COLLAB.key = ''; COLLAB.base = null; COLLAB.role = null; COLLAB.peers = []; COLLAB.lock = false; VIEWER = VIEWER_URL;
@@ -1296,8 +1424,9 @@ function connAct(act, b){
     else { LIVE.ws?.close(); LIVE.ws=null; COLLAB.base=null; COLLAB.peers=[]; COLLAB.key=''; COLLAB.role=null; COLLAB.lock=false;
       if (wantConn()) liveConnect(); }   // Eos reconnects on its own, without sharing
     render(); return true; }
-  if (act==='joinToggle'){ if (remoteClient()) collabLeave(); else { CONN.joining = !CONN.joining; connRender(); if (CONN.joining) $('#connHost')?.focus(); } return true; }
+  if (act==='joinToggle'){ if (remoteClient()) collabLeave(); else { CONN.joining = !CONN.joining; connRender(); if (CONN.joining){ nearStart(); $('#connHost')?.focus(); } } return true; }
   if (act==='joinGo'){ collabJoinTo($('#connHost')?.value || ''); return true; }
+  if (act==='joinNear'){ collabJoinTo(b?.dataset.h || ''); return true; }
   if (act==='joinLeave'){ collabLeave(); return true; }
   if (act==='connEdit'){ collabRequestEdit(); return true; }
   if (act==='connCopy'){ const u = b?.dataset.u || ''; (navigator.clipboard?.writeText(u) || Promise.reject()).then(()=>toast('Address copied'), ()=>toast(u)); return true; }
@@ -1318,19 +1447,29 @@ async function liveSetHost(){
   if (!LIVE.ws || LIVE.ws.readyState!==1){ toast('Turn on Eos first (top right).'); return; }
   const v = await askText('Eos console IP address (for Nomad on this computer use 127.0.0.1):', LIVE.host || '', 'Connect'); if (v == null) return;
   const h = v.trim(); if (h && !/^[\w.-]+$/.test(h)){ toast('That does not look like an IP address.'); return; }
-  LIVE.ws.send(JSON.stringify({type:'config', host:h})); toast(h ? 'Connecting to '+h+'…' : 'Console cleared'); }
-function liveSend(address, args=[]){ if (LIVE.ws?.readyState===1) LIVE.ws.send(JSON.stringify({address, args})); }
+  LIVE.ws.send(JSON.stringify({type:'config', host:h})); dlog('conn', 'Console address set to '+(h || '(none)')); toast(h ? 'Connecting to '+h+'…' : 'Console cleared'); }
+function liveSend(address, args=[]){ if (LIVE.ws?.readyState===1){ LIVE.ws.send(JSON.stringify({address, args})); dlogOsc(true, address, args); } else dlog('osc>', 'Not sent, no helper connection: '+DebugLog.osc(address, args)); }
+/* status from the helper: log each change, and ask a newly connected console for its software version */
+function liveLogStatus(m){
+  if (m.version) LIVE.bridge = String(m.version);
+  const t = `Helper${m.version ? ' '+m.version : ''}: console ${m.host ? m.host+':'+(m.port||'') : '(no address set)'} ${m.eos ? 'connected' : 'not connected'}`;
+  if (t === LIVE.status) return; const was = /connected$/.test(LIVE.status || '') && !/not connected$/.test(LIVE.status || '');
+  LIVE.status = t; dlog('conn', t);
+  if (m.eos && !was) setTimeout(()=>liveSend('/eos/get/version'), 300);
+}
 function liveConnect(){
   if (location.protocol!=='file:' && inFrame){ toast('Live follow works in the offline copy of the app. Open the downloaded HTML file in Chrome or Edge.'); LIVE.on=false; liveStatus(); return; }
   if (LIVE.ws && LIVE.ws.readyState < 2) return;
-  let ws; try { ws = new WebSocket('ws://'+(LIVE.server || 'localhost:'+LIVE.port)); } catch(e){ toast('Could not reach the bridge: '+e.message); LIVE.on=false; liveStatus(); return; }
+  dlog('conn', 'Connecting to the helper at '+(LIVE.server || 'localhost:'+LIVE.port));
+  let ws; try { ws = new WebSocket('ws://'+(LIVE.server || 'localhost:'+LIVE.port)); } catch(e){ toast('Could not reach the helper: '+e.message); LIVE.on=false; liveStatus(); return; }
   LIVE.ws = ws;
-  ws.onopen = () => { if (LIVE.ws !== ws) return; if (collabOn()) collabHello(); liveStatus(); liveShare(); };
+  ws.onopen = () => { if (LIVE.ws !== ws) return; dlog('conn', 'Helper connected'); if (collabOn()) collabHello(); liveStatus(); liveShare(); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
     if (LIVE.ws !== ws) return;
     if (/^(welcome|peers|doc|ops)$/.test(m.type)){ collabMessage(m); return; }
-    if (m.type==='status'){ if (m.who && typeof m.who==='object') WHO.v = {user:String(m.who.user||''), computer:String(m.who.computer||'')}; LIVE.eos = !!m.eos; LIVE.host = m.host ?? null; if (Array.isArray(m.ips)) LIVE.ips = m.ips; liveStatus();
+    if (m.type==='status'){ liveLogStatus(m); if (m.who && typeof m.who==='object') WHO.v = {user:String(m.who.user||''), computer:String(m.who.computer||'')}; LIVE.eos = !!m.eos; LIVE.host = m.host ?? null; if (Array.isArray(m.ips)) LIVE.ips = m.ips; liveStatus();
       if (m.host === '' && !LIVE.asked && LIVE.on && !remoteClient()){ LIVE.asked = true; setTimeout(liveSetHost, 50); } return; }
+    if (m.type==='osc'){ dlogOsc(false, m.address, m.args); if (m.address==='/eos/out/get/version') LIVE.eosVer = String(m.args?.[0] ?? ''); }
     if (m.type==='osc' && LIVE.on) syncOsc(m);
     if (m.type!=='osc' || !LIVE.on) return; const a = m.address; let r;
     if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = {list:r[1], num:r[2]}; liveMark(); if (!was || was.list!==r[1] || was.num!==r[2]) syCueFired(LIVE.active); }
@@ -1343,7 +1482,7 @@ function liveConnect(){
       if (r[3]==='0'){ LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
       if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p); } else livePullShow(); }
   };
-  ws.onclose = () => { if (LIVE.ws !== ws) return; LIVE.ws = null; LIVE.eos = false; COLLAB.peers = []; liveStatus(); if (wantConn()) setTimeout(()=>{ if (wantConn() && !LIVE.ws) liveConnect(); }, 3000); };
+  ws.onclose = e => { if (LIVE.ws !== ws) return; dlog('conn', `Helper connection closed${e?.code ? ' (code '+e.code+')' : ''}${wantConn() ? ', retrying in 3 s' : ''}`); LIVE.status = ''; LIVE.ws = null; LIVE.eos = false; COLLAB.peers = []; liveStatus(); if (wantConn()) setTimeout(()=>{ if (wantConn() && !LIVE.ws) liveConnect(); }, 3000); };
   ws.onerror = () => {};
 }
 /* collab-core: field-level diff and apply for shared editing. The same block is pasted into src/app.html and
@@ -1467,7 +1606,7 @@ function collabAdopt(name, keepFile){
   dirty = false; isSample = false; readOnly = false; selCue = show.cues[0]?.id; setBanner(''); render();
 }
 function collabMessage(m){
-  if (m.type==='welcome'){ const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock;
+  if (m.type==='welcome'){ dlog('conn', `Shared show: joined as ${m.role}${m.lock ? ', locked to Show' : ''}`); const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock;
     if (m.denied==='locked') toast('The host has locked everyone to Show.');
     else if (m.denied){ COLLAB.pin = ''; toast(m.denied==='wrong-pin' ? 'That edit PIN is not right.' : 'The host needs an edit PIN.'); if (m.denied==='need-pin') setTimeout(()=>collabRequestEdit(), 50); }
     if (remoteClient()){ VIEWER = !canEdit(); if (canEdit() && was!=='editor') toast('Edit mode. Your changes go to the host and everyone connected.'); if (was==='editor' && !canEdit()) toast(m.lock ? 'The host locked everyone to Show for the run.' : 'The host turned editing off for other computers.'); }
@@ -1559,6 +1698,7 @@ function livePull(){
   const list = show.eos?.list || '1';
   clearTimeout(LIVE.pull?.t);   // a second press starts over: the first one's timer must not cut it short
   const P = LIVE.pull = {list, count:null, seen:new Set(), cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull===P){ const p = LIVE.pull; LIVE.pull = null; livePullEnd(); if (p.cues.size) livePullApply(p); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
+  dlog('sync', 'Inserting cue rows from Eos list '+list);
   liveSend(`/eos/get/cue/${list}/count`); livePullShow();
 }
 function livePullApply(p){
@@ -3399,6 +3539,7 @@ async function syWrite(P, d, mm){
   d.querySelectorAll('[data-r]').forEach(b=>b.disabled = b.dataset.r!=='stop'); prog.hidden = false;
   d.addEventListener('keydown', e=>{ if (e.key==='Escape' && SY.run){ SY.run.stop = true; } });
   SY.run = {errors:[], cur:null, prompt:'', confirms:0, replies:0, stop:false};
+  dlog('sync', `Push started: ${P.count} change${P.count>1?'s':''} to ${P.cues.length} cue${P.cues.length>1?'s':''}, ${msgs.length} OSC messages${P.warnings?.length ? '; warnings: '+P.warnings.map(w=>w.text).join(' ') : ''}`);
   let sent = 0, stopped = false;
   const wait = ms => new Promise(r=>setTimeout(r, ms));
   for (let i = 0; i < msgs.length; i++){
@@ -3423,6 +3564,7 @@ async function syWrite(P, d, mm){
   const errs = SY.run.errors, conf = SY.run.confirms; SY.run = null;
   const when = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
   SY.log.push(`${when}: ${stopped ? `stopped after ${sent} of ${P.count} changes` : `${P.count} change${P.count>1?'s':''}`} to ${P.cues.length} cue${P.cues.length>1?'s':''}${conf?`, ${conf} console prompt${conf>1?'s':''} confirmed`:''}${errs.length?`, ${errs.length} console error${errs.length>1?'s':''}: ${errs.slice(0,3).join('; ')}`:''}`);
+  dlog('sync', 'Push '+SY.log.at(-1));
   if (mm && !errs.length && !stopped) SY.mism = SY.mism.filter(m=>m!==mm);
   d.querySelector('[data-r=stop]')?.remove();
   txt.textContent = stopped ? `Stopped. ${sent} of ${P.count} change${P.count>1?'s were':' was'} sent before the stop; the rest were not. The console is back in Live for spotONgo's user.${errs.length?` Console errors: ${errs.join(' · ')}`:''}` : errs.length ? `Done with ${errs.length} error${errs.length>1?'s':''} from the console: ${errs.join(' · ')}` : `Done. The console accepted every command${conf?` (${conf} confirmation${conf>1?'s':''} answered, such as adding a part to a cue that already had data)`:''}.`;
@@ -3460,6 +3602,7 @@ function syFetchLabels(){
   if (!syLink()){ toast(syBlock() || 'Not connected'); return; }
   const S = sySettings(), kinds = [...new Set(EosSync.FIELDS.filter(f=>S.fields[f.k].on).map(f=>S.fields[f.k].kind))];
   SY.labels = {}; SY.fetch = {left: new Set(kinds), want:{}, got:{}, t: null};
+  dlog('sync', 'Reading palette labels: '+kinds.join(', '));
   for (const k of kinds){ SY.labels[k] = {}; liveSend(`/eos/get/${EosSync.GET[k]}/count`); }
   SY.fetch.t = setTimeout(syFetchDone, 4000); render();
 }
@@ -3469,6 +3612,7 @@ function syFetchAlive(){ const F = SY.fetch; if (!F) return; clearTimeout(F.t); 
   if (b && want) b.textContent = `Reading palette labels… ${got} of ${want}`; }
 function syFetchDone(){
   const F = SY.fetch; if (!F) return; clearTimeout(F.t); SY.fetch = null;
+  dlog('sync', `Palette read ${F.left.size ? 'stopped waiting (console went quiet)' : 'finished'}: ${Object.keys(SY.labels).map(k=>`${k} ${F.got[k] ?? 0} of ${F.want[k] ?? '?'}`).join(', ')}`);
   const S = Collab.clone(sySettings()); const n = EosSync.matchLabels(show, S, SY.labels, false);
   if (n) mutate(()=>{ show.eosSync = S; }); else render();
   const total = Object.values(SY.labels).reduce((a,v)=>a+Object.keys(v).length, 0);
@@ -3588,6 +3732,7 @@ async function syCheck(q, phase='now'){
   SY.mism = SY.mism.filter(m=>m.cue!==q.id).concat(found);
   const ix = m => m.ghost ? 1e6 + parseFloat(m.ghost.num) : show.cues.findIndex(x=>x.id===m.cue); SY.mism.sort((a,b)=>ix(a)-ix(b));
   const fresh = found.filter(m=>!before.some(o=>key(o)===key(m) && o.state===m.state && o.got===m.got));
+  if (fresh.length || phase!=='watch') dlog('sync', `Compare cue ${q.lq || '(blank)'} (${phase}): ${found.length} difference${found.length===1?'':'s'}${found.length ? ': '+found.slice(0,6).map(m=>`${sySpot(m.spot)?.name || m.spot} ${m.field} sheet ${JSON.stringify(m.want ?? '')} console ${JSON.stringify(m.got ?? '')}`).join('; ') : ''}`);
   if (filled) toast(`Cue ${q.lq}: filled ${filled} blank${filled>1?'s':''} from the console${found.length ? `, ${found.length} difference${found.length>1?'s':''} flagged` : ''}`);
   else if (fresh.length) toast(phase==='watch' ? `Cue ${q.lq}: ${fresh.length} change${fresh.length>1?'s':''} on the console during the cue` : `Cue ${q.lq}: ${found.length} difference${found.length>1?'s':''} from the console`);
   if (filled || fresh.length || found.length!==before.length) syRefresh(q, !!filled);
@@ -3641,9 +3786,10 @@ const eiSetOp = () => { for (const p of EI.scan.patches) p.op = eiOpVal(p, EI.op
 async function eiChoose(f){
   if (!f) return; const had = IMP==='eos' && EI.scan; EI.file = f; EI.scan = null; EI.parsed = null; EI.busy = 0.01; IMP = 'eos'; SET.open = false; render();
   const fail = m => { EI.busy = 0; EI.scan = null; if (!had){ EI.file = null; IMP = null; } toast(m); render(); };   // a first file that will not read closes the pop-over again
-  try { EI.scan = await ESF.isShow(f) ? await ESF.scan(f) : await eosIsCSV(f) ? await csvScan(f) : await eosScan(f); } catch(e){ fail('Could not read that file: '+e.message); return; }
+  try { EI.scan = await ESF.isShow(f) ? await ESF.scan(f) : await eosIsCSV(f) ? await csvScan(f) : await eosScan(f); } catch(e){ dlog('error', `Eos import scan of ${f.name}: `+dbgStack(e)); fail('Could not read that file: '+e.message); return; }
   EI.busy = 0;
   if (!EI.scan.patches.length && !EI.scan.lists.length){ fail('That does not look like an Eos show file or an ASCII or CSV export.'); return; }
+  dlog('app', `Eos import: ${f.name} (${(f.size/1048576).toFixed(1)} MB), ${EI.scan.fmt||'ascii'}${EI.scan.version ? ' from Eos '+EI.scan.version : ''}, ${EI.scan.patches.length} channels patched, cue lists ${EI.scan.lists.map(l=>l.list||'?').join(', ') || 'none'}`);
   if (EI.scan.multiList) EI.scan.lists = [{list:'', label:'all lists mixed (this file has no cue list index)'}];
   if (EI.scan.fmt==='esf' && !/^3\./.test(EI.scan.version||'')) toast(`This show file is from Eos ${EI.scan.version||'(unknown version)'}. The reader was checked against Eos 3.3, so check the imported cues, or export CSV from Eos instead.`);
   const saved = show.eos?.chans || {}; EI.sel = {};
@@ -3659,6 +3805,9 @@ async function eiChoose(f){
   // a show that came from Eos before: read straight away and open the comparison
   if (eiCanReconcile()) eiRead();
 }
+const eiParsedSummary = P => [`${P.cues?.length ?? 0} cues`,
+  P.palettes ? 'palettes '+Object.entries(P.palettes).map(([k,v])=>k+' '+Object.keys(v||{}).length).join(' ') : '',
+  P.warnings?.length ? `${P.warnings.length} warning${P.warnings.length>1?'s':''}: ${P.warnings.slice(0,5).map(w=>typeof w==='string'?w:JSON.stringify(w)).join('; ')}` : ''].filter(Boolean).join(', ');
 const eiLinked = () => show.cues.some(q=>q.eos);
 const eiCanReconcile = () => eiLinked() && Object.keys(EI.sel).length > 0 && Object.values(EI.sel).every(v => v && v!=='new' && show.spots.some(p=>p.id===v));
 const eiDefaultMode = () => eiCanReconcile() ? 'reconcile' : show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
@@ -3666,7 +3815,8 @@ async function eiRead(){
   const chans = Object.keys(EI.sel); if (!chans.length){ toast('Pick at least one followspot channel.'); return; }
   EI.busy = 0.01; render();
   try { EI.parsed = await (EI.scan.fmt==='esf' ? ESF.parse : EI.scan.fmt==='csv' ? csvParse : eosParse)(EI.file, chans, f=>{ EI.busy = Math.max(.01,f); const b = main.querySelector('.ei-bar i'); if (b) b.style.width = Math.round(f*100)+'%'; }, EI.scan); }
-  catch(e){ toast('Read failed: '+e.message); }
+  catch(e){ dlog('error', 'Eos import read: '+dbgStack(e)); toast('Read failed: '+e.message); }
+  if (EI.parsed) dlog('app', `Eos import read for channels ${chans.join(', ')}: ${eiParsedSummary(EI.parsed)}`);
   EI.busy = 0; if (EI.mode!=='reconcile' || !eiCanReconcile()) EI.mode = eiDefaultMode(); EI.rec = {};
   if (EI.parsed && !EI.map){ const seen = eosParamsSeen(EI.parsed, chans), has = c => seen.some(p=>p.cat===c);
     EI.map = {character: has(2)?'cat:2':'', color: has(3)?'cat:3':'', size: (has(4)||has(5)||has(6))?'cat:4,5,6':''}; }
@@ -4107,8 +4257,9 @@ async function fmChoose(files){
     try { const list = await FileMaker.readFile(f.name, new Uint8Array(await f.arrayBuffer()));
       for (const t of list){ if (!t.kind){ if (list.length===1) FM.err.push(`${f.name} is not a Spot On setup, characters, tracking or scene list table.`); continue; }
         FM.tables = FM.tables.filter(x=>x.kind!==t.kind); FM.tables.push(t); } }
-    catch(e){ FM.err.push(`${f.name}: ${e.message}`); }
+    catch(e){ FM.err.push(`${f.name}: ${e.message}`); dlog('error', `FileMaker import of ${f.name}: `+dbgStack(e)); }
   }
+  dlog('app', `FileMaker import: ${files.map(f=>f.name).join(', ')} gave tables ${FM.tables.map(t=>t.kind+(t.rows?.length!=null?' ('+t.rows.length+' rows)':'')).join(', ') || 'none'}${FM.err.length ? '; problems: '+FM.err.join(' ') : ''}`);
   FM.busy = false; if (!FM.tables.length && FM.err.length){ toast(FM.err.join(' ')); FM.err = []; IMP = null; } render();
 }
 function fmView(){
@@ -4381,6 +4532,7 @@ async function loadText(text, name, handle=null){
   if (remoteClient() && COLLAB.base && !canEdit()){ toast('You are viewing the host\'s show. Press Edit to make changes.'); return; }
   if (!await confirmReplaceForAll()) return;
   const r = migrate(obj);
+  dlog('app', `Opened ${name}: format v${r.from}${r.newer ? ' (newer than this app, read-only)' : r.from < FORMAT_VERSION ? ' upgraded to v'+FORMAT_VERSION : ''}, saved by ${obj.savedBy || 'unknown'}, ${obj.cues.length} cues`);
   show = r.show; fileName = name; fileHandle = handle; dirty = false; isSample = false; readOnly = r.newer; undo = []; redo = [];
   selCue = show.cues[0]?.id; hidden = new Set(); printSel = null; clearRecovery();
   setBanner(r.newer ? `This show was saved by a newer version of the app (format v${r.from}). It is open read-only so nothing is lost. Update the app to edit it.`
@@ -4402,7 +4554,7 @@ async function save(as=false){
     else if (canFSA){ const h = await showSaveFilePicker({suggestedName: fileHandle?.name || safeName(), types:[{description:'Show file', accept:{'application/json':[EXT]}}]}); await writeHandle(h); fileHandle = h; fileName = h.name; }
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([serialize()],{type:'application/json'})); a.download = safeName(); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); fileName = safeName(); }
     dirty = false; isSample = false; clearRecovery(); renderTop(); toast('Saved '+fileName);
-  } catch(e){ if (e?.name!=='AbortError' && e?.code!=='declined') toast('Not saved: '+(e?.message||e?.code||e)); }
+  } catch(e){ if (e?.name!=='AbortError' && e?.code!=='declined'){ dlog('error', 'Save: '+dbgStack(e)); toast('Not saved: '+(e?.message||e?.code||e)); } }
 }
 async function saveDownload(name, data, type){
   if (downloads) { try { await downloads.save({filename:name, data}); toast('Saved '+name); } catch(e){ toast('Not saved'); } return; }
@@ -4468,10 +4620,16 @@ const TOOLS_MENU = [
   {id:'pushCue', get label(){ const q = syCurCue(); return `Push cue ${q ? q.lq || '(blank)' : ''} to Eos…`.replace('  ', ' '); }, run:()=>syPushFromSheet(syCurCue()), edit:true, off:()=>!syCanPush(syCurCue())},
   {id:'pushSpot', get label(){ const p = sySpot(SY.cellSpot), q = syCurCue(); return p && q ? `Push ${p.name} in cue ${q.lq || '(blank)'} to Eos…` : 'Push this spot to Eos…'; }, run:()=>syPushFromSheet(syCurCue(), SY.cellSpot), edit:true, off:()=>!syCanPush(syCurCue(), SY.cellSpot)},
   {id:'labelParts', label:'Label all cue parts on Eos…', run:()=>syPushFromSheet(null, null, true), edit:true, off:()=>VIEWER || readOnly || !syLink() || !show.spots.some(p=>EosSync.okNum(p.channel) && sySettings().spots[p.id]?.part)}];
+/* Help: support. These work in Show mode too. New items go here (and in the Help menu in desktop/main.js) */
+const HELP_MENU = [
+  {id:'debugLog', label:'Debug log…', run:dbgOpen},
+  {id:'debugCopy', label:'Copy debug log', run:()=>dbgCopy()},
+  {id:'debugSave', label:'Save debug log…', run:()=>dbgSave()}];
 const MENUS = {file:{items:FILE_MENU, btn:'#bFile', pop:'#filemenu', wrap:'#filewrap',
     foot:'Show mode: switch to Edit to start a new show, save a copy, import or export.'},
-  tools:{items:TOOLS_MENU, btn:'#bTools', pop:'#toolsmenu', wrap:'#toolswrap', foot:'Show mode: switch to Edit to use the tools.'}};
-const menuItems = () => [...FILE_MENU, ...TOOLS_MENU].filter(Boolean);
+  tools:{items:TOOLS_MENU, btn:'#bTools', pop:'#toolsmenu', wrap:'#toolswrap', foot:'Show mode: switch to Edit to use the tools.'},
+  help:{items:HELP_MENU, btn:'#bHelp', pop:'#helpmenu', wrap:'#helpwrap', foot:''}};
+const menuItems = () => [...FILE_MENU, ...TOOLS_MENU, ...HELP_MENU].filter(Boolean);
 const fileItem = id => menuItems().find(i=>i.id===id);
 const fileOn = i => !(i.edit && VIEWER) && !i.off?.();
 const fileKey = i => i.key ? (MAC ? (i.shift?'⇧':'')+'⌘'+i.key : 'Ctrl+'+(i.shift?'Shift+':'')+i.key) : '';
@@ -4488,7 +4646,7 @@ function menuRender(k){
   const M = MENUS[k];
   $(M.pop).innerHTML = M.items.map(i => { if (!i) return '<div role="separator"></div>'; const n = i.badge?.();
     return `<button role="menuitem" data-file="${i.id}" tabindex="-1" ${fileOn(i)?'':'disabled'}><span>${esc(i.label)}</span>${n?`<span class="setbadge" title="${n} difference${n>1?'s':''} from the console">${n}</span>`:''}${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>`; }).join('')
-    + (VIEWER ? `<div class="foot">${esc(M.foot)}</div>` : '');
+    + (VIEWER && M.foot ? `<div class="foot">${esc(M.foot)}</div>` : '');
 }
 function menuOpen(k, on, focus){
   if (on) for (const o in MENUS) if (o!==k) menuOpen(o, false);
@@ -4508,6 +4666,57 @@ for (const k in MENUS){ const M = MENUS[k], keys = Object.keys(MENUS);
     else if (e.key==='Escape' || e.key==='Tab'){ if (e.key==='Escape') e.preventDefault(); menuOpen(k, false); if (e.key==='Escape') $(M.btn).focus(); }
   });
   document.addEventListener('click', e => { if (!$(M.pop).hidden && !e.target.closest?.(M.wrap)) menuOpen(k, false); });
+}
+/* Help › Debug log: what the log holds, with the facts support asks first (versions, connection, show, Eos sync settings) */
+function dbgFacts(){
+  const L = window.SPOTONGO_LAUNCHER, S = show.eosSync, ws = LIVE.ws?.readyState;
+  return {
+    'App': `${APP_VERSION}${L ? ` (installed ${L.version || '?'}${L.from ? ', '+L.from : ''})` : ''}`,
+    'Desktop app': DESK ? `${L?.desktop || 'yes'} on ${DESK.platform}` : 'no (browser)',
+    'spotONgo helper': LIVE.bridge || (ws===1 ? 'connected (version not reported)' : ''),
+    'Eos console software': LIVE.eosVer || '',
+    'Browser': navigator.userAgent,
+    'Screen': `${screen.width}×${screen.height} at ${devicePixelRatio}x, window ${innerWidth}×${innerHeight}`,
+    'Language and time zone': `${navigator.language}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
+    'Connection': {'Eos switch': LIVE.on ? 'on' : 'off', 'Helper': ws===1 ? 'connected' : ws===0 ? 'connecting' : 'not connected', 'Helper address': LIVE.server || 'this computer',
+      'Console': LIVE.eos ? 'connected' : 'not connected', 'Console address': LIVE.host ?? '', 'Follow cues': LIVE.follow, 'Sharing': LIVE.share || remoteClient() ? `${COLLAB.role || 'not joined'}, ${COLLAB.peers.length} connected${COLLAB.lock ? ', locked to Show' : ''}` : 'off',
+      'Active cue': LIVE.active ? LIVE.active.list+'/'+LIVE.active.num : ''},
+    'Show': {'File': fileName, 'Format': `v${show.formatVersion ?? FORMAT_VERSION}${readOnly ? ' (read-only)' : ''}`, 'Unsaved changes': dirty ? 'yes' : 'no', 'Saved by': show.savedBy || '',
+      'Size': `${show.cues.length} cues, ${show.spots.length} spots, ${show.characters.length} characters, ${show.colors?.length ?? 0} colors`,
+      'Spot channels': show.spots.map(p=>`${p.name} ${p.channel || '(none)'}`).join(', '),
+      'Eos import': show.eos ? `list ${show.eos.list || '?'}${show.eos.file ? ' from '+show.eos.file : ''}${show.eos.at ? ' on '+show.eos.at.slice(0, 10) : ''}` : ''},
+    'Eos sync': S ? {'Settings': Object.fromEntries(Object.entries(S).filter(([k])=>k!=='pal')), 'Palettes mapped': Object.entries(S.pal || {}).map(([k, v])=>`${k} ${Object.keys(v || {}).length}`).join(', '),
+      'Compare on Go': SY.compare ? 'on' : 'off', 'Differences flagged': SY.mism.length, 'Push log': SY.log.slice(-5).join(' / ')} : '',
+    'Display': `${getTheme()} theme, ${VIEWER ? 'Show' : 'Edit'} mode, command line ${CMD.on ? 'on' : 'off'}, auto-update ${localStorage.getItem('spotongo.autoupdate')==='off' ? 'off' : 'on'}`,
+  };
+}
+function dbgText(){ let f; try { f = dbgFacts(); } catch(e){ f = {'Facts': 'could not be read: '+dbgStack(e)}; } return DebugLog.report(f, DBG.entries); }
+async function dbgCopy(text){
+  text = text || dbgText();
+  try { await navigator.clipboard.writeText(text); toast('Debug log copied. Paste it into a message or Discord post to us.'); return true; }
+  catch { if (!document.querySelector('.dbg')) dbgOpen(); const t = document.querySelector('.dbg textarea'); t?.focus(); t?.select(); toast('Copy did not work here: the log is selected, press '+(MAC ? '⌘C' : 'Ctrl+C')); return false; }
+}
+async function dbgSave(text){
+  text = text || dbgText(); const name = `spotONgo debug log ${DebugLog.stamp(Date.now()).slice(0, 16).replace(':', '')}.txt`;
+  if (canFSA){ try { const h = await showSaveFilePicker({suggestedName: name, types:[{description:'Text file', accept:{'text/plain':['.txt']}}]});
+      const w = await h.createWritable(); await w.write(text); await w.close(); toast('Saved '+h.name); } catch(e){ if (e?.name!=='AbortError') toast('Not saved: '+e.message); } return; }
+  await saveDownload(name, text, 'text/plain;charset=utf-8');
+}
+function dbgOpen(){
+  document.querySelector('.dlg .dbg')?.closest('.dlg').remove();
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="dbgH" class="dbg"><h2 id="dbgH">Debug log</h2>
+    <p class="hint">A running record of what spotONgo did on this device: messages to and from Eos, imports, opens and saves, connection changes and errors. It stays on this device and is never sent anywhere by the app. If something goes wrong, copy or save it and send it to us with a note on what happened and about when.</p>
+    <textarea readonly spellcheck="false" aria-label="Debug log"></textarea>
+    <div class="btnrow"><button data-r="clear" title="Start the log over">Clear</button><span class="sp"></span><button data-r="save">Save…</button><button data-r="copy" class="pri">Copy</button><button data-r="close">Close</button></div></div>`;
+  const ta = d.querySelector('textarea'), fill = () => { ta.value = dbgText(); ta.scrollTop = ta.scrollHeight; };
+  document.body.append(d); fill(); d.querySelector('.pri').focus();
+  d.addEventListener('click', async e => { const b = e.target.closest('[data-r]');
+    if (e.target===d || b?.dataset.r==='close'){ d.remove(); return; } if (!b) return;
+    if (b.dataset.r==='copy') dbgCopy(ta.value);
+    else if (b.dataset.r==='save') dbgSave(ta.value);
+    else if (b.dataset.r==='clear' && await ask('Clear the debug log on this device? Copy or save it first if you are about to send it.', 'Clear')){ DBG.clear(); dlog('app', `Debug log cleared (spotONgo ${APP_VERSION})`); dbgStore(); fill(); } });
+  d.addEventListener('keydown', e => { if (e.key==='Escape'){ e.stopPropagation(); d.remove(); } });
 }
 /* Tools › Delete empty cue rows: rows with nothing typed in them (a scene name alone does not count). Undo brings them back */
 /* a row whose console cue was deleted (Follow the console's cue list) counts as empty even with its cue number and label */
