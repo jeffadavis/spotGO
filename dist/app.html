@@ -107,6 +107,18 @@ tr.cue.live-a td{background:var(--liveFill)}tr.cue.live-a td.num{box-shadow:inse
 :root{--liveFill:light-dark(#c9ecd6,#1d4a31);--liveInk:light-dark(#0d5a2f,#9fe3b9);--trk:light-dark(#a3266c,#cf4a95);--lvUp:light-dark(#1559d6,#4b95ff);--lvDn:light-dark(#11803f,#39d27a)}
 @supports not (color: light-dark(#000,#fff)){:root{--liveFill:#c9ecd6;--liveInk:#0d5a2f;--trk:#a3266c;--lvUp:#1559d6;--lvDn:#11803f}@media (prefers-color-scheme:dark){:root{--liveFill:#1d4a31;--liveInk:#9fe3b9;--trk:#cf4a95;--lvUp:#4b95ff;--lvDn:#39d27a}}}
 :root[data-theme=light]{--liveFill:#c9ecd6;--liveInk:#0d5a2f;--trk:#a3266c;--lvUp:#1559d6;--lvDn:#11803f}:root[data-theme=dark]{--liveFill:#1d4a31;--liveInk:#9fe3b9;--trk:#cf4a95;--lvUp:#4b95ff;--lvDn:#39d27a}
+/* edit highlights: a highlighter swipe on each value edited since Tools › Clear edit highlights, and a corner on the cell */
+:root{--edFill:light-dark(#fff0a0,#5a4c0e);--edMk:light-dark(#c99a00,#e6c24a)}
+@supports not (color: light-dark(#000,#fff)){:root{--edFill:#fff0a0;--edMk:#c99a00}@media (prefers-color-scheme:dark){:root{--edFill:#5a4c0e;--edMk:#e6c24a}}}
+:root[data-theme=light]{--edFill:#fff0a0;--edMk:#c99a00}:root[data-theme=dark]{--edFill:#5a4c0e;--edMk:#e6c24a}
+body.edhl .vals>span.ed,body.edhl .grid .lq input.ed{background:var(--edFill);border-radius:3px}
+body.edhl #main td.cell.ed{background-image:linear-gradient(225deg,var(--edMk) 0 8px,transparent 8px)}
+body:not(.edhl) .marks .edm{display:none}
+.dlg>div.hist{max-width:620px;max-height:84vh;overflow:auto}.hist h2{margin:0;font-size:20px}
+.hist table{border-collapse:collapse;width:100%;font-size:14px}.hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.hist th{font-size:12.5px;color:var(--mute);font-weight:600}.hist .when{white-space:nowrap;color:var(--mute);font-size:13px}.hist .chg s{color:var(--mute)}.hist .chg b{font-weight:600;background:var(--edFill);border-radius:3px;padding:0 3px}
+.viewpop input#devName{width:100%}
+.marks .edm{background:var(--edFill);border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--edMk)}
 .connwrap{position:relative}
 .conn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px 5px 10px;min-height:34px;font-size:14px;font-weight:600;background:var(--field);white-space:nowrap;max-width:46vw}
 .conn .lbl{overflow:hidden;text-overflow:ellipsis}.conn .car{opacity:.6;font-size:11px}
@@ -577,6 +589,8 @@ body.viewer td.num{cursor:default}
 .sheet.fm td.cl,.sheet.fm td.cn{font-size:13.5px}
 .sheet.fm td.cn{position:relative}
 .sheet .tick{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border:1px solid #aaa}
+.sheet td.cln{position:relative}
+.sheet .tick.ed{width:11px;height:11px;background:#e0218a;border-color:#8f0f55;color:#fff;font:700 9px/10px Arial,sans-serif;text-align:center;font-style:normal}.sheet .tick.ed::after{content:"✓"}
 .sheet.fm tr.sc td{height:auto;background:#ffff5c;color:#111;font:16px/1.1 Arial,Helvetica,sans-serif;text-transform:none;padding:2px;border:1.5px solid #111;border-left:1.5px solid #111;text-align:center}
 .sheet.fm tr.sc.song td{background:#99fbff}
 .sheet.fm tr.sc.act td{background:#111;color:#fff;font-weight:700;letter-spacing:1px}
@@ -628,7 +642,7 @@ body.viewer td.num{cursor:default}
 .sheet.bx td.bin{font-size:14px!important;border-left:0!important;text-align:right!important}
 .sheet.bx td.bch{position:relative;font:700 14px/1.05 Arial,Helvetica,sans-serif!important;text-transform:uppercase;overflow-wrap:anywhere;padding:2px 3px!important}
 .sheet.bx td.bch.lg{font-size:12.5px!important}.sheet.bx td.bch.xl{font-size:11px!important}
-.sheet.bx td.bch .tick{right:auto;left:3px;top:3px;bottom:auto}
+.sheet.bx td.bch .tick{right:auto;left:3px;top:3px;bottom:auto}.sheet.bx td.bnt .tick.nb{right:3px;bottom:3px;left:auto;top:auto}
 .sheet.bx td.fr{background:#f8c6c6}
 .sheet.bx td.blo,.sheet.bx td.bnt{font-size:13px!important}
 .sheet.bx td.bnt{position:relative}
@@ -643,6 +657,10 @@ body.viewer td.num{cursor:default}
 .sheet table.cband{margin-bottom:0}.sheet.bx table.bxo.cband{border-spacing:5px 0}
 .sheet b.lqn{white-space:nowrap}.sheet b.lqn.q2{zoom:.85}.sheet b.lqn.q3{zoom:.72}.sheet b.lqn.q4{zoom:.6}.sheet b.lqn.q5{zoom:.5}
 .sheet td.lq,.sheet td.cq,.sheet .cqb{overflow:hidden}
+.sheet td.ed:not(.fr):not(.al),.sheet .stk.ed:not(.al){background-color:#fff27a!important}
+.sheet td.ed,.sheet .stk.ed{box-shadow:inset 0 0 0 1.5px #c9a400}
+.sheet td.ed.fr,.sheet td.ed.al,.sheet .stk.ed.al{box-shadow:inset 0 0 0 3px #f0cc00}
+.sheet[data-ednote]::before{content:attr(data-ednote);display:block;margin:0 0 6px;padding:3px 8px;background:#fff27a;border:1px solid #c9a400;font:700 10.5px/1.3 Cabin,Calibri,"Trebuchet MS",sans-serif;color:#111;text-align:center}
 /*SHEETCSS_END*/
 @media print{
  html,body{height:auto;overflow:visible;background:#fff}
@@ -671,8 +689,11 @@ body.viewer td.num{cursor:default}
     <div class="sec"><h5>Cue sheet</h5>
      <button class="tg" id="trkHlTg" role="switch" aria-checked="true"><span>Highlight tracking values</span><span class="sw"></span></button>
      <div class="eg" id="trkHlEg"></div>
+     <button class="tg" id="edHlTg" role="switch" aria-checked="true"><span>Show edit highlights</span><span class="sw"></span></button>
      <div class="lbl" id="spOrdL">Spot order</div><div class="seg3 seg2" role="group" aria-labelledby="spOrdL"><button data-spot-order="ltr" title="Spot 1 on the left">Left to right</button><button data-spot-order="rtl" title="Spot 1 on the right">Right to left</button></div>
      <div class="eg">Drag the edge of a spot heading to make it wider. Double-click the edge to reset.</div></div>
+    <div class="sec"><h5>Edit history</h5><label class="f">Your name on this device<input id="devName" maxlength="40" placeholder="e.g. Jeff, or Booth laptop" autocomplete="off"></label>
+     <div class="eg">Stamped on each edit you make, for right-click › View edit history. Filled in from this computer's account and name where spotONgo can read them (the desktop app, or the Eos helper on this computer), otherwise the kind of device. Type over it to change it; clear it to go back.</div></div>
     <div class="foot">Saved on this device only, not in the show file.</div>
    </div></div>
   <button id="bUndo" class="ghost" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
@@ -705,7 +726,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.17.0';
+const APP_VERSION = '0.18.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -804,7 +825,12 @@ function normalize(s){
   s.recipients = Array.isArray(s.recipients) ? s.recipients : b.recipients;
   for (const k of ['songs','actBreaks']) s[k] = Array.isArray(s[k]) ? s[k].filter(x=>typeof x==='string' && x) : [];
   s.colors = Array.isArray(s.colors) ? s.colors.filter(c=>c&&c.name!=null).map(c=>({name:String(c.name), hex:c.hex||'', source:c.source||'manual', ...(c.gel?{gel:String(c.gel)}:{})})) : [];
-  s.cues.forEach(q => { Object.assign(q, {...newCue(), ...q}); q.cells ||= {}; q.rehTo ||= []; });
+  s.cues.forEach(q => { Object.assign(q, {...newCue(), ...q}); q.cells ||= {}; q.rehTo ||= []; edClean(q); });
+  if (typeof s.editsFrom !== 'string') delete s.editsFrom;
+  { const ids = new Set(s.cues.map(q=>q.id)), str = v => typeof v==='string' ? v.slice(0, HIST.text) : '';
+    s.editLog = (Array.isArray(s.editLog) ? s.editLog : []).filter(e=>e && typeof e.id==='string' && Number.isFinite(e.t) && ids.has(e.q) && typeof e.f==='string')
+      .map(e=>({id:e.id, t:e.t, by:str(e.by), q:e.q, s:str(e.s), f:e.f, from:str(e.from), to:str(e.to)})).slice(-HIST.max);
+    if (!s.editLog.length) delete s.editLog; }
   s.characters.forEach(c => { c.id ||= uid(); });
   s.printLayouts = Array.isArray(s.printLayouts) ? s.printLayouts.map(x=>lbClean(x)) : [];
   if (s.eosSync) s.eosSync = EosSync.normalize(s.eosSync);
@@ -864,14 +890,14 @@ function sampleShow(){
 const VIEWER_URL = /[?#&](viewer|show)(?=$|&)/.test(location.search+location.hash) || /\/viewer\/?$/.test(location.pathname);   // Show mode from the address
 let VIEWER = VIEWER_URL;
 let show = blankShow(), fileName = 'Not saved yet', fileHandle = null, dirty = false, readOnly = false, isSample = false;
-let view = 'cues', selCue = show.cues[0].id, hidden = new Set(), printSel = null, printMode = 'each', printOnOff = false, printLayout = 'modern';
+let view = 'cues', selCue = show.cues[0].id, hidden = new Set(), printSel = null, printMode = 'each', printOnOff = false, printEd = false, printEdOnly = false, printLayout = 'modern';
 let undo = [], redo = [], pending = null, photoFor = null, downloads = null, recTimer = null;
 const snap = () => JSON.stringify(show);
 const mark = () => ({s:snap(), n:COLLAB.n});
 const unmark = e => collabUndoState(e);
 
 function markDirty(){ dirty = !(remoteClient() && COLLAB.base); renderTop(); liveShare(); clearTimeout(recTimer); recTimer = setTimeout(saveRecovery, 800); }
-function mutate(fn, rerender=true){ undo.push(mark()); if (undo.length>200) undo.shift(); redo = []; fn(); markDirty(); if (rerender) render(); }
+function mutate(fn, rerender=true){ const m = mark(); undo.push(m); if (undo.length>200) undo.shift(); redo = []; fn(); trackEdits(m.s); markDirty(); if (rerender) render(); }
 function doUndo(){ if(!undo.length) return; redo.push(mark()); show = unmark(undo.pop()); markDirty(); render(); toast('Undone'); }
 function doRedo(){ if(!redo.length) return; undo.push(mark()); show = unmark(redo.pop()); markDirty(); render(); toast('Redone'); }
 function saveRecovery(){ if (remoteClient() && COLLAB.base) return; try{ localStorage.setItem('fst-recovery', JSON.stringify({at:Date.now(), name:fileName, show})); }catch{} }
@@ -898,11 +924,89 @@ function askText(msg, value='', ok='OK', cancel='Cancel'){
     d.addEventListener('keydown',e=>{ if(e.key==='Escape') done(null); else if(e.key==='Enter' && e.target===inp){ e.preventDefault(); done(inp.value); } }); });
 }
 
+/* ---------- edit highlights ----------
+   Every edit marks the values it changed: q.edited = {cue:{lq:1, label:1, ...}, cells:{<spot id>:{intensity:1, ...}}}.
+   The marks are saved in the show (so they sync when sharing and undo takes them back with the edit) and stay until
+   Tools › Clear edit highlights, which also stamps show.editsFrom. trackEdits compares the show with the snapshot taken
+   before the edit, so typing, the command line, drag and drop, imports, reconcile and Eos sync fills all count. A whole
+   new cue list (a replace import) starts clean. An action the app works out (auto) is not an edit by itself. */
+const ED_CUE = ['lq','label','page','callerNote'];
+function edClean(q){ const e = q.edited; if (!e || typeof e!=='object'){ delete q.edited; return; }
+  const set = o => o && typeof o==='object' ? Object.fromEntries(Object.keys(o).filter(f=>o[f]).map(f=>[f,1])) : {};
+  const cue = set(e.cue), cells = {}; for (const [sid, o] of Object.entries(e.cells && typeof e.cells==='object' ? e.cells : {})){ const c = set(o); if (Object.keys(c).length) cells[sid] = c; }
+  if (Object.keys(cue).length || Object.keys(cells).length) q.edited = {...(Object.keys(cue).length?{cue}:{}), ...(Object.keys(cells).length?{cells}:{})}; else delete q.edited; }
+function trackEdits(before){
+  let b; try { b = JSON.parse(before); } catch { return 0; }
+  const old = new Map((b.cues||[]).map(q=>[q.id, q])); if (!show.cues.some(q=>old.has(q.id))) return 0;
+  const str = v => String(v ?? '').trim(); let n = 0; const log = [], t = Date.now(), by = deviceName();
+  const flag = (q, sid, f, from, to) => { const e = q.edited ||= {}, box = sid ? ((e.cells ||= {})[sid] ||= {}) : (e.cue ||= {}); if (!box[f]){ box[f] = 1; n++; }
+    log.push({id:uid(), t, by, q:q.id, s:sid||'', f, from:from.slice(0, HIST.text), to:to.slice(0, HIST.text)}); };
+  for (const q of show.cues){ const o = old.get(q.id);
+    if (o && JSON.stringify(o) === JSON.stringify(q)) continue;
+    for (const f of ED_CUE) if (str(q[f]) !== str(o?.[f])) flag(q, null, f, str(o?.[f]), str(q[f]));
+    for (const sid of new Set([...Object.keys(q.cells||{}), ...Object.keys(o?.cells||{})])){ const c = q.cells?.[sid] || {}, oc = o?.cells?.[sid] || {};
+      for (const f of CELL_FIELDS){ if (f==='action' && c.auto) continue; if (str(c[f]) !== str(oc[f])) flag(q, sid, f, str(oc[f]), str(c[f])); } } }
+  if (log.length) histAdd(log);
+  return n;
+}
+const edCell = (q, sid) => !!q.edited?.cells?.[sid];
+const edCue = q => !!q.edited?.cue;
+const edF = (q, sid, ...fs) => fs.some(f => sid ? q.edited?.cells?.[sid]?.[f] : q.edited?.cue?.[f]);
+const edCount = () => show.cues.filter(q=>q.edited).length;
+const edSince = () => { const t = show.editsFrom && new Date(show.editsFrom); return t && !isNaN(t) ? t.toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) : ''; };
+/* Edit history: show.editLog holds who changed what and when, one entry per changed value, oldest first:
+   {id, t (ms), by (the device name), q (cue id), s (spot id, '' for the cue's own fields), f (field), from, to}.
+   Entries have ids so shared editing sends each new one as a small insert. Kept to the last HIST.cell changes of each
+   cue or spot entry and HIST.max in all. Right-click a cue or spot entry › View edit history. Clearing the highlights keeps it. */
+const HIST = {max:5000, cell:20, text:200};
+const DEVNAME_KEY = 'spotongo.deviceName';
+function savedName(){ try { return (localStorage.getItem(DEVNAME_KEY) || '').trim().slice(0, 40); } catch { return ''; } }
+/* with no name typed in, the computer's own: the user account and computer name from the desktop app or the Eos helper on this
+   computer, or else the kind of device the browser reports (iPad, iPhone, Mac, Windows PC...) */
+const WHO = {v:null};
+const whoText = w => { const u = String(w?.user||'').trim(), c = String(w?.computer||'').trim(); return (u && c ? u+' on '+c : u || c).slice(0, 60); };
+function autoName(){
+  const w = whoText(DESK?.who) || whoText(WHO.v); if (w) return w;
+  const ua = navigator.userAgent || '';
+  return /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android device'
+    : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows PC' : /Linux|CrOS/.test(ua) ? 'Computer' : 'This device';
+}
+function deviceName(){ return savedName() || autoName(); }
+function histAdd(entries){
+  const L = show.editLog ||= []; L.push(...entries);
+  const per = {}; for (let i = L.length - 1; i >= 0; i--){ const k = L[i].q+'|'+L[i].s; per[k] = (per[k]||0) + 1; if (per[k] > HIST.cell) L.splice(i, 1); }
+  if (L.length > HIST.max) L.splice(0, L.length - HIST.max);
+}
+const HIST_F = {action:'Action', intensity:'Level', time:'Time', character:'Character', frame:'Color', size:'Size', location:'Location', note:'Note',
+  lq:'Cue number', label:'Cue label', page:'Script page', callerNote:'Caller note'};
+function histOpen(q, sid){
+  const sp = sid && show.spots.find(p=>p.id===sid), list = (show.editLog||[]).filter(e=>e.q===q.id && (!sid || e.s===sid || !e.s)).reverse();
+  const val = v => v ? esc(v) : '<i class="hint">blank</i>';
+  const rows = list.map(e=>{ const p = e.s && show.spots.find(x=>x.id===e.s);
+    return `<tr><td class="when">${esc(new Date(e.t).toLocaleString([], {dateStyle:'medium', timeStyle:'short'}))}</td><td>${e.by ? esc(e.by) : '<i class="hint">no name set</i>'}</td>
+      <td>${!sid && p ? esc(p.name)+' · ' : ''}${esc(HIST_F[e.f]||e.f)}</td><td class="chg"><s>${val(e.from)}</s> → <b>${val(e.to)}</b></td></tr>`; }).join('');
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div class="hist" role="dialog" aria-modal="true" aria-labelledby="histT" tabindex="-1"><h2 id="histT">Edit history: cue ${esc(q.lq||'(blank)')}${sp ? ', '+esc(sp.name) : ''}</h2>
+    ${rows ? `<table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Change</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="hint">No edits recorded here yet. History starts with spotONgo ${APP_VERSION}; older edits are not in it.</p>`}
+    <p class="hint">Your edits on this device are recorded as ${esc(deviceName())}. Change it in Display options. Up to ${HIST.cell} changes are kept for each ${sid ? 'spot entry' : 'cue and spot entry'}.</p>
+    <div class="btnrow" style="justify-content:flex-end"><button class="pri" data-r="1">Close</button></div></div>`;
+  document.body.append(d); d.querySelector('.pri').focus();
+  d.addEventListener('click', e=>{ if (e.target.closest('[data-r]') || e.target===d) d.remove(); });
+  d.addEventListener('keydown', e=>{ if (e.key==='Escape') d.remove(); });
+}
+/* Tools › Clear edit highlights: asks first, and Undo brings them back */
+async function clearEdits(){
+  const n = edCount(); if (!n){ toast('No edit highlights to clear'); return; }
+  if (!await ask(`Clear the edit highlights on ${n} cue${n>1?'s':''}? Do this once the changes are out (for example, after printing them). Undo brings them back.`, 'Clear highlights')) return;
+  mutate(()=>{ for (const q of show.cues) delete q.edited; show.editsFrom = new Date().toISOString(); });
+  toast(`Cleared the edit highlights on ${n} cue${n>1?'s':''}`);
+}
+
 /* ---------- derived tracking ---------- */
 function actCat(a){ a=(a||'').toLowerCase().trim(); if(!a) return '';
   if(/^(fade|crossfade) ?(up|down|dn)$|^bump ?(down|dn)$/.test(a)) return /up/.test(a) ? 'lvlup' : 'lvldn'; if(/colou?r/.test(a)) return 'color'; if(/^iris/.test(a)) return 'iris'; if(/stay/.test(a)) return 'hold';
   if(/swap|slide/.test(a)) return 'move'; if(/out|dn|down|dip/.test(a)) return 'down'; if(/up|pick|place|plce/.test(a)) return 'up'; return 'other'; }
-const isOff = c => /^(fade out|bump out|iris\/fade out|up & out)$/i.test((c.action||'').trim()) || /^0\s*%?$/.test((c.intensity||'').trim());
+const isOff = c => !!c && (/^(fade out|bump out|iris\/fade out|up & out)$/i.test((c.action||'').trim()) || /^0\s*%?$/.test((c.intensity||'').trim()));
 const hasAny = c => c && CELL_FIELDS.some(f => (c[f]||'').trim());
 const spotNums = () => { const m = {}; let n = 0; for (const q of show.cues) if (show.spots.some(p=>(q.cells[p.id]?.action||'').trim())) m[q.id] = ++n; return m; };
 function derive(){
@@ -1053,7 +1157,7 @@ function detailPanel(q){
    <label class="f">Rehearsal note<textarea data-q="rehNote">${esc(q.rehNote)}</textarea></label>
    <div><div class="hint">Note for</div><div class="checks">${[...show.spots.map(p=>p.name), ...show.recipients].map(r=>`<label><input type="checkbox" data-rto="${esc(r)}" ${q.rehTo.includes(r)?'checked':''}>${esc(r)}</label>`).join('')}</div></div>
    <label class="checks"><input type="checkbox" data-q="rehGiven" ${q.rehGiven?'checked':''}> Note given</label>
-   <p class="hint">Grey italic values are tracked from earlier cues. A yellow stripe means that spot is up during the cue. Pink color means a color change.</p></aside>`;
+   <p class="hint">Grey italic values are tracked from earlier cues. A yellow stripe means that spot is up during the cue. Pink color means a color change. A yellow highlight marks values edited since Tools › Clear edit highlights (Display options can hide it).</p></aside>`;
 }
 /* ---------- Live Eos (offline copy + eos-bridge.js) ---------- */
 const LIVE = {ws:null, on:false, eos:false, host:null, asked:false, follow:true, active:null, pending:null, pull:null, port:8742, server:'', share:false};
@@ -1204,7 +1308,7 @@ function liveConnect(){
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
     if (LIVE.ws !== ws) return;
     if (/^(welcome|peers|doc|ops)$/.test(m.type)){ collabMessage(m); return; }
-    if (m.type==='status'){ LIVE.eos = !!m.eos; LIVE.host = m.host ?? null; if (Array.isArray(m.ips)) LIVE.ips = m.ips; liveStatus();
+    if (m.type==='status'){ if (m.who && typeof m.who==='object') WHO.v = {user:String(m.who.user||''), computer:String(m.who.computer||'')}; LIVE.eos = !!m.eos; LIVE.host = m.host ?? null; if (Array.isArray(m.ips)) LIVE.ips = m.ips; liveStatus();
       if (m.host === '' && !LIVE.asked && LIVE.on && !remoteClient()){ LIVE.asked = true; setTimeout(liveSetHost, 50); } return; }
     if (m.type==='osc' && LIVE.on) syncOsc(m);
     if (m.type!=='osc' || !LIVE.on) return; const a = m.address; let r;
@@ -1475,14 +1579,14 @@ function gridNav(e, t){
 document.addEventListener('input', e=>{ if (e.target.list) e.target.dataset.typed = '1'; });
 document.addEventListener('focusout', e=>{ if (e.target.dataset) delete e.target.dataset.typed; });
 /* what a spot entry shows when it is not being edited: its values in fixed places, tracked values marked */
-function valsHTML(c, d, hx){
-  const v = f => (c[f]||'').trim(), a = v('action'), on = d.lit || !!a;
+function valsHTML(c, d, hx, ed={}){
+  const v = f => (c[f]||'').trim(), a = v('action'), on = d.lit || !!a, E = f => ed[f] && v(f) ? ' ed' : '';
   if (!a && !on && !hasAny(c)) return '';
-  const cell = (f, cls, val, tr, extra='') => val ? `<span class="${cls}${tr?' t':''}" data-f="${f}">${extra}${esc(val)}</span>` : `<span data-f="${f}"></span>`;
-  const act = a ? `<span class="a${c.auto?' auto':''}" data-f="action"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${scrIcon(a, d.cat)}</span>${esc(a)}</span>` : '<span data-f="action"></span>';
-  const lvl = v('intensity') ? `<span class="n${d.dir?' '+d.dir:''}" data-f="intensity">${esc(fmtLvl(v('intensity')))}</span>` : cell('intensity','n', on ? fmtLvl(d.ti) : '', true);
+  const cell = (f, cls, val, tr, extra='') => val ? `<span class="${cls}${tr?' t':E(f)}" data-f="${f}">${extra}${esc(val)}</span>` : `<span data-f="${f}"></span>`;
+  const act = a ? `<span class="a${c.auto?' auto':''}${E('action')}" data-f="action"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${scrIcon(a, d.cat)}</span>${esc(a)}</span>` : '<span data-f="action"></span>';
+  const lvl = v('intensity') ? `<span class="n${d.dir?' '+d.dir:''}${E('intensity')}" data-f="intensity">${esc(fmtLvl(v('intensity')))}</span>` : cell('intensity','n', on ? fmtLvl(d.ti) : '', true);
   const frv = v('frame') || (on ? d.tf : ''), frT = !v('frame');
-  const fr = !frv ? '<span data-f="frame"></span>' : `<span class="n${frT?' t':''}" data-f="frame">${hx.length && !frT ? `<i class="sw" style="background:${gelBg(hx)}"></i>` : ''}<span class="${d.alert && !hx.length ? 'al' : ''}">${esc(frv)}</span></span>`;
+  const fr = !frv ? '<span data-f="frame"></span>' : `<span class="n${frT?' t':E('frame')}" data-f="frame">${hx.length && !frT ? `<i class="sw" style="background:${gelBg(hx)}"></i>` : ''}<span class="${d.alert && !hx.length ? 'al' : ''}">${esc(frv)}</span></span>`;
   const r3 = v('location') || v('note') ? cell('location','l',v('location')) + cell('note','l nt',v('note')) : '';
   return act + lvl + cell('time','n',fmtTime(v('time'))) +
     cell('character','c', v('character') || (on ? d.tc : ''), !v('character')) + fr + cell('size','n', v('size') || (on ? d.ts : ''), !v('size')) + r3;
@@ -1491,8 +1595,11 @@ function refreshDerived(){
   const D = derive(), SN = spotNums(), Q = Object.fromEntries(show.cues.map(q=>[q.id,q]));
   document.querySelectorAll('#main tr.cue').forEach(tr=>{
     const sn = tr.querySelector('td.num .sn'); if (sn) sn.textContent = SN[tr.dataset.c]||'';
-    const dq = D[tr.dataset.c]; if(!dq) return;
-    tr.querySelectorAll('td.cell').forEach(td=>{ const d = dq[td.dataset.s]; if(!d) return; const bk = td.querySelector('.blk');   // the edit fields (the values above them carry data-f too)
+    const dq = D[tr.dataset.c]; if(!dq) return; const q = Q[tr.dataset.c];
+    tr.querySelector('td.lq [data-q=lq]')?.classList.toggle('ed', !!q?.edited?.cue?.lq); tr.querySelector('td.lq [data-q=label]')?.classList.toggle('ed', !!q?.edited?.cue?.label);
+    const mk = tr.querySelector('td.num .marks'); if (mk){ const on = !!q?.edited, i = mk.querySelector('.edm');
+      if (on && !i) mk.insertAdjacentHTML('beforeend', '<i class="edm" title="Edited since the highlights were last cleared (Tools › Clear edit highlights)"></i>'); else if (!on) i?.remove(); }
+    tr.querySelectorAll('td.cell').forEach(td=>{ td.classList.toggle('ed', !!q && edCell(q, td.dataset.s)); const d = dq[td.dataset.s]; if(!d) return; const bk = td.querySelector('.blk');   // the edit fields (the values above them carry data-f too)
       td.classList.toggle('lit', d.lit || d.ending); td.classList.toggle('ending', d.ending);
       bk.querySelector('[data-f=character]').placeholder = d.tc || 'Character';
       bk.querySelector('[data-f=size]').placeholder = d.ts || 'Size';
@@ -1501,7 +1608,7 @@ function refreshDerived(){
       fi.style.background = hx.length ? gelBg(hx) : ''; fi.style.color = hx.length ? inkFor(hx) : '';
       bk.querySelector('[data-f=character]').classList.toggle('trk', !!d.tc); bk.querySelector('[data-f=size]').classList.toggle('trk', !!d.ts); fi.classList.toggle('trk', !!d.tf);
       bk.querySelector('.ic').innerHTML = scrIcon(bk.querySelector('[data-f=action]').value, d.cat);
-      const v = td.querySelector('.vals'); if (v) v.innerHTML = valsHTML(Q[tr.dataset.c]?.cells[td.dataset.s] || {}, d, hx); });
+      const v = td.querySelector('.vals'); if (v) v.innerHTML = valsHTML(q?.cells[td.dataset.s] || {}, d, hx, q?.edited?.cells?.[td.dataset.s]); });
   });
   viewerClean();
 }
@@ -1649,6 +1756,8 @@ function printView(){
     ${readOnly||VIEWER?'':`<option value="__new">New custom layout…</option><option value="__imp">Import a layout…</option>`}</select>
    ${L?`<button data-act="lbToggle" aria-pressed="${lbOpen}">${lbOpen?'Hide layout editor':'Edit layout'}</button><button data-act="lbExport" title="Save this layout as a .spotlayout file to share or use in another show">Export layout</button>`:readOnly||VIEWER?'':'<button data-act="lbNew" title="Start a layout of your own from this one">Customize…</button>'}
    <label class="checks"><input type="checkbox" id="ponoff" ${printOnOff?'checked':''}> Pick ups and outs only (hide level, size and color changes while a spot is up)</label>
+   <label class="checks" title="${esc(edSince() ? 'Values edited since '+edSince() : 'Values edited since the highlights were last cleared')} (Tools › Clear edit highlights)"><input type="checkbox" id="ped" ${printEd?'checked':''}> Highlight edits</label>
+   <label class="checks" title="Only the cues with edits, for each spot"><input type="checkbox" id="pedonly" ${printEdOnly?'checked':''}> Print only edits</label>
    <span class="sp"></span><button class="pri" data-act="print">Print</button><button data-act="dlSheet">Save as HTML</button></div>
    ${ed?`<div class="lbsplit"><aside class="lbx" aria-label="Layout editor">${lbEditor(L)}</aside><div class="preview">${sheetsHTML()}</div></div>`:`<div class="preview">${sheetsHTML()}</div>`}</div>`;
 }
@@ -1709,27 +1818,43 @@ const sheetIcon = (c, d, s=22) => { const p = actPick(c.action); if (p) return p
   const k = /^bump (up|out|dn|down)/i.test(c.action||'') ? 'warn' : isOff(c) ? 'off' : ({up:'up',down:'down',iris:'iris',hold:'hold',move:'move',color:'color'}[d.cat] || 'warn');
   return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${SHEET_ICON[k]}</svg>`; };
 function sheetsHTML(){
-  const spots = show.spots.filter(p=>printSel?.has(p.id) ?? true); if(!spots.length) return '<div class="empty">Pick at least one spot.</div>';
-  const D = derive(), date = new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+  let spots = show.spots.filter(p=>printSel?.has(p.id) ?? true); if(!spots.length) return '<div class="empty">Pick at least one spot.</div>';
+  const D = derive();
+  /* a spot's entry prints when it has something in it; with edits on, an entry that was cleared prints too (blank and highlighted).
+     Print only edits keeps the entries with edits, and cue number or label edits on cues the spot is in */
+  const shown = (q,p) => { const c = q.cells[p.id], d = D[q.id][p.id];
+    if (printEdOnly && !edCell(q, p.id) && !(edCue(q) && hasAny(c))) return false;
+    return hasAny(c) ? (!printOnOff || d.starting || d.ending) : (printEd || printEdOnly) && edCell(q, p.id); };
+  if (printEdOnly){ spots = spots.filter(p=>show.cues.some(q=>shown(q,p)));
+    if (!spots.length) return `<div class="empty">No edits to print for these spots${edSince() ? ' since '+esc(edSince()) : ''}.</div>`; }
+  const html = sheetsFor(spots, D, shown); if (!printEd && !printEdOnly) return html;
+  const since = edSince() ? ' since '+edSince() : '';
+  const tick = !curLayout() && isClassic(printLayout), how = tick ? 'Entries with a magenta check were edited' : 'Highlighted values were edited';
+  const note = printEdOnly ? `Changes only: the cues with edits${since}${printEd ? (tick ? '. Edited entries have a magenta check' : '. Edited values are highlighted') : ''}` : `${how}${since || ' since the highlights were last cleared'}`;
+  return html.replace(/<div class="sheet(?=[ "])/g, `<div data-ednote="${esc(note)}" class="sheet`);
+}
+/* the edit highlight class for a printed value: ' ed' when Highlight edits is on and one of the fields was edited */
+const pEd = (q, sid, ...fs) => printEd && edF(q, sid, ...fs) ? ' ed' : '';
+function sheetsFor(spots, D, shown){
+  const date = new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
   const foot = `<div class="foot"><span>Printed ${esc(date)}</span><span>${esc(show.meta.title||'')}</span></div>`;
   const tr = (v, t) => v ? esc(v) : t ? `<span class="tr">${esc(t)}</span>` : '';
   const trw = (v, t) => v ? slashWrap(esc(v)) : t ? `<span class="tr">${slashWrap(esc(t))}</span>` : '';
-  const shown = (q,p) => { const c = q.cells[p.id], d = D[q.id][p.id]; return hasAny(c) && (!printOnOff || d.starting || d.ending); };
-  const cellTds = (q,p,first) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
+  const cellTds = (q,p,first) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], E = (...f) => pEd(q, p.id, ...f);
     if (!shown(q,p)) return `<td class="ac${first?'':' sep'}"></td><td></td><td></td><td></td><td></td><td></td><td></td>`;
-    return `<td class="ac${first?'':' sep'}">${sheetIcon(c,d)}${esc(c.action)}</td><td class="chr${chrFit(c.character||d.tc)}">${trw(c.character, d.tc)}</td><td class="sz">${tr(c.size, d.ts)}</td><td class="c">${tr(c.frame, d.tf)}</td>`+
-      `<td class="int">${esc(fmtLvl(c.intensity))}</td><td class="tm">${esc(fmtTime(c.time))}</td><td class="nt">${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}</td>`; };
+    return `<td class="ac${first?'':' sep'}${E('action')}">${hasAny(c)?sheetIcon(c,d):''}${esc(c.action)}</td><td class="chr${chrFit(c.character||d.tc)}${E('character')}">${trw(c.character, d.tc)}</td><td class="sz${E('size')}">${tr(c.size, d.ts)}</td><td class="c${E('frame')}">${tr(c.frame, d.tf)}</td>`+
+      `<td class="int${E('intensity')}">${esc(fmtLvl(c.intensity))}</td><td class="tm${E('time')}">${esc(fmtTime(c.time))}</td><td class="nt${E('location','note')}">${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}</td>`; };
   const colsFor = n => { const w = x => (x/n).toFixed(2)+'%'; return `<col style="width:${n>1?64:76}px">` + Array(n).fill(`<col style="width:${n>1?46:58}px"><col style="width:${w(18)}"><col style="width:${w(6)}"><col style="width:${w(13)}"><col style="width:${w(7)}"><col style="width:${w(6)}"><col>`).join(''); };
   const head = n => `<tr><th>CUE #</th>${Array(n).fill('<th>ACTION</th><th style="text-align:left">CHARACTER</th><th>SIZE</th><th>COLOR</th><th style="text-align:right">INT</th><th style="text-align:right">TIME</th><th style="text-align:left">LOCATION / NOTE</th>').join('')}</tr>`;
   const body = (ps) => { let prev=null, ncols = ps.length*7+1;
     const lastCol = {};
     return show.cues.map((q,i)=>{ if(!ps.some(p=>shown(q,p))) return '';
       let h=''; if(q.scene && q.scene!==prev) h+=`<tr class="sc${sceneCls(q.scene)}"><td colspan="${ncols}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev=q.scene;
-      for (const p of ps){ if (!shown(q,p)) continue; const c=q.cells[p.id]||{}, col = (c.frame||D[q.id][p.id].tf||'').trim(); if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col;
+      if (!printEdOnly) for (const p of ps){ if (!shown(q,p)) continue; const c=q.cells[p.id]||{}, col = (c.frame||D[q.id][p.id].tf||'').trim(); if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col;
         const hx = gelHexes(p,col).filter(okHex);
         h+=`<tr class="cc"><td colspan="${ncols}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
       const off = ps.every(p=>{ const c=q.cells[p.id]; return !shown(q,p) || isOff(c); });
-      return h + `<tr class="${off?'off':''}"><td class="lq">${lqB(q.lq)}${q.label?`<small>${esc(q.label)}</small>`:''}</td>${ps.map((p,j)=>cellTds(q,p,j===0)).join('')}</tr>`; }).join(''); };
+      return h + `<tr class="${off?'off':''}"><td class="lq${pEd(q,null,'lq','label')}">${lqB(q.lq)}${q.label?`<small>${esc(q.label)}</small>`:''}</td>${ps.map((p,j)=>cellTds(q,p,j===0)).join('')}</tr>`; }).join(''); };
   const L = curLayout(); if (L) return customSheets(spots, D, shown, date, L);
   if (isClassic(printLayout)) return classicSheets(spots, D, shown, printLayout);
   if (printMode==='master' && spots.length>1){
@@ -1748,6 +1873,10 @@ const isClassic = v => Object.hasOwn(CLASSIC_SETS, v);
 function classicGroups(spots){ if (!(printMode==='master' && spots.length>1)) return spots.map(p=>[p]);
   const n = Math.ceil(spots.length/4), size = Math.ceil(spots.length/n), out = []; for (let i=0;i<spots.length;i+=size) out.push(spots.slice(i, i+size)); return out; }
 function classicSheets(spots, D, shown, kind){
+  /* Highlight edits on Classic sheets: no cell highlights; the small box at the lower right of an edited entry's note is
+     checked in magenta (an edit to the cue number or label checks every entry in that cue). Single-spot sheets already
+     have that box; masters get it on edited entries only */
+  const pEd = () => '', tk = (q, p) => printEd && (edCell(q, p.id) || edF(q, null, 'lq', 'label')) ? ' ed' : '';
   const set = CLASSIC_SETS[kind] || CLASSIC_SETS.classic, m = show.meta, SN = spotNums();
   const now = new Date(), date = `${now.toLocaleDateString()} &nbsp; ${now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`;
   const foot = `<div class="cfoot"><span>${date}</span><span class="so">SPOT ON</span><span></span></div>`;
@@ -1761,7 +1890,7 @@ function classicSheets(spots, D, shown, kind){
       if (q.scene && q.scene!==prev) out += sceneRow(q, n); prev = q.scene; out += fn(q); }
     return out; };
   const bumpOut = c => /^bump (out|dn|down)/i.test(c.action||'');
-  const lqCell = (q, boxed) => `<td class="cq">${boxed?'<div class="cqb">':''}${lqB(q.lq)}<small>${SN[q.id]||''}</small>${boxed?'</div>':''}</td>`;
+  const lqCell = (q, boxed) => `<td class="cq${pEd(q,null,'lq','label')}">${boxed?'<div class="cqb">':''}${lqB(q.lq)}<small>${SN[q.id]||''}</small>${boxed?'</div>':''}</td>`;
   /* --- Spot On FINAL: one spot --- */
   const fmTop = (mid, right) => `<div class="fmh"><div class="fml"><div class="fmt">${esc(m.title||'Untitled show')}</div><div class="fmi">${m.venue?`<div>${esc(m.venue)}</div>`:''}${crew()}</div>${right||''}</div>${mid}
     <div class="fmr">${sheetLogo()}${m.sheetsFrom?`<div class="fmsf">SHEETS FROM:<div>${esc(m.sheetsFrom)}</div></div>`:''}</div></div>`;
@@ -1772,8 +1901,9 @@ function classicSheets(spots, D, shown, kind){
       `<div class="fmop"><b>OPERATOR:</b><div>${esc(p.operator)}</div></div>`);
     const cols = '<col style="width:8%"><col style="width:12%"><col style="width:6.5%"><col style="width:18%"><col style="width:6.5%"><col style="width:6%"><col style="width:6%"><col style="width:17%"><col>';
     const row = q => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
-      return `<tr>${lqCell(q, true)}<td class="ca${bumpOut(c)?' bo':''}">${fmAction(c)}</td><td class="ci">${esc(fmtLvl(c.intensity))}</td><td class="cc${chrFit(c.character||d.tc)}">${slashWrap(esc(c.character||d.tc))}</td>
-        <td class="${(c.frame||'').trim()?'fr':''}">${esc(c.frame)}</td><td>${esc(c.size)}</td><td>${esc(fmtTime(c.time))}</td><td class="cl">${esc(c.location)}</td><td class="cn">${esc(c.note)}<i class="tick"></i></td></tr>`; };
+      const E = (...f) => pEd(q, p.id, ...f);
+      return `<tr>${lqCell(q, true)}<td class="ca${bumpOut(c)?' bo':''}${E('action')}">${fmAction(c)}</td><td class="ci${E('intensity')}">${esc(fmtLvl(c.intensity))}</td><td class="cc${chrFit(c.character||d.tc)}${E('character')}">${slashWrap(esc(c.character||d.tc))}</td>
+        <td class="${(c.frame||'').trim()?'fr':''}${E('frame')}">${esc(c.frame)}</td><td class="${E('size')}">${esc(c.size)}</td><td class="${E('time')}">${esc(fmtTime(c.time))}</td><td class="cl${E('location')}">${esc(c.location)}</td><td class="cn${E('note')}">${esc(c.note)}<i class="tick${tk(q,p)}"></i></td></tr>`; };
     return `<div class="sheet classic fm">${head}<table><colgroup>${cols}</colgroup><thead><tr><th>LQ</th><th>ACTION</th><th>INT</th><th>CHARACTER</th><th>FRAME</th><th>SIZE</th><th>TIME</th><th>LOCATION</th><th>NOTE</th></tr></thead>
       <tbody>${rowsOf([p], row, 9)}</tbody>${tfoot(cols, foot)}</table></div>`; };
   /* --- Spot On FINAL: master, spots side by side --- */
@@ -1786,8 +1916,9 @@ function classicSheets(spots, D, shown, kind){
     const ths = `<tr><th>LQ</th>${ps.map(()=>'<th class="sep">ACTION</th><th>INT</th><th>CHARACTER</th><th>FRAME</th><th>SIZE</th><th>TIME</th><th>LOCATION<br>NOTE</th>').join('')}</tr>`;
     const row = q => `<tr>${lqCell(q, false)}${ps.map(p=>{ const c = q.cells[p.id]||{}, d = D[q.id][p.id];
       if (!shown(q,p)) return `<td class="sep"></td><td></td><td class="cc${chrFit(d.lit?d.tc:'')}">${d.lit?slashWrap(esc(d.tc)):''}</td><td></td><td></td><td></td><td class="cln"><div></div><div></div></td>`;
-      return `<td class="ca sep${bumpOut(c)?' bo':''}">${fmAction(c)}</td><td class="ci">${esc(fmtLvl(c.intensity))}</td><td class="cc${chrFit(c.character||d.tc)}">${slashWrap(esc(c.character||d.tc))}</td>
-        <td class="${(c.frame||'').trim()?'fr':''}">${esc(c.frame)}</td><td>${esc(c.size)}</td><td>${esc(fmtTime(c.time))}</td><td class="cln"><div>${esc(c.location)}</div><div>${esc(c.note)}</div></td>`; }).join('')}</tr>`;
+      const E = (...f) => pEd(q, p.id, ...f);
+      return `<td class="ca sep${bumpOut(c)?' bo':''}${E('action')}">${fmAction(c)}</td><td class="ci${E('intensity')}">${esc(fmtLvl(c.intensity))}</td><td class="cc${chrFit(c.character||d.tc)}${E('character')}">${slashWrap(esc(c.character||d.tc))}</td>
+        <td class="${(c.frame||'').trim()?'fr':''}${E('frame')}">${esc(c.frame)}</td><td class="${E('size')}">${esc(c.size)}</td><td class="${E('time')}">${esc(fmtTime(c.time))}</td><td class="cln${E('location','note')}"><div>${esc(c.location)}</div><div>${esc(c.note)}</div>${tk(q,p) ? '<i class="tick ed"></i>' : ''}</td>`; }).join('')}</tr>`;
     return `<div class="sheet classic fm wide">${head}<table class="cband"><colgroup>${cols}</colgroup><tbody>${band}</tbody></table><table><colgroup>${cols}</colgroup><thead>${ths}</thead><tbody>${rowsOf(ps, row, n)}</tbody>${tfoot(cols, foot)}</table></div>`; };
   /* --- boxed (Cory Pattak) --- */
   const bxTop = () => `<div class="bxh"><div class="bxlogo">${sheetLogo()}</div><div class="bxt"><div class="bxtt">${esc(m.title||'Untitled show')}</div><div class="bxk">FOLLOWSPOT CUE SHEET</div></div>
@@ -1796,15 +1927,15 @@ function classicSheets(spots, D, shown, kind){
   const bxSpot = p => `<div class="bxsp"><b>${up(p.name)}</b><div>${esc(p.operator)}</div></div>`;
   const bxSizes = () => `<div class="bxsz">${show.sizes.filter(z=>z.code).map(z=>`<div>${esc(z.code)}: ${esc(z.desc)}</div>`).join('')}</div>`;
   const pink = c => (c.frame||'').trim() ? ' fr' : '';
-  const bxAct = c => `<td class="bal" colspan="2">${esc(c.action)}</td>`;
+  const bxAct = (c, e='') => `<td class="bal${e}" colspan="2">${esc(c.action)}</td>`;
   const bxIcon = (c, d) => c.action ? sheetIcon(c, d, 28) : '';
   const bxOne = p => { // one spot: LQ | action/int | character | frame | size | time | location | note
     const inner = '<colgroup><col style="width:9%"><col style="width:9%"><col style="width:20%"><col style="width:6%"><col style="width:6%"><col style="width:5%"><col style="width:17%"><col></colgroup>';
     const ths = `<tr><th class="bq">LQ</th><th class="bb"><table class="bxi">${inner}<tr><th colspan="2">ACTION / INT</th><th>CHARACTER</th><th>FRAM</th><th>SIZE</th><th>TIME</th><th>LOCATION</th><th>NOTE</th></tr></table></th></tr>`;
-    const row = q => { const c = q.cells[p.id]||{}, d = D[q.id][p.id];
-      return `<tr>${lqCell(q, false)}<td class="bb"><table class="bxi">${inner}<tr>${bxAct(c,d)}<td class="bch${chrFit(c.character||d.tc)}" rowspan="2">${slashWrap(esc(c.character||d.tc))}</td><td class="bv${pink(c)}" rowspan="2">${esc(c.frame)}</td>
-        <td class="bv" rowspan="2">${esc(c.size)}</td><td class="bv" rowspan="2">${esc(fmtTime(c.time))}</td><td class="blo" rowspan="2">${esc(c.location)}</td><td class="bnt" rowspan="2">${esc(c.note)}<i class="tick"></i></td></tr>
-        <tr><td class="bic">${bxIcon(c,d)}</td><td class="bin">${esc(fmtLvl(c.intensity))}</td></tr></table></td></tr>`; };
+    const row = q => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], E = (...f) => pEd(q, p.id, ...f);
+      return `<tr>${lqCell(q, false)}<td class="bb"><table class="bxi">${inner}<tr>${bxAct(c, E('action'))}<td class="bch${chrFit(c.character||d.tc)}${E('character')}" rowspan="2">${slashWrap(esc(c.character||d.tc))}</td><td class="bv${pink(c)}${E('frame')}" rowspan="2">${esc(c.frame)}</td>
+        <td class="bv${E('size')}" rowspan="2">${esc(c.size)}</td><td class="bv${E('time')}" rowspan="2">${esc(fmtTime(c.time))}</td><td class="blo${E('location')}" rowspan="2">${esc(c.location)}</td><td class="bnt${E('note')}" rowspan="2">${esc(c.note)}<i class="tick${tk(q,p)}"></i></td></tr>
+        <tr><td class="bic${E('action')}">${bxIcon(c,d)}</td><td class="bin${E('intensity')}">${esc(fmtLvl(c.intensity))}</td></tr></table></td></tr>`; };
     return `<div class="sheet classic bx">${bxTop()}<div class="bxband">${bxSizes()}${bxSpot(p)}${bxFrames(p)}</div>
       <table class="bxo"><colgroup><col style="width:8%"><col></colgroup><thead>${ths}</thead><tbody>${rowsOf([p], row, 2)}</tbody>${tfoot('<col><col>', foot)}</table></div>`; };
   const bxMaster = g => { const ps = [...g].reverse(), legal = ps.length>3;
@@ -1812,12 +1943,12 @@ function classicSheets(spots, D, shown, kind){
     const band = `<tr class="bxbandr"><td class="bszc">${bxSizes()}</td>${ps.map(p=>`<td><div class="bxbs">${bxSpot(p)}${bxFrames(p)}</div></td>`).join('')}</tr>`;
     const ths = `<tr><th class="bq">LQ</th>${ps.map(()=>`<th class="bb"><table class="bxi">${inner}<tr><th colspan="2">ACTION<br>INTENSITY</th><th>CHARACTER</th><th class="b3">FRAME<br>SIZE<br>TIME</th><th>LOCATION<br>NOTE</th></tr></table></th>`).join('')}</tr>`;
     const out = {};   // OFF shows on the next row after a spot goes out
-    const block = (q, p) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], on = shown(q,p), off = !on && !!out[p.id];
+    const block = (q, p) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], on = shown(q,p), off = !on && !!out[p.id], E = (...f) => on ? pEd(q, p.id, ...f) : '';
       out[p.id] = on && isOff(c);
       const ch = on ? slashWrap(esc(c.character||d.tc)) : d.lit && d.tc ? `<span class="tr">${slashWrap(esc(d.tc))}</span>` : '';
-      return `<td class="bb${off?' boff':''}"><table class="bxi">${inner}<tr>${on?bxAct(c,d):'<td class="bal" colspan="2"></td>'}<td class="bch${chrFit(c.character||d.tc)}" rowspan="3"><i class="tick"></i>${ch}</td><td class="bv${on?pink(c):''}">${on?esc(c.frame):''}</td><td class="blo">${on?esc(c.location):''}</td></tr>
-        <tr><td class="bic" rowspan="2">${on?bxIcon(c,d):''}</td><td class="bin" rowspan="2">${on?esc(fmtLvl(c.intensity)):off?'OFF':''}</td><td class="bv">${on?esc(c.size):''}</td><td class="bnt" rowspan="2">${on?esc(c.note):''}</td></tr>
-        <tr><td class="bv">${on?esc(fmtTime(c.time)):''}</td></tr></table></td>`; };
+      return `<td class="bb${off?' boff':''}"><table class="bxi">${inner}<tr>${on?bxAct(c, E('action')):'<td class="bal" colspan="2"></td>'}<td class="bch${chrFit(c.character||d.tc)}${E('character')}" rowspan="3"><i class="tick"></i>${ch}</td><td class="bv${on?pink(c):''}${E('frame')}">${on?esc(c.frame):''}</td><td class="blo${E('location')}">${on?esc(c.location):''}</td></tr>
+        <tr><td class="bic${E('action')}" rowspan="2">${on?bxIcon(c,d):''}</td><td class="bin${E('intensity')}" rowspan="2">${on?esc(fmtLvl(c.intensity)):off?'OFF':''}</td><td class="bv${E('size')}">${on?esc(c.size):''}</td><td class="bnt${E('note')}" rowspan="2">${on?esc(c.note):''}${on && tk(q,p) ? '<i class="tick ed nb"></i>' : ''}</td></tr>
+        <tr><td class="bv${E('time')}">${on?esc(fmtTime(c.time)):''}</td></tr></table></td>`; };
     const row = q => `<tr>${lqCell(q, false)}${ps.map(p=>block(q,p)).join('')}</tr>`;
     const cols = '<col style="width:5.5%">' + ps.map(()=>'<col>').join('');
     return `<div class="sheet classic bx wide${legal?' legal':''}">${bxTop()}<table class="bxo cband"><colgroup>${cols}</colgroup><tbody>${band}</tbody></table><table class="bxo"><colgroup>${cols}</colgroup><thead>${ths}</thead><tbody>${rowsOf(ps, row, 1+ps.length)}</tbody>${tfoot(cols, foot)}</table></div>`; };
@@ -1853,6 +1984,10 @@ const LB_SPOT = {
   location:{n:'Location', h:'LOCATION', w:12, a:'left'},
   note:{n:'Note', h:'NOTE', w:14, a:'left'},
   locNote:{n:'Location and note', h:'LOCATION / NOTE', w:20, a:'left'}};
+/* which show fields each layout column prints, for Highlight edits */
+const LB_ED_CUE = {lq:['lq'], lqLabel:['lq','label'], label:['label'], page:['page'], callerNote:['callerNote']};
+const LB_ED_SPOT = {action:['action'], actionText:['action'], icon:['action'], character:['character'], size:['size'], color:['frame'], colorName:['frame'], swatch:['frame'],
+  intensity:['intensity'], time:['time'], location:['location'], note:['note'], locNote:['location','note']};
 const LB_BLOCKS = {logo:'Show graphic', title:'Show title', sheet:'Sheet name', kicker:'"Followspot Cue Sheet"', sub:'Info line',
   venue:'Venue', crew:'LD and ALD', operator:'Operator', frames:'Color frames', sizes:'Iris sizes', from:'Sheets from', date:'Printed date', text:'Your own text'};
 const LB_ZONES = ['l','c','r'], LB_ZN = {l:'Left', c:'Center', r:'Right'};
@@ -1921,10 +2056,11 @@ function customSheets(spots, D, shown, date, L){
   const head = n => `<tr>${L.cueCols.map(c=>th(c,LB_CUE)).join('')}${Array(n).fill(L.spotCols.map(c=>th(c,LB_SPOT)).join('')).join('')}</tr>`;
   const tr = (v, t) => v ? esc(v) : L.tracked && t ? `<span class="tr">${esc(t)}</span>` : '';
   const trw = (v, t) => v ? slashWrap(esc(v)) : L.tracked && t ? `<span class="tr">${slashWrap(esc(t))}</span>` : '';
-  const cueVal = f => { const v = {lq:()=>lqB(q_.lq), lqLabel:()=>`${lqB(q_.lq)}${q_.label?`<small>${esc(q_.label)}</small>`:''}`, spotNum:()=>SN[q_.id]||''}[f]; return ['lf-'+f, v ? v() : esc(q_[f])]; };
+  const cueVal = f => { const v = {lq:()=>lqB(q_.lq), lqLabel:()=>`${lqB(q_.lq)}${q_.label?`<small>${esc(q_.label)}</small>`:''}`, spotNum:()=>SN[q_.id]||''}[f];
+    return ['lf-'+f+pEd(q_, null, ...(LB_ED_CUE[f]||[])), v ? v() : esc(q_[f])]; };
   let q_;
   const cueTd = (q, c) => { q_ = q; const parts = [c, ...(c.more||[])].map(x=>cueVal(x.f));
-    return `<td class="lf-${c.f}${c.f.startsWith('lq')?' lq':''}" style="${sty(c,LB_CUE)}">${stack(parts)}</td>`; };
+    return `<td class="lf-${c.f}${c.f.startsWith('lq')?' lq':''}${parts.length===1 ? pEd(q, null, ...(LB_ED_CUE[c.f]||[])) : ''}" style="${sty(c,LB_CUE)}">${stack(parts)}</td>`; };
   let last = {};
   const spotTds = (q, p, j) => { const c = q.cells[p.id]||{}, d = D[q.id][p.id], on = shown(q,p), fr = (c.frame||'').trim(), alert = L.colorAlert && fr && fr!==last[p.id];
     if (on && fr) last[p.id] = fr;
@@ -1941,12 +2077,12 @@ function customSheets(spots, D, shown, date, L){
         swatch: () => ['c', hx().length ? `<span class="sw" style="background:${gelBg(hx())};color:${inkFor(hx())}">${esc(c.frame)}</span>` : esc(c.frame)],
         intensity: () => ['int', esc(fmtLvl(c.intensity))], time: () => ['tm', esc(fmtTime(c.time))], location: () => ['lo', esc(c.location)], note: () => ['nt', esc(c.note)],
         locNote: () => ['nt', `${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}`]}[f]());
-      const parts = [col, ...(col.more||[])].map(x=>val(x.f));
+      const parts = [col, ...(col.more||[])].map(x=>{ const r = val(x.f); r[0] += pEd(q, p.id, ...(LB_ED_SPOT[x.f]||[])); return r; });
       return `<td class="${parts.length>1 ? 'stkd' : parts[0][0]}${sep}" style="${sty(col,LB_SPOT)}">${parts.length>1 ? parts.map(([cls,v])=>`<div class="stk ${cls}">${v||'&nbsp;'}</div>`).join('') : parts[0][1]}</td>`; }).join(''); };
   const body = ps => { let prev = null; const lastCol = {}, n = L.cueCols.length + ps.length*L.spotCols.length; last = {};
     return show.cues.map(q=>{ if (!ps.some(p=>shown(q,p))) return '';
       let h = ''; if (L.scenes && q.scene && q.scene!==prev) h += `<tr class="sc${sceneCls(q.scene)}"><td colspan="${n}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev = q.scene;
-      if (L.colorRows) for (const p of ps){ if (!shown(q,p)) continue; const col = (q.cells[p.id]?.frame || D[q.id][p.id].tf || '').trim();
+      if (L.colorRows && !printEdOnly) for (const p of ps){ if (!shown(q,p)) continue; const col = (q.cells[p.id]?.frame || D[q.id][p.id].tf || '').trim();
         if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col; const hx = gelHexes(p,col).filter(okHex);
         h += `<tr class="cc"><td colspan="${n}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
       const off = L.shadeOff && ps.every(p=>!shown(q,p) || isOff(q.cells[p.id]));
@@ -3168,27 +3304,29 @@ function syPushFromSheet(q, spotId, labelsOnly){
 /* Right-click on a cue's number column or a spot cell. Plain right-click inside a text field with text selected keeps the browser's menu (copy, paste). */
 function syCtxClose(){ $('#ctxmenu')?.remove(); }
 function syCtxOpen(e){
-  if (view!=='cues' || SET.open || VIEWER || readOnly) return;
+  if (view!=='cues' || SET.open) return;
   const tr = e.target.closest?.('tr.cue[data-c]'); if (!tr || !main.contains(tr)) return;
   const t = e.target, f = t.closest('input,textarea'); if (f && f.selectionStart !== f.selectionEnd) return;
   const q = show.cues.find(x=>x.id===tr.dataset.c); if (!q) return;
   const td = t.closest('td.cell[data-s]'), spot = td ? sySpot(td.dataset.s) : null;
-  if (!show.spots.some(p=>EosSync.okNum(p.channel))) return;   // Eos sync not set up: keep the normal menu
+  const eos = !VIEWER && !readOnly && show.spots.some(p=>EosSync.okNum(p.channel));   // the Eos items only once Eos sync is set up
+  if (!eos && f && document.activeElement===f) return;   // typing in a field without Eos sync: keep the browser's menu (cut, copy, paste)
   e.preventDefault(); syCtxClose(); selectCue(q.id); if (spot) SY.cellSpot = spot.id;
-  const lq = esc(q.lq || '(blank)'), items = [];
+  const lq = esc(q.lq || '(blank)'), items = [['hist', spot ? `View edit history: ${esc(spot.name)} in cue ${lq}…` : `View edit history: cue ${lq}…`, true]];
+  if (eos){ items.push(null);
   const hasPart = id => !!sySettings().spots[id]?.part;
   if (spot) items.push(['spot', `Push ${esc(spot.name)} in cue ${lq} to Eos…`, syCanPush(q, spot.id)]);
   items.push(['cue', `Push cue ${lq} to Eos…`, syCanPush(q)], null);
   if (spot) items.push(['lblSpot', `Label ${esc(spot.name)}'s part in cue ${lq}…`, syCanPush(q, spot.id) && hasPart(spot.id)]);
-  items.push(['lblCue', `Label all parts in cue ${lq}…`, syCanPush(q) && show.spots.some(p=>EosSync.okNum(p.channel) && hasPart(p.id))], null, ['check', `Check cue ${lq} against Eos`, !syBlock() && !!EosSync.eosCue(q, sySettings().list)], ['open', 'Eos sync…', true]);
+  items.push(['lblCue', `Label all parts in cue ${lq}…`, syCanPush(q) && show.spots.some(p=>EosSync.okNum(p.channel) && hasPart(p.id))], null, ['check', `Check cue ${lq} against Eos`, !syBlock() && !!EosSync.eosCue(q, sySettings().list)], ['open', 'Eos sync…', true]); }
   const m = document.createElement('div'); m.id = 'ctxmenu'; m.dataset.at = Date.now(); m.className = 'connpop filemenu ctxmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = items.map(i=>i ? `<button role="menuitem" data-ctx="${i[0]}" tabindex="-1" ${i[2]?'':'disabled'}><span>${i[1]}</span></button>` : '<div role="separator"></div>').join('')
-    + (EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
+    + (!eos || EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
   document.body.append(m);
   const r = m.getBoundingClientRect(); m.style.left = Math.min(e.clientX, innerWidth - r.width - 8)+'px'; m.style.top = Math.min(e.clientY, innerHeight - r.height - 8)+'px';
   m.querySelector('[role=menuitem]:not(:disabled)')?.focus();
   m.addEventListener('click', ev=>{ const b = ev.target.closest('[data-ctx]'); if (!b || b.disabled) return; syCtxClose();
-    const k = b.dataset.ctx; if (k==='spot') syPushFromSheet(q, spot.id); else if (k==='cue') syPushFromSheet(q);
+    const k = b.dataset.ctx; if (k==='hist') histOpen(q, spot?.id); else if (k==='spot') syPushFromSheet(q, spot.id); else if (k==='cue') syPushFromSheet(q);
     else if (k==='lblSpot') syPushFromSheet(q, spot.id, true); else if (k==='lblCue') syPushFromSheet(q, null, true); else if (k==='check') syCheck(q, 'now'); else { view = 'cues'; setOpen('eos'); } });
   m.addEventListener('keydown', ev=>{ const b = [...m.querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
     if (ev.key==='ArrowDown' || ev.key==='ArrowUp'){ ev.preventDefault(); b[(i + (ev.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
@@ -4248,6 +4386,7 @@ const FILE_MENU = [
 /* Tools: show-wide clean-up and console tools. New tools go here (and in TOOLS_ITEMS in desktop/main.js) */
 const TOOLS_MENU = [
   {id:'emptyRows', label:'Delete empty cue rows…', run:deleteEmptyRows, edit:true},
+  {id:'clearEdits', label:'Clear edit highlights…', run:clearEdits, edit:true},
   null,
   {id:'eosSync', label:'Eos sync…', run:()=>{ view = 'cues'; setOpen('eos'); }, edit:true, badge:()=>SY.mism.length},
   {id:'eosSetup', label:'Eos sync setup…', run:()=>{ view = 'cues'; setOpen('eossetup'); }, edit:true},
@@ -4404,6 +4543,8 @@ main.addEventListener('change', e=>{
   if (t.id==='nf'){ noteFilter = t.value; render(); return; }
   if (t.id==='pmode'){ printMode = t.value; render(); return; }
   if (t.id==='ponoff'){ printOnOff = t.checked; render(); return; }
+  if (t.id==='ped'){ printEd = t.checked; render(); return; }
+  if (t.id==='pedonly'){ printEdOnly = t.checked; render(); return; }
   if (t.id==='playout'){ if (t.value==='__new'){ t.value = printLayout; lbNew(); return; } if (t.value==='__imp'){ t.value = printLayout; lbImport(); return; }
     printLayout = t.value; lbSel = null; render(); return; }
   if (ds.lbstack){ const f = t.value, L = curLayout(), it = L && lbFind(L, lbSel)?.item; if (f && it) mutate(()=>{ it.more = [...(it.more||[]), {id:uid(), f}]; }); return; }
@@ -4433,7 +4574,7 @@ main.addEventListener('change', e=>{
   }
   const gel = gelChange(t); if (gel) markDirty();
   if (ds.f && view==='cues'){ autoRefreshGrid(); refreshDerived(); }
-  if (pending && pending.s !== snap()){ undo.push(pending); redo=[]; pending = mark(); renderTop(); }
+  if (pending && pending.s !== snap()){ if (trackEdits(pending.s) && view==='cues') refreshDerived(); undo.push(pending); redo=[]; pending = mark(); renderTop(); }
   if ((ds.colf || ds.fr!==undefined || gel) && SET.open){ renderSoon(); return; }
   if (ds.q==='scene' || ds.q==='rehNote' || ds.q==='callerNote' || ds.q==='lq' || ds.q==='label' || ds.p==='name' || ds.fr!==undefined || ds.p==='operator' || ds.p==='location' || ds.lst==='actions' || ds.actn!==undefined){
     if (ds.actn!==undefined && !t.value.trim()){ const i = +t.closest('[data-ai]').dataset.ai; if (show.actions.length>1) mutate(()=>show.actions.splice(i,1)); else t.value = show.actions[i]; return; }
@@ -5021,17 +5162,23 @@ function trackHighlight(){ try { return localStorage.getItem(TRKHL_KEY) !== 'off
 function applyTrackHighlight(){ const on = trackHighlight(); document.body.classList.toggle('trkhl', on);
   const tg = $('#trkHlTg'); if (tg) tg.setAttribute('aria-checked', on);
   const eg = $('#trkHlEg'); if (eg) eg.innerHTML = on ? '<span><b style="color:var(--trk)">Tracked</b></span><span><b style="color:var(--lvUp)">Level up</b></span><span><b style="color:var(--lvDn)">Level down</b></span>' : '<span>Tracked values show in <i>grey italic</i>.</span>'; }
-function viewOpen(on){ $('#viewpop').hidden = !on; $('#bTheme').setAttribute('aria-expanded', on); }
+/* Edit highlights on the cue sheet: a per-device preference (on unless turned off). Edits are still recorded, and print sheets have their own option */
+const EDHL_KEY = 'spotongo.editHighlight';
+function editHighlight(){ try { return localStorage.getItem(EDHL_KEY) !== 'off'; } catch { return true; } }
+function applyEditHighlight(){ const on = editHighlight(); document.body.classList.toggle('edhl', on); $('#edHlTg')?.setAttribute('aria-checked', on); }
+function viewOpen(on){ $('#viewpop').hidden = !on; $('#bTheme').setAttribute('aria-expanded', on); if (on){ const d = $('#devName'); d.value = deviceName(); d.placeholder = autoName(); } }
+$('#devName').addEventListener('input', e=>{ const v = e.target.value.trim(); try { if (v && v!==autoName()) localStorage.setItem(DEVNAME_KEY, v); else localStorage.removeItem(DEVNAME_KEY); } catch {} });
 $('#bTheme').onclick = e => { e.stopPropagation(); viewOpen($('#viewpop').hidden); };
 $('#viewpop').addEventListener('click', e=>{ e.stopPropagation();
   const s = e.target.closest('[data-theme-set]');
   if (s){ const t = s.dataset.themeSet; try { if (t === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch {} applyTheme(t); return; }
   const o = e.target.closest('[data-spot-order]');
   if (o){ try { if (o.dataset.spotOrder === 'rtl') localStorage.setItem('spotongo.spotOrder', 'rtl'); else localStorage.removeItem('spotongo.spotOrder'); } catch {} applyTheme(getTheme()); render(); return; }
+  if (e.target.closest('#edHlTg')){ try { localStorage.setItem(EDHL_KEY, editHighlight() ? 'off' : 'on'); } catch {} applyEditHighlight(); }
   if (e.target.closest('#trkHlTg')){ try { localStorage.setItem(TRKHL_KEY, trackHighlight() ? 'off' : 'on'); } catch {} applyTrackHighlight(); applyTheme(getTheme()); } });
 document.addEventListener('click', e=>{ if (!$('#viewpop').hidden && !e.target.closest?.('#viewwrap') && e.target.isConnected) viewOpen(false); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && !$('#viewpop').hidden){ viewOpen(false); $('#bTheme').focus(); } });
-applyTrackHighlight(); applyTheme(getTheme());
+applyTrackHighlight(); applyEditHighlight(); applyTheme(getTheme());
 document.addEventListener('click', e=>{ if (e.target.id==='autoUpd'){ e.preventDefault(); const off = localStorage.getItem('spotongo.autoupdate')==='off';
   localStorage.setItem('spotongo.autoupdate', off ? 'on' : 'off'); renderTop(); toast(off ? 'Auto-update on: newer versions load when this file opens online.' : 'Auto-update off: this file keeps running the version it has.'); } });
 if (SERVED && !inFrame){ LIVE.share = true; liveConnect(); }

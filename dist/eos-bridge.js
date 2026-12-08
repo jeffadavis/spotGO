@@ -24,7 +24,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.17.0';
+const BRIDGE_VERSION = '0.18.0';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotONgo/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -174,6 +174,13 @@ const broadcastCollab = obj => { const t = JSON.stringify(obj); for (const c of 
 const canEdit = m => m && (m.role === 'host' || m.role === 'editor');
 const peerList = () => { const out = []; for (const c of clients){ const m = meta.get(c); if (m && m.collab) out.push({id: m.id, role: m.role, ip: m.ip}); } return out; };
 const sendPeers = () => broadcastCollab({type: 'peers', list: peerList(), pin: !!EDIT_PIN, lock: SHOW_LOCK});
+function whoAmI(){   // this computer's user account and name, for the edit history's default "who"
+  if (whoAmI.v) return whoAmI.v; var user = '', computer = '';
+  try { user = os.userInfo().username || ''; } catch (e) {}
+  try { if (process.platform === 'darwin') computer = String(cp.execFileSync('scutil', ['--get', 'ComputerName'], {timeout: 1500})).trim(); } catch (e) {}
+  if (!computer) try { computer = os.hostname().replace(/\.local$/i, ''); } catch (e) {}
+  return (whoAmI.v = {user: user.slice(0, 40), computer: computer.slice(0, 60)});
+}
 function setRole(sock, m, want, pin){
   const before = m.role;
   m.role = m.local ? 'host' : want === 'edit' && !SHOW_LOCK && (!EDIT_PIN || String(pin || '') === EDIT_PIN) ? 'editor' : 'viewer';
@@ -215,7 +222,7 @@ server.on('upgrade', (req, sock) => {
   sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
   const local = isLocal(sock), ip = String(sock.remoteAddress || '').replace('::ffff:', ''); clients.add(sock); log(local ? 'App connected' : `Screen connected (${ip})`);
   const me = {id: crypto.randomBytes(4).toString('hex'), local: local, ip: local ? 'this computer' : ip, role: local ? 'host' : 'viewer', collab: false}; meta.set(sock, me);
-  wsSend(sock, JSON.stringify({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps()}));
+  wsSend(sock, JSON.stringify({type: 'status', eos: eosUp, host: EOS_HOST, port: EOS_PORT, ips: lanIps(), who: local ? whoAmI() : undefined}));
   for (const m of [lastShow, lastActive, lastPending]) if (m) wsSend(sock, m);
   let buf = Buffer.alloc(0), frag = null, fragOp = 0, fragLen = 0;   // browsers send big messages in pieces; frag collects them
   sock.on('data', d => { buf = Buffer.concat([buf, d]);
