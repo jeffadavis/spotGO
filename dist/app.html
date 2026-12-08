@@ -396,6 +396,12 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 @keyframes clBlink{50%{visibility:hidden}}
 .spin{display:inline-block;width:.85em;height:.85em;margin-right:.45em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* palette picker: the console's palettes under a palette number box (a datalist's popup could not scroll in the desktop app) */
+.palpick{position:fixed;z-index:70;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px 0;min-width:220px}
+.palpick button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:5px 12px;font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.palpick button b{min-width:3.5em;font-variant-numeric:tabular-nums}.palpick button span{color:var(--mute)}
+.palpick button.on,.palpick button:hover{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.palpick .none{padding:6px 12px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 @media(prefers-reduced-motion:reduce){.clwrap:focus-within .caret{animation:none}}
 .cmdp .k{color:var(--cmdK)}.cmdp .v{color:var(--ink)}.cmdp .n{color:var(--mute);font-weight:600}
@@ -729,7 +735,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.21.0';
+const APP_VERSION = '0.21.1';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1232,7 +1238,7 @@ function qrSVG(text, px){
 }
 /* Connection pill in the top bar and its panel. liveStatus() runs on every helper, Eos and sharing change. */
 const CONN = {open:false, joining:false};
-function liveStatus(){ connRender(); }
+function liveStatus(){ connRender(); fileMenuSync(); }
 function connState(){
   const up = LIVE.ws?.readyState===1, client = remoteClient(), hostShare = !client && LIVE.share;
   let eos = null;
@@ -1333,7 +1339,7 @@ function liveConnect(){
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list && LIVE.pull.count==null){ const n = +m.args[0]||0; LIVE.pull.count = n;   // only the first count: the cue-list follower asks too
       if (!n){ toast('Eos reports no cues in list '+r[1]); clearTimeout(LIVE.pull.t); LIVE.pull=null; livePullEnd(); return; } livePullShow(); for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${r[1]}/index/${i}`); }
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){
-      const g = m.args||[]; if (!g.length) return; LIVE.pull.seen.add(r[4]);   // count by index, not by cue: a cue with parts may take more than one index
+      const g = m.args||[]; if (!g.length || r[4]!=='0') return; LIVE.pull.seen.add(String(g[0]));   // list/<first argument>/<argument count> splits one long reply; the cue's index is its first argument   // count by index, not by cue: a cue with parts may take more than one index
       if (r[3]==='0'){ LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
       if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p); } else livePullShow(); }
   };
@@ -2741,7 +2747,7 @@ const EosSync = (() => {
   const KEYWORD = {CP: 'Color_Palette', FP: 'Focus_Palette', BP: 'Beam_Palette', PR: 'Preset', IP: 'Intensity_Palette'};
   const GET = {CP: 'cp', FP: 'fp', BP: 'bp', PR: 'preset', IP: 'ip'};   // /eos/get/<type>/...
   const ENTER = ' Enter';
-  const PART_TPL = '<spot> | <who> | <where> | <size>';
+  const PART_TPL = '<spot> | <action> | <who> | <where> | <size>', OLD_TPL = '<spot> | <who> | <where> | <size>';   // the old default moves to the new one
   const key = v => String(v == null ? '' : v).trim().toUpperCase();
   const okNum = v => /^\d+(\.\d+)?$/.test(String(v == null ? '' : v).trim());
 
@@ -2770,7 +2776,7 @@ const EosSync = (() => {
     const pl = x.partLabel && typeof x.partLabel === 'object' ? x.partLabel : {};
     const out = {list: String(x.list || d.list), user: String(x.user == null || String(x.user).trim() === '' ? d.user : x.user).trim(),   // blank: user 0, Eos's background user
       cueOnly: !!x.cueOnly, fields: {}, pal: {}, spots: {},
-      partLabel: {on: !!pl.on, tpl: typeof pl.tpl === 'string' ? pl.tpl.slice(0, 200) : PART_TPL}, vals: normVals(x.vals)};
+      partLabel: {on: !!pl.on, tpl: typeof pl.tpl === 'string' && pl.tpl.trim() !== OLD_TPL ? pl.tpl.slice(0, 200) : PART_TPL}, vals: normVals(x.vals)};
     const sp = x.spots && typeof x.spots === 'object' ? x.spots : {};
     for (const id of Object.keys(sp)){ const v = sp[id] || {}, list = String(v.list == null ? '' : v.list).trim(), part = String(v.part == null ? '' : v.part).trim();
       const o = {}; if (/^\d+$/.test(list)) o.list = list; if (/^\d+$/.test(part) && +part >= 1 && +part <= 20) o.part = String(+part);
@@ -3198,14 +3204,13 @@ function syncSetupView(){
   <section class="sy-card"><h3>Palettes</h3><p class="hint">Every value used on the cue sheet, and the palette that holds it on the console. Color is always a Color Palette. Read labels from the console to fill in any palette whose label matches a value.</p>
   <div class="btnrow" style="margin:6px 0 10px"><button data-act="syLabels" ${syLink()?'':'disabled'}>${SY.fetch?'Reading palette labels…':'Read palette labels from console'}</button>
    ${Object.keys(SY.labels).length?`<span class="hint" style="align-self:center">${Object.entries(SY.labels).map(([k,v])=>`${Object.keys(v).length} ${EosSync.KIND[k]}${Object.keys(v).length===1?'':'s'}`).join(' · ')} on the console</span>`:''}</div>
-  ${Object.keys(syAllLabels()).map(k=>`<datalist id="dlPal-${k}">${Object.entries(syAllLabels()[k]).map(([n,l])=>`<option value="${esc(n)}">${esc(l)}</option>`).join('')}</datalist>`).join('')}
   <div class="sy-fields">${EosSync.FIELDS.map(f=>{ const F = S.fields[f.k], list = used[f.k], miss = list.filter(u=>!S.pal[f.k][EosSync.key(u.value)]).length, L = syAllLabels()[F.kind] || {};
     return `<div class="sy-field${F.on?'':' off'}"><div class="sy-fh"><label class="checks"><input type="checkbox" data-syon="${f.k}" ${F.on?'checked':''} ${f.k==='frame'?'disabled':''}> <b>${f.label}</b></label>
      ${f.kinds.length>1?`<select data-syk="${f.k}" aria-label="Palette type for ${f.label}">${f.kinds.map(k=>`<option value="${k}" ${F.kind===k?'selected':''}>${EosSync.KIND[k]}</option>`).join('')}</select>`:`<span class="hint">${EosSync.KIND[F.kind]}</span>`}
      ${F.on && list.length ? `<span class="sy-badge ${miss?'warn':'ok'}">${miss?miss+' without a palette':'All assigned'}</span>` : ''}</div>
      ${!F.on ? '<p class="hint">Not sent.</p>' : !list.length ? '<p class="hint">Nothing on the cue sheet uses this yet.</p>' : `<table class="list"><thead><tr><th>Value</th><th class="num-r" style="width:56px">Cells</th><th style="width:96px">${F.kind}</th><th>Console label</th></tr></thead><tbody>
      ${list.map(u=>{ const k = EosSync.key(u.value), n = S.pal[f.k][k]||'', lbl = n ? L[n] : undefined;
-       return `<tr><td>${esc(u.value)}</td><td class="num-r">${u.n}</td><td><input data-sypal="${f.k}" data-syv="${esc(k)}" value="${esc(n)}" inputmode="decimal" list="dlPal-${F.kind}" placeholder="—" aria-label="${F.kind} for ${esc(u.value)}"></td><td class="hint">${lbl!=null?esc(lbl||'(no label)'):n&&Object.keys(L).length?'<span class="sy-bad">not on console</span>':''}</td></tr>`; }).join('')}</tbody></table>`}</div>`; }).join('')}</div></section>
+       return `<tr><td>${esc(u.value)}</td><td class="num-r">${u.n}</td><td><input data-sypal="${f.k}" data-syv="${esc(k)}" value="${esc(n)}" inputmode="decimal" data-palkind="${F.kind}" autocomplete="off" placeholder="—" aria-label="${F.kind} for ${esc(u.value)}"></td><td class="hint">${lbl!=null?esc(lbl||'(no label)'):n&&Object.keys(L).length?'<span class="sy-bad">not on console</span>':''}</td></tr>`; }).join('')}</tbody></table>`}</div>`; }).join('')}</div></section>
 `;
   return h;
 }
@@ -3314,7 +3319,7 @@ function syncAct(act, b){
 
 /* --- push from the cue sheet: Tools › Push cue / Push spot, or right-click a cue or a spot cell --- */
 const syCurCue = () => show.cues.find(q=>q.id===selCue);
-function syCanPush(q, spotId){ if (!q || readOnly || VIEWER || !EosSync.eosCue(q, sySettings().list)) return false;
+function syCanPush(q, spotId){ if (!q || readOnly || VIEWER || !syLink() || !EosSync.eosCue(q, sySettings().list)) return false;   // greyed out while the console is not connected
   const ok = p => p && EosSync.okNum(p.channel); return spotId ? ok(sySpot(spotId)) : show.spots.some(ok); }
 function syPushFromSheet(q, spotId, labelsOnly){
   if (!q && !labelsOnly){ toast('Select a cue first'); return; }
@@ -3348,7 +3353,7 @@ function syCtxOpen(e){
   items.push(['lblCue', `Label all parts in cue ${lq}…`, syCanPush(q) && show.spots.some(p=>EosSync.okNum(p.channel) && hasPart(p.id))], null, ['check', `Check cue ${lq} against Eos`, !syBlock() && !!EosSync.eosCue(q, sySettings().list)], ['open', 'Eos sync…', true]); }
   const m = document.createElement('div'); m.id = 'ctxmenu'; m.dataset.at = Date.now(); m.className = 'connpop filemenu ctxmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = items.map(i=>i ? `<button role="menuitem" data-ctx="${i[0]}" tabindex="-1" ${i[2]?'':'disabled'}><span>${i[1]}</span></button>` : '<div role="separator"></div>').join('')
-    + (!eos || EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
+    + (!eos ? '' : !syLink() ? `<div class="foot">Not connected to Eos. ${esc(syBlock())}</div>` : EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
   document.body.append(m);
   const r = m.getBoundingClientRect(); m.style.left = Math.min(e.clientX, innerWidth - r.width - 8)+'px'; m.style.top = Math.min(e.clientY, innerHeight - r.height - 8)+'px';
   m.querySelector('[role=menuitem]:not(:disabled)')?.focus();
@@ -3423,6 +3428,31 @@ async function syWrite(P, d, mm){
   if (setShowing('eos') || setShowing('eossetup')) render();
 }
 
+/* --- palette picker for the palette number boxes in Eos sync setup --- */
+const PALP = {el:null, inp:null, i:-1};
+function palPickClose(){ PALP.el?.remove(); PALP.el = null; PALP.inp = null; PALP.i = -1; }
+function palPickOpen(inp, all){
+  const L = syAllLabels()[inp.dataset.palkind] || {}, q = all ? '' : inp.value.trim().toLowerCase();
+  const items = Object.entries(L).sort((a,b)=>parseFloat(a[0])-parseFloat(b[0])).filter(([n,l])=>!q || n.startsWith(q) || String(l).toLowerCase().includes(q));
+  if (!PALP.el){ PALP.el = document.createElement('div'); PALP.el.className = 'palpick'; PALP.el.setAttribute('role','listbox'); document.body.appendChild(PALP.el);
+    PALP.el.addEventListener('mousedown', e=>{ e.preventDefault(); const b = e.target.closest('button'); if (b) palPickTake(b.dataset.n); }); }
+  PALP.inp = inp; PALP.i = items.findIndex(([n])=>n===inp.value.trim());
+  PALP.el.innerHTML = items.length ? items.map(([n,l],i)=>`<button type="button" role="option" data-n="${esc(n)}" class="${i===PALP.i?'on':''}"><b>${esc(n)}</b><span>${esc(l||'(no label)')}</span></button>`).join('')
+    : `<div class="none">${Object.keys(L).length ? 'No palette matches' : 'No palettes read yet: Read palette labels from console'}</div>`;
+  palPickPlace(); PALP.el.querySelector('.on')?.scrollIntoView({block:'nearest'});
+}
+function palPickPlace(){ if (!PALP.el || !PALP.inp?.isConnected){ palPickClose(); return; } const r = PALP.inp.getBoundingClientRect(), h = PALP.el.offsetHeight;
+  const below = innerHeight - r.bottom > h + 8 || r.top < h + 8; PALP.el.style.left = Math.max(4, Math.min(r.left, innerWidth - PALP.el.offsetWidth - 4))+'px'; PALP.el.style.top = (below ? r.bottom + 2 : r.top - h - 2)+'px'; }
+function palPickTake(n){ const inp = PALP.inp; palPickClose(); if (!inp) return; inp.value = n; inp.dispatchEvent(new Event('change', {bubbles:true})); }
+document.addEventListener('focusin', e=>{ const t = e.target; if (t?.dataset?.palkind) palPickOpen(t, true); else if (PALP.el && !PALP.el.contains(t)) palPickClose(); });
+document.addEventListener('input', e=>{ if (e.target?.dataset?.palkind) palPickOpen(e.target, false); });
+document.addEventListener('focusout', e=>{ if (e.target===PALP.inp) setTimeout(()=>{ if (document.activeElement!==PALP.inp) palPickClose(); }, 0); });
+document.addEventListener('scroll', e=>{ if (PALP.el && !PALP.el.contains(e.target)) palPickPlace(); }, true);
+document.addEventListener('keydown', e=>{ if (!PALP.el || e.target!==PALP.inp) return; const bs = [...PALP.el.querySelectorAll('button')];
+  if (e.key==='Escape'){ palPickClose(); e.preventDefault(); e.stopPropagation(); return; }
+  if ((e.key==='ArrowDown' || e.key==='ArrowUp') && bs.length){ PALP.i = Math.max(0, Math.min(bs.length-1, PALP.i + (e.key==='ArrowDown'?1:-1))); bs.forEach((b,i)=>b.classList.toggle('on', i===PALP.i)); bs[PALP.i].scrollIntoView({block:'nearest'}); e.preventDefault(); e.stopPropagation(); return; }
+  if (e.key==='Enter' && PALP.i>=0 && bs[PALP.i] && bs[PALP.i].dataset.n!==PALP.inp.value.trim()){ palPickTake(bs[PALP.i].dataset.n); e.preventDefault(); e.stopPropagation(); } }, true);
+
 /* --- palette labels from the console --- */
 function syFetchLabels(){
   if (!syLink()){ toast(syBlock() || 'Not connected'); return; }
@@ -3431,6 +3461,10 @@ function syFetchLabels(){
   for (const k of kinds){ SY.labels[k] = {}; liveSend(`/eos/get/${EosSync.GET[k]}/count`); }
   SY.fetch.t = setTimeout(syFetchDone, 4000); render();
 }
+/* A long palette list takes a while: wait as long as the console keeps answering, and finish 3 s after it goes quiet. */
+function syFetchAlive(){ const F = SY.fetch; if (!F) return; clearTimeout(F.t); F.t = setTimeout(syFetchDone, 3000);
+  const want = Object.values(F.want).reduce((a,b)=>a+b, 0), got = Object.values(F.got).reduce((a,b)=>a+b, 0), b = document.querySelector('[data-act=syLabels]');
+  if (b && want) b.textContent = `Reading palette labels… ${got} of ${want}`; }
 function syFetchDone(){
   const F = SY.fetch; if (!F) return; clearTimeout(F.t); SY.fetch = null;
   const S = Collab.clone(sySettings()); const n = EosSync.matchLabels(show, S, SY.labels, false);
@@ -3578,9 +3612,9 @@ function syncOsc(m){
   if (SY.fetch){
     const kindOf = t => Object.keys(EosSync.GET).find(k=>EosSync.GET[k]===t.toLowerCase());
     if ((r = /^\/eos\/out\/get\/(cp|fp|bp|ip|preset)\/count$/i.exec(a))){ const k = kindOf(r[1]), n = +g[0]||0; if (!k || !SY.fetch.left.has(k)) return;
-      SY.fetch.want[k] = n; SY.fetch.got[k] = 0; if (!n) SY.fetch.left.delete(k); for (let i=0;i<n;i++) liveSend(`/eos/get/${EosSync.GET[k]}/index/${i}`); }
+      SY.fetch.want[k] = n; SY.fetch.got[k] = 0; if (!n) SY.fetch.left.delete(k); for (let i=0;i<n;i++) liveSend(`/eos/get/${EosSync.GET[k]}/index/${i}`); syFetchAlive(); }
     else if ((r = /^\/eos\/out\/get\/(cp|fp|bp|ip|preset)\/([\d.]+)\/list\/(\d+)\/(\d+)$/i.exec(a))){ const k = kindOf(r[1]); if (!k || !SY.fetch.left.has(k)) return;
-      if (r[3]==='0'){ SY.labels[k][r[2]] = typeof g[2]==='string' ? g[2] : ''; if (++SY.fetch.got[k] >= SY.fetch.want[k]) SY.fetch.left.delete(k); } }
+      if (r[3]==='0'){ SY.labels[k][r[2]] = typeof g[2]==='string' ? g[2] : ''; if (++SY.fetch.got[k] >= SY.fetch.want[k]) SY.fetch.left.delete(k); syFetchAlive(); } }   // list/<first argument>/<argument count>: 0 is a palette's first message
     if (SY.fetch && !SY.fetch.left.size) syFetchDone();
   }
 }
@@ -4431,7 +4465,7 @@ const TOOLS_MENU = [
   null,
   {id:'pushCue', get label(){ const q = syCurCue(); return `Push cue ${q ? q.lq || '(blank)' : ''} to Eos…`.replace('  ', ' '); }, run:()=>syPushFromSheet(syCurCue()), edit:true, off:()=>!syCanPush(syCurCue())},
   {id:'pushSpot', get label(){ const p = sySpot(SY.cellSpot), q = syCurCue(); return p && q ? `Push ${p.name} in cue ${q.lq || '(blank)'} to Eos…` : 'Push this spot to Eos…'; }, run:()=>syPushFromSheet(syCurCue(), SY.cellSpot), edit:true, off:()=>!syCanPush(syCurCue(), SY.cellSpot)},
-  {id:'labelParts', label:'Label all cue parts on Eos…', run:()=>syPushFromSheet(null, null, true), edit:true, off:()=>VIEWER || readOnly || !show.spots.some(p=>EosSync.okNum(p.channel) && sySettings().spots[p.id]?.part)}];
+  {id:'labelParts', label:'Label all cue parts on Eos…', run:()=>syPushFromSheet(null, null, true), edit:true, off:()=>VIEWER || readOnly || !syLink() || !show.spots.some(p=>EosSync.okNum(p.channel) && sySettings().spots[p.id]?.part)}];
 const MENUS = {file:{items:FILE_MENU, btn:'#bFile', pop:'#filemenu', wrap:'#filewrap',
     foot:'Show mode: switch to Edit to start a new show, save a copy, import or export.'},
   tools:{items:TOOLS_MENU, btn:'#bTools', pop:'#toolsmenu', wrap:'#toolswrap', foot:'Show mode: switch to Edit to use the tools.'}};
@@ -4444,7 +4478,8 @@ function fileImport(kind){ const inp = $(kind==='eos' ? '#eosIn' : '#fmIn'); inp
 function fileMenuSync(){
   for (const k in MENUS) if (!$(MENUS[k].pop).hidden) menuRender(k);
   if (!NATIVE_MENU) return;
-  const st = Object.fromEntries(menuItems().map(i=>[i.id, !(i.edit && VIEWER)])), k = JSON.stringify(st);   // the native menu cannot follow the selected cue: its pushes explain themselves when they cannot run
+  const link = syLink(), needLink = new Set(['pushCue', 'pushSpot', 'labelParts', 'eosRows']);   // the console's connection greys these out; the native menu cannot follow the selected cue, so its pushes explain themselves otherwise
+  const st = Object.fromEntries(menuItems().map(i=>[i.id, !(i.edit && VIEWER) && (link || !needLink.has(i.id))])), k = JSON.stringify(st);
   if (k !== fileMenuSync.last){ fileMenuSync.last = k; DESK.menuState(st); }
 }
 function menuRender(k){

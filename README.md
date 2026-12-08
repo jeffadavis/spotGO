@@ -67,7 +67,7 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
   scenes and songs, and actions, with edits showing on the cue sheet behind it
 - Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back), Eos sync and Eos sync setup. Tools are off in Show mode
 - Eos sync, in two screens. Tools › Eos sync setup: each spot's Eos channel, cue list and cue part, every character, color and iris
-  size mapped to a palette, and optional part labels from a template like `Spot <n> | <who> | <where> | <size>`. Tools › Eos sync:
+  size mapped to a palette, and optional part labels from a template (by default `<spot> | <action> | <who> | <where> | <size>`). Tools › Eos sync:
   push one spot, one cue or every cue after a preview (also from Tools and by right-clicking a cue or spot cell, with part labels
   for one part, one cue or every cue). A push sends everything typed on each card, even a value that matches what tracks
   in, so Eos records it as typing it in Blind would; tracked values are not sent. Compare as we run reads each spot channel's live intensity on each Go and while in the cue,
