@@ -72,6 +72,8 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
   for one part, one cue or every cue). Compare as we run reads each spot channel's live intensity on each Go and while in the cue,
   flags differences on the cue sheet, and can fill blank levels (and add missing cues) from the console. Palettes are not compared:
   Eos reports the numbers on stage, not which palette they came from
+- Follow the console's cue list (Eos sync setup): while connected, a cue recorded on the console adds its row (even with no spot
+  data) and a cue deleted on the console flags its row, ready for Tools › Delete empty cue rows
 - Operator screens for iPad and iPhone served by the helper on the show network
 - Show/Edit switch in the status bar (Cmd+E / Ctrl+E): Show locks the sheet while Follow Eos and Compare as we run keep going.
   The host can lock every other computer to Show

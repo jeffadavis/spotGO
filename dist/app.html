@@ -163,7 +163,7 @@ td.cell.drop-c{outline:2px dashed var(--acc);outline-offset:-3px}
 tr.dragging td{opacity:.45}
 .blk .ic{cursor:grab;display:flex;padding:2px 0}
 .marks i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.marks .em{background:var(--mute)}
+.marks .em{background:var(--mute)}.marks .edel{background:none;border:2px solid var(--warn);box-sizing:border-box}tr.cue.edeleted td.lq [data-q=lq]{text-decoration:line-through;text-decoration-color:var(--warn)}
 .setov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:grid;place-items:center;padding:18px}
 .setpanel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.35);width:min(1180px,100%);height:min(100%,980px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .setpanel>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.setpanel>header h2{margin:0;font-size:22px;flex:1}.setpanel .seti{display:inline-flex;color:var(--mute)}
@@ -726,7 +726,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.18.0';
+const APP_VERSION = '0.19.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1114,7 +1114,7 @@ function cueView(){
     let h = '';
     if (q.scene !== prevScene && q.scene){ h += `<tr class="scene${sceneCls(q.scene)}"><td colspan="${vs.length+2}"><span>${songMark(q.scene)}${esc(q.scene)}</span></td></tr>`; }
     prevScene = q.scene;
-    h += `<tr class="cue${q.id===selCue?' sel':''}" data-c="${q.id}"><td class="num stk" draggable="true" title="Click to select · drag to move this cue"><span class="sn">${SN[q.id]||''}</span><div class="marks">${q.bookmark?'<i class="bm" title="Bookmark"></i>':''}${q.rehNote&&!q.rehGiven?'<i class="rn" title="Rehearsal note"></i>':''}${q.callerNote?'<i class="cn" title="Caller note"></i>':''}${q.eosMissing?'<i class="em" title="Not in the last Eos import"></i>':''}${syMark(q)}</div><button class="ins" data-act="insBelow" draggable="false" title="Insert a cue below" aria-label="Insert a cue below">insert +</button></td>
+    h += `<tr class="cue${q.id===selCue?' sel':''}${q.eosDeleted?' edeleted':''}" data-c="${q.id}"><td class="num stk" draggable="true" title="Click to select · drag to move this cue"><span class="sn">${SN[q.id]||''}</span><div class="marks">${q.bookmark?'<i class="bm" title="Bookmark"></i>':''}${q.rehNote&&!q.rehGiven?'<i class="rn" title="Rehearsal note"></i>':''}${q.callerNote?'<i class="cn" title="Caller note"></i>':''}${q.eosMissing?'<i class="em" title="Not in the last Eos import"></i>':''}${q.eosDeleted?'<i class="edel" title="Deleted on the console"></i>':''}${syMark(q)}</div><button class="ins" data-act="insBelow" draggable="false" title="Insert a cue below" aria-label="Insert a cue below">insert +</button></td>
       <td class="lq stk"><input data-q="lq" value="${esc(q.lq)}" aria-label="LQ" placeholder="LQ"><input class="pg" data-q="label" value="${esc(q.label)}" aria-label="Cue label" placeholder="label"${q.label ? ` title="${esc(q.label)}"` : ''}></td>`;
     for (const p of vs){ const c = q.cells[p.id] || {}, v = f => esc(c[f]||'');
       h += `<td class="cell${syDiffCls(q.id,p.id)}" data-s="${p.id}"${NX[p.id] ? ` style="--nx:${NX[p.id]}px"` : ''}${syDiffTip(q.id,p.id)}><div class="vals" aria-hidden="true"></div><div class="blk">
@@ -2725,7 +2725,7 @@ const EosSync = (() => {
   function defaults(){
     const fields = {}, pal = {};
     for (const f of FIELDS){ fields[f.k] = {on: f.on, kind: f.def}; pal[f.k] = {}; }
-    return {list: '1', user: '', cueOnly: false, fields, pal, spots: {}, partLabel: {on: false, tpl: PART_TPL}, vals: null};
+    return {list: '1', user: '', cueOnly: false, fields, pal, spots: {}, partLabel: {on: false, tpl: PART_TPL}, vals: null, autoRows: false};
   }
   /* Palette contents per spot channel, for the compare (Eos never says which palette a channel is in, only its numbers):
      {file, at, pal:{CP:{'5':{label, ch:{'1001':{red:[100,'d'], ...}}}}}}. A value is [number, unit]: 'd' is in the
@@ -2746,7 +2746,7 @@ const EosSync = (() => {
     const d = defaults(); x = x && typeof x === 'object' ? x : {};
     const pl = x.partLabel && typeof x.partLabel === 'object' ? x.partLabel : {};
     const out = {list: String(x.list || d.list), user: String(x.user == null ? '' : x.user), cueOnly: !!x.cueOnly, fields: {}, pal: {}, spots: {},
-      partLabel: {on: !!pl.on, tpl: typeof pl.tpl === 'string' ? pl.tpl.slice(0, 200) : PART_TPL}, vals: normVals(x.vals)};
+      partLabel: {on: !!pl.on, tpl: typeof pl.tpl === 'string' ? pl.tpl.slice(0, 200) : PART_TPL}, vals: normVals(x.vals), autoRows: !!x.autoRows};
     const sp = x.spots && typeof x.spots === 'object' ? x.spots : {};
     for (const id of Object.keys(sp)){ const v = sp[id] || {}, list = String(v.list == null ? '' : v.list).trim(), part = String(v.part == null ? '' : v.part).trim();
       const o = {}; if (/^\d+$/.test(list)) o.list = list; if (/^\d+$/.test(part) && +part >= 1 && +part <= 20) o.part = String(+part);
@@ -3109,6 +3109,26 @@ const EosSync = (() => {
     });
     return out;
   }
+  /* Follow the console's cue list. before: the cue numbers the console had (a Set, or null on the first read), now: a
+     Map of cue number -> label the console has. Returns what to do on the cue sheet for that list:
+       add: [{list, num, label}] cues recorded since the last read that have no row (a row is added even with no spot data),
+       deleted: [cue ids] rows whose console cue was there before and is gone now (flagged, never removed),
+       back: [cue ids] flagged rows whose cue is on the console again.
+     The first read (before null) only sets the baseline: nothing is added or flagged. */
+  function cueDiff(show, settings, list, before, now){
+    const S = normalize(settings), L = String(list), add = [], deleted = [], back = [], rows = new Map();
+    for (const q of show.cues){ const c = eosCue(q, S.list); if (c && c.list === L) rows.set(String(parseFloat(c.num)), q); }
+    const has = n => now.has(n) || [...now.keys()].some(k => parseFloat(k) === parseFloat(n));
+    if (before) for (const [num, label] of now) if (!before.has(num) && !rows.has(String(parseFloat(num)))) add.push({list: L, num, label: label || ''});
+    for (const [n, q] of rows){
+      if (has(n)){ if (q.eosDeleted) back.push(q.id); continue; }
+      if (before && [...before].some(k => parseFloat(k) === parseFloat(n)) && !q.eosDeleted) deleted.push(q.id);
+    }
+    add.sort((a, b) => parseFloat(a.num) - parseFloat(b.num));
+    return {add, deleted, back};
+  }
+  /* The cue lists spotONgo follows: the show's default list and every spot's own list. */
+  const lists = settings => { const S = normalize(settings); return [...new Set([S.list, ...Object.values(S.spots).map(o => o.list).filter(Boolean)])]; };
   const inRanges = (ranges, num) => { const n = parseFloat(num); return isFinite(n) && ranges.some(r => n >= r[0] - 1e-9 && n <= r[1] + 1e-9); };
 
   /* Fill palette numbers by matching console palette labels to the values used on the cue sheet.
@@ -3125,7 +3145,7 @@ const EosSync = (() => {
     return n;
   }
 
-  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
+  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, cueDiff, lists, parseTime, target, cueText};
 })();
 if (typeof module !== 'undefined') module.exports = EosSync;
 /* ---------- Eos sync (Tools › Eos sync…): palette mapping, push to Eos (preview, then write), compare as we run ----------
@@ -3158,7 +3178,8 @@ function syncSetupView(){
    <label class="f">Default cue list<input data-sy="list" value="${esc(S.list)}" inputmode="decimal"></label>
    <label class="f">OSC user for spotONgo<input data-sy="user" value="${esc(S.user)}" inputmode="numeric" placeholder="e.g. 9"></label>
    <label class="f">Changes in Blind<select data-sy="cueOnly"><option value="0" ${S.cueOnly?'':'selected'}>Track (console default)</option><option value="1" ${S.cueOnly?'selected':''}>Cue Only</option></select></label>
-  </div><p class="hint">Pick an OSC user number nobody uses on the console, or 0 for Eos's background user. spotONgo edits cues in Blind as that user, so the stage and the programmer's command line are not touched. ${syLinkTxt()}</p></section>
+  </div><label class="checks" style="margin-top:10px"><input type="checkbox" data-syrows ${S.autoRows?'checked':''}> Follow the console's cue list: add a row when a cue is recorded (even with no spot data), and flag a row when its cue is deleted</label>
+  <p class="hint" style="margin-top:2px">Watches cue list${EosSync.lists(S).length>1?'s':''} ${esc(EosSync.lists(S).join(', '))} while the console is connected. A flagged row is never removed: clear it with Tools › Delete empty cue rows once it has nothing in it.${S.autoRows&&syClState()?' '+esc(syClState()):''}</p><p class="hint">Pick an OSC user number nobody uses on the console, or 0 for Eos's background user. spotONgo edits cues in Blind as that user, so the stage and the programmer's command line are not touched. ${syLinkTxt()}</p></section>
   <section class="sy-card"><h3>Spots on the console</h3><table class="list" style="max-width:760px"><thead><tr><th>Spot</th><th style="width:140px">Eos channel</th><th style="width:120px">Cue list</th><th style="width:100px">Cue part</th><th>Operator</th></tr></thead><tbody>
   ${show.spots.map(p=>{ const o = S.spots[p.id] || {}; return `<tr data-sp="${p.id}"><td>${esc(p.name)}</td><td><input data-sych value="${esc(p.channel)}" inputmode="decimal" placeholder="not sent" aria-label="Eos channel for ${esc(p.name)}"></td>
    <td><input data-sysp="list" value="${esc(o.list||'')}" inputmode="numeric" placeholder="${esc(S.list)}" aria-label="Cue list for ${esc(p.name)}"></td><td><input data-sysp="part" value="${esc(o.part||'')}" inputmode="numeric" placeholder="none" aria-label="Cue part for ${esc(p.name)}"></td><td class="hint">${esc(p.operator)}</td></tr>`; }).join('')}
@@ -3239,6 +3260,7 @@ function syRerender(){ setTimeout(()=>{ const a = document.activeElement, sp = a
   render(); if (sel) main.querySelector(sel)?.focus(); }); }
 function syncChange(t){
   const ds = t.dataset, S = sySettings();
+  if (ds.syrows!==undefined){ mutate(()=>{ S.autoRows = t.checked; }); SY.cl.base = {}; if (t.checked){ syClTick(); toast('New console cues will add rows; deleted ones are flagged'); } return true; }
   if (ds.sy){ const v = ds.sy==='cueOnly' ? t.value==='1' : t.value.trim(); mutate(()=>{ S[ds.sy] = v; }, ds.sy!=='list'); return true; }
   if (ds.sysp){ const id = t.closest('[data-sp]').dataset.sp, k = ds.sysp, v = t.value.trim();
     if (v && (!/^\d+$/.test(v) || (k==='part' && (+v < 1 || +v > 20)))){ toast(k==='part' ? 'Cue parts are 1 to 20' : 'Cue list numbers only'); t.value = S.spots[id]?.[k] || ''; return true; }
@@ -3529,12 +3551,51 @@ function syRefresh(q, force){
   else { const tr = main.querySelector(`tr.cue[data-c="${q.id}"] .marks`); if (tr){ tr.querySelector('.eosmm')?.remove(); tr.insertAdjacentHTML('beforeend', syMark(q)); } }
 }
 
+/* --- follow the console's cue list (Eos sync setup › Follow the console's cue list) ---
+   The console says a cue list changed (/eos/out/notify/cue/<list>/...) on record, update and delete, without saying which.
+   spotONgo then reads the list again (/eos/get/cue/<list>/count, then /index/<i> for each) and compares it with the last
+   read: a new cue with no row gets one, at its place in the list; a cue that was there and is gone flags its row. The first
+   read after connecting only sets the baseline. Only the computer running the helper does this. */
+SY.cl = {base:{}, fetch:{}, due:{}};
+const syClOn = () => sySettings().autoRows && LIVE.ws?.readyState===1 && LIVE.eos && !remoteClient() && !VIEWER && !readOnly;
+function syClState(){ const L = EosSync.lists(sySettings()), n = L.filter(l=>SY.cl.base[l]).length; return !syClOn() ? 'Not watching: the console is not connected.' : n===L.length ? `Watching (${L.map(l=>`list ${l}: ${SY.cl.base[l].size} cue${SY.cl.base[l].size===1?'':'s'}`).join(', ')}).` : 'Reading the cue list…'; }
+function syClTick(){ if (!syClOn()) return; for (const l of EosSync.lists(sySettings())) if (!SY.cl.base[l] && !SY.cl.fetch[l]) syClFetch(l); }
+function syClFetch(list){ const F = SY.cl.fetch[list] = {n:null, map:new Map(), seen:new Set(), t:setTimeout(()=>syClDone(list), 4000)}; liveSend(`/eos/get/cue/${list}/count`); return F; }
+function syClCount(list, n){ const F = SY.cl.fetch[list]; if (!F || F.n!=null) return; F.n = n; if (!n){ syClDone(list); return; } for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${list}/index/${i}`); }
+function syClItem(list, num, part, idx, label){ const F = SY.cl.fetch[list]; if (!F || F.n==null) return; F.seen.add(idx);
+  const k = String(num); if (!F.map.has(k) || (part===0 && label)) F.map.set(k, part===0 || !F.map.get(k) ? label : F.map.get(k)); if (F.seen.size >= F.n) syClDone(list); }
+function syClNotify(list){ if (!syClOn() || !EosSync.lists(sySettings()).includes(String(list))) return;
+  clearTimeout(SY.cl.due[list]); SY.cl.due[list] = setTimeout(()=>{ if (SY.cl.fetch[list]) { SY.cl.due[list] = setTimeout(()=>syClNotify(list), 300); return; } syClFetch(list); }, 500); }
+function syClDone(list){
+  const F = SY.cl.fetch[list]; if (!F) return; clearTimeout(F.t); delete SY.cl.fetch[list];
+  if (F.n==null || F.seen.size < F.n) return;   // incomplete read: keep the old baseline and try again on the next change
+  const before = SY.cl.base[list] || null; SY.cl.base[list] = new Set(F.map.keys());
+  if (!syClOn()) return;
+  const S = sySettings(), D = EosSync.cueDiff(show, S, list, before, F.map);
+  if (!D.add.length && !D.deleted.length && !D.back.length){ if (!before && setShowing('eossetup') && !main.contains(document.activeElement)) render(); return; }
+  mutate(()=>{
+    for (const a of D.add){ const q = newCue(a.list===S.list ? a.num : a.list+'/'+a.num); q.label = a.label; q.eos = {list:a.list, num:a.num};
+      const at = EosSync.insertIndex(show, S, a.list, a.num), prev = show.cues[at-1]; if (prev?.scene) q.scene = prev.scene; show.cues.splice(at, 0, q); }
+    for (const id of D.deleted){ const q = show.cues.find(x=>x.id===id); if (q) q.eosDeleted = true; }
+    for (const id of D.back){ const q = show.cues.find(x=>x.id===id); if (q) delete q.eosDeleted; }
+  }, false);
+  const name = id => show.cues.find(x=>x.id===id)?.lq || '?', parts = [];
+  if (D.add.length) parts.push(`added ${D.add.length===1 ? 'cue '+D.add[0].num : D.add.length+' cues ('+D.add.map(a=>a.num).join(', ')+')'}`);
+  if (D.deleted.length) parts.push(`cue ${D.deleted.map(name).join(', ')} deleted on the console (flagged)`);
+  if (D.back.length) parts.push(`cue ${D.back.map(name).join(', ')} back on the console`);
+  toast('Eos: '+parts.join('; ')); if (!main.contains(document.activeElement)) render(); else renderTop();
+}
+
 /* --- OSC from the console (every message, before the follow code) --- */
 function syncOsc(m){
   const a = m.address, g = m.args || []; let r;
   if (a==='/eos/out/active/cue' && typeof g[0]==='number') syProgress(g[0]);
   if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))) SY.activeLabel = typeof g[0]==='string' ? g[0].replace(/^\s*\d+\s*\/\s*[\d.]+\s*/, '').replace(/(\s+[\d.:]+)?\s+\d+%\s*$/, '').trim() : '';
   if (SY.compare && (r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) syNotify(r[1], EosSync.notifyNums(g));
+  if ((r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) syClNotify(r[1]);
+  if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a))) syClCount(r[1], +g[0] || 0);
+  else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([\d.]+)\/(\d+)\/list\/(\d+)\/\d+$/.exec(a))) syClItem(r[1], r[2], +r[3], +r[4], typeof g[2]==='string' ? g[2] : '');
+  syClTick();
   if (SY.query && (a==='/eos/out/active/chan' || a==='/eos/out/color/hs' || a==='/eos/out/pantilt' || /^\/eos\/out\/(active\/wheel\/\d+|get\/params\/[\d.]+)$/.test(a))) SY.query.msgs.push(m);
   if (SY.run && (a==='/eos/out/cmd' || /^\/eos\/out\/user\/\d+\/cmd$/.test(a))){ const s = g.filter(x=>typeof x==='string').join(' ');
     if (/error/i.test(s)) SY.run.errors.push(s.trim()); else if (/confirm/i.test(s)) SY.run.prompt = s.trim(); }
@@ -4434,14 +4495,15 @@ for (const k in MENUS){ const M = MENUS[k], keys = Object.keys(MENUS);
   document.addEventListener('click', e => { if (!$(M.pop).hidden && !e.target.closest?.(M.wrap)) menuOpen(k, false); });
 }
 /* Tools › Delete empty cue rows: rows with nothing typed in them (a scene name alone does not count). Undo brings them back */
-const cueEmpty = q => !q.eos && !q.bookmark && !(q.rehTo||[]).length && !['lq','label','page','callerNote','rehNote'].some(f=>String(q[f]||'').trim())
+/* a row whose console cue was deleted (Follow the console's cue list) counts as empty even with its cue number and label */
+const cueEmpty = q => (!q.eos || q.eosDeleted) && !q.bookmark && !(q.rehTo||[]).length && !(q.eosDeleted ? ['page','callerNote','rehNote'] : ['lq','label','page','callerNote','rehNote']).some(f=>String(q[f]||'').trim())
   && !Object.values(q.cells||{}).some(hasAny);
 async function deleteEmptyRows(){
   const gone = show.cues.filter(cueEmpty);
   if (gone.length === show.cues.length) gone.shift();   // a show keeps at least one row
   if (!gone.length){ toast('No empty cue rows'); return; }
   const n = gone.length, rows = n===1 ? 'empty cue row' : n+' empty cue rows';
-  if (!await ask(`Delete ${n===1?'1 '+rows:rows}? These rows have no cue number, label, page, notes or spot tracking. Undo brings them back.`, 'Delete')) return;
+  if (!await ask(`Delete ${n===1?'1 '+rows:rows}? These rows have no cue number, label, page, notes or spot tracking${gone.some(q=>q.eosDeleted)?` (or were deleted on the console: ${gone.filter(q=>q.eosDeleted).map(q=>q.lq).join(', ')})`:''}. Undo brings them back.`, 'Delete')) return;
   const ids = new Set(gone.map(q=>q.id));
   mutate(()=>{ show.cues = show.cues.filter(q=>!ids.has(q.id)); });
   SY.mism = SY.mism.filter(m=>!ids.has(m.cue));
