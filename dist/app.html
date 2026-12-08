@@ -187,7 +187,7 @@ td.cell.eosdiff::after{content:'≠ Eos';position:absolute;top:-7px;left:50%;tra
 .sy-card{border:1px solid var(--line);border-radius:10px;padding:4px 16px 14px;margin:12px 0}.sy-card>h3{margin:12px 0 6px}
 .sy-push{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.sy-push>div{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .sy-vars{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.sy-vars button{font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:2px 7px;min-height:0}
-.sy-det{font-size:12.5px;color:var(--mute);margin-top:2px}
+.sy-prog .sy-stop{margin-top:6px}.sy-det{font-size:12.5px;color:var(--mute);margin-top:2px}
 .sy-bad{color:var(--warn);font-weight:600}.sy-log{margin:4px 0;padding-left:20px;font-size:14px}.sy-raw{margin-top:10px}.sy-raw code{font-size:12.5px;word-break:break-all}
 .dlg>div.sy-dlg{max-width:720px;max-height:88vh;overflow:auto}.sy-warn{background:var(--warnSoft);border-radius:8px;padding:8px 12px;font-size:14px}.sy-warn ul{margin:4px 0 0;padding-left:18px}
 .sy-cmds{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.sy-cue ul{margin:2px 0 8px;padding-left:18px}.sy-cue code{font-size:13px}.ei-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px}.ei-bar i{display:block;height:100%;background:var(--acc)}
@@ -394,6 +394,9 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .clshow .caret{display:inline-block;width:0;height:1.15em;vertical-align:-.2em;margin-right:-2px;border-left:2px solid var(--ink);visibility:hidden}
 .clwrap:focus-within .caret{visibility:visible;animation:clBlink 1.05s steps(1) infinite}
 @keyframes clBlink{50%{visibility:hidden}}
+.spin{display:inline-block;width:.85em;height:.85em;margin-right:.45em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 @media(prefers-reduced-motion:reduce){.clwrap:focus-within .caret{animation:none}}
 .cmdp .k{color:var(--cmdK)}.cmdp .v{color:var(--ink)}.cmdp .n{color:var(--mute);font-weight:600}
 #cl.bad{border-color:#d63031}
@@ -726,7 +729,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.19.1';
+const APP_VERSION = '0.20.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1054,11 +1057,14 @@ function renderTop(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===view));
   fileMenuSync();
 }
-function setBanner(html){ const b=$('#banner'); b.innerHTML = html||''; b.hidden = !html; }
+function setBanner(html){ const b=$('#banner'); delete b.dataset.pull; b.innerHTML = html||''; b.hidden = !html; }
 
 /* ---------- render ---------- */
 let rendering = false;
-function render(){ if (rendering) return; rendering = true; try { renderNow(); } finally { rendering = false; } }   // a blur during re-render must not re-enter
+/* While a button is held down, a re-render (an Eos notify, a peer's edit) would swap the button for a new one and the
+   click would land on nothing. Hold those re-renders until the press ends; the click's own handler renders as usual. */
+let btnDown = false, renderLater = false;
+function render(){ if (btnDown){ renderLater = true; return; } if (rendering) return; rendering = true; try { renderNow(); } finally { rendering = false; } }   // a blur during re-render must not re-enter
 function renderNow(){
   renderTop(); liveShare(); if (VIEWER){ view = 'cues'; SET.open = false; IMP = null; }
   if (/^(setup|chars|sync)$/.test(view)){ SET.open = true; SET.sec = {setup:'production', chars:'chars', sync:'eos'}[view]; view = 'cues'; }
@@ -1315,11 +1321,12 @@ function liveConnect(){
     if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = {list:r[1], num:r[2]}; liveMark(); if (!was || was.list!==r[1] || was.num!==r[2]) syCueFired(LIVE.active); }
     else if ((r = /^\/eos\/out\/pending\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ LIVE.pending = {list:r[1], num:r[2]}; liveMark(); }
     else if (/^\/eos\/out\/active\/cue$/.test(a) && !m.args?.length){ LIVE.active = null; liveMark(); }
-    else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){ const n = +m.args[0]||0; LIVE.pull.count = n;
-      if (!n){ toast('Eos reports no cues in list '+r[1]); LIVE.pull=null; return; } for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${r[1]}/index/${i}`); }
+    else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list && LIVE.pull.count==null){ const n = +m.args[0]||0; LIVE.pull.count = n;   // only the first count: the cue-list follower asks too
+      if (!n){ toast('Eos reports no cues in list '+r[1]); clearTimeout(LIVE.pull.t); LIVE.pull=null; livePullEnd(); return; } livePullShow(); for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${r[1]}/index/${i}`); }
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){
-      if (r[3]==='0'){ const g = m.args||[]; LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
-      if (LIVE.pull.cues.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullApply(p); } }
+      const g = m.args||[]; if (!g.length) return; LIVE.pull.seen.add(r[4]);   // count by index, not by cue: a cue with parts may take more than one index
+      if (r[3]==='0'){ LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
+      if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p); } else livePullShow(); }
   };
   ws.onclose = () => { if (LIVE.ws !== ws) return; LIVE.ws = null; LIVE.eos = false; COLLAB.peers = []; liveStatus(); if (wantConn()) setTimeout(()=>{ if (wantConn() && !LIVE.ws) liveConnect(); }, 3000); };
   ws.onerror = () => {};
@@ -1527,11 +1534,17 @@ function opSnapshot(){
         o.cat = d.cat; const ik = actPick(c.action); if (ik) o.ik = ik; o.tc = d.tc; o.ts = d.ts; o.tf = d.tf; o.lit = d.lit; o.ending = d.ending;
         return [p.id, o]; })) })) };
 }
+/* While a pull runs the banner shows a spinner and how many cues have answered, so a long list doesn't look stuck. */
+function livePullShow(){ const p = LIVE.pull; if (!p) return; const b = $("#banner"), got = p.seen.size;
+  const txt = `Pulling cue list ${esc(p.list)} from Eos… ${p.count==null ? 'asking how many cues' : `${got} of ${p.count} cue${p.count===1?'':'s'}`}`;
+  if (b.dataset.pull==='1' && !b.hidden) b.querySelector('.ptxt').innerHTML = txt; else { setBanner(`<span class="spin" aria-hidden="true"></span><span class="ptxt" role="status">${txt}</span>`); b.dataset.pull = '1'; } }
+function livePullEnd(){ const b = $('#banner'); if (b.dataset.pull==='1'){ delete b.dataset.pull; setBanner(''); } }
 function livePull(){
   if (!LIVE.on || !LIVE.eos){ toast('Turn on Eos (top right) and connect to the console first.'); return; }
   const list = show.eos?.list || '1';
-  LIVE.pull = {list, count:0, cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull){ const p = LIVE.pull; LIVE.pull = null; if (p.cues.size) livePullApply(p); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
-  liveSend(`/eos/get/cue/${list}/count`); toast('Asking Eos for cue list '+list+'…');
+  clearTimeout(LIVE.pull?.t);   // a second press starts over: the first one's timer must not cut it short
+  const P = LIVE.pull = {list, count:null, seen:new Set(), cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull===P){ const p = LIVE.pull; LIVE.pull = null; livePullEnd(); if (p.cues.size) livePullApply(p); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
+  liveSend(`/eos/get/cue/${list}/count`); livePullShow();
 }
 function livePullApply(p){
   const cues = [...p.cues.values()].sort((a,b)=>parseFloat(a.num)-parseFloat(b.num));
@@ -3369,7 +3382,7 @@ function syPreview(P, mm, what){
    <p>${P.count ? `<b>${P.count} change${P.count>1?'s':''}</b> to <b>${P.cues.length} cue${P.cues.length>1?'s':''}${P.cues.some(c=>c.cue.part)?' or parts':''}</b> in cue list${lists.length>1?'s':''} ${esc(lists.join(', '))}${syLink()?` on console ${esc(LIVE.host||'')}`:''}, written in Blind as OSC user ${esc(P.settings.user||'?')} (${P.settings.cueOnly?'Cue Only':'Track'}).` : 'Nothing to send.'}</p>
    ${P.warnings.length ? `<div class="sy-warn"><b>${P.warnings.length} note${P.warnings.length>1?'s':''}</b><ul>${P.warnings.map(w=>`<li>${esc(w.text)}</li>`).join('')}</ul></div>` : ''}
    ${P.count ? `<div class="sy-cmds">${P.cues.map(c=>`<div class="sy-cue"><b>${esc(EosSync.cueText(c.cue))}</b>${c.q.label?` <span class="hint">${esc(c.q.label)}</span>`:''}<ul>${c.cmds.map(m=>`<li><code>${esc(m.text)}</code> <span class="hint">${m.field==='label'?'part label':`${esc(sySpot(m.spot)?.name||'')} · ${m.field==='level'?'intensity':m.field==='time'?'part time':esc(m.value)}`}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
-   <div class="sy-prog" hidden><div class="ei-bar"><i style="width:0%"></i></div><p class="hint"></p></div>
+   <div class="sy-prog" hidden><div class="ei-bar"><i style="width:0%"></i></div><p class="hint"></p><button class="sy-stop" data-r="stop">Stop push</button></div>
    ${blk && P.count ? `<p class="livest warn">${esc(blk)}</p>` : ''}
    <div class="btnrow" style="justify-content:flex-end"><button data-r="copy" ${P.count?'':'disabled'}>Copy commands</button><button data-r="0">${P.count?'Cancel':'Close'}</button>${P.count?`<button class="pri" data-r="go" ${blk?'disabled':''}>Write ${P.count} change${P.count>1?'s':''} to the console</button>`:''}</div></div>`;
   document.body.append(d); d.querySelector('[data-r=go]:not([disabled])')?.focus();
@@ -3379,31 +3392,42 @@ function syPreview(P, mm, what){
     const r = b?.dataset.r;
     if (r==='copy'){ (navigator.clipboard?.writeText(all.join('\n')) || Promise.reject()).then(()=>toast('Commands copied'), ()=>toast('Could not copy')); return; }
     if (r==='go'){ if (syBlock()){ toast(syBlock()); return; } syWrite(P, d, mm); return; }
+    if (r==='stop'){ if (SY.run){ SY.run.stop = true; b.disabled = true; b.textContent = 'Stopping…'; } return; }
     close(); });
 }
 async function syWrite(P, d, mm){
   const msgs = EosSync.script(P), prog = d.querySelector('.sy-prog'), bar = prog.querySelector('i'), txt = prog.querySelector('p');
-  d.querySelectorAll('[data-r]').forEach(b=>b.disabled = true); prog.hidden = false;
-  SY.run = {errors:[], cur:null, prompt:'', confirms:0};
+  d.querySelectorAll('[data-r]').forEach(b=>b.disabled = b.dataset.r!=='stop'); prog.hidden = false;
+  d.addEventListener('keydown', e=>{ if (e.key==='Escape' && SY.run){ SY.run.stop = true; } });
+  SY.run = {errors:[], cur:null, prompt:'', confirms:0, replies:0, stop:false};
+  let sent = 0, stopped = false;
   const wait = ms => new Promise(r=>setTimeout(r, ms));
   for (let i = 0; i < msgs.length; i++){
     if (!syLink()){ SY.run.errors.push('Lost the console part way through, after '+i+' of '+msgs.length+' messages.'); break; }
-    const m = msgs[i]; SY.run.cur = m; SY.run.prompt = ''; liveSend(m.address, m.args);
+    if (SY.run.stop){ stopped = true; break; }
+    const m = msgs[i]; SY.run.cur = m; SY.run.prompt = ''; const seen = SY.run.replies; liveSend(m.address, m.args);
     bar.style.width = Math.round((i+1)/msgs.length*100)+'%'; txt.textContent = m.args?.[0] || m.address;
-    await wait(m.address==='/eos/key/blind' || m.address==='/eos/user' ? 200 : 60);
+    if (m.cmd) sent++;
+    // pace by the console: each command line change comes back from Eos within a few ms; never wait more than 60 ms for it
+    if (m.address==='/eos/key/blind' || m.address==='/eos/user') await wait(200);
+    else { await wait(10); for (let t = 10; t < 60 && SY.run.replies === seen; t += 5) await wait(5); }
     /* Eos asks to confirm some edits, such as adding a part to a cue that already holds data, and holds the command
        line until Enter is pressed again. Answer only when the console's command line asks, so no stray Enter is sent. */
     if (m.address==='/eos/newcmd' && m.args?.[0]){
-      if (!SY.run.prompt && /^Cue /.test(m.args[0])) await wait(240);   // a cue or part selection is where Eos prompts: give its reply time to arrive
+      // a cue or part selection is where Eos prompts: wait for the console's command line to answer (usually a few ms), at most 240 ms
+      if (!SY.run.prompt && /^Cue /.test(m.args[0])) for (let t = 0; t < 240 && SY.run.replies === seen && !SY.run.prompt; t += 10) await wait(10);
       if (SY.run.prompt){ liveSend('/eos/key/enter', []); SY.run.confirms++; SY.run.prompt = ''; await wait(150); }
     }
   }
+  if (stopped && syLink()){ liveSend('/eos/newcmd', ['']); liveSend('/eos/key/live', []); }   // leave the OSC user's command line clear and back in Live
   await new Promise(r=>setTimeout(r, 400));   // late console replies
   const errs = SY.run.errors, conf = SY.run.confirms; SY.run = null;
+  const after = SY.cl.after; SY.cl.after = null; if (after) for (const l of after) syClNotify(l);
   const when = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  SY.log.push(`${when}: ${P.count} change${P.count>1?'s':''} to ${P.cues.length} cue${P.cues.length>1?'s':''}${conf?`, ${conf} console prompt${conf>1?'s':''} confirmed`:''}${errs.length?`, ${errs.length} console error${errs.length>1?'s':''}: ${errs.slice(0,3).join('; ')}`:''}`);
-  if (mm && !errs.length) SY.mism = SY.mism.filter(m=>m!==mm);
-  txt.textContent = errs.length ? `Done with ${errs.length} error${errs.length>1?'s':''} from the console: ${errs.join(' · ')}` : `Done. The console accepted every command${conf?` (${conf} confirmation${conf>1?'s':''} answered, such as adding a part to a cue that already had data)`:''}.`;
+  SY.log.push(`${when}: ${stopped ? `stopped after ${sent} of ${P.count} changes` : `${P.count} change${P.count>1?'s':''}`} to ${P.cues.length} cue${P.cues.length>1?'s':''}${conf?`, ${conf} console prompt${conf>1?'s':''} confirmed`:''}${errs.length?`, ${errs.length} console error${errs.length>1?'s':''}: ${errs.slice(0,3).join('; ')}`:''}`);
+  if (mm && !errs.length && !stopped) SY.mism = SY.mism.filter(m=>m!==mm);
+  d.querySelector('[data-r=stop]')?.remove();
+  txt.textContent = stopped ? `Stopped. ${sent} of ${P.count} change${P.count>1?'s were':' was'} sent before the stop; the rest were not. The console is back in Live for spotONgo's user.${errs.length?` Console errors: ${errs.join(' · ')}`:''}` : errs.length ? `Done with ${errs.length} error${errs.length>1?'s':''} from the console: ${errs.join(' · ')}` : `Done. The console accepted every command${conf?` (${conf} confirmation${conf>1?'s':''} answered, such as adding a part to a cue that already had data)`:''}.`;
   d.querySelectorAll('[data-r]').forEach(b=>{ b.disabled = false; if (b.dataset.r==='go') b.remove(); else if (b.dataset.r==='0') b.textContent = 'Close'; });
   if (setShowing('eos') || setShowing('eossetup')) render();
 }
@@ -3552,22 +3576,46 @@ function syRefresh(q, force){
 }
 
 /* --- follow the console's cue list (Eos sync setup › Follow the console's cue list) ---
-   The console says a cue list changed (/eos/out/notify/cue/<list>/...) on record, update and delete, without saying which.
-   spotONgo then reads the list again (/eos/get/cue/<list>/count, then /index/<i> for each) and compares it with the last
-   read: a new cue with no row gets one, at its place in the list; a cue that was there and is gone flags its row. The first
+   The console says a cue list changed (/eos/out/notify/cue/<list>/...) on record, update and delete, without saying which,
+   but it names the cues. spotONgo then reads just those cues (/eos/get/cue/<list>/<num>) and the list's count: a named
+   cue that answers is there, one that doesn't is gone, and the count must agree. When it doesn't, when the notice names
+   a range or no cues, or after a push, it reads the whole list again (/count, then /index/<i> for each). Either way it
+   compares with the last read: a new cue with no row gets one, at its place in the list; a cue that was there and is gone flags its row. The first
    read after connecting only sets the baseline. Only the computer running the helper does this. */
-SY.cl = {base:{}, fetch:{}, due:{}};
+SY.cl = {base:{}, fetch:{}, due:{}, pend:{}};
 const syClOn = () => sySettings().autoRows && LIVE.ws?.readyState===1 && LIVE.eos && !remoteClient() && !VIEWER && !readOnly;
 function syClState(){ const L = EosSync.lists(sySettings()), n = L.filter(l=>SY.cl.base[l]).length; return !syClOn() ? 'Not watching: the console is not connected.' : n===L.length ? `Watching (${L.map(l=>`list ${l}: ${SY.cl.base[l].size} cue${SY.cl.base[l].size===1?'':'s'}`).join(', ')}).` : 'Reading the cue list…'; }
 function syClTick(){ if (!syClOn()) return; for (const l of EosSync.lists(sySettings())) if (!SY.cl.base[l] && !SY.cl.fetch[l]) syClFetch(l); }
 function syClFetch(list){ const F = SY.cl.fetch[list] = {n:null, map:new Map(), seen:new Set(), t:setTimeout(()=>syClDone(list), 4000)}; liveSend(`/eos/get/cue/${list}/count`); return F; }
-function syClCount(list, n){ const F = SY.cl.fetch[list]; if (!F || F.n!=null) return; F.n = n; if (!n){ syClDone(list); return; } for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${list}/index/${i}`); }
-function syClItem(list, num, part, idx, label){ const F = SY.cl.fetch[list]; if (!F || F.n==null) return; F.seen.add(idx);
+function syClPeek(list, nums){ const F = SY.cl.fetch[list] = {peek:nums, n:null, map:new Map(), seen:new Set(), t:setTimeout(()=>syClDone(list), 1500)};
+  liveSend(`/eos/get/cue/${list}/count`); for (const n of nums) liveSend(`/eos/get/cue/${list}/${n}`); return F; }
+const syClPeekDone = F => F.n!=null && F.peek.every(p=>F.seen.has(p));
+function syClCount(list, n){ const F = SY.cl.fetch[list]; if (!F || F.n!=null) return; F.n = n;
+  if (F.peek){ if (syClPeekDone(F)) syClDone(list); else { clearTimeout(F.t); F.t = setTimeout(()=>syClDone(list), 300); } return; }   // a deleted cue never answers
+  if (!n){ syClDone(list); return; } for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${list}/index/${i}`); }
+function syClItem(list, num, part, idx, label, data){ const F = SY.cl.fetch[list]; if (!F) return;
+  if (F.peek){ if (!data) return; const k = String(num), p = F.peek.find(x=>Math.abs(x-parseFloat(k))<1e-9); if (p==null) return;
+    if (!F.map.has(k) || (part===0 && label)) F.map.set(k, part===0 || !F.map.get(k) ? label : F.map.get(k)); F.seen.add(p);
+    if (syClPeekDone(F)) syClDone(list); return; }
+  if (F.n==null) return; F.seen.add(idx);
   const k = String(num); if (!F.map.has(k) || (part===0 && label)) F.map.set(k, part===0 || !F.map.get(k) ? label : F.map.get(k)); if (F.seen.size >= F.n) syClDone(list); }
-function syClNotify(list){ if (!syClOn() || !EosSync.lists(sySettings()).includes(String(list))) return;
-  clearTimeout(SY.cl.due[list]); SY.cl.due[list] = setTimeout(()=>{ if (SY.cl.fetch[list]) { SY.cl.due[list] = setTimeout(()=>syClNotify(list), 300); return; } syClFetch(list); }, 500); }
+function syClNotify(list, args){ if (!syClOn() || !EosSync.lists(sySettings()).includes(String(list))) return;
+  if (SY.run){ (SY.cl.after ||= new Set()).add(String(list)); return; }   // a push changes cues all the time: read the list once it is done
+  const P = SY.cl.pend, R = args ? EosSync.notifyNums(args) : [];   // cue numbers named by the notices in this half second, or 'all'
+  if (!R.length || R.some(([lo, hi])=>hi-lo>1e-9)) P[list] = 'all'; else if (P[list]!=='all') R.forEach(([n])=>(P[list] ||= new Set()).add(n));
+  clearTimeout(SY.cl.due[list]); SY.cl.due[list] = setTimeout(()=>syClGo(list), 500); }
+function syClGo(list){ if (SY.cl.fetch[list]){ SY.cl.due[list] = setTimeout(()=>syClGo(list), 300); return; }
+  const want = SY.cl.pend[list]; delete SY.cl.pend[list]; if (!want) return;
+  if (want!=='all' && SY.cl.base[list] && want.size<=40) syClPeek(list, [...want]); else syClFetch(list); }
 function syClDone(list){
   const F = SY.cl.fetch[list]; if (!F) return; clearTimeout(F.t); delete SY.cl.fetch[list];
+  if (F.peek){   // the cues named in the notice: the rest of the list is as it was, and the count must agree
+    const base = SY.cl.base[list], now = new Map();
+    if (base && F.n!=null) for (const k of base) if (!F.peek.some(p=>Math.abs(p-parseFloat(k))<1e-9)) now.set(k, '');
+    for (const [k, l] of F.map) now.set(k, l);
+    if (!base || F.n==null || now.size!==F.n){ syClFetch(list); return; }   // something else changed too: read the whole list
+    F.map = now; F.n = now.size; F.seen = new Set(now.keys());
+  }
   if (F.n==null || F.seen.size < F.n) return;   // incomplete read: keep the old baseline and try again on the next change
   const before = SY.cl.base[list] || null; SY.cl.base[list] = new Set(F.map.keys());
   if (!syClOn()) return;
@@ -3592,13 +3640,13 @@ function syncOsc(m){
   if (a==='/eos/out/active/cue' && typeof g[0]==='number') syProgress(g[0]);
   if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))) SY.activeLabel = typeof g[0]==='string' ? g[0].replace(/^\s*\d+\s*\/\s*[\d.]+\s*/, '').replace(/(\s+[\d.:]+)?\s+\d+%\s*$/, '').trim() : '';
   if (SY.compare && (r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) syNotify(r[1], EosSync.notifyNums(g));
-  if ((r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) syClNotify(r[1]);
+  if ((r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) syClNotify(r[1], g);
   if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a))) syClCount(r[1], +g[0] || 0);
-  else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([\d.]+)\/(\d+)\/list\/(\d+)\/\d+$/.exec(a))) syClItem(r[1], r[2], +r[3], +r[4], typeof g[2]==='string' ? g[2] : '');
+  else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([\d.]+)\/(\d+)\/list\/(\d+)\/\d+$/.exec(a))) syClItem(r[1], r[2], +r[3], +r[4], typeof g[2]==='string' ? g[2] : '', g.length>0);
   syClTick();
   if (SY.query && (a==='/eos/out/active/chan' || a==='/eos/out/color/hs' || a==='/eos/out/pantilt' || /^\/eos\/out\/(active\/wheel\/\d+|get\/params\/[\d.]+)$/.test(a))) SY.query.msgs.push(m);
   if (SY.run && (a==='/eos/out/cmd' || /^\/eos\/out\/user\/\d+\/cmd$/.test(a))){ const s = g.filter(x=>typeof x==='string').join(' ');
-    if (/error/i.test(s)) SY.run.errors.push(s.trim()); else if (/confirm/i.test(s)) SY.run.prompt = s.trim(); }
+    SY.run.replies++; if (/error/i.test(s)) SY.run.errors.push(s.trim()); else if (/confirm/i.test(s)) SY.run.prompt = s.trim(); }
   if (SY.fetch){
     const kindOf = t => Object.keys(EosSync.GET).find(k=>EosSync.GET[k]===t.toLowerCase());
     if ((r = /^\/eos\/out\/get\/(cp|fp|bp|ip|preset)\/count$/i.exec(a))){ const k = kindOf(r[1]), n = +g[0]||0; if (!k || !SY.fetch.left.has(k)) return;
@@ -4645,11 +4693,10 @@ main.addEventListener('change', e=>{
 });
 /* Leaving a field by pressing a button (the + bubble, insert, etc.) used to re-render the sheet between mouse down and
    mouse up, so the button was replaced and the click was lost. While a button is held, wait until after its click. */
-let btnDown = false, renderLater = false;
 function renderSoon(){ if (btnDown) renderLater = true; else render(); }
 function afterPress(){ btnDown = false; if (renderLater){ renderLater = false; render(); } }
 document.addEventListener('mousedown', e=>{ btnDown = !!e.target.closest?.('button,[data-act]'); }, true);
-document.addEventListener('click', ()=>setTimeout(afterPress), true);
+document.addEventListener('click', ()=>{ btnDown = false; setTimeout(afterPress); }, true);
 document.addEventListener('mouseup', ()=>setTimeout(afterPress, 250), true);
 main.addEventListener('keydown', e=>{
   const t = e.target;
