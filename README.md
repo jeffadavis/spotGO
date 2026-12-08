@@ -67,10 +67,11 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
   scenes and songs, and actions, with edits showing on the cue sheet behind it
 - Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back), Eos sync and Eos sync setup. Tools are off in Show mode
 - Eos sync, in two screens. Tools › Eos sync setup: each spot's Eos channel, cue list and cue part, every character, color and iris
-  size mapped to a palette, optional part labels from a template like `Spot <n> | <who> | <where> | <size>`, and the palette values
-  the compare checks against (from an Eos CSV export, show file or ASCII export). Tools › Eos sync: push one spot, one cue or every
-  cue after a preview. Compare as we run reads the spot channels' live levels on each Go and while in the cue, flags differences on
-  the cue sheet, and can fill blank cells (and add missing cues) from the console
+  size mapped to a palette, and optional part labels from a template like `Spot <n> | <who> | <where> | <size>`. Tools › Eos sync:
+  push one spot, one cue or every cue after a preview (also from Tools and by right-clicking a cue or spot cell, with part labels
+  for one part, one cue or every cue). Compare as we run reads each spot channel's live intensity on each Go and while in the cue,
+  flags differences on the cue sheet, and can fill blank levels (and add missing cues) from the console. Palettes are not compared:
+  Eos reports the numbers on stage, not which palette they came from
 - Operator screens for iPad and iPhone served by the helper on the show network
 - Show/Edit switch in the status bar (Cmd+E / Ctrl+E): Show locks the sheet while Follow Eos and Compare as we run keep going.
   The host can lock every other computer to Show
