@@ -735,7 +735,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.21.1';
+const APP_VERSION = '0.21.2';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -2801,6 +2801,8 @@ const EosSync = (() => {
     const m = /^(\d+(?:\.\d+)?)\s*%?$/.exec(s); if (!m) return null;
     const n = Math.round(parseFloat(m[1])); return n >= 0 && n <= 100 ? n : null;
   }
+  // Eos reads a single digit after At as tens (At 8 is 80%), so 1-9% go out as 01-09.
+  const eosLevel = n => n > 0 && n < 10 ? '0' + n : String(n);
 
   /* A spot time from the cue sheet as Eos time text: 2s -> 2, 1.5 -> 1.5, 1:30 -> 1:30. Null when blank or not a time. */
   function parseTime(txt){
@@ -2916,7 +2918,7 @@ const EosSync = (() => {
         if (tm != null && t.part) cmds.push({spot: p.id, chan, field: 'time', value: tm, text: `${cueText(t)} Time ${tm}${ENTER}`});
         else if (tm != null) noPartTime.add(p.id);
         if (row.notes[p.id] && !opt.full) warnings.push({kind: 'level', cue: q.id, spot: p.id, text: `Cue ${cue.num}: ${p.name} ${row.notes[p.id]}.`});
-        if (ch.level != null) cmds.push({spot: p.id, chan, field: 'level', value: String(ch.level), text: `Chan ${chan} At ${ch.level}${tail}`});
+        if (ch.level != null) cmds.push({spot: p.id, chan, field: 'level', value: String(ch.level), text: `Chan ${chan} At ${eosLevel(ch.level)}${tail}`});
         if (opt.full && row.state[p.id].level === 0) continue;   // a full push of a dark spot only needs its level
         for (const f of FIELDS){
           const F = S.fields[f.k]; if (!F.on) continue; const v = ch[f.k]; if (!v) continue;
@@ -3157,7 +3159,7 @@ const EosSync = (() => {
     return n;
   }
 
-  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
+  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
 })();
 if (typeof module !== 'undefined') module.exports = EosSync;
 /* ---------- Eos sync (Tools › Eos sync…): palette mapping, push to Eos (preview, then write), compare as we run ----------
