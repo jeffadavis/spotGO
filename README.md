@@ -62,18 +62,17 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
   that FileMaker's Import Records lines up by field name
 - Clean and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show setup
   at the top. It comes in from Spot On's Logo Small field, and export saves it as a picture file to insert back into FileMaker
-- Live Eos follow over OSC (TCP, SLIP) with cue highlight and cue/label pull
+- Live Eos follow over OSC (TCP, SLIP) with cue highlight, and Insert cue rows from Eos (Tools, or the Eos pill) to add the console's missing cues and labels
 - Show setup (File › Show setup, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes,
   scenes and songs, and actions, with edits showing on the cue sheet behind it
 - Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back), Eos sync and Eos sync setup. Tools are off in Show mode
 - Eos sync, in two screens. Tools › Eos sync setup: each spot's Eos channel, cue list and cue part, every character, color and iris
   size mapped to a palette, and optional part labels from a template like `Spot <n> | <who> | <where> | <size>`. Tools › Eos sync:
   push one spot, one cue or every cue after a preview (also from Tools and by right-clicking a cue or spot cell, with part labels
-  for one part, one cue or every cue). Compare as we run reads each spot channel's live intensity on each Go and while in the cue,
+  for one part, one cue or every cue). A push sends everything typed on each card, even a value that matches what tracks
+  in, so Eos records it as typing it in Blind would; tracked values are not sent. Compare as we run reads each spot channel's live intensity on each Go and while in the cue,
   flags differences on the cue sheet, and can fill blank levels (and add missing cues) from the console. Palettes are not compared:
   Eos reports the numbers on stage, not which palette they came from
-- Follow the console's cue list (Eos sync setup): while connected, a cue recorded on the console adds its row (even with no spot
-  data) and a cue deleted on the console flags its row, ready for Tools › Delete empty cue rows
 - Operator screens for iPad and iPhone served by the helper on the show network
 - Show/Edit switch in the status bar (Cmd+E / Ctrl+E): Show locks the sheet while Follow Eos and Compare as we run keep going.
   The host can lock every other computer to Show
