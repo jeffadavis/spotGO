@@ -705,7 +705,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.16.1';
+const APP_VERSION = '0.17.0';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -2106,13 +2106,16 @@ async function eosParse(file, chans, onProgress){
     else if (key==='$$Param'){
       const tok = rest.split(/\s+/), ch = tok[0]; if (!want.has(ch)) continue;
       const p = cur.params[ch] ||= {}; if (cur.type==='cue' && !cur.time[ch]) cur.time[ch] = {...cur.part};
-      for (let i=1;i<tok.length;i++){ const at = tok[i].indexOf('@'); if (at>0) p[tok[i].slice(0,at)] = tok[i].slice(at+1); }
+      for (let i=1;i<tok.length;i++){ const at = tok[i].indexOf('@'); if (at>0){ p[tok[i].slice(0,at)] = tok[i].slice(at+1); if (cur.type==='cue' && tok[i].slice(0,at)==='1') cur.time[ch] = {...cur.part}; } } // the spot's time is its intensity's part
     }
     else if (cur.type!=='cue') continue;
     else if (key==='$$SceneText') cur.scene = rest;
     else if (key==='Part') cur.part = {up:'', down:''};
     else if (key==='Up'){ const v = rest.split(/\s+/)[0]; cur.part.up = v; if (!cur.up) cur.up = v; }
     else if (key==='Down'){ const v = rest.split(/\s+/)[0]; cur.part.down = v; if (!cur.down) cur.down = v; }
+    else if (key==='$$ParamTimes'){ // discrete time: chan pid time delay ("-" when not set); the intensity time is the spot's time
+      const [ch, pid, t] = rest.split(/\s+/); if (pid==='1' && want.has(ch) && t && t!=='-') cur.time[ch] = {up:t, down:t};
+    }
     else if (key==='$$ChanMove'){
       for (const tk of rest.split(/\s+/)){ const at = tk.indexOf('@'), ch = tk.slice(0,at); if (at>0 && want.has(ch)){ cur.move[ch] = tk.slice(at+1); if (!cur.time[ch]) cur.time[ch] = {...cur.part}; } }
     }
@@ -2366,11 +2369,15 @@ const ESF = (() => {
     const b = Array.isArray(full) && Array.isArray(full[0]) ? full[0] : null;
     return b && b.length >= 9 && typeof b[2] === 'number' ? b[2] : 1;
   }
+  function findTimes(full){ // {fade ms, delay ms, part, ...}: default unless the programmer recorded a discrete time (null is 0)
+    const b = Array.isArray(full) && Array.isArray(full[0]) ? full[0] : null;
+    return b && b.length >= 9 ? {fade: b[0], delay: b[1]} : {fade: DEF, delay: DEF};
+  }
   function block(b, onParam){
     const n = num(b[0]); let i = 1, seen = 0;
     while (seen < n && i < b.length){
       const pid = b[i], full = b[i + 1]; i += 2; seen++;
-      const v = findVal(full), meta = {ref: v ? num(v[2]) : 0, refNum: v && Array.isArray(v[5]) ? num(v[5][0]) : 0, refKind: v && Array.isArray(v[5]) ? num(v[5][1]) : 0, part: findPart(full)};
+      const v = findVal(full), meta = {ref: v ? num(v[2]) : 0, refNum: v && Array.isArray(v[5]) ? num(v[5][0]) : 0, refKind: v && Array.isArray(v[5]) ? num(v[5][1]) : 0, part: findPart(full), ...findTimes(full)};
       onParam(pid, v ? v[0] : undefined, meta);
       const k = num(b[i]); i++;
       for (let j = 0; j < k && seen < n; j++, seen++){ onParam(b[i], b[i + 1], meta); i += 2; }
@@ -2507,15 +2514,16 @@ const ESF = (() => {
       const q = {type: 'cue', num: tnum(r[0][0]), list, label: label(r[0]), scene: typeof r[25] === 'string' ? r[25] : '', up, down, params: {}, move: {}, time: {}, hs: {}};
       channels(r[20], (ch, b) => {
         if (!want.has(String(ch))){ block(b, (pid, v, m) => { const rc = refCode(m); if (rc) used.add(rc + tnum(m.refNum)); }); return; }
-        const p = q.params[ch] = {}, hs = {}; let part = 0;
+        const p = q.params[ch] = {}, hs = {}; let part = 0, own = '';
         block(b, (pid, v, m) => {
           if (pid === 1 || !part) part = m.part || 1;
+          if (pid === 1 && (typeof m.fade === 'number' || m.fade === NUL)) own = secs(m.fade);   // discrete intensity time
           const rc = refCode(m);
           if (rc){ p[pid] = rc + tnum(m.refNum); used.add(p[pid]); }
           else { const x = level(pid, v); if (x) p[pid] = x; if (x && (pid === 7 || pid === 8)) hs[pid] = typeof v === 'number' ? v : 0; }
         });
         if (7 in hs && 8 in hs) q.hs[ch] = `${hs[7].toFixed(4)} / ${hs[8].toFixed(4)}`;   // raw hue / sat, as the CSV reader gives it
-        const pt = parts[part]; q.time[ch] = pt && (pt.up || pt.down) ? {...pt} : {up, down};
+        const pt = parts[part]; q.time[ch] = own ? {up: own, down: own} : pt && (pt.up || pt.down) ? {...pt} : {up, down};
       });
       // A Block cue (r[11] null) re-asserts every tracked value, and the CSV export lists them all.
       // Do the same, so a block cue that changes one color parameter still shows its palette.
@@ -3403,7 +3411,7 @@ function syncOsc(m){
 }
 
 /* ---------- Eos import ---------- */
-const EI = {file:null, scan:null, parsed:null, busy:0, sel:{}, extra:'', list:'', chList:{}, opField:10, mode:'merge', map:null, whileOn:false, allCues:false, rawColor:'Manual'};
+const EI = {file:null, scan:null, parsed:null, busy:0, sel:{}, extra:'', list:'', chList:{}, opField:10, rec:{}, mode:'merge', map:null, whileOn:false, allCues:false, rawColor:'Manual'};
 const isSpotPatch = p => /follow|spot/i.test(p.pers + ' ' + p.label) && !/^\[/.test(p.label);
 /* Operator names can sit in any of the channel's Text 1-10 fields (or its label). Suggest the field that
    holds a different name on each followspot channel: not numbers, and not the same text on every spot. */
@@ -3435,15 +3443,20 @@ async function eiChoose(f){
   EI.opField = show.eos?.opField ?? eiSuggestOp(EI.scan.patches); eiSetOp();
   EI.list = show.eos?.list && EI.scan.lists.some(l=>l.list===show.eos.list) ? show.eos.list : (EI.scan.lists[0]?.list || '');
   EI.chList = Object.fromEntries(Object.entries(show.eos?.chLists || {}).filter(([ch, l]) => EI.sel[ch] && l !== EI.list && EI.scan.lists.some(x=>x.list===l)));
-  EI.map = show.eos?.map || null; EI.whileOn = !!show.eos?.whileOn; EI.mode = show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
+  EI.map = show.eos?.map || null; EI.whileOn = !!show.eos?.whileOn; EI.mode = eiDefaultMode();
   render();
+  // a show that came from Eos before: read straight away and open the comparison
+  if (eiCanReconcile()) eiRead();
 }
+const eiLinked = () => show.cues.some(q=>q.eos);
+const eiCanReconcile = () => eiLinked() && Object.keys(EI.sel).length > 0 && Object.values(EI.sel).every(v => v && v!=='new' && show.spots.some(p=>p.id===v));
+const eiDefaultMode = () => eiCanReconcile() ? 'reconcile' : show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
 async function eiRead(){
   const chans = Object.keys(EI.sel); if (!chans.length){ toast('Pick at least one followspot channel.'); return; }
   EI.busy = 0.01; render();
   try { EI.parsed = await (EI.scan.fmt==='esf' ? ESF.parse : EI.scan.fmt==='csv' ? csvParse : eosParse)(EI.file, chans, f=>{ EI.busy = Math.max(.01,f); const b = main.querySelector('.ei-bar i'); if (b) b.style.width = Math.round(f*100)+'%'; }, EI.scan); }
   catch(e){ toast('Read failed: '+e.message); }
-  EI.busy = 0; EI.mode = show.cues.some(q=>Object.values(q.cells).some(hasAny)) ? 'merge' : 'replace';
+  EI.busy = 0; if (EI.mode!=='reconcile' || !eiCanReconcile()) EI.mode = eiDefaultMode(); EI.rec = {};
   if (EI.parsed && !EI.map){ const seen = eosParamsSeen(EI.parsed, chans), has = c => seen.some(p=>p.cat===c);
     EI.map = {character: has(2)?'cat:2':'', color: has(3)?'cat:3':'', size: (has(4)||has(5)||has(6))?'cat:4,5,6':''}; }
   render();
@@ -3453,8 +3466,8 @@ async function eiRead(){
    scene come from the main cue list when it has that cue. */
 const eiListOf = ch => EI.chList[ch] || EI.list;
 const eiMixed = () => new Set(Object.keys(EI.sel).map(eiListOf)).size > 1;
-function eiResult(){
-  const chans = Object.keys(EI.sel), opt = {map:EI.map, whileOn:EI.whileOn, rawColor:EI.rawColor};
+function eiResult(over = {}){
+  const chans = Object.keys(EI.sel), opt = {map:EI.map, whileOn:over.whileOn ?? EI.whileOn, rawColor:EI.rawColor};
   if (!eiMixed()) return eosBuild(EI.parsed, {...opt, chans, lists:[eiListOf(chans[0])]});
   const groups = new Map(); for (const ch of chans) (groups.get(eiListOf(ch)) || groups.set(eiListOf(ch), []).get(eiListOf(ch))).push(ch);
   const rows = new Map(), colors = new Map();
@@ -3982,14 +3995,15 @@ function importView(){
    <label class="f">Color with no palette shows as<input id="eiRaw" value="${esc(EI.rawColor)}"></label></div>
    <div class="checks" style="margin-top:10px"><label><input type="checkbox" id="eiWhileOn" ${EI.whileOn?'checked':''}> Also add rows when a spot changes level, character or color while it is up</label>
    <label><input type="checkbox" id="eiAll" ${EI.allCues?'checked':''}> Include cues where no spot changes</label></div>
-   <h3>3. Preview</h3><p><b>${rows.length}</b> cues, <b>${nCells}</b> spot rows, <b>${r.colors.length}</b> colors from palettes.</p>
+   ${EI.mode==='reconcile' && eiCanReconcile() ? '' : `<h3>3. Preview</h3><p><b>${rows.length}</b> cues, <b>${nCells}</b> spot rows, <b>${r.colors.length}</b> colors from palettes.</p>
    <div class="scroll" style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="list" style="border:0"><thead><tr><th>Cue</th><th>Label</th><th>Scene</th>${chans.map(ch=>`<th>${esc(chName(ch))}</th>`).join('')}</tr></thead><tbody>
    ${rows.slice(0,400).map(q=>`<tr><td><b>${esc(eiLQ(q))}</b></td><td>${esc(q.label)}</td><td class="hint">${esc(q.scene)}</td>${chans.map(ch=>{ const c=q.cells[ch]; return `<td>${c?`${esc(c.action)} · ${esc(fmtLvl(c.intensity))} · ${esc(fmtTime(c.time))}<br><b>${esc(c.character)}</b> ${esc(c.frame)} ${esc(c.size)}`:''}</td>`; }).join('')}</tr>`).join('')}
-   </tbody></table></div>
-   <h3>4. Import</h3><div class="checks" style="flex-direction:column;align-items:flex-start;gap:6px">
+   </tbody></table></div>`}
+   <h3>${EI.mode==='reconcile' && eiCanReconcile() ? '3' : '4'}. Import or compare</h3><div class="checks" style="flex-direction:column;align-items:flex-start;gap:6px">
    <label><input type="radio" name="eimode" value="merge" ${EI.mode==='merge'?'checked':''}> Merge into this show: update cue labels and scenes, add new cues, and fill only empty fields. Everything you typed stays.</label>
-   <label><input type="radio" name="eimode" value="replace" ${EI.mode==='replace'?'checked':''}> Replace the cue sheet with these cues</label></div>
-   <div class="btnrow" style="margin-top:12px"><button class="pri" data-act="eiApply">Import ${rows.length} cues</button></div>`;
+   <label><input type="radio" name="eimode" value="replace" ${EI.mode==='replace'?'checked':''}> Replace the cue sheet with these cues</label>
+   ${eiLinked()?`<label><input type="radio" name="eimode" value="reconcile" ${EI.mode==='reconcile'?'checked':''} ${eiCanReconcile()?'':'disabled'}> Compare with this show: list what differs, pick spotONgo or the console for each, and print what to fix on the console${eiCanReconcile()?'':' (send every channel to an existing spot first)'}</label>`:''}</div>
+   ${EI.mode==='reconcile' && eiCanReconcile() ? recView() : `<div class="btnrow" style="margin-top:12px"><button class="pri" data-act="eiApply">Import ${rows.length} cues</button></div>`}`;
   return h;
 }
 function eiApply(){
@@ -4028,6 +4042,119 @@ function eiApply(){
   const name = EI.file.name; EI.file = null; EI.scan = null; EI.parsed = null; IMP = null;
   selCue = show.cues[0].id; render();
   setBanner(`Imported from ${esc(name)}: ${added} cues added${updated?`, ${updated} updated`:''}${missing?`, ${missing} cues no longer in Eos (kept, marked grey)`:''}. Undo reverses the whole import.`);
+}
+
+/* ---------- Reconcile: compare an Eos file with a show that was imported from Eos before ----------
+   Each difference gets a choice: keep spotONgo (the console needs fixing: it goes on the printed list)
+   or use the console (this show takes the console's value). Rows are matched by Eos list/cue number. */
+const REC_FIELDS = [['intensity','Level'], ['time','Time'], ['character','Character'], ['frame','Color'], ['size','Size']];
+const REC_MAP = {character:'character', frame:'color', size:'size'};
+function recNorm(f, v){
+  let t = String(v ?? '').trim().toLowerCase();
+  if (f==='intensity'){ t = t.replace(/\s*%$/, ''); if (/^(full|fl)$/.test(t)) t = '100'; if (/^(out|off)$/.test(t)) t = '0'; }
+  if (f==='time') t = t.replace(/\s*s(ec)?$/, '').replace(/\s*s\s*\/\s*/, '/');
+  return NUM_RE.test(t) ? String(+t) : t;
+}
+const recPalKind = rule => rule==='cat:2' ? 'FP' : rule==='cat:3' ? 'CP' : rule==='cat:4,5,6' ? 'BP' : '';
+function recPalName(f, label){ // "CP 4500 · Scrooge 4500K" when the label is a palette the console has
+  const kinds = recPalKind(EI.map?.[REC_MAP[f]]) ? [recPalKind(EI.map[REC_MAP[f]])] : ['FP','CP','BP','PR'];
+  for (const k of kinds) for (const [n, p] of Object.entries(EI.parsed?.palettes?.[k] || {})) if (label && p.label===label) return `${k} ${n} · ${label}`;
+  return label;
+}
+function recDiffs(){
+  const chans = Object.keys(EI.sel), spotOf = ch => EI.sel[ch], spName = ch => (show.spots.find(p=>p.id===spotOf(ch))?.name || 'Spot') + ' · ch ' + ch;
+  const base = eiResult(), all = eiResult({whileOn:true});   // what an import would add, and every change while up
+  const key = q => q.list+'/'+q.num, cueOf = new Map(show.cues.filter(q=>q.eos).map(q=>[q.eos.list+'/'+q.eos.num, q]));
+  const conBase = new Map(base.cues.map(q=>[key(q), q])), conAll = new Map(all.cues.map(q=>[key(q), q]));
+  const eosCue = (ch, num) => (eiMixed() ? eiListOf(ch)+'/' : (EI.scan.lists.length>1 ? EI.list+'/' : '')) + num;
+  const out = [], push = d => { d.id = d.kind+'|'+d.key+'|'+(d.ch||'')+'|'+(d.field||''); out.push(d); };
+  const keys = new Set([...conBase.keys(), ...cueOf.keys()]);
+  for (const k of keys){
+    const qs = cueOf.get(k), qa = conAll.get(k), qb = conBase.get(k), num = (qa||qb)?.num ?? qs.eos.num, lq = qs?.lq || eiLQ(qa||qb);
+    if (!qa && !qb){ // in this show, gone from the console
+      if (Object.values(qs.cells).some(hasAny) && !qs.eosMissing) push({kind:'gone', key:k, lq, what:'Cue', sheet:'In spotONgo', con:'Not in this Eos file', fix:`Record cue ${qs.eos.list}/${qs.eos.num}${qs.label?' "'+qs.label+'"':''} (it is not in the console)`});
+      continue;
+    }
+    const q = qa || qb;
+    if (qs){
+      for (const [f, what] of [['label','Label'], ['scene','Scene']]) if (q[f] && recNorm(f, q[f]) !== recNorm(f, qs[f]))
+        push({kind:'text', key:k, lq, field:f, what, sheet:qs[f]||'', con:q[f], fix: f==='label' ? `Cue ${eosCue(chans[0], num)}: label "${qs[f]}"` : `Cue ${eosCue(chans[0], num)}: scene "${qs[f]}"`});
+    }
+    for (const ch of chans){
+      const sp = spotOf(ch), t = qs?.cells[sp], c = qa?.cells[ch] || qb?.cells[ch], isNew = qb?.cells[ch];
+      if (c && !hasAny(t)){
+        if (!isNew) continue;   // a change while up that the import would not add anyway
+        push({kind:'add', key:k, lq, ch, spot:spName(ch), what:'Spot action', sheet:'', con:`${c.action} ${fmtLvl(c.intensity)} ${fmtTime(c.time)}`.trim(), cell:c, row:qb,
+          fix:`Cue ${eosCue(ch, num)}: remove chan ${ch}'s move (console has ${c.action} ${fmtLvl(c.intensity)} in ${fmtTime(c.time)}; spotONgo has nothing here)`});
+        continue;
+      }
+      if (!c && hasAny(t)){
+        if (!(t.intensity||'').trim()) continue;   // a note or location only: nothing for the console
+        push({kind:'extra', key:k, lq, ch, spot:spName(ch), what:'Spot action', sheet:`${t.action||''} ${fmtLvl(t.intensity)} ${fmtTime(t.time)}`.trim(), con:'No change', cue:qs,
+          fix:`Cue ${eosCue(ch, num)}: chan ${ch} at ${fmtLvl(t.intensity)}${t.time?' in '+fmtTime(t.time):''}`});
+        continue;
+      }
+      if (!c) continue;
+      for (const [f, what] of REC_FIELDS){
+        if (REC_MAP[f] && !EI.map?.[REC_MAP[f]]) continue;           // not read from the console
+        if (!(c[f]||'').trim()) continue;                            // the console says nothing about it
+        if (recNorm(f, c[f]) === recNorm(f, t[f])) continue;
+        const show1 = f==='intensity' ? fmtLvl : f==='time' ? fmtTime : (v => v);
+        const want = REC_MAP[f] ? recPalName(f, t[f]) : show1(t[f]);
+        push({kind:'field', key:k, lq, ch, spot:spName(ch), field:f, what, sheet:t[f]||'', con:c[f], cue:qs,
+          fix: (t[f]||'').trim() ? `Cue ${eosCue(ch, num)}: chan ${ch} ${what.toLowerCase()} ${want} (console has ${REC_MAP[f] ? recPalName(f, c[f]) : show1(c[f])})` : ''});
+      }
+    }
+  }
+  return out;
+}
+const recChoice = d => EI.rec[d.id] || 'sheet';
+function recView(){
+  const ds = recDiffs(); EI.recDiffs = ds;
+  if (!ds.length) return `<h3>Compare</h3><p><b>No differences.</b> The console and this show agree for ${Object.keys(EI.sel).length} spot channel${Object.keys(EI.sel).length>1?'s':''}.</p>`;
+  const nCon = ds.filter(d=>recChoice(d)==='console').length, nFix = ds.filter(d=>recChoice(d)==='sheet' && d.fix).length;
+  return `<h3>Compare: ${ds.length} difference${ds.length>1?'s':''}</h3>
+   <p class="hint">For each one, keep what spotONgo has (it goes on the list of console changes) or take the console's value into this show.</p>
+   <div class="btnrow" style="margin:6px 0"><button data-act="recAll" data-v="sheet">All: keep spotONgo</button><button data-act="recAll" data-v="console">All: use console</button></div>
+   <div class="scroll" style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="list rec" style="border:0"><thead><tr><th>Cue</th><th>Spot</th><th>What</th><th>spotONgo</th><th>Console</th><th>Keep</th></tr></thead><tbody>
+   ${ds.map(d=>{ const fv = v => d.field==='intensity' ? fmtLvl(v) : d.field==='time' ? fmtTime(v) : v; return `<tr><td><b>${esc(d.lq)}</b></td><td>${esc(d.spot||'')}</td><td>${esc(d.what)}</td><td>${esc(fv(d.sheet))||'<span class="hint">empty</span>'}</td><td>${esc(fv(d.con))}</td>
+     <td><select data-rec="${esc(d.id)}" aria-label="Keep for cue ${esc(d.lq)} ${esc(d.what)}"><option value="sheet" ${recChoice(d)==='sheet'?'selected':''}>spotONgo</option><option value="console" ${recChoice(d)==='console'?'selected':''}>Console</option></select></td></tr>`; }).join('')}
+   </tbody></table></div>
+   <div class="btnrow" style="margin-top:12px"><button class="pri" data-act="recApply" ${nCon?'':'disabled'}>Use console for ${nCon}</button><button data-act="recPrint" ${nFix?'':'disabled'}>Print ${nFix} console change${nFix===1?'':'s'}</button></div>`;
+}
+function recApply(){
+  const ds = (EI.recDiffs || recDiffs()).filter(d=>recChoice(d)==='console'); if (!ds.length) return;
+  const numOf = q => parseFloat(String(q.eos?.num ?? q.lq).replace(/^\D+/,''));
+  mutate(()=>{
+    const byKey = new Map(show.cues.filter(q=>q.eos).map(q=>[q.eos.list+'/'+q.eos.num, q]));
+    for (const d of ds){
+      const sp = EI.sel[d.ch];
+      if (d.kind==='gone'){ const q = byKey.get(d.key); if (q) q.eosMissing = true; }
+      else if (d.kind==='text'){ const q = byKey.get(d.key); if (q) q[d.field] = d.con; }
+      else if (d.kind==='field'){ const q = byKey.get(d.key); if (q){ const t = q.cells[sp] ||= {}; t[d.field] = d.con; } }
+      else if (d.kind==='extra'){ const q = byKey.get(d.key), t = q?.cells[sp]; if (t) for (const f of ['action','intensity','time','character','frame','size']) t[f] = ''; }
+      else if (d.kind==='add'){
+        let q = byKey.get(d.key);
+        if (!q){ q = newCue(eiLQ(d.row)); q.label = d.row.label; q.scene = d.row.scene; q.eos = {list:d.row.list, num:d.row.num};
+          const n = numOf(q); let at = show.cues.length; for (let i=0;i<show.cues.length;i++){ const m = numOf(show.cues[i]); if (isFinite(m) && m > n){ at = i; break; } }
+          show.cues.splice(at, 0, q); byKey.set(d.key, q); }
+        q.cells[sp] = {...(q.cells[sp]||{}), ...d.cell};
+      }
+    }
+    show.eos = {...(show.eos||{}), file: EI.file.name, at: new Date().toISOString()};
+  }, false);
+  for (const d of ds) delete EI.rec[d.id];
+  render(); toast(`Took ${ds.length} value${ds.length>1?'s':''} from the console. Undo reverses it.`);
+}
+function recPrint(){
+  const ds = (EI.recDiffs || recDiffs()).filter(d=>recChoice(d)==='sheet' && d.fix);
+  const when = new Date().toLocaleString();
+  $('#printOut').innerHTML = `<div class="sheet recsheet" style="font:12px/1.35 sans-serif;color:#000">
+    <h2 style="margin:0 0 2px">Console changes for ${esc(show.meta.title||'this show')}</h2>
+    <p style="margin:0 0 10px;color:#444">From ${esc(EI.file.name)} · ${esc(when)} · ${ds.length} change${ds.length===1?'':'s'} so Eos matches spotONgo</p>
+    <table style="width:100%;border-collapse:collapse">${ds.map((d,i)=>`<tr style="border-top:1px solid #999"><td style="padding:4px 6px;width:18px">☐</td><td style="padding:4px 6px;white-space:nowrap;width:60px"><b>${esc(d.lq)}</b></td><td style="padding:4px 6px;white-space:nowrap;width:150px">${esc(d.spot||'')}</td><td style="padding:4px 6px">${esc(d.fix)}</td></tr>`).join('')}</table></div>`;
+  $('#pgsz').textContent = '@page{size:letter portrait;margin:.5in}';
+  try { window.print(); } catch {} if (inFrame) toast('If nothing printed, use Save as HTML and print from your browser.');
 }
 
 /* ---------- files ---------- */
@@ -4289,7 +4416,8 @@ main.addEventListener('change', e=>{
   if (t.id==='eiWhileOn'){ EI.whileOn = t.checked; render(); return; }
   if (t.id==='eiAll'){ EI.allCues = t.checked; render(); return; }
   if (t.id==='eiRaw'){ EI.rawColor = t.value; render(); return; }
-  if (t.name==='eimode'){ EI.mode = t.value; return; }
+  if (t.name==='eimode'){ EI.mode = t.value; render(); return; }
+  if (ds.rec){ EI.rec[ds.rec] = t.value; render(); return; }
   if (t.id==='eiAdd') return;
   if (SCENE_FLAGS.includes(ds.flag)){ const k = ds.flag, n = ds.scene; mutate(()=>{ show[k] = t.checked ? [...new Set([...show[k], n])] : show[k].filter(x=>x!==n); }); return; }
   if (ds.scn!==undefined){ const list = sceneList(), old = list[+t.closest('[data-sci]').dataset.sci], nu = t.value.trim();
@@ -4400,6 +4528,9 @@ main.addEventListener('click', async e=>{
     case 'fmClear': FM.tables = []; FM.err = []; render(); break;
     case 'fmOpen': fmOpen(); break;
     case 'eiRead': eiRead(); break;
+    case 'recAll': for (const d of EI.recDiffs || []) EI.rec[d.id] = b.dataset.v; render(); break;
+    case 'recApply': recApply(); break;
+    case 'recPrint': recPrint(); break;
     case 'eiApply': if (EI.mode==='replace' && show.cues.some(q=>Object.values(q.cells).some(hasAny)) && !await ask('Replace the whole cue sheet with the imported cues? You can undo this.','Replace')) break; eiApply(); break;
     case 'eiAddCh': { const v = main.querySelector('#eiAdd').value.trim(); if (!v) break; if (!EI.scan.patches.some(p=>p.chan===v)) EI.scan.patches.push({chan:v, pers:'', label:'(not in patch)', op:''}); EI.sel[v] = show.spots.find(p=>p.channel===v)?.id || 'new'; EI.parsed = null; render(); break; }
     case 'colAdd': mutate(()=>show.colors.push({name:'',hex:'',source:'manual'})); break;
