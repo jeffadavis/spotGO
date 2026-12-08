@@ -726,7 +726,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.19.0';
+const APP_VERSION = '0.19.1';
 const EXT = '.spoton';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -4466,7 +4466,8 @@ const fileKey = i => i.key ? (MAC ? (i.shift?'⇧':'')+'⌘'+i.key : 'Ctrl+'+(i.
 function fileImport(kind){ const inp = $(kind==='eos' ? '#eosIn' : '#fmIn'); inp.value = ''; inp.click(); }
 function fileMenuSync(){
   for (const k in MENUS) if (!$(MENUS[k].pop).hidden) menuRender(k);
-  if (!NATIVE_MENU) return; const st = Object.fromEntries(menuItems().map(i=>[i.id, !(i.edit && VIEWER)]))   // the native menu cannot follow the selected cue: its pushes explain themselves when they cannot run, k = JSON.stringify(st);
+  if (!NATIVE_MENU) return;
+  const st = Object.fromEntries(menuItems().map(i=>[i.id, !(i.edit && VIEWER)])), k = JSON.stringify(st);   // the native menu cannot follow the selected cue: its pushes explain themselves when they cannot run
   if (k !== fileMenuSync.last){ fileMenuSync.last = k; DESK.menuState(st); }
 }
 function menuRender(k){
