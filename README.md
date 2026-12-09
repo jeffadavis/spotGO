@@ -1,20 +1,30 @@
-# spotONgo
+# spotGO
 
 Followspot tracking documentation with EOS integration, by Davis Entertainment, LLC.
 Based on the FileMaker solution by Cory Pattak.
 
-spotONgo runs in a web browser with no installs. Show files (`.spoton`) live wherever you keep them,
+spotGO runs in a web browser with no installs. Show files (`.spotgo`) live wherever you keep them,
 so every show picks up app updates automatically.
+
+## Made for Spot On users
+
+spotGO is an unofficial evolution of Spot On, the FileMaker followspot solution by Cory Pattak. It keeps Spot On's
+sheets, terms and workflow, so there is nothing to relearn:
+
+- **Bring shows straight in.** Drag a Spot On FileMaker file (`.fmp12`), or its Merge, Excel or `.csv` exports, onto the app
+  and the show opens with its setup, characters, tracking, scenes and logo.
+- **Send them back.** Export writes Merge files that Spot On's Import Records lines up by field name.
+- **Familiar paperwork.** The Classic print layouts follow the Spot On sheets.
 
 ## Download
 
-Get **[spotONgo.zip](dist/spotONgo.zip)** and unzip it. Inside:
+Get **[spotGO.zip](dist/spotGO.zip)** and unzip it. Inside:
 
 | File | What it does |
 | --- | --- |
-| `spotONgo.html` | The app. Open it in Chrome or Edge. |
-| `Start spotONgo (Mac).command` | Double-click to follow Eos live (Mac). |
-| `Start spotONgo (Windows).bat` | Double-click to follow Eos live (Windows). |
+| `spotGO.html` | The app. Open it in Chrome or Edge. |
+| `Start spotGO (Mac).command` | Double-click to follow Eos live (Mac). |
+| `Start spotGO (Windows).bat` | Double-click to follow Eos live (Windows). |
 | `eos-bridge.js` | The helper the Start files run. Keep it in the same folder. |
 | `READ ME FIRST.txt` | Setup steps, including the Eos OSC settings. |
 
@@ -22,19 +32,19 @@ Following Eos live needs [Node.js](https://nodejs.org) installed once.
 
 ## Desktop app (Mac and Windows)
 
-The desktop app is the same spotONgo in its own window, with the Eos helper built in:
+The desktop app is the same spotGO in its own window, with the Eos helper built in:
 no Node.js, no Terminal window. Show files get their own icon and open with a double-click.
-Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
+Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
 
 | Download | For |
 | --- | --- |
-| `spotONgo-<version>-mac.dmg` | macOS 13 Ventura or later (Intel and Apple Silicon) |
-| `spotONgo-<version>-mac-10.11-and-later.zip` | Older Macs, OS X 10.11 El Capitan or later |
-| `spotONgo-<version>-windows-setup.exe` | Windows 10 or later |
+| `spotGO-<version>-mac.dmg` | macOS 13 Ventura or later (Intel and Apple Silicon) |
+| `spotGO-<version>-mac-10.11-and-later.zip` | Older Macs, OS X 10.11 El Capitan or later |
+| `spotGO-<version>-windows-setup.exe` | Windows 10 or later |
 
-- **Same files everywhere.** The desktop app and the browser read and write the same `.spoton` files.
+- **Same files everywhere.** The desktop app and the browser read and write the same `.spotgo` files.
   On an iPad, use the browser version and File › Open.
-- **Updates.** Each time the app opens online it checks GitHub, the same as `spotONgo.html` in a
+- **Updates.** Each time the app opens online it checks GitHub, the same as `spotGO.html` in a
   browser, and downloads a newer show editor and Eos helper. It uses its own certificates, so this
   works on old macOS too. A version that fails to start is set aside and the previous one runs. When a new version of the desktop
   app itself comes out (rare), it shows a message with a Download button.
@@ -81,8 +91,11 @@ Get it from [Releases](https://github.com/jeffadavis/spotONgo/releases/latest):
 
 ## Updates
 
-`spotONgo.html` carries a full copy of the app and checks this repository for a newer version
+`spotGO.html` carries a full copy of the app and checks this repository for a newer version
 each time it opens online. The helper does the same when started. Offline, both run the newest
 version they already have. Updates never modify show files.
+
+spotGO used to be called spotONgo. Show files saved as `.spoton` still open: save once
+and spotGO writes a `.spotgo` copy next to it.
 
 © Davis Entertainment, LLC
