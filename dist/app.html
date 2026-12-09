@@ -741,7 +741,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.23.0';
+const APP_VERSION = '0.24.0';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -852,6 +852,15 @@ window.addEventListener('error', e => dlog('error', e.error ? dbgStack(e.error) 
 window.addEventListener('unhandledrejection', e => dlog('error', 'Unhandled: ' + dbgStack(e.reason)));
 window.addEventListener('pagehide', dbgStore);
 document.addEventListener('visibilitychange', () => { if (document.hidden) dbgStore(); });
+/* slow clicks: when a click takes more than a quarter second to show, the log says where the time went (from letting go
+   of the button to the click event, the click's own work, and on to the next painted frame) */
+let dbgUp = 0;
+document.addEventListener('pointerup', () => { dbgUp = performance.now(); }, true);
+document.addEventListener('click', e => { const up = dbgUp, t0 = performance.now(); dbgUp = 0; if (!up) return;
+  const el = e.target?.closest?.('button,[data-act],a,input,select,label,td,th') || e.target;
+  const what = el?.tagName ? el.tagName.toLowerCase() + (el.dataset?.act ? ' '+el.dataset.act : '') + (el.textContent ? ' "'+el.textContent.trim().slice(0, 30)+'"' : '') : '?';
+  setTimeout(() => { const t1 = performance.now(); requestAnimationFrame(() => { const t2 = performance.now();
+    if (t2 - up > 250) dlog('slow', `Click on ${what}: ${Math.round(t2 - up)} ms to show (${Math.round(t0 - up)} ms until the click event, ${Math.round(t1 - t0)} ms of work, ${Math.round(t2 - t1)} ms to paint)`); }); }, 0); }, true);
 dlog('app', `---- spotGO ${APP_VERSION} started${window.SPOTONGO_LAUNCHER ? ` (installed ${window.SPOTONGO_LAUNCHER.version || '?'}${window.SPOTONGO_LAUNCHER.from ? ', '+window.SPOTONGO_LAUNCHER.from : ''})` : ''}`);
 /* a level with no unit is a percentage (80 -> 80%), a time with no unit is in seconds (3 -> 3s, 3/5 -> 3s/5s).
    Anything else (Full, 1:30, FL, a palette) stays as typed. */
@@ -1415,11 +1424,15 @@ function collabLeave(){
   LIVE.ws?.close(); LIVE.ws = null; LIVE.share = false; if (wantConn()) liveConnect();
   toast('Left the host. The show stays open here; save it to keep a copy.'); render();
 }
+/* tells the helper on this computer what the Eos and Share switches say: Eos off drops the console, Share off drops the
+   other devices and hides this computer from Join host. The helper keeps the last setting. */
+function liveSwitches(eos = LIVE.on, share = LIVE.share){
+  if (LIVE.ws?.readyState===1 && !LIVE.server) LIVE.ws.send(JSON.stringify({type:'switches', eos:!!eos, share:!!share})); }
 function connAct(act, b){
-  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=null;
+  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=null; liveSwitches();
     if (LIVE.on){ if (LIVE.ws?.readyState===1 && LIVE.host==='' && !remoteClient()) setTimeout(liveSetHost, 50); liveConnect(); } else if (!wantConn()){ LIVE.ws?.close(); LIVE.ws=null; }
     render(); return true; }
-  if (act==='shareToggle'){ LIVE.share = !LIVE.share;
+  if (act==='shareToggle'){ LIVE.share = !LIVE.share; liveSwitches();
     if (LIVE.share){ if (LIVE.ws?.readyState===1){ collabHello(); liveShare(); } else liveConnect(); toast('Sharing: other computers can open this show from the addresses here.'); }
     else { LIVE.ws?.close(); LIVE.ws=null; COLLAB.base=null; COLLAB.peers=[]; COLLAB.key=''; COLLAB.role=null; COLLAB.lock=false;
       if (wantConn()) liveConnect(); }   // Eos reconnects on its own, without sharing
@@ -1463,7 +1476,7 @@ function liveConnect(){
   dlog('conn', 'Connecting to the helper at '+(LIVE.server || 'localhost:'+LIVE.port));
   let ws; try { ws = new WebSocket('ws://'+(LIVE.server || 'localhost:'+LIVE.port)); } catch(e){ toast('Could not reach the helper: '+e.message); LIVE.on=false; liveStatus(); return; }
   LIVE.ws = ws;
-  ws.onopen = () => { if (LIVE.ws !== ws) return; dlog('conn', 'Helper connected'); if (collabOn()) collabHello(); liveStatus(); liveShare(); };
+  ws.onopen = () => { if (LIVE.ws !== ws) return; dlog('conn', 'Helper connected'); liveSwitches(); if (collabOn()) collabHello(); liveStatus(); liveShare(); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
     if (LIVE.ws !== ws) return;
     if (/^(welcome|peers|doc|ops)$/.test(m.type)){ collabMessage(m); return; }
@@ -1663,6 +1676,7 @@ function collabJoinTo(v){
   let h = String(v).trim().replace(/^\w+:\/\//,'').replace(/\/.*$/,''); if (h && !/^[\w.\-\[\]:]+$/.test(h)){ toast('That does not look like an address.'); return; }
   if (h && !/:\d+$/.test(h)) h += ':'+LIVE.port;
   CONN.joining = false;
+  liveSwitches(false, false);   // following another host: this computer's helper leaves the console and the network alone
   LIVE.server = h; try { h ? localStorage.setItem('spotongo.host', h) : localStorage.removeItem('spotongo.host'); } catch {}
   COLLAB.key = ''; COLLAB.base = null; COLLAB.role = null; COLLAB.peers = [];
   LIVE.ws?.close(); LIVE.ws = null; LIVE.share = true; liveConnect(); render();
@@ -4674,7 +4688,7 @@ function dbgFacts(){
   const L = window.SPOTONGO_LAUNCHER, S = show.eosSync, ws = LIVE.ws?.readyState;
   return {
     'App': `${APP_VERSION}${L ? ` (installed ${L.version || '?'}${L.from ? ', '+L.from : ''})` : ''}`,
-    'Desktop app': DESK ? `${L?.desktop || 'yes'} on ${DESK.platform}` : 'no (browser)',
+    'Desktop app': DESK ? `${L?.desktop || 'yes'} on ${DESK.platform}${DESK.webview ? ', '+DESK.webview : ''}` : 'no (browser)',
     'spotGO helper': LIVE.bridge || (ws===1 ? 'connected (version not reported)' : ''),
     'Eos console software': LIVE.eosVer || '',
     'Browser': navigator.userAgent,
@@ -4720,16 +4734,14 @@ function dbgOpen(){
     else if (b.dataset.r==='clear' && await ask('Clear the debug log on this device? Copy or save it first if you are about to send it.', 'Clear')){ DBG.clear(); dlog('app', `Debug log cleared (spotGO ${APP_VERSION})`); dbgStore(); fill(); } });
   d.addEventListener('keydown', e => { if (e.key==='Escape'){ e.stopPropagation(); d.remove(); } });
 }
-/* Tools › Delete empty cue rows: rows with nothing typed in them (a scene name alone does not count). Undo brings them back */
-/* a row whose console cue was deleted (Follow the console's cue list) counts as empty even with its cue number and label */
-const cueEmpty = q => (!q.eos || q.eosDeleted) && !q.bookmark && !(q.rehTo||[]).length && !(q.eosDeleted ? ['page','callerNote','rehNote'] : ['lq','label','page','callerNote','rehNote']).some(f=>String(q[f]||'').trim())
-  && !Object.values(q.cells||{}).some(hasAny);
+/* Tools › Delete empty cue rows: rows with no spot cards. A cue number, label, page, notes or a console link do not count. Undo brings them back */
+const cueEmpty = q => !show.spots.some(p => hasAny(q.cells?.[p.id]));
 async function deleteEmptyRows(){
   const gone = show.cues.filter(cueEmpty);
   if (gone.length === show.cues.length) gone.shift();   // a show keeps at least one row
-  if (!gone.length){ toast('No empty cue rows'); return; }
+  if (!gone.length){ toast('No empty cue rows (every row has a spot card)'); return; }
   const n = gone.length, rows = n===1 ? 'empty cue row' : n+' empty cue rows';
-  if (!await ask(`Delete ${n===1?'1 '+rows:rows}? These rows have no cue number, label, page, notes or spot tracking${gone.some(q=>q.eosDeleted)?` (or were deleted on the console: ${gone.filter(q=>q.eosDeleted).map(q=>q.lq).join(', ')})`:''}. Undo brings them back.`, 'Delete')) return;
+  if (!await ask(`Delete ${n===1?'1 '+rows:rows}? These rows have no spot cards. Their cue numbers, labels and notes go with them. Undo brings them back.`, 'Delete')) return;
   const ids = new Set(gone.map(q=>q.id));
   mutate(()=>{ show.cues = show.cues.filter(q=>!ids.has(q.id)); });
   SY.mism = SY.mism.filter(m=>!ids.has(m.cue));
