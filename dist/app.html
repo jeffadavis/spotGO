@@ -675,6 +675,13 @@ body.viewer td.num{cursor:default}
 .sheet td.ed.fr,.sheet td.ed.al,.sheet .stk.ed.al{box-shadow:inset 0 0 0 3px #f0cc00}
 .sheet[data-ednote]::before{content:attr(data-ednote);display:block;margin:0 0 6px;padding:3px 8px;background:#fff27a;border:1px solid #c9a400;font:700 10.5px/1.3 Cabin,Calibri,"Trebuchet MS",sans-serif;color:#111;text-align:center}
 /*SHEETCSS_END*/
+/* sheets cut into pages by the app (wkPaginate, for the Mac desktop app): laid out off screen first, then printed */
+#printOut.wkm{display:block;position:absolute;left:-30000px;top:0;background:#fff}
+#printOut.wkm .sheet{box-shadow:none;padding:0;width:auto}
+#printOut.wkm .wkpage{break-after:page;overflow:hidden}#printOut.wkm .wkpage:last-child{break-after:auto}
+#printOut.wkm .wkpage>.sheet{display:flex;flex-direction:column;height:100%}#printOut.wkm .wkpage>.sheet>*{flex:none}
+#printOut.wkm .wkfoot{margin-top:auto}#printOut.wkm .wkfoot .foot{margin-top:6px}
+@media print{#printOut.wkm{position:static}#printOut.wkm .pfoot{display:none!important}}
 @media print{
  html,body{height:auto;overflow:visible;background:#fff}
  .app,.dlg,.toast,.drop{display:none!important}
@@ -741,7 +748,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.24.0';
+const APP_VERSION = '0.24.1';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -2139,6 +2146,44 @@ function classicSheets(spots, D, shown, kind){
     return g.length===1 ? (fam==='boxed' ? bxOne(g[0]) : fmOne(g[0])) : (fam==='boxed' ? bxMaster(g) : fmMaster(g)); }).join('');
 }
 
+/* WebKit (Safari, and the Mac desktop app) does not repeat table headers and footers on printed pages (WebKit bug
+   17205), and the Mac app's print operation does not follow @page. So the Mac app cuts the sheets into pages itself:
+   each page gets the sheet's table header, as many rows as fit, and the footer at the bottom. Returns the paper for the
+   print operation, or null when there is nothing to cut (the page then prints as it is). */
+function wkPaginate(){
+  const out = $('#printOut'); out.classList.remove('wkm'); out.style.width = '';
+  const sheets = [...out.children].filter(e => e.classList.contains('sheet'));
+  if (!sheets.length || out.querySelector('.recsheet')) return null;
+  const legal = !!out.querySelector('.sheet.legal'), landscape = legal || /size:letter landscape/.test(pageCSS()), margin = .35;
+  const paper = legal ? [8.5, 14] : [8.5, 11], [pw, ph] = landscape ? [paper[1], paper[0]] : paper;
+  // the page box in CSS pixels; the print operation fits the width, so the height keeps the paper's proportions
+  const W = Math.round((pw - 2*margin) * 96), H = Math.floor((ph - 2*margin) * 96 * .98);
+  out.classList.add('wkm'); out.style.width = W+'px';
+  const pages = [];
+  for (const sheet of sheets){
+    const main = [...sheet.querySelectorAll(':scope > table')].reverse().find(t => t.tHead && t.tBodies[0]);
+    if (!main){ const pg = document.createElement('div'); pg.className = 'wkpage'; sheet.replaceWith(pg); pg.append(sheet); pg.style.height = H+'px'; pages.push(pg); continue; }
+    const td = main.tFoot?.querySelector('td.tf'), footHTML = td ? td.innerHTML : ''; main.tFoot?.remove();
+    // rows joined by rowspan move together; a scene or count heading row stays with the row after it
+    const rows = [...main.tBodies[0].rows], units = []; let cur = [], until = -1;
+    rows.forEach((r, i) => { cur.push(r); for (const c of r.cells) until = Math.max(until, i + (c.rowSpan || 1) - 1);
+      if (i >= until && !r.matches('.sc,.cc')){ units.push(cur); cur = []; } });
+    if (cur.length) units.push(cur);
+    rows.forEach(r => r.remove());
+    const later = sheet.cloneNode(false); later.append(main.cloneNode(true));   // pages after the first: just the table with its header
+    const makePage = first => { const pg = document.createElement('div'); pg.className = 'wkpage'; const sh = first ? sheet : later.cloneNode(true);
+      const f = document.createElement('div'); f.className = 'wkfoot'; f.innerHTML = footHTML; sh.append(f); pg.append(sh); out.insertBefore(pg, ref); pages.push(pg);
+      return {pg, sh, body: [...sh.querySelectorAll(':scope > table')].reverse().find(t => t.tHead).tBodies[0]}; };
+    const ref = sheet.nextSibling; sheet.remove();
+    let p = makePage(true);
+    for (const u of units){
+      u.forEach(r => p.body.append(r));
+      if (p.sh.scrollHeight > H && p.body.rows.length > u.length){ p = makePage(false); u.forEach(r => p.body.append(r)); }
+    }
+  }
+  for (const pg of pages) pg.style.height = H+'px';
+  return {width: paper[0], height: paper[1], landscape, margin};
+}
 const tfoot = (cols, foot) => `<tfoot><tr><td class="tf" colspan="${(cols.match(/<col\b/g)||[]).length}">${foot}</td></tr></tfoot>`;
 const pageCSS = () => { const L = curLayout(); return `@page{size:letter ${(L ? lbLandscape(L) : printMode==='master')?'landscape':'portrait'};margin:.35in}@page legal{size:legal landscape;margin:.35in}`; };
 /* ---------- custom print layouts (layout builder) ----------
@@ -4537,6 +4582,8 @@ function recPrint(){
 const canFSA = !inFrame && 'showOpenFilePicker' in window;
 /* desktop app (Electron): native Open/Save dialogs and .spotgo files opened from Finder or Explorer. Same file format. */
 const DESK = (!inFrame && window.spotongoDesktop) || null;
+// the Mac desktop app calls this before printing: WebKit there needs the sheets cut into pages (wkPaginate)
+window.__spotgoPrintPrep = () => DESK && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Edg/.test(navigator.userAgent) ? wkPaginate() : null;
 const deskHandle = f => ({name: f.name, path: f.path, async createWritable(){ let d = ''; return {write: async t => { d += t; }, close: () => DESK.writeFile(f.path, d)}; }});
 function serialize(){ show.formatVersion = FORMAT_VERSION; show.savedBy = 'spotGO '+APP_VERSION; show.savedAt = new Date().toISOString(); return JSON.stringify(show, null, 1); }
 function safeName(){ return (show.meta.title||'Untitled show').replace(/[\\/:*?"<>|]+/g,'').trim() + EXT; }
