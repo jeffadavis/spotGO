@@ -749,7 +749,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.25.0';
+const APP_VERSION = '0.25.1';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -3089,6 +3089,8 @@ const EosSync = (() => {
   }
   /* Where a spot's data lives for a console cue: its own list if set, the cue's number, and its part (or ''). */
   function target(S, spotId, cue){ const o = S.spots[spotId] || {}; return {list: o.list || cue.list, num: cue.num, part: o.part || ''}; }
+  /* Whether a spot gets a label of its own: its cue part, or with no part, its cue in its own cue list (one that is not the main list). */
+  const labelable = (S, spotId, list) => { const o = S.spots[spotId] || {}; return !!(o.part || (o.list && o.list !== String(list))); };
   const cueText = t => `Cue ${t.list} / ${t.num}${t.part ? ' Part ' + t.part : ''}`;
 
   /* The cue number on the console for a cue sheet row, or null when the row has no console cue (In 5, A, ...). */
@@ -3168,7 +3170,7 @@ const EosSync = (() => {
 
   /* Build the commands for a push. opt: {cueIds: [ids] (default all), full: send every mapped field, tracked ones too, not only what is typed on each card,
      spots: [ids] (default all with a channel), labelsOnly: send only the part labels, from the template even when
-     part labels are off for pushes}. Returns {cues:[{q, cue:{list,num}, cmds:[{spot, chan, field, value, text}]}], warnings:[], count}. */
+     part labels are off for pushes; a spot with its own cue list and no part labels its cue in that list}. Returns {cues:[{q, cue:{list,num}, cmds:[{spot, chan, field, value, text}]}], warnings:[], count}. */
   function plan(show, settings, opt){
     opt = opt || {}; const S = normalize(settings), want = opt.cueIds ? new Set(opt.cueIds) : null;
     const spots = show.spots.filter(p => !opt.spots || opt.spots.includes(p.id));
@@ -3189,7 +3191,7 @@ const EosSync = (() => {
         const t = target(S, p.id, cue), tk = t.list + '|' + t.num + '|' + t.part;
         if (!byTarget.has(tk)) byTarget.set(tk, {q, cue: t, cmds: [], labels: []});
         const cmds = byTarget.get(tk).cmds;
-        if (labels && t.part){ const l = partLabel(S.partLabel.tpl, show, p, q, row.state[p.id], cue); if (l) byTarget.get(tk).labels.push({spot: p.id, l}); }
+        if (labels && (t.part || t.list !== cue.list)){ const l = partLabel(S.partLabel.tpl, show, p, q, row.state[p.id], cue); if (l) byTarget.get(tk).labels.push({spot: p.id, l}); }   // a part, or the cue itself in the spot's own list
         else if (labels) noPartLabel.add(p.id);
         if (opt.labelsOnly) continue;   // labels only: nothing else is sent
         const tm = opt.full ? null : row.entered[p.id] && row.entered[p.id].time;
@@ -3206,7 +3208,7 @@ const EosSync = (() => {
         }
       }
       for (const e of [...byTarget.values()].sort((a, b) => (+a.cue.list - +b.cue.list) || (+(a.cue.part || 0) - +(b.cue.part || 0)))){
-        if (e.labels.length){ const l = e.labels.map(x => x.l).join(' / ');   // spots sharing a part share its label
+        if (e.labels.length){ const l = e.labels.map(x => x.l).join(' / ');   // spots sharing a part (or a cue in their own list) share its label
           e.cmds.unshift({spot: e.labels[0].spot, chan: '', field: 'label', value: l, text: `${cueText(e.cue)} Label ${l}${ENTER}`}); }
         delete e.labels;
         if (e.cmds.length){ cues.push(e); count += e.cmds.length; } }
@@ -3214,7 +3216,7 @@ const EosSync = (() => {
     for (const id of noPartTime){ const p = show.spots.find(x => x.id === id);
       warnings.push({kind: 'time', spot: id, text: `${p.name} has no cue part, so its times are not sent (a spot's time is its part's time).`}); }
     for (const id of noPartLabel){ const p = show.spots.find(x => x.id === id);
-      warnings.push({kind: 'label', spot: id, text: `${p.name} has no cue part, so it gets no part label.`}); }
+      warnings.push({kind: 'label', spot: id, text: `${p.name} has no cue part or cue list of its own, so it gets no label.`}); }
     for (const m of missing.values()){ const f = FIELDS.find(x => x.k === m.field);
       warnings.push({kind: 'palette', field: m.field, value: m.value, text: `${f.label} "${m.value}" has no ${KIND[S.fields[m.field].kind]} assigned (cue${m.cues.length > 1 ? 's' : ''} ${m.cues.slice(0, 6).join(', ')}${m.cues.length > 6 ? '…' : ''}), so it is not sent.`}); }
     return {cues, warnings, count, settings: S};
@@ -3437,7 +3439,7 @@ const EosSync = (() => {
     return n;
   }
 
-  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
+  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, labelable, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
 })();
 if (typeof module !== 'undefined') module.exports = EosSync;
 /* ---------- Eos sync (Tools › Eos sync…): palette mapping, push to Eos (preview, then write), compare as we run ----------
@@ -3477,10 +3479,10 @@ function syncSetupView(){
    <td><input data-sysp="list" value="${esc(o.list||'')}" inputmode="numeric" placeholder="${esc(S.list)}" aria-label="Cue list for ${esc(p.name)}"></td><td><input data-sysp="part" value="${esc(o.part||'')}" inputmode="numeric" placeholder="none" aria-label="Cue part for ${esc(p.name)}"></td><td class="hint">${esc(p.operator)}</td></tr>`; }).join('')}
   </tbody></table><p class="hint">The Eos channel is the same one as in Followspots. A spot with its own cue list uses the cue sheet's cue numbers in that list. A spot in a cue part gets its data in that part, and its time on the cue sheet is sent as the part's time; with no part, times are not sent.</p></section>
   <section class="sy-card"><h3>Part labels</h3>
-   <label class="checks"><input type="checkbox" data-sylbl="on" ${S.partLabel.on?'checked':''}> Label each spot's cue part when pushing</label>
+   <label class="checks"><input type="checkbox" data-sylbl="on" ${S.partLabel.on?'checked':''}> Label each spot's cue part, or its cue in its own cue list, when pushing</label>
    <label class="f" style="max-width:640px;margin-top:8px">Label<input data-sylbl="tpl" value="${esc(S.partLabel.tpl)}" placeholder="${esc(EosSync.PART_TPL)}" ${S.partLabel.on?'':'disabled'} spellcheck="false"></label>
    <div class="sy-vars" aria-label="Variables">${[['spot','spot name'],['n','spot number'],['op','operator'],['chan','channel'],['who','character'],['where','location'],['size','size'],['color','color frame'],['level','level'],['action','action'],['time','time'],['cue','cue'],['label','cue label'],['scene','scene']].map(([k,l])=>`<button class="ghost" data-act="syVar" data-v="${k}" title="${l}" ${S.partLabel.on?'':'disabled'}>&lt;${k}&gt;</button>`).join('')}</div>
-   <p class="hint">Any text, with variables from the cue sheet. A section between <b>|</b> marks whose variables are all blank is left out, and a spot that is out has no who, where, size or color. Spots that share a part share its label. Only spots with a cue part get one.${exLbl?` Example, ${esc(ex.name)} in cue ${esc(exQ.lq)}: <code>${esc(exLbl)}</code>`:''}</p></section>
+   <p class="hint">Any text, with variables from the cue sheet. A section between <b>|</b> marks whose variables are all blank is left out, and a spot that is out has no who, where, size or color. Spots that share a part share its label. A spot with its own cue list and no part labels its cue in that list (spots sharing that list share the label). Spots with neither get no label.${exLbl?` Example, ${esc(ex.name)} in cue ${esc(exQ.lq)}: <code>${esc(exLbl)}</code>`:''}</p></section>
   <section class="sy-card"><h3>Palettes</h3><p class="hint">Every value used on the cue sheet, and the palette that holds it on the console. Color is always a Color Palette. Read labels from the console to fill in any palette whose label matches a value.</p>
   <div class="btnrow" style="margin:6px 0 10px"><button data-act="syLabels" ${syLink()?'':'disabled'}>${SY.fetch?'Reading palette labels…':'Read palette labels from console'}</button>
    ${Object.keys(SY.labels).length?`<span class="hint" style="align-self:center">${Object.entries(SY.labels).map(([k,v])=>`${Object.keys(v).length} ${EosSync.KIND[k]}${Object.keys(v).length===1?'':'s'}`).join(' · ')} on the console</span>`:''}</div>
@@ -3605,9 +3607,9 @@ function syPushFromSheet(q, spotId, labelsOnly){
   if (!q && !labelsOnly){ toast('Select a cue first'); return; }
   if (labelsOnly){ const S = sySettings(), sp = spotId ? [spotId] : null;
     if (q && !EosSync.eosCue(q, S.list)){ toast(`Cue ${q.lq||'(blank)'} is not a console cue, so it is not sent`); return; }
-    const parts = show.spots.filter(p=>(!sp || sp.includes(p.id)) && EosSync.okNum(p.channel) && S.spots[p.id]?.part);
-    if (!parts.length){ toast(spotId ? `${sySpot(spotId)?.name||'That spot'} has no cue part (Tools › Eos sync setup)` : 'No spot has a cue part (Tools › Eos sync setup)'); return; }
-    syPreview(EosSync.plan(show, S, {cueIds: q ? [q.id] : undefined, spots: sp || undefined, labelsOnly: true}), null, spotId ? `${sySpot(spotId).name}'s part label in cue ${q.lq}` : q ? `part labels in cue ${q.lq}` : 'part labels in every cue'); return; }
+    const parts = show.spots.filter(p=>(!sp || sp.includes(p.id)) && EosSync.okNum(p.channel) && EosSync.labelable(S, p.id, S.list));
+    if (!parts.length){ toast(spotId ? `${sySpot(spotId)?.name||'That spot'} has no cue part or cue list of its own (Tools › Eos sync setup)` : 'No spot has a cue part or cue list of its own (Tools › Eos sync setup)'); return; }
+    syPreview(EosSync.plan(show, S, {cueIds: q ? [q.id] : undefined, spots: sp || undefined, labelsOnly: true}), null, spotId ? `${sySpot(spotId).name}'s label in cue ${q.lq}` : q ? `spot labels in cue ${q.lq}` : 'spot labels in every cue'); return; }
   if (!EosSync.eosCue(q, sySettings().list)){ toast(`Cue ${q.lq||'(blank)'} is not a console cue, so it is not sent`); return; }
   if (spotId && !EosSync.okNum(sySpot(spotId)?.channel)){ toast(`${sySpot(spotId)?.name||'That spot'} has no Eos channel (Tools › Eos sync setup)`); return; }
   if (!spotId && !show.spots.some(p=>EosSync.okNum(p.channel))){ toast('No spot has an Eos channel yet (Tools › Eos sync setup)'); return; }
@@ -3626,11 +3628,11 @@ function syCtxOpen(e){
   e.preventDefault(); syCtxClose(); selectCue(q.id); if (spot) SY.cellSpot = spot.id;
   const lq = esc(q.lq || '(blank)'), items = [['hist', spot ? `View edit history: ${esc(spot.name)} in cue ${lq}…` : `View edit history: cue ${lq}…`, true]];
   if (eos){ items.push(null);
-  const hasPart = id => !!sySettings().spots[id]?.part;
+  const hasPart = id => EosSync.labelable(sySettings(), id, sySettings().list), ownList = id => !sySettings().spots[id]?.part;   // a part, or a cue in the spot's own list
   if (spot) items.push(['spot', `Push ${esc(spot.name)} in cue ${lq} to Eos…`, syCanPush(q, spot.id)]);
   items.push(['cue', `Push cue ${lq} to Eos…`, syCanPush(q)], null);
-  if (spot) items.push(['lblSpot', `Label ${esc(spot.name)}'s part in cue ${lq}…`, syCanPush(q, spot.id) && hasPart(spot.id)]);
-  items.push(['lblCue', `Label all parts in cue ${lq}…`, syCanPush(q) && show.spots.some(p=>EosSync.okNum(p.channel) && hasPart(p.id))], null, ['check', `Check cue ${lq} against Eos`, !syBlock() && !!EosSync.eosCue(q, sySettings().list)], ['open', 'Eos sync…', true]); }
+  if (spot) items.push(['lblSpot', hasPart(spot.id) && ownList(spot.id) ? `Label cue ${lq} in ${esc(spot.name)}'s cue list…` : `Label ${esc(spot.name)}'s part in cue ${lq}…`, syCanPush(q, spot.id) && hasPart(spot.id)]);
+  items.push(['lblCue', `Label all spot parts and lists in cue ${lq}…`, syCanPush(q) && show.spots.some(p=>EosSync.okNum(p.channel) && hasPart(p.id))], null, ['check', `Check cue ${lq} against Eos`, !syBlock() && !!EosSync.eosCue(q, sySettings().list)], ['open', 'Eos sync…', true]); }
   const m = document.createElement('div'); m.id = 'ctxmenu'; m.dataset.at = Date.now(); m.className = 'connpop filemenu ctxmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = items.map(i=>i ? `<button role="menuitem" data-ctx="${i[0]}" tabindex="-1" ${i[2]?'':'disabled'}><span>${i[1]}</span></button>` : '<div role="separator"></div>').join('')
     + (!eos ? '' : !syLink() ? `<div class="foot">Not connected to Eos. ${esc(syBlock())}</div>` : EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
@@ -3658,7 +3660,7 @@ function syPreview(P, mm, what){
    <h2 style="margin:0">Push ${esc(what || (mm ? (sySpot(mm.spot)?.name||'spot')+' in cue '+(show.cues.find(x=>x.id===mm.cue)?.lq||'') : ''))} to Eos</h2>
    <p>${P.count ? `<b>${P.count} change${P.count>1?'s':''}</b> to <b>${P.cues.length} cue${P.cues.length>1?'s':''}${P.cues.some(c=>c.cue.part)?' or parts':''}</b> in cue list${lists.length>1?'s':''} ${esc(lists.join(', '))}${syLink()?` on console ${esc(LIVE.host||'')}`:''}, written in Blind as OSC user ${esc(P.settings.user||'?')} (${P.settings.cueOnly?'Cue Only':'Track'}).` : 'Nothing to send.'}</p>
    ${P.warnings.length ? `<div class="sy-warn"><b>${P.warnings.length} note${P.warnings.length>1?'s':''}</b><ul>${P.warnings.map(w=>`<li>${esc(w.text)}</li>`).join('')}</ul></div>` : ''}
-   ${P.count ? `<div class="sy-cmds">${P.cues.map(c=>`<div class="sy-cue"><b>${esc(EosSync.cueText(c.cue))}</b>${c.q.label?` <span class="hint">${esc(c.q.label)}</span>`:''}<ul>${c.cmds.map(m=>`<li><code>${esc(m.text)}</code> <span class="hint">${m.field==='label'?'part label':`${esc(sySpot(m.spot)?.name||'')} · ${m.field==='level'?'intensity':m.field==='time'?'part time':esc(m.value)}`}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+   ${P.count ? `<div class="sy-cmds">${P.cues.map(c=>`<div class="sy-cue"><b>${esc(EosSync.cueText(c.cue))}</b>${c.q.label?` <span class="hint">${esc(c.q.label)}</span>`:''}<ul>${c.cmds.map(m=>`<li><code>${esc(m.text)}</code> <span class="hint">${m.field==='label'?(c.cue.part?'part label':'cue label'):`${esc(sySpot(m.spot)?.name||'')} · ${m.field==='level'?'intensity':m.field==='time'?'part time':esc(m.value)}`}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
    <div class="sy-prog" hidden><div class="ei-bar"><i style="width:0%"></i></div><p class="hint"></p><button class="sy-stop" data-r="stop">Stop push</button></div>
    ${blk && P.count ? `<p class="livest warn">${esc(blk)}</p>` : ''}
    <div class="btnrow" style="justify-content:flex-end"><button data-r="copy" ${P.count?'':'disabled'}>Copy commands</button><button data-r="0">${P.count?'Cancel':'Close'}</button>${P.count?`<button class="pri" data-r="go" ${blk?'disabled':''}>Write ${P.count} change${P.count>1?'s':''} to the console</button>`:''}</div></div>`;
@@ -4761,7 +4763,7 @@ const TOOLS_MENU = [
   null,
   {id:'pushCue', get label(){ const q = syCurCue(); return `Push cue ${q ? q.lq || '(blank)' : ''} to Eos…`.replace('  ', ' '); }, run:()=>syPushFromSheet(syCurCue()), edit:true, off:()=>!syCanPush(syCurCue())},
   {id:'pushSpot', get label(){ const p = sySpot(SY.cellSpot), q = syCurCue(); return p && q ? `Push ${p.name} in cue ${q.lq || '(blank)'} to Eos…` : 'Push this spot to Eos…'; }, run:()=>syPushFromSheet(syCurCue(), SY.cellSpot), edit:true, off:()=>!syCanPush(syCurCue(), SY.cellSpot)},
-  {id:'labelParts', label:'Label all cue parts on Eos…', run:()=>syPushFromSheet(null, null, true), edit:true, off:()=>VIEWER || readOnly || !syLink() || !show.spots.some(p=>EosSync.okNum(p.channel) && sySettings().spots[p.id]?.part)}];
+  {id:'labelParts', label:'Label all spot parts and cue lists on Eos…', run:()=>syPushFromSheet(null, null, true), edit:true, off:()=>VIEWER || readOnly || !syLink() || !show.spots.some(p=>EosSync.okNum(p.channel) && EosSync.labelable(sySettings(), p.id, sySettings().list))}];
 /* Help: support. These work in Show mode too. New items go here (and in the Help menu in desktop/main.js) */
 const HELP_MENU = [
   {id:'debugLog', label:'Debug log…', run:dbgOpen},
