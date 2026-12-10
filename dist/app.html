@@ -748,7 +748,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.24.1';
+const APP_VERSION = '0.24.2';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1898,8 +1898,19 @@ function settingsHTML(){
    <div class="setbody" data-sec="${cur[0]}">${cur[3]()}</div></div>
    <footer><span class="hint">Stored in the show file</span><button class="pri" data-act="setClose">Done</button></footer></div></div>`;
 }
-function setOpen(sec){ SET.open = true; if (sec) SET.sec = sec; else if (SET_TOOLS.some(t=>t[0]===SET.sec)) SET.sec = 'production'; render(); (main.querySelector('.setnav [aria-current]') || main.querySelector('.setx'))?.focus(); }
-function setClose(){ if (!SET.open) return; document.activeElement?.blur?.(); SET.open = false; render(); }
+/* Opening, closing and switching sections of Show setup redraw only the pop-over: redrawing the whole cue sheet behind
+   it took a third to half a second on a long show in the Mac app. Closing redraws everything if the show changed. */
+function renderSet(){
+  const m = $('#main');
+  if (view!=='cues' || IMP || VIEWER || btnDown || !m.querySelector(':scope > .gridwrap, :scope .gridwrap')){ render(); return; }
+  const old = m.querySelector(':scope > .setov'), b0 = old?.querySelector('.setbody'), keepSet = b0?.scrollTop, keepSec = b0?.dataset.sec;
+  old?.remove(); renderTop();
+  if (SET.open){ m.insertAdjacentHTML('beforeend', settingsHTML()); const b = m.querySelector('.setbody'); if (b && keepSet!=null && keepSec===SET.sec) b.scrollTop = keepSet; }
+  document.body.classList.toggle('seton', SET.open); cmdSync();
+}
+function setOpen(sec){ const was = SET.open; SET.open = true; if (sec) SET.sec = sec; else if (SET_TOOLS.some(t=>t[0]===SET.sec)) SET.sec = 'production';
+  if (!was) SET.at = snap(); renderSet(); (main.querySelector('.setnav [aria-current]') || main.querySelector('.setx'))?.focus(); }
+function setClose(){ if (!SET.open) return; document.activeElement?.blur?.(); SET.open = false; if (SET.at != null && SET.at === snap()) renderSet(); else render(); SET.at = null; }
 const setShowing = sec => SET.open && SET.sec===sec;
 function scenesSetup(){
   const list = sceneList(), used = {}; for (const q of show.cues) if (q.scene) used[q.scene] = (used[q.scene]||0)+1;
@@ -4970,7 +4981,7 @@ main.addEventListener('click', async e=>{
   if (act==='setClose'){ setClose(); return; }
   if (act==='impClose'){ impClose(); return; }
   if (act==='setBackdrop'){ if (e.target===b) setClose(); return; }
-  if (act==='setSec'){ SET.sec = b.dataset.sec; render(); main.querySelector('.setbody')?.scrollTo(0,0); main.querySelector(`.setnav [data-sec="${SET.sec}"]`)?.focus(); return; }
+  if (act==='setSec'){ SET.sec = b.dataset.sec; renderSet(); main.querySelector('.setbody')?.scrollTo(0,0); main.querySelector(`.setnav [data-sec="${SET.sec}"]`)?.focus(); return; }
   if (syncAct(act, b)) return;
   if (act==='lbToggle'){ lbOpen = !lbOpen; render(); return; }
   if (act==='lbSel'){ lbSel = lbSel===b.dataset.lbid ? null : b.dataset.lbid; render(); return; }
