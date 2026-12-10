@@ -26,7 +26,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.24.2';
+const BRIDGE_VERSION = '0.25.0';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotGO/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -439,6 +439,42 @@ function startNearby(){
     txt: () => ({v: BRIDGE_VERSION, show: sharedTitle(), pin: !!EDIT_PIN, lock: SHOW_LOCK})}); if (!SHARE_ON) nearby.setAdvertise(false); nearby.start(() => log(`Nearby computers can find this one as "${nearby.name()}".`)); }
   catch (e) { nearby = null; log('Nearby-show discovery is off:', e.message); }
 }
+/* consoles: Eos consoles and Nomad on this network, for the app's quick connect buttons. While the app asks GET /consoles
+   (every 2 seconds while its Eos panel is open), the helper sends ETC's discovery request, OSC /etc/discovery/request
+   over UDP to port 3034, to each network's broadcast address and to this computer, and lists the consoles that answer
+   (OSC: port, name, {uid}, version). Eos answers when Setup > Network > Interface > "Visible to remotes" is on. A minute
+   after the app stops asking, the socket closes. SPOTGO_ETC_DISCOVERY_PORT moves the port (for tests). */
+const Consoles = (() => {
+  const PORT = +process.env.SPOTGO_ETC_DISCOVERY_PORT || 3034, EVERY = 2000, KEEP = 7000, IDLE = 60000;
+  const dgram = require('dgram'), found = new Map();
+  let sock = null, timer = null, asked = 0, err = '';
+  const targets = () => { const out = ['127.0.0.1'];
+    for (const n of [].concat.apply([], Object.values(os.networkInterfaces()))){
+      if (!n || n.family !== 'IPv4' || n.internal || !n.netmask) continue;
+      const a = n.address.split('.').map(Number), m = n.netmask.split('.').map(Number), b = a.map((x, i) => (x | (~m[i] & 255)) & 255).join('.');
+      if (out.indexOf(b) < 0) out.push(b); }
+    return out; };
+  function ask(){ if (!sock) return; const req = oscEncode('/etc/discovery/request', [sock.address().port, 'spotGO']);
+    for (const t of targets()) try { sock.send(req, PORT, t, () => {}); } catch (e) {} }
+  function close(){ clearInterval(timer); timer = null; if (sock){ try { sock.close(); } catch (e) {} } sock = null; found.clear(); }
+  function open(){
+    err = ''; const s = sock = dgram.createSocket('udp4');
+    s.on('error', e => { err = e.message; log('Console discovery is off:', e.message); close(); });
+    s.on('message', (buf, rinfo) => { let msgs; try { msgs = oscDecode(buf); } catch (e) { return; }
+      for (const m of msgs){ if (!/discovery/i.test(m.address) || /request$/i.test(m.address)) continue;
+        const a = m.args || [], str = v => typeof v === 'string' ? v : '', uid = str(a[2]).replace(/^\{|\}$/g, ''), address = rinfo.address;
+        found.set(address, {name: str(a[1]) || address, address, port: typeof a[0] === 'number' ? a[0] : 0, uid, version: str(a[3]), seen: Date.now()}); } });
+    s.bind(0, () => { try { s.setBroadcast(true); } catch (e) {} ask();
+      timer = setInterval(() => { if (Date.now() - asked > IDLE) close(); else ask(); }, EVERY); });
+  }
+  return {
+    list(){ asked = Date.now(); if (!sock) open();
+      const now = Date.now(); for (const [k, c] of found) if (now - c.seen > KEEP) found.delete(k);
+      const consoles = Array.from(found.values()).map(c => ({name: c.name, address: c.address, port: c.port, uid: c.uid, version: c.version}))
+        .sort((x, y) => x.name.toLowerCase() < y.name.toLowerCase() ? -1 : x.name.toLowerCase() > y.name.toLowerCase() ? 1 : x.address < y.address ? -1 : 1);
+      return {on: !err, consoles}; },
+    stop: close };
+})();
 const CORS = {'access-control-allow-origin': '*', 'access-control-allow-private-network': 'true', 'cache-control': 'no-store'};
 const SHARE_OFF = 'Sharing is off on the spotGO computer. Turn on Share there to connect.\n';
 const server = http.createServer((req, res) => {
@@ -447,6 +483,10 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && /^\/nearby(\?.*)?$/.test(req.url)){
     res.writeHead(200, Object.assign({'content-type': 'application/json'}, CORS));
     res.end(JSON.stringify({on: !!nearby, self: nearby ? {name: nearby.name(), id: nearby.id} : null, hosts: nearby ? nearby.list() : []})); return; }
+  if (/^\/consoles(\?.*)?$/.test(req.url) && req.method === 'OPTIONS'){ res.writeHead(204, Object.assign({'access-control-allow-methods': 'GET'}, CORS)); res.end(); return; }
+  if (req.method === 'GET' && /^\/consoles(\?.*)?$/.test(req.url)){
+    if (!isLocal(req.socket)){ res.writeHead(403, {'content-type': 'text/plain'}); res.end('Only the app on this computer can look for consoles.\n'); return; }
+    res.writeHead(200, Object.assign({'content-type': 'application/json'}, CORS)); res.end(JSON.stringify(Consoles.list())); return; }
   if (req.method === 'GET' && /^\/(op|operator)?(\.html)?(\?.*)?$/.test(req.url)){ res.writeHead(200, {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}); res.end(OP_HTML); return; }
   if (req.method === 'GET' && /^\/(app|viewer)(\.html)?\/?(\?.*)?$/.test(req.url)){ const f = APP_FILES.find(x => fs.existsSync(x));
     if (!f || (LOCAL_ONLY && !isLocal(req.socket))){ res.writeHead(404, {'content-type': 'text/plain'}); res.end(f ? 'The editing app only opens on the computer running the bridge.\n' : 'Put "spotGO.html" in the same folder as eos-bridge.js.\n'); return; }

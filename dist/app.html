@@ -151,9 +151,10 @@ body:not(.edhl) .marks .edm{display:none}
 .connpop .addr .row{justify-content:space-between;flex-wrap:nowrap}
 .connpop .opq{display:flex;gap:10px;align-items:center;margin-top:4px}.connpop .opq>div{display:grid;gap:4px;justify-items:start}.connpop .qr{flex:none;border-radius:4px}
 .connpop .peers{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
-.connpop .near{display:grid;gap:6px}.connpop .near .hint{font-size:13px}
-.connpop .sec button.nearh{display:grid;gap:1px;justify-items:start;text-align:left;width:100%;padding:7px 11px;border-radius:8px;background:var(--field)}
-.connpop .nearh b{font-weight:600}.connpop .nearh span{font-size:12.5px;color:var(--mute);font-weight:400}
+.connpop .near,.dlg .near{display:grid;gap:6px}.connpop .near .hint,.dlg .near .hint{font-size:13px}
+.connpop .sec button.nearh,.dlg button.nearh{display:grid;gap:1px;justify-items:start;text-align:left;width:100%;padding:7px 11px;border-radius:8px;background:var(--field)}
+.connpop .nearh b,.dlg .nearh b{font-weight:600}.connpop .nearh span,.dlg .nearh span{font-size:12.5px;color:var(--mute);font-weight:400}
+.connpop button.nearh[aria-pressed="true"],.dlg button.nearh[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ok)}
 .connpop .foot{padding:8px 16px 6px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
 tr.cue.sel td.cell .blk{background:var(--panel)}
 .marks{display:flex;justify-content:center;gap:3px;margin-top:4px}
@@ -167,7 +168,7 @@ td.cell.drop-c{outline:2px dashed var(--acc);outline-offset:-3px}
 tr.dragging td{opacity:.45}
 .blk .ic{cursor:grab;display:flex;padding:2px 0}
 .marks i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.marks .em{background:var(--mute)}.marks .edel{background:none;border:2px solid var(--warn);box-sizing:border-box}tr.cue.edeleted td.lq [data-q=lq]{text-decoration:line-through;text-decoration-color:var(--warn)}
+.marks .em{background:var(--mute)}.marks .edel{background:none;border:2px solid var(--down);box-sizing:border-box}tr.cue.edeleted td.lq::after{content:'';position:absolute;inset:2px;border:2px solid var(--down);border-radius:4px;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--down) calc(50% - 1px),var(--down) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),var(--down) calc(50% - 1px),var(--down) calc(50% + 1px),transparent calc(50% + 1px));opacity:.85}.edel-note{border:2px solid var(--down);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}
 .setov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:grid;place-items:center;padding:18px}
 .setpanel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.35);width:min(1180px,100%);height:min(100%,980px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .setpanel>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.setpanel>header h2{margin:0;font-size:22px;flex:1}.setpanel .seti{display:inline-flex;color:var(--mute)}
@@ -748,7 +749,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.24.2';
+const APP_VERSION = '0.25.0';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1045,14 +1046,15 @@ function ask(msg, ok='OK', cancel='Cancel'){
     d.addEventListener('keydown',e=>{ if(e.key==='Escape'){ d.remove(); res(false);} }); });
 }
 /* text question in the page (window.prompt does nothing in the desktop app): resolves to the text, or null on Cancel */
-function askText(msg, value='', ok='OK', cancel='Cancel'){
+/* extra: HTML under the field; a click on anything in it with data-pick answers with that value (quick picks) */
+function askText(msg, value='', ok='OK', cancel='Cancel', extra=''){
   return new Promise(res=>{ const d=document.createElement('div'); d.className='dlg';
-    d.innerHTML=`<form role="dialog" aria-modal="true"><p></p><input autocomplete="off" style="width:100%"><div class="btnrow" style="justify-content:flex-end"><button type="button" data-r="0">${esc(cancel)}</button><button type="submit" class="pri">${esc(ok)}</button></div></form>`;
+    d.innerHTML=`<form role="dialog" aria-modal="true"><p></p><input autocomplete="off" style="width:100%">${extra}<div class="btnrow" style="justify-content:flex-end"><button type="button" data-r="0">${esc(cancel)}</button><button type="submit" class="pri">${esc(ok)}</button></div></form>`;
     d.querySelector('p').textContent=msg; const inp=d.querySelector('input'); inp.value=value; document.body.append(d); inp.focus(); inp.select();
     let fin=false; const done=v=>{ if(fin) return; fin=true; d.remove(); res(v); };
     /* OK and Enter are handled directly: a sandboxed preview window blocks form submits, so the submit event never comes */
     d.querySelector('form').addEventListener('submit',e=>{ e.preventDefault(); done(inp.value); });
-    d.addEventListener('click',e=>{ if(e.target.closest('.pri')){ e.preventDefault(); done(inp.value); } else if(e.target.closest('[data-r]')||e.target===d) done(null); });
+    d.addEventListener('click',e=>{ const pk=e.target.closest('[data-pick]'); if(pk){ e.preventDefault(); done(pk.dataset.pick); } else if(e.target.closest('.pri')){ e.preventDefault(); done(inp.value); } else if(e.target.closest('[data-r]')||e.target===d) done(null); });
     d.addEventListener('keydown',e=>{ if(e.key==='Escape') done(null); else if(e.key==='Enter' && e.target===inp){ e.preventDefault(); done(inp.value); } }); });
 }
 
@@ -1257,8 +1259,8 @@ function cueView(){
     let h = '';
     if (q.scene !== prevScene && q.scene){ h += `<tr class="scene${sceneCls(q.scene)}"><td colspan="${vs.length+2}"><span>${songMark(q.scene)}${esc(q.scene)}</span></td></tr>`; }
     prevScene = q.scene;
-    h += `<tr class="cue${q.id===selCue?' sel':''}${q.eosDeleted?' edeleted':''}" data-c="${q.id}"><td class="num stk" draggable="true" title="Click to select · drag to move this cue"><span class="sn">${SN[q.id]||''}</span><div class="marks">${q.bookmark?'<i class="bm" title="Bookmark"></i>':''}${q.rehNote&&!q.rehGiven?'<i class="rn" title="Rehearsal note"></i>':''}${q.callerNote?'<i class="cn" title="Caller note"></i>':''}${q.eosMissing?'<i class="em" title="Not in the last Eos import"></i>':''}${q.eosDeleted?'<i class="edel" title="Deleted on the console"></i>':''}${syMark(q)}</div><button class="ins" data-act="insBelow" draggable="false" title="Insert a cue below" aria-label="Insert a cue below">insert +</button></td>
-      <td class="lq stk"><input data-q="lq" value="${esc(q.lq)}" aria-label="LQ" placeholder="LQ"><input class="pg" data-q="label" value="${esc(q.label)}" aria-label="Cue label" placeholder="label"${q.label ? ` title="${esc(q.label)}"` : ''}></td>`;
+    h += `<tr class="cue${q.id===selCue?' sel':''}${q.eosDeleted?' edeleted':''}" data-c="${q.id}"><td class="num stk" draggable="true" title="Click to select · drag to move this cue"><span class="sn">${SN[q.id]||''}</span><div class="marks">${q.bookmark?'<i class="bm" title="Bookmark"></i>':''}${q.rehNote&&!q.rehGiven?'<i class="rn" title="Rehearsal note"></i>':''}${q.callerNote?'<i class="cn" title="Caller note"></i>':''}${q.eosMissing?'<i class="em" title="Not in the last Eos import"></i>':''}${q.eosDeleted?'<i class="edel" title="Deleted on the console: move its spot cards, then delete it"></i>':''}${syMark(q)}</div><button class="ins" data-act="insBelow" draggable="false" title="Insert a cue below" aria-label="Insert a cue below">insert +</button></td>
+      <td class="lq stk"${q.eosDeleted?' title="Deleted on the console. Move its spot cards to another cue, then delete this row (or compare with Eos again once it is empty)."':''}><input data-q="lq" value="${esc(q.lq)}" aria-label="LQ" placeholder="LQ"><input class="pg" data-q="label" value="${esc(q.label)}" aria-label="Cue label" placeholder="label"${q.label ? ` title="${esc(q.label)}"` : ''}></td>`;
     for (const p of vs){ const c = q.cells[p.id] || {}, v = f => esc(c[f]||'');
       h += `<td class="cell${syDiffCls(q.id,p.id)}" data-s="${p.id}"${NX[p.id] ? ` style="--nx:${NX[p.id]}px"` : ''}${syDiffTip(q.id,p.id)}><div class="vals" aria-hidden="true"></div><div class="blk">
         <div class="act${c.auto&&c.action?' auto':''}"><span class="ic" draggable="true" title="Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)">${scrIcon(c.action, actCat(c.action))}</span><input data-f="action" list="dlA" value="${v('action')}" placeholder="Action" aria-label="Action"></div>
@@ -1291,6 +1293,7 @@ function detailPanel(q){
   const i = show.cues.indexOf(q);
   return `<aside class="detail" data-c="${q.id}"><h2>Cue ${esc(q.lq||'—')} <span class="hint">row ${i+1} of ${show.cues.length}</span></h2>
    <div class="btnrow"><button data-act="add">+ After</button><button data-act="addBefore">+ Before</button><button data-act="dup">Duplicate</button><button data-act="up" aria-label="Move up">↑</button><button data-act="down" aria-label="Move down">↓</button><button data-act="del">Delete</button></div>
+   ${q.eosDeleted?'<p class="edel-note"><b>Deleted on the console.</b> This cue still has spot cards. Move them to another cue, then delete this row, or compare with Eos again once it is empty.</p>':''}
    <div class="row2"><label class="f">LQ<input data-q="lq" value="${esc(q.lq)}"></label><label class="f">Script page<input data-q="page" value="${esc(q.page)}"></label></div>
    <label class="f">Cue label<input data-q="label" value="${esc(q.label)}"></label>
    <label class="f">Scene / song<input data-q="scene" list="dlSc" value="${esc(q.scene)}"></label>
@@ -1388,7 +1391,8 @@ function connRender(){
   const tg = (act, label, on, dis) => `<button class="tg" role="switch" data-act="${act}" aria-checked="${!!on}" ${dis?'disabled':''}><span class="sw"></span>${label}</button>`;
   let h = `<div class="tgrow">${tg('liveToggle','Eos',LIVE.on)}${SERVED ? '' : tg('shareToggle','Share',c.hostShare,c.client||CONN.joining)}${SERVED ? '' : tg('joinToggle','Join host',c.client||CONN.joining,c.hostShare)}</div>`;
   if (c.eos) h += `<div class="sec"><h5>Eos</h5><div class="st ${c.eos.tone}">${esc(c.eos.long)}</div>
-    <div class="row">${c.client ? '<span class="hint">Following the host\'s console</span>' : `${c.up ? `<button data-act="liveHost">${LIVE.host ? 'Console '+esc(LIVE.host) : 'Set console IP'}</button>` : ''}${VIEWER ? '' : '<button data-act="livePull" title="Add a row for each cue in the console\'s list that the sheet is missing, and update labels">Insert cue rows from Eos</button>'}`}</div>
+    <div class="row">${c.client ? '<span class="hint">Following the host\'s console</span>' : `${c.up ? `<button data-act="liveHost">${LIVE.host ? 'Console '+esc(LIVE.host) : 'Set console IP'}</button>` : ''}${VIEWER ? '' : '<button data-act="livePull" title="Compare the cue sheet with the console\'s cue list: add new cues, correct labels, delete cues deleted on the console (cues with spot cards are flagged instead)">Compare cues with Eos</button>'}`}</div>
+    ${!c.client && c.up && consCan() ? `<div class="near" id="connCons" aria-live="polite">${consHTML('liveNear')}</div>` : ''}
     <label class="checks"><input type="checkbox" id="liveFollow" ${LIVE.follow?'checked':''}> Follow the live cue (auto-scroll)</label></div>`;
   if (c.share){ const ips = c.up ? (LIVE.ips||[]) : [], port = LIVE.port;
     h += `<div class="sec"><h5>Sharing</h5><div class="st ${c.share.tone}">${esc(c.share.long)}</div>
@@ -1401,6 +1405,37 @@ function connRender(){
   if (!parts.length && !CONN.joining) h += `<div class="sec"><div class="hint">Eos connects to the console and highlights the live cue. Share lets iPads and other computers open this show. Join host works on a show shared by another computer.</div></div>`;
   if (!SERVED) h += `<div class="foot">Uses the helper on this computer (Start spotGO).</div>`;
   pop.innerHTML = h;
+  if ($('#connCons')) consKick();
+}
+/* Eos consoles on this network, found by the helper on this computer (ETC discovery, GET /consoles), shown as quick
+   connect buttons by the console IP: in the connection panel and in the console IP box. Asked every 2 seconds while
+   either is showing. A helper too old to know /consoles (desktop app before its next release) shows no buttons. */
+const CONS = {list:[], state:'', t:null, last:0, since:0};
+const consCan = () => !remoteClient() && (!SERVED || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+function consHTML(act){
+  if (CONS.list.length) return `<span class="hint">Consoles on this network</span>${CONS.list.map(k=>{ const on = k.address===LIVE.host;
+    return `<button class="nearh" data-act="${act}" data-pick="${esc(k.address)}" data-h="${esc(k.address)}" aria-pressed="${on}" title="${on ? 'Connected to' : 'Connect to'} ${esc(k.name)}"><b>${esc(k.name)}</b><span>${esc([k.address, k.version ? 'Eos '+k.version : '', on ? (LIVE.eos ? 'connected' : 'selected') : ''].filter(Boolean).join(' · '))}</span></button>`; }).join('')}`;
+  if (CONS.state==='none' && !LIVE.eos) return '<span class="hint">No consoles found on this network. On the console, turn on Visible to remotes (Setup › Network › Interface), or type the IP.</span>';
+  if (CONS.state==='wait' && !LIVE.eos) return '<span class="hint">Looking for consoles on this network…</span>';
+  return '';
+}
+function consBoxes(){ const a = $('#connCons'), b = $('#askCons'); if (a) a.innerHTML = consHTML('liveNear'); if (b) b.innerHTML = consHTML('');
+  if (b) b.hidden = !b.innerHTML; }
+const consWanted = () => consCan() && LIVE.ws?.readyState===1 && !!($('#connCons') || $('#askCons'));
+function consKick(){ if (CONS.t || CONS.busy || !consWanted()) return;
+  if (Date.now()-CONS.last > 10000){ CONS.list = []; CONS.state = 'wait'; CONS.since = Date.now(); consBoxes(); }
+  consPoll(); }
+function consPoll(){
+  clearTimeout(CONS.t); CONS.t = null; if (!consWanted()) return;
+  const ctl = new AbortController(), cut = setTimeout(()=>ctl.abort(), 2500); CONS.busy = true;
+  fetch(`http://localhost:${LIVE.port}/consoles`, {cache:'no-store', signal: ctl.signal}).then(r=>r.ok ? r.json() : {old:true}).then(d=>{
+    if (d.old || d.on===false){ CONS.list = []; CONS.state = 'off'; return; }
+    const was = CONS.list.map(k=>k.address).join();
+    CONS.list = (Array.isArray(d.consoles) ? d.consoles : []).filter(k=>k && /^[\w.:\-]+$/.test(String(k.address||''))).map(k=>({name:String(k.name||k.address).slice(0,60), address:String(k.address), version:String(k.version||'').slice(0,20)}));
+    CONS.state = CONS.list.length ? 'ok' : Date.now()-CONS.since > 4500 ? 'none' : 'wait';
+    if (CONS.list.map(k=>k.address).join() !== was) dlog('conn', CONS.list.length ? 'Consoles on this network: '+CONS.list.map(k=>`${k.name} (${k.address})`).join(', ') : 'No consoles found on this network');
+  }, ()=>{ CONS.list = []; CONS.state = 'off'; }).finally(()=>{ clearTimeout(cut); CONS.busy = false; CONS.last = Date.now(); consBoxes();
+    if (consWanted()) CONS.t = setTimeout(consPoll, 2000); });
 }
 /* Join a host: other computers running the helper on this network, found by the helper on this computer (Bonjour) */
 const NEAR = {hosts:[], state:'', t:null};
@@ -1451,6 +1486,7 @@ function connAct(act, b){
   if (act==='connEdit'){ collabRequestEdit(); return true; }
   if (act==='connCopy'){ const u = b?.dataset.u || ''; (navigator.clipboard?.writeText(u) || Promise.reject()).then(()=>toast('Address copied'), ()=>toast(u)); return true; }
   if (act==='liveHost'){ liveSetHost(); return true; }
+  if (act==='liveNear'){ liveUseHost(b?.dataset.h || ''); return true; }
   if (act==='livePull'){ livePull(); return true; }
   if (act==='shareJoin'){ collabJoin(); return true; }
   if (act==='sharePin'){ collabSetPin(); return true; }
@@ -1465,8 +1501,15 @@ document.addEventListener('click', e=>{ if (CONN.open && !e.target.closest?.('#c
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && CONN.open){ connOpen(false); $('#conn').focus(); } });
 async function liveSetHost(){
   if (!LIVE.ws || LIVE.ws.readyState!==1){ toast('Turn on Eos first (top right).'); return; }
-  const v = await askText('Eos console IP address (for Nomad on this computer use 127.0.0.1):', LIVE.host || '', 'Connect'); if (v == null) return;
-  const h = v.trim(); if (h && !/^[\w.-]+$/.test(h)){ toast('That does not look like an IP address.'); return; }
+  const box = consCan() ? '<div class="near" id="askCons" aria-live="polite" style="margin-top:10px" hidden></div>' : '';
+  const ask = askText('Eos console IP address (for Nomad on this computer use 127.0.0.1):', LIVE.host || '', 'Connect', 'Cancel', box);
+  if (box){ consBoxes(); consKick(); }
+  const v = await ask; if (v == null) return;
+  liveUseHost(v); }
+function liveUseHost(v){
+  if (!LIVE.ws || LIVE.ws.readyState!==1){ toast('Turn on Eos first (top right).'); return; }
+  const h = String(v).trim(); if (h && !/^[\w.-]+$/.test(h)){ toast('That does not look like an IP address.'); return; }
+  if (h && h===LIVE.host && LIVE.eos){ toast('Already connected to '+h); return; }
   LIVE.ws.send(JSON.stringify({type:'config', host:h})); dlog('conn', 'Console address set to '+(h || '(none)')); toast(h ? 'Connecting to '+h+'…' : 'Console cleared'); }
 function liveSend(address, args=[]){ if (LIVE.ws?.readyState===1){ LIVE.ws.send(JSON.stringify({address, args})); dlogOsc(true, address, args); } else dlog('osc>', 'Not sent, no helper connection: '+DebugLog.osc(address, args)); }
 /* status from the helper: log each change, and ask a newly connected console for its software version */
@@ -1500,7 +1543,7 @@ function liveConnect(){
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){
       const g = m.args||[]; if (!g.length || r[4]!=='0') return; LIVE.pull.seen.add(String(g[0]));   // list/<first argument>/<argument count> splits one long reply; the cue's index is its first argument   // count by index, not by cue: a cue with parts may take more than one index
       if (r[3]==='0'){ LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
-      if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p); } else livePullShow(); }
+      if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p, true); } else livePullShow(); }
   };
   ws.onclose = e => { if (LIVE.ws !== ws) return; dlog('conn', `Helper connection closed${e?.code ? ' (code '+e.code+')' : ''}${wantConn() ? ', retrying in 3 s' : ''}`); LIVE.status = ''; LIVE.ws = null; LIVE.eos = false; COLLAB.peers = []; liveStatus(); if (wantConn()) setTimeout(()=>{ if (wantConn() && !LIVE.ws) liveConnect(); }, 3000); };
   ws.onerror = () => {};
@@ -1718,24 +1761,49 @@ function livePull(){
   if (!LIVE.on || !LIVE.eos){ toast('Turn on Eos (top right) and connect to the console first.'); return; }
   const list = show.eos?.list || '1';
   clearTimeout(LIVE.pull?.t);   // a second press starts over: the first one's timer must not cut it short
-  const P = LIVE.pull = {list, count:null, seen:new Set(), cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull===P){ const p = LIVE.pull; LIVE.pull = null; livePullEnd(); if (p.cues.size) livePullApply(p); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
-  dlog('sync', 'Inserting cue rows from Eos list '+list);
+  const P = LIVE.pull = {list, count:null, seen:new Set(), cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull===P){ const p = LIVE.pull; LIVE.pull = null; livePullEnd(); if (p.cues.size) livePullApply(p, false); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
+  dlog('sync', 'Comparing cues with Eos list '+list);
   liveSend(`/eos/get/cue/${list}/count`); livePullShow();
 }
-function livePullApply(p){
+/* Compare cues with Eos: the console's cue list is the truth for cue numbers and labels. Cues new on the console are
+   added, labels are corrected, and cues deleted on the console are deleted from the sheet, except rows with spot cards:
+   those are flagged (red X over the cue box) so the cards can be moved first. A flagged row that has since been emptied
+   is deleted by the next compare. Deletes only happen when every cue answered (complete): a timed-out read may be partial. */
+const eosNumKey = v => { const t = String(v==null?'':v).trim(), n = parseFloat(t.replace(/^\D+/,'')); return isFinite(n) ? String(n) : t; };
+function livePullGone(list, onCon){
+  return show.cues.filter(q => q.eos ? String(q.eos.list)===String(list) && !onCon.has(eosNumKey(q.eos.num))
+    : /^\d+(\.\d+)?$/.test(String(q.lq||'').trim()) && !onCon.has(eosNumKey(q.lq)));   // an unlinked row counts only with a plain cue number, as the cue highlight matches it
+}
+async function livePullApply(p, complete){
   const cues = [...p.cues.values()].sort((a,b)=>parseFloat(a.num)-parseFloat(b.num));
-  let added = 0, updated = 0; const numOf = q => parseFloat(String(q.eos?.num ?? q.lq).replace(/^\D+/,''));
+  const onCon = new Set(cues.map(c=>eosNumKey(c.num)));
+  let gone = complete ? livePullGone(p.list, onCon) : [];
+  const linked = show.cues.filter(q => q.eos ? String(q.eos.list)===String(p.list) : /^\d+(\.\d+)?$/.test(String(q.lq||'').trim())).length;
+  if (gone.length >= 10 && gone.length > linked/2 && !await ask(`${gone.length} of the ${linked} console cues on this sheet are not in cue list ${p.list} on the console. Is this the right console and show? Delete or flag them?`, 'Delete or flag', 'Only add and update')) gone = [];
+  let added = 0, updated = 0, back = 0; const numOf = q => parseFloat(String(q.eos?.num ?? q.lq).replace(/^\D+/,''));
+  const del = new Set(), flag = [];
   mutate(()=>{
     let scene = '';
     for (const c of cues){ if (c.scene) scene = c.scene;
-      const ex = liveFind(p.list, c.num);
-      if (ex){ ex.eos = {list:p.list, num:c.num}; if (c.label && ex.label!==c.label){ ex.label = c.label; updated++; } if (c.scene && !ex.scene) ex.scene = c.scene; continue; }
+      const ex = liveFind(p.list, c.num) || show.cues.find(q => q.eos ? String(q.eos.list)===String(p.list) && eosNumKey(q.eos.num)===eosNumKey(c.num) : eosNumKey(q.lq)===eosNumKey(c.num) && /^\d/.test(String(q.lq||'').trim()));
+      if (ex){ ex.eos = {list:p.list, num:c.num}; if (ex.eosDeleted){ ex.eosDeleted = false; back++; } ex.eosMissing = false;
+        if (c.label && ex.label!==c.label){ ex.label = c.label; updated++; } if (c.scene && !ex.scene) ex.scene = c.scene; continue; }
       const q = newCue(c.num); q.label = c.label; q.scene = scene; q.eos = {list:p.list, num:c.num}; const n = parseFloat(c.num); let at = show.cues.length;
       for (let i=0;i<show.cues.length;i++){ const m = numOf(show.cues[i]); if (isFinite(m) && m > n){ at = i; break; } }
       show.cues.splice(at, 0, q); added++; }
+    for (const q of gone){ if (cueEmpty(q)) del.add(q.id); else { if (!q.eosDeleted) q.eosDeleted = true; flag.push(q); } }
+    if (del.size) show.cues = show.cues.filter(q=>!del.has(q.id));
     scenesInCueOrder();
   });
-  setBanner(`Read ${cues.length} cue${cues.length===1?'':'s'} from Eos list ${esc(p.list)}: ${added} row${added===1?'':'s'} inserted, ${updated} label${updated===1?'':'s'} updated. Undo reverses it.`); liveMark();
+  if (del.size){ SY.mism = SY.mism.filter(m=>!del.has(m.cue)); if (del.has(selCue)){ selCue = show.cues[0]?.id; render(); } }
+  const pl = (n, one, many) => n+' '+(n===1?one:many);
+  const parts = [pl(added,'cue added','cues added'), pl(updated,'label corrected','labels corrected'), pl(del.size,'cue deleted','cues deleted')];
+  if (back) parts.push(pl(back,'flag cleared (back on the console)','flags cleared (back on the console)'));
+  let msg = `Compared ${pl(cues.length,'cue','cues')} with Eos list ${esc(p.list)}: ${parts.join(', ')}.`;
+  if (flag.length) msg += ` <b>${pl(flag.length,'cue was','cues were')} deleted on the console but still ${flag.length===1?'has':'have'} spot cards</b> (${flag.slice(0,12).map(q=>esc(q.lq||'?')).join(', ')}${flag.length>12?', …':''}), marked with a red X. Move the cards, then delete ${flag.length===1?'the row':'those rows'} or compare again.`;
+  if (!complete) msg += ' The console did not answer for every cue, so nothing was deleted.';
+  dlog('sync', `Compare with Eos list ${p.list}: ${cues.length} on console, ${added} added, ${updated} labels, ${del.size} deleted, ${flag.length} flagged${complete?'':' (partial read)'}`);
+  setBanner(msg+' Undo reverses it.'); liveMark();
 }
 
 const GENERIC = new Set(['Action','Int','Time','Character','Color','Size','Location','Note','LQ','label']);
@@ -4689,7 +4757,7 @@ const TOOLS_MENU = [
   null,
   {id:'eosSync', label:'Eos sync…', run:()=>{ view = 'cues'; setOpen('eos'); }, edit:true, badge:()=>SY.mism.length},
   {id:'eosSetup', label:'Eos sync setup…', run:()=>{ view = 'cues'; setOpen('eossetup'); }, edit:true},
-  {id:'eosRows', label:'Insert cue rows from Eos', run:livePull, edit:true, off:()=>VIEWER || readOnly || !LIVE.on || !LIVE.eos},
+  {id:'eosRows', label:'Compare cues with Eos', run:livePull, edit:true, off:()=>VIEWER || readOnly || !LIVE.on || !LIVE.eos},
   null,
   {id:'pushCue', get label(){ const q = syCurCue(); return `Push cue ${q ? q.lq || '(blank)' : ''} to Eos…`.replace('  ', ' '); }, run:()=>syPushFromSheet(syCurCue()), edit:true, off:()=>!syCanPush(syCurCue())},
   {id:'pushSpot', get label(){ const p = sySpot(SY.cellSpot), q = syCurCue(); return p && q ? `Push ${p.name} in cue ${q.lq || '(blank)'} to Eos…` : 'Push this spot to Eos…'; }, run:()=>syPushFromSheet(syCurCue(), SY.cellSpot), edit:true, off:()=>!syCanPush(syCurCue(), SY.cellSpot)},
