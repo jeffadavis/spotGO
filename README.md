@@ -72,7 +72,7 @@ Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
   that FileMaker's Import Records lines up by field name
 - Clean and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show setup
   at the top. It comes in from Spot On's Logo Small field, and export saves it as a picture file to insert back into FileMaker
-- Live Eos follow over OSC (TCP, SLIP) with cue highlight, and Compare cues with Eos (Tools, or the Eos pill): adds the console's new cues, corrects labels, deletes cues deleted on the console, and flags those with spot cards so they can be moved first
+- Live Eos follow over OSC (TCP, SLIP) with cue highlight, and Compare cues with Eos (Tools, or the Eos pill): adds the console's new cues, corrects labels, deletes cues deleted on the console, and flags those with spot cards so they can be moved first. Cues recorded or deleted on the console are picked up as they happen, from the console's own change notices (no polling; Eos menu › Pick up cues recorded or deleted on the console)
 - Show setup (File › Show setup, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes,
   scenes and songs, and actions, with edits showing on the cue sheet behind it
 - Tools menu, next to File: Delete empty cue rows (asks first, and Undo brings them back), Eos sync and Eos sync setup. Tools are off in Show mode
@@ -90,6 +90,9 @@ Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
   (optionally behind an edit PIN). The helper keeps the master copy and passes changes to everyone.
 
 ## Updates
+
+See [what's new](CHANGELOG.md) in each version. Every release is also listed under
+[Releases](https://github.com/jeffadavis/spotGO/releases).
 
 `spotGO.html` carries a full copy of the app and checks this repository for a newer version
 each time it opens online. The helper does the same when started. Offline, both run the newest

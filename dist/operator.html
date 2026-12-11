@@ -46,7 +46,9 @@ main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:6px c
 .card.sb{border-color:var(--sb)}
 .card .top{display:flex;align-items:center;gap:14px;padding-bottom:clamp(10px,1.8vh,18px);border-bottom:1px solid var(--line)}
 .card .tag{font-size:clamp(20px,min(4vw,3.6vh),32px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.card.sb .tag{color:var(--sbInk)}
+.card.sb .tag{background:var(--sb);color:#000;padding:.1em .5em;border-radius:.3em;letter-spacing:.12em;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.card.sb .tag{animation:none}}
 .card .gap{font-size:clamp(15px,min(2.6vw,2.4vh),20px);color:var(--dim)}
 .card .q{margin-left:auto;font-size:clamp(30px,min(7vw,5.6vh),54px);font-weight:700;white-space:nowrap}
 .card .body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-top:clamp(10px,2vh,22px)}
@@ -262,13 +264,14 @@ const actIco = c => c.ik === 'none' ? '' : c.ik ? (ICON[c.ik] ? icon(c.ik) : Act
 const bg = h => !h || !h.length ? '' : h.length === 1 ? h[0] : `linear-gradient(90deg,${h.join(',')})`;
 const sw = h => h && h.length ? `<span class="sw" style="background:${bg(h)}"></span>` : '';
 
-const S = { fileAt:0, show:null, spot: localStorage.getItem('op.spot') || '', active:null, pending:null, eos:false, ws:null, manual:null, go:null, shown:-1 };
+const S = { vgo:null, fileAt:0, show:null, spot: localStorage.getItem('op.spot') || '', active:null, pending:null, eos:false, ws:null, manual:null, go:null, shown:-1 };
 const hashSpot = () => decodeURIComponent((location.hash.match(/spot=([^&]+)/)||[])[1]||'');
 if (hashSpot()) S.spot = hashSpot();
 try { const f = JSON.parse(localStorage.getItem('op.file')||'null'); if (f){ S.show = f; S.fileAt = f.at || 1; } } catch {}
 const num = v => parseFloat(String(v ?? '').replace(/^[^\d.]+/, ''));
 
 function findRow(ref){ if (!ref || !S.show) return -1; const cs = S.show.cues;
+  if (ref.id){ const k = cs.findIndex(q => q.id === ref.id); if (k >= 0) return k; }   // a virtual GO names its row
   let i = cs.findIndex(q => q.eos ? (q.eos.list === ref.list && q.eos.num === ref.num) : (q.lq === ref.num || q.lq === ref.list + '/' + ref.num));
   if (i >= 0) return i;
   const n = num(ref.num); if (!isFinite(n)) return -1; let best = -1;           // cue not on the sheet: nearest row before it
@@ -284,9 +287,10 @@ function spotList(cur){ const sp = S.show?.spots || [];
 function status(){ const el = $('#st');
   if (S.manual != null){ el.textContent = 'Manual'; el.className = 'st warn'; }
   else if (!S.ws || S.ws.readyState !== 1){ el.textContent = S.show && S.fileAt ? 'File' : 'No helper'; el.className = S.show && S.fileAt ? 'st' : 'st bad'; }
+  else if (!S.eos && S.active?.virt){ el.textContent = 'Live'; el.className = 'st ok'; }
   else if (!S.eos){ el.textContent = 'Console offline'; el.className = 'st warn'; }
   else { el.textContent = 'Live'; el.className = 'st ok'; }
-  $('#eosq').textContent = S.active && S.eos ? 'Eos Q' + S.active.num : '';
+  $('#eosq').textContent = S.active && S.active.virt ? 'Q' + (/^[a-z]/i.test(S.active.num) ? ' ' : '') + S.active.num : S.active && S.eos ? 'Eos Q' + S.active.num : '';
   $('#sync').hidden = S.manual == null || !S.eos; }
 
 function trackState(spId, upto){ // what this spot looks like after row `upto`
@@ -464,7 +468,11 @@ function connect(){
   ws.onopen = () => status();
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
     if (m.type === 'status'){ S.eos = !!m.eos; status(); render(); return; }
-    if (m.type === 'show'){ if (S.fileAt && (m.data?.at||0) < S.fileAt) return; S.fileAt = 0; S.show = {...m.data, source:'computer'}; render(); return; }
+    if (m.type === 'show'){ if (S.fileAt && (m.data?.at||0) < S.fileAt) return; S.fileAt = 0; S.show = {...m.data, source:'computer'};
+      const v = m.data?.vgo; if (v && v.seq !== S.vgo && v.active){ const first = S.vgo == null; S.vgo = v.seq;   // a virtual GO from the spot caller
+        if (first && Date.now() - v.seq > 5000){ S.active = v.active; S.pending = v.pending || null; S.manual = null; S.go = null; render(); return; }   // joined after it went: just show where the show is
+        const was = curRow(); S.active = v.active; S.pending = v.pending || null; S.manual = null; afterMove(was); return; }
+      render(); return; }
     if (m.type !== 'osc') return; const a = m.address; let r;
     if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = curRow(), first = !S.active;
       if (S.active && S.active.list === r[1] && S.active.num === r[2] && S.manual == null) return;

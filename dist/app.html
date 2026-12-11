@@ -62,12 +62,18 @@ footer.st{display:flex;gap:16px;padding:5px 14px;font-size:12.5px;color:var(--mu
 .banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--accSoft);font-size:14px}
 .banner[hidden],.chip[hidden]{display:none}
 /* cue view */
-.cueview{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:100%}
+.cueview{display:grid;grid-template-columns:minmax(0,1fr) 16px 320px;height:100%}
+.cueview.inscol{grid-template-columns:minmax(0,1fr) 16px}.cueview.inscol aside.detail{display:none}
+.insbar{border:0;border-left:1px solid var(--line);border-radius:0;padding:0;min-height:0;background:var(--panel);color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
+.insbar:hover,.insbar:focus-visible{background:var(--acc);color:#fff;outline:0}
 .cueview.nodetail{grid-template-columns:minmax(0,1fr)}
 .jlive{display:inline-flex;align-items:center;gap:7px;font-weight:600}.jlive .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.jlive:disabled{opacity:.55;cursor:default}.jlive:disabled .dot{background:var(--mute)}
 .cuetools{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg)}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;font-size:14px;background:var(--panel)}
 .chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.vgochip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;font-size:14px;background:var(--panel);color:var(--mute)}
+.vgochip[aria-pressed=true]{background:#2fc565;border-color:#2fc565;color:#05210f;font-weight:600}
+.filemenu .mchk{width:1em;flex:none;font-style:normal;text-align:center}
 .gridcol{display:grid;grid-template-rows:auto 1fr;min-height:0}
 .gridwrap{overflow:auto;min-height:0}
 table.grid{border-collapse:separate;border-spacing:0}
@@ -230,11 +236,11 @@ body.viewer .vals{cursor:default}
 #toolswrap,#helpwrap{margin-left:-6px}
 .filemenu{right:auto;left:0;width:300px;padding:6px}
 .ctxmenu{position:fixed;top:0;left:0;width:auto;min-width:240px;max-width:360px;z-index:60}.ctxmenu .foot{font-size:12.5px;color:var(--mute);padding:4px 10px 2px}
-.filemenu [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;background:none;padding:6px 10px;min-height:32px;font-size:14.5px;text-align:left;color:var(--ink)}
-.filemenu [role=menuitem]:not(:disabled):hover,.filemenu [role=menuitem]:not(:disabled):focus-visible{background:var(--acc);color:#fff;outline:0}
-.filemenu [role=menuitem]:not(:disabled):hover kbd,.filemenu [role=menuitem]:not(:disabled):focus-visible kbd{color:#fff;opacity:.85}
-.filemenu [role=menuitem]:disabled{opacity:.4;cursor:default}
-.filemenu [role=menuitem] span{flex:1}
+.filemenu [role^=menuitem]{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:6px;background:none;padding:6px 10px;min-height:32px;font-size:14.5px;text-align:left;color:var(--ink)}
+.filemenu [role^=menuitem]:not(:disabled):hover,.filemenu [role^=menuitem]:not(:disabled):focus-visible{background:var(--acc);color:#fff;outline:0}
+.filemenu [role^=menuitem]:not(:disabled):hover kbd,.filemenu [role^=menuitem]:not(:disabled):focus-visible kbd{color:#fff;opacity:.85}
+.filemenu [role^=menuitem]:disabled{opacity:.4;cursor:default}
+.filemenu [role^=menuitem] span{flex:1}
 .filemenu kbd{border:0;background:none;padding:0;font:500 13px/1 system-ui,sans-serif;color:var(--mute)}
 .filemenu [role=separator]{height:1px;background:var(--line);margin:5px 4px}
 .filemenu .foot{border-top:0;padding:4px 10px 2px}
@@ -348,6 +354,9 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .lbpal{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:8px;background:var(--bg)}
 .lbp{padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--mute);font-size:12px;cursor:grab;user-select:none}
 .lbp:hover{color:var(--ink);border-color:var(--acc)}
+.lbcolors{display:flex;flex-wrap:wrap;gap:6px 14px}.lbcolors label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.lbcolors input[type=color]{width:30px;height:24px;padding:1px;border:1px solid var(--line);border-radius:5px;background:var(--field);cursor:pointer}
+.lbcolors .lbrst{padding:0 6px;min-height:0;line-height:20px;font-size:13px}
 .lbover{border-color:var(--acc)!important;background:var(--accSoft)!important}
 .lbmark{height:3px;border-radius:2px;background:var(--acc);flex:none}.lbmark.x{width:3px;height:auto;align-self:stretch}
 .drag{opacity:.35}
@@ -374,7 +383,7 @@ table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1p
 .drop{position:fixed;inset:0;border:4px dashed var(--acc);background:rgba(10,108,255,.08);z-index:40;display:none;place-items:center;font:700 26px Cabin,Calibri,"Trebuchet MS",sans-serif}
 .drop.on{display:grid}
 .empty{padding:40px;text-align:center;color:var(--mute)}
-@media(max-width:900px){.cueview{grid-template-columns:minmax(0,1fr)}aside.detail{display:none}}
+@media(max-width:900px){.cueview,.cueview.inscol{grid-template-columns:minmax(0,1fr)}aside.detail,.insbar{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 /* command line (Eos-style keyboard entry) */
 .cmdbar{position:relative;background:var(--panel);border-top:2px solid var(--acc);padding:7px 12px}
@@ -457,11 +466,10 @@ footer.st.showing .modesw .m-edit{color:#3d4a66}
 body.viewer .addend{display:none}
 /* Show mode (body.viewer): the sheet is locked for running the show. Edit mode is everything else */
 body.viewer #bUndo,body.viewer #bRedo,body.viewer #tabs,body.viewer aside.detail,body.viewer td.num .ins,body.viewer [data-act=add],body.viewer [data-act=livePull]{display:none!important}
-body.viewer .cueview{grid-template-columns:minmax(0,1fr)}
+body.viewer .cueview{grid-template-columns:minmax(0,1fr)}body.viewer .insbar{display:none}
 body.viewer .grid input,body.viewer .blk .act{cursor:default;background:transparent;border-color:transparent}
 body.viewer .grid input:focus{outline:none;box-shadow:none}
 body.viewer td.num{cursor:default}
-/*SHEETCSS_START*/
 .sheet{font:11px/1.25 Cabin,Calibri,"Trebuchet MS",sans-serif;color:#111}
 .sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet .sh{text-align:center;margin-bottom:8px}
@@ -501,7 +509,7 @@ body.viewer td.num{cursor:default}
 .sheet tr.sc td{background:#000;color:#fff;font:700 14px/1 Cabin,Calibri,"Trebuchet MS",sans-serif;text-align:center;padding:5px;text-transform:uppercase}
 .sheet tr.sc.song td{background:#6a1f8a}
 .sheet tr.sc.act td{background:#fff;color:#000;border-top:2px solid #000;border-bottom:2px solid #000;font-size:16px;letter-spacing:2px}
-.sheet tr.cc td{background:#e6e6e6;font:700 12px/1 Cabin,Calibri,"Trebuchet MS",sans-serif;text-align:center;padding:4px}
+.sheet tr.cc td{background:#e6e6e6;font:700 12px/1 Cabin,Calibri,"Trebuchet MS",sans-serif;text-align:center;padding:4px}.sheet tr.cc td.ccx{background:none}
 .sheet .foot{display:flex;justify-content:space-between;font-size:9px;color:#555;margin-top:8px}
 .sheet + .sheet{break-before:page}
 .sheet tfoot{display:table-footer-group}
@@ -621,7 +629,6 @@ body.viewer td.num{cursor:default}
 .sheet.fm td.cln div:empty::after{content:""}
 .sheet.fm tbody tr>td:last-child{border-right:1px solid #111}
 .sheet.classic .cfoot{display:flex;justify-content:space-between;align-items:center;font:10px Arial,Helvetica,sans-serif;margin-top:8px;padding-top:4px;border-top:1px solid #999}
-.sheet.classic .cfoot .so{font:700 11px Cabin,Calibri,"Trebuchet MS",sans-serif;letter-spacing:1.5px}
 .sheet.bx .bxh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.55fr) minmax(0,1fr);gap:10px;align-items:center;border-bottom:1.5px solid #999;padding-bottom:4px;margin-bottom:6px}
 .sheet.bx .bxlogo img.slogo{max-height:46px}
 .sheet.bx .bxt{text-align:center}.sheet.bx .bxtt{white-space:nowrap;font:40px/1.1 Arial,Helvetica,sans-serif}.sheet.bx .bxk{font:13px/1.2 Arial,Helvetica,sans-serif;margin-top:2px}
@@ -671,11 +678,39 @@ body.viewer td.num{cursor:default}
 .sheet table.cband{margin-bottom:0}.sheet.bx table.bxo.cband{border-spacing:5px 0}
 .sheet b.lqn{white-space:nowrap}.sheet b.lqn.q2{zoom:.85}.sheet b.lqn.q3{zoom:.72}.sheet b.lqn.q4{zoom:.6}.sheet b.lqn.q5{zoom:.5}
 .sheet td.lq,.sheet td.cq,.sheet .cqb{overflow:hidden}
-.sheet td.ed:not(.fr):not(.al),.sheet .stk.ed:not(.al){background-color:#fff27a!important}
-.sheet td.ed,.sheet .stk.ed{box-shadow:inset 0 0 0 1.5px #c9a400}
-.sheet td.ed.fr,.sheet td.ed.al,.sheet .stk.ed.al{box-shadow:inset 0 0 0 3px #f0cc00}
-.sheet[data-ednote]::before{content:attr(data-ednote);display:block;margin:0 0 6px;padding:3px 8px;background:#fff27a;border:1px solid #c9a400;font:700 10.5px/1.3 Cabin,Calibri,"Trebuchet MS",sans-serif;color:#111;text-align:center}
-/*SHEETCSS_END*/
+.sheet td.ed:not(.fr):not(.al):not(.gf),.sheet .stk.ed:not(.al):not(.gf){background-color:var(--lbed,#fff27a)!important}
+.sheet td.ed,.sheet .stk.ed{box-shadow:inset 0 0 0 1.5px var(--lbedb,#c9a400)}
+.sheet td.ed.fr,.sheet td.ed.al,.sheet .stk.ed.al,.sheet td.ed.gf,.sheet .stk.ed.gf{box-shadow:inset 0 0 0 3px var(--lbedb,#f0cc00)}
+.sheet[data-ednote]::before{content:attr(data-ednote);display:block;margin:0 0 6px;padding:3px 8px;background:var(--lbed,#fff27a);border:1px solid var(--lbedb,#c9a400);font:700 10.5px/1.3 Cabin,Calibri,"Trebuchet MS",sans-serif;color:#111;text-align:center}
+/* layout builder style options (lbStyle): font, cell borders, lines between cues, rounded corners, bar colors, gel fill */
+.sheet.lb.ff,.sheet.lb.ff *{font-family:var(--lbf)!important}
+.sheet.lb tbody td{border-bottom:var(--lbrw,1px) var(--lbrs,solid) var(--lbrc,#999)}
+.sheet.lb.g0 thead,.sheet.lb.g0 tbody{border:0}
+.sheet.lb.go thead,.sheet.lb.go tbody,.sheet.lb.ga thead,.sheet.lb.ga tbody{border:1.5px solid #111}
+.sheet.lb.ga tbody td+td,.sheet.lb.ga thead th+th{border-left:1px solid var(--lbrc,#999)}
+.sheet.lb.ga tbody td.sep,.sheet.lb.ga thead th.sep{border-left:2px solid #111}
+.sheet.lb.csc tr.sc:not(.song):not(.act) td{background:var(--lbsc);color:var(--lbsci)}
+.sheet.lb.cso tr.sc.song td{background:var(--lbso);color:var(--lbsoi)}
+.sheet.lb.cac tr.sc.act td{background:var(--lbac);color:var(--lbaci)}
+.sheet.lb td.gf.al,.sheet.lb .stk.gf.al{box-shadow:inset 0 0 0 2.5px #e0218a}
+.sheet.lb td.gf{font-weight:700}
+.sheet.lb.rnd table{border-collapse:separate;border-spacing:0}
+.sheet.lb.rnd.go thead,.sheet.lb.rnd.go tbody,.sheet.lb.rnd.ga thead,.sheet.lb.rnd.ga tbody{border:0}
+.sheet.lb.rnd thead th{border-bottom:1.5px solid #111}
+.sheet.lb.rnd.go thead th,.sheet.lb.rnd.ga thead th{border-top:1.5px solid #111}
+.sheet.lb.rnd.go thead th:first-child,.sheet.lb.rnd.ga thead th:first-child{border-left:1.5px solid #111;border-top-left-radius:8px}
+.sheet.lb.rnd.go thead th:last-child,.sheet.lb.rnd.ga thead th:last-child{border-right:1.5px solid #111;border-top-right-radius:8px}
+.sheet.lb.rnd.go tbody td:first-child,.sheet.lb.rnd.ga tbody td:first-child{border-left:1.5px solid #111}
+.sheet.lb.rnd.go tbody td:last-child,.sheet.lb.rnd.ga tbody td:last-child{border-right:1.5px solid #111}
+.sheet.lb.rnd.go tbody tr:last-child td,.sheet.lb.rnd.ga tbody tr:last-child td{border-bottom:1.5px solid #111}
+.sheet.lb.rnd.go tbody tr:last-child td:first-child,.sheet.lb.rnd.ga tbody tr:last-child td:first-child{border-bottom-left-radius:8px}
+.sheet.lb.rnd.go tbody tr:last-child td:last-child,.sheet.lb.rnd.ga tbody tr:last-child td:last-child{border-bottom-right-radius:8px}
+.sheet.lb.rnd tr.sc td,.sheet.lb.rnd tr.cc td:not(.ccx),.sheet.lb.rnd tr.spt td,.sheet.lb.rnd td.gf{border-top:3px solid #fff!important;border-bottom:3px solid #fff!important;background-clip:padding-box;border-radius:9px}
+.sheet.lb.rnd tr.sc td,.sheet.lb.rnd tr.cc td:not(.ccx),.sheet.lb.rnd tr.spt td,.sheet.lb.rnd td.gf{border-left:3px solid #fff!important;border-right:3px solid #fff!important}
+.sheet.lb.rnd .sw,.sheet.lb.rnd .stk.gf,.sheet.lb.rnd .sfrom{border-radius:7px}
+.sheet.lb.rnd td.ed,.sheet.lb.rnd .stk.ed{border-radius:6px}
+.sheet .pgn{white-space:nowrap}
+@media print{.sheet .pgn{visibility:hidden}#printOut.wkm .sheet .pgn{visibility:visible}}
 /* sheets cut into pages by the app (wkPaginate, for the Mac desktop app): laid out off screen first, then printed */
 #printOut.wkm{display:block;position:absolute;left:-30000px;top:0;background:#fff}
 #printOut.wkm .sheet{box-shadow:none;padding:0;width:auto}
@@ -749,7 +784,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.25.1';
+const APP_VERSION = '0.26.0';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1274,9 +1309,10 @@ function cueView(){
     return h + '</tr>';
   }).join('');
   const sel = show.cues.find(q=>q.id===selCue);
-  return `<div class="cueview">${datalists()}<div class="gridcol">
+  return `<div class="cueview${insClosed()?' inscol':''}">${datalists()}<div class="gridcol">
     <div class="cuetools"><span class="hint">Spots:</span>${orderedSpots().map(p=>`<button class="chip" data-tog="${p.id}" aria-pressed="${!hidden.has(p.id)}">${esc(p.name)}</button>`).join('')}
       <span class="sp"></span>
+      <button class="vgochip" data-act="vgoToggle" aria-pressed="${VGO.on}" title="Virtual GO: Space fires the next spot cue on the sheet and on operator screens (${MAC ? '⌥G' : 'Alt+G'})">Space GO</button>
       ${LIVE.on ? `<button id="jumpLive" class="jlive" data-act="jumpLive" title="Scroll to the cue that is live on the console"${liveCueRow() ? '' : ' disabled'}><span class="dot"></span>Jump to live cue</button>` : ''}
       ${(()=>{ const ss = sceneStarts(); return ss.length ? `<select id="jumpSc" style="max-width:220px" aria-label="Jump to scene" title="Scroll to the start of a scene or song"><option value="">Jump to scene…</option>${ss.map(s=>`<option value="${s.id}">${isSong(s.scene)?'♪ ':''}${esc(s.scene)}</option>`).join('')}</select>` : ''; })()}
       <label class="hint" for="jump">Jump to LQ</label><input id="jump" style="width:90px" placeholder="e.g. 17">
@@ -1286,8 +1322,15 @@ function cueView(){
     </tr></thead><tbody>${rows}</tbody></table>
     <div class="addend"><button class="addq" data-act="addEnd" title="Add a cue at the end" aria-label="Add a cue at the end">+</button></div>
     ${vs.length?'':'<div class="empty">All spots are hidden. Turn one on above.</div>'}</div></div>
-    ${detailPanel(sel)}</div>`;
+    ${insBar()}${detailPanel(sel)}</div>`;
 }
+/* the cue inspector folds away to the right: the bar beside it opens and closes it (per computer) */
+const INS_KEY = 'spotongo.inspector';
+function insClosed(){ try { return localStorage.getItem(INS_KEY)==='closed'; } catch { return false; } }
+function insBar(){ const c = insClosed();
+  return `<button class="insbar" data-act="insToggle" aria-expanded="${!c}" aria-label="${c ? 'Show' : 'Hide'} the cue inspector" title="${c ? 'Show' : 'Hide'} the cue inspector">${c ? '◀' : '▶'}</button>`; }
+function insToggle(){ const c = !insClosed(); try { if (c) localStorage.setItem(INS_KEY, 'closed'); else localStorage.removeItem(INS_KEY); } catch {}
+  document.querySelector('#main .cueview')?.classList.toggle('inscol', c); const b = document.querySelector('#main .insbar'); if (b) b.outerHTML = insBar(); }
 function detailPanel(q){
   if (!q) return '<aside class="detail"><p class="hint">Select a cue.</p></aside>';
   const i = show.cues.indexOf(q);
@@ -1312,13 +1355,45 @@ const collabOn = () => LIVE.share || remoteClient();   // Eos alone uses the hel
 const SERVED = /^https?:$/.test(location.protocol) && !inFrame && (location.port===String(LIVE.port) || /^\/(app|viewer)/.test(location.pathname));
 LIVE.server = SERVED ? location.host : (()=>{ try { return localStorage.getItem('spotongo.host') || ''; } catch { return ''; } })();
 function liveFind(list, num){ return show.cues.find(q => q.eos ? (q.eos.list===list && q.eos.num===num) : (q.lq===num || q.lq===list+'/'+num)); }
+/* the row of a live or pending cue: a virtual GO names its row, a console cue its list and number */
+function liveQ(v){ return v ? (v.id && show.cues.find(q=>q.id===v.id)) || liveFind(v.list, v.num) : null; }
 /* the cue sheet row of the cue live on the console, if it is on the sheet */
-function liveCueRow(){ const a = LIVE.active, q = a && liveFind(a.list, a.num); return q ? main.querySelector(`tr.cue[data-c="${q.id}"]`) : null; }
+function liveCueRow(){ const q = liveQ(LIVE.active); return q ? main.querySelector(`tr.cue[data-c="${q.id}"]`) : null; }
 function jumpLive(){ const tr = liveCueRow(); if (!tr){ toast(LIVE.active ? 'Eos cue '+LIVE.active.num+' is not on the cue sheet.' : 'No live cue from Eos yet.'); return; }
   tr.scrollIntoView({block:'center', behavior:'smooth'}); }
+/* ---------- Virtual GO: Space fires the next spot cue, for a spot caller running a show by hand or a cue the console doesn't fire.
+   Alt+G, Tools › Virtual GO or the Space GO button turns it on (per computer). The cue goes live on the sheet as a console GO would,
+   and operator screens play their GO for it: it rides along with the show they are sent, so every helper passes it on.
+   A GO from the console takes over again. ---------- */
+const VGO_KEY = 'spotongo.virtualGo';
+const VGO = {on: (()=>{ try { return localStorage.getItem(VGO_KEY)==='on'; } catch { return false; } })(), cur:null};
+const vgoRef = q => q && {list: String(q.eos?.list || show.eos?.list || '1'), num: String(q.eos?.num || q.lq || ''), id: q.id, virt: true};
+const spotCue = q => show.spots.some(p => (q.cells[p.id]?.action||'').trim());
+function vgoSet(on){ VGO.on = on; try { localStorage.setItem(VGO_KEY, on ? 'on' : 'off'); } catch {}
+  document.querySelectorAll('[data-act=vgoToggle]').forEach(b=>b.setAttribute('aria-pressed', on));
+  for (const k in MENUS) if (!$(MENUS[k].pop).hidden) menuRender(k);
+  toast(on ? 'Virtual GO on: Space fires the next spot cue. Alt+G turns it off.' + (collabOn() ? '' : ' Turn on Share so operator screens follow it.') : 'Virtual GO off.'); }
+function vgoFire(){
+  const cs = show.cues, cur = liveQ(LIVE.active), from = cur ? cs.indexOf(cur) + 1 : Math.max(0, cs.findIndex(q=>q.id===selCue));
+  const i = cs.findIndex((q, j) => j >= from && spotCue(q));
+  if (i < 0){ toast(cur ? 'No more spot cues after this one.' : 'No spot cues from the selected row on.'); return; }
+  const n = cs.findIndex((q, j) => j > i && spotCue(q));
+  LIVE.active = vgoRef(cs[i]); LIVE.pending = n >= 0 ? vgoRef(cs[n]) : null;
+  VGO.cur = {seq: Date.now(), active: LIVE.active, pending: LIVE.pending};
+  dlog('conn', 'Virtual GO: cue '+(cs[i].lq || '(blank)')+' (row '+(i+1)+')');
+  liveMark();
+  if (collabOn() && LIVE.ws?.readyState===1){ clearTimeout(shareT); try { LIVE.ws.send(JSON.stringify({type:'show', data: opSnapshot()})); } catch {} }
+}
+window.addEventListener('keydown', e=>{
+  if (e.code==='KeyG' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); vgoSet(!VGO.on); return; }
+  if (!VGO.on || e.code!=='Space' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const t = e.target;   // typing a space in a field, or using a dialog or menu, stays as it is
+  if (t.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role^=menuitem]') || document.querySelector('.dlg,.setov') || [...document.querySelectorAll('.filemenu')].some(m=>!m.hidden)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) vgoFire();
+}, true);
 function liveMark(){
   main.querySelectorAll('tr.cue.live-a, tr.cue.live-p').forEach(tr=>tr.classList.remove('live-a','live-p'));
-  for (const [k, cls] of [['active','live-a'],['pending','live-p']]){ const v = LIVE[k]; if (!v) continue; const q = liveFind(v.list, v.num); if (!q) continue;
+  for (const [k, cls] of [['active','live-a'],['pending','live-p']]){ const v = LIVE[k]; if (!v) continue; const q = liveQ(v); if (!q) continue;
     const tr = main.querySelector(`tr.cue[data-c="${q.id}"]`); if (!tr) continue; tr.classList.add(cls);
     if (k==='active' && LIVE.follow && view==='cues' && !main.contains(document.activeElement) ) tr.scrollIntoView({block:'center', behavior:'smooth'}); }
   const jl = $('#jumpLive'); if (jl) jl.disabled = !liveCueRow();
@@ -1370,8 +1445,8 @@ function connState(){
   if (LIVE.on){
     if (!up) eos = {tone:'warn', short:'Eos: helper not running', long: client ? 'Host not answering' : 'Helper not running. Double-click Start spotGO.'};
     else if (!LIVE.eos) eos = {tone:'warn', short: LIVE.host ? 'Eos: console not answering' : 'Eos: console IP not set', long: LIVE.host ? `Console ${LIVE.host} is not answering. Check the network, the IP and OSC on the console.` : 'Set the console IP to connect to Eos.'};
-    else { const a = LIVE.active, off = a && !liveFind(a.list, a.num);
-      eos = {tone:'ok', short: a ? 'Eos Q '+a.num : 'Eos live', long: `Live${a ? ' · Q '+a.num : ''}${off ? ' (not on sheet)' : ''}${LIVE.pending ? ' · next '+LIVE.pending.num : ''}`}; }
+    else { const a = LIVE.active, off = a && !liveQ(a);
+      eos = {tone:'ok', short: a ? (a.virt ? 'Virtual GO Q ' : 'Eos Q ')+a.num : 'Eos live', long: `Live${a ? ' · Q '+a.num : ''}${off ? ' (not on sheet)' : ''}${LIVE.pending ? ' · next '+LIVE.pending.num : ''}`}; }
   }
   let share = null;
   if (hostShare){ const n = collabUp() ? othersOn() : 0;
@@ -1390,15 +1465,17 @@ function connRender(){
   if (CONN.joining && document.activeElement?.id==='connHost') return;   // don't wipe an address being typed
   const tg = (act, label, on, dis) => `<button class="tg" role="switch" data-act="${act}" aria-checked="${!!on}" ${dis?'disabled':''}><span class="sw"></span>${label}</button>`;
   let h = `<div class="tgrow">${tg('liveToggle','Eos',LIVE.on)}${SERVED ? '' : tg('shareToggle','Share',c.hostShare,c.client||CONN.joining)}${SERVED ? '' : tg('joinToggle','Join host',c.client||CONN.joining,c.hostShare)}</div>`;
+  const pullBtn = '<button data-act="livePull" title="Compare the cue sheet with the console\'s cue list: add new cues, correct labels, delete cues deleted on the console (cues with spot cards are flagged instead)">Compare cues with Eos</button>';
   if (c.eos) h += `<div class="sec"><h5>Eos</h5><div class="st ${c.eos.tone}">${esc(c.eos.long)}</div>
-    <div class="row">${c.client ? '<span class="hint">Following the host\'s console</span>' : `${c.up ? `<button data-act="liveHost">${LIVE.host ? 'Console '+esc(LIVE.host) : 'Set console IP'}</button>` : ''}${VIEWER ? '' : '<button data-act="livePull" title="Compare the cue sheet with the console\'s cue list: add new cues, correct labels, delete cues deleted on the console (cues with spot cards are flagged instead)">Compare cues with Eos</button>'}`}</div>
+    <div class="row">${c.client ? `<span class="hint">Following the host's console</span>${syLink() ? pullBtn : ''}` : `${c.up ? `<button data-act="liveHost">${LIVE.host ? 'Console '+esc(LIVE.host) : 'Set console IP'}</button>` : ''}${VIEWER ? '' : pullBtn}`}</div>
     ${!c.client && c.up && consCan() ? `<div class="near" id="connCons" aria-live="polite">${consHTML('liveNear')}</div>` : ''}
-    <label class="checks"><input type="checkbox" id="liveFollow" ${LIVE.follow?'checked':''}> Follow the live cue (auto-scroll)</label></div>`;
+    <label class="checks"><input type="checkbox" id="liveFollow" ${LIVE.follow?'checked':''}> Follow the live cue (auto-scroll)</label>
+    ${c.client || VIEWER ? '' : `<label class="checks" title="When the console announces that a cue was recorded or deleted, read just that cue and add, relabel, delete or flag its row. spotGO only listens: it asks nothing until the console announces a change."><input type="checkbox" id="liveCues" ${LC.on?'checked':''}> Pick up cues recorded or deleted on the console</label>`}</div>`;
   if (c.share){ const ips = c.up ? (LIVE.ips||[]) : [], port = LIVE.port;
     h += `<div class="sec"><h5>Sharing</h5><div class="st ${c.share.tone}">${esc(c.share.long)}</div>
     ${ips.length ? ips.map(ip=>`<div class="addr"><div class="row"><span class="hint">Cue sheet on other computers</span><button data-act="connCopy" data-u="http://${esc(ip)}:${port}/app">Copy</button></div><code>http://${esc(ip)}:${port}/app</code><div class="opq">${qrSVG(`http://${ip}:${port}/`, 96)}<div><span class="hint">Operator screens: scan on a phone or iPad</span><code>http://${esc(ip)}:${port}/</code><button data-act="connCopy" data-u="http://${esc(ip)}:${port}/">Copy</button></div></div></div>`).join('')
       : c.up ? '<div class="hint">Other computers open the address shown in the helper window.</div>' : ''}
-    ${collabUp() && COLLAB.role==='host' ? `<div class="row"><button data-act="sharePin">${COLLAB.pinReq ? 'Edit PIN on' : 'Edit PIN'}</button>${tg('shareLock','Lock everyone to Show',COLLAB.lock)}</div>` : ''}
+    ${collabUp() && COLLAB.role==='host' ? `<div class="row"><button data-act="sharePin">${COLLAB.pinReq ? 'Edit PIN on' : 'Edit PIN'}</button>${tg('shareLock','Lock everyone to Show',COLLAB.lock)}</div><div class="row">${tg('sharePush','Editors can push to Eos',SY.editorPush)}</div>` : ''}
     ${COLLAB.peers.filter(p=>p.id!==COLLAB.id).length ? `<ul class="peers">${COLLAB.peers.filter(p=>p.id!==COLLAB.id).map(p=>`<li>${esc(p.ip)} · ${p.role==='editor' ? 'can edit' : 'Show only'}</li>`).join('')}</ul>` : ''}</div>`; }
   if (c.join) h += `<div class="sec"><h5>Joined a host</h5><div class="st ${c.join.tone}">${esc(c.join.long)}</div>${modeLocked() ? '<div class="hint">The host has locked everyone to Show.</div>' : ''}<div class="row">${VIEWER && COLLAB.base && !canEdit() && !COLLAB.lock ? '<button data-act="connEdit">Ask to edit</button>' : ''}<button data-act="joinLeave">Leave host</button></div></div>`;
   else if (CONN.joining) h += `<div class="sec"><h5>Join a host</h5><div class="hint">Work on a show shared by another computer running the helper.</div><div class="near" id="connNear" aria-live="polite">${nearHTML()}</div><div class="row"><input id="connHost" placeholder="192.168.1.20" style="width:170px" value="${esc(LIVE.server.replace(/:\d+$/,''))}" aria-label="Host address"><button class="pri" data-act="joinGo">Join</button></div></div>`;
@@ -1408,8 +1485,9 @@ function connRender(){
   if ($('#connCons')) consKick();
 }
 /* Eos consoles on this network, found by the helper on this computer (ETC discovery, GET /consoles), shown as quick
-   connect buttons by the console IP: in the connection panel and in the console IP box. Asked every 2 seconds while
-   either is showing. A helper too old to know /consoles (desktop app before its next release) shows no buttons. */
+   connect buttons by the console IP: in the connection panel and in the console IP box. Asked every 3 seconds, and only
+   while either is open: each ask makes the helper send one discovery request, and every console on the network answers
+   it, so nothing is asked once both are closed. A helper too old to know /consoles (desktop app before its next release) shows no buttons. */
 const CONS = {list:[], state:'', t:null, last:0, since:0};
 const consCan = () => !remoteClient() && (!SERVED || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 function consHTML(act){
@@ -1421,10 +1499,11 @@ function consHTML(act){
 }
 function consBoxes(){ const a = $('#connCons'), b = $('#askCons'); if (a) a.innerHTML = consHTML('liveNear'); if (b) b.innerHTML = consHTML('');
   if (b) b.hidden = !b.innerHTML; }
-const consWanted = () => consCan() && LIVE.ws?.readyState===1 && !!($('#connCons') || $('#askCons'));
+const consWanted = () => consCan() && LIVE.ws?.readyState===1 && document.visibilityState!=='hidden' && !!((CONN.open && LIVE.on && $('#connCons')) || $('#askCons')?.isConnected);
 function consKick(){ if (CONS.t || CONS.busy || !consWanted()) return;
   if (Date.now()-CONS.last > 10000){ CONS.list = []; CONS.state = 'wait'; CONS.since = Date.now(); consBoxes(); }
   consPoll(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) consKick(); });
 function consPoll(){
   clearTimeout(CONS.t); CONS.t = null; if (!consWanted()) return;
   const ctl = new AbortController(), cut = setTimeout(()=>ctl.abort(), 2500); CONS.busy = true;
@@ -1435,7 +1514,7 @@ function consPoll(){
     CONS.state = CONS.list.length ? 'ok' : Date.now()-CONS.since > 4500 ? 'none' : 'wait';
     if (CONS.list.map(k=>k.address).join() !== was) dlog('conn', CONS.list.length ? 'Consoles on this network: '+CONS.list.map(k=>`${k.name} (${k.address})`).join(', ') : 'No consoles found on this network');
   }, ()=>{ CONS.list = []; CONS.state = 'off'; }).finally(()=>{ clearTimeout(cut); CONS.busy = false; CONS.last = Date.now(); consBoxes();
-    if (consWanted()) CONS.t = setTimeout(consPoll, 2000); });
+    if (consWanted()) CONS.t = setTimeout(consPoll, 3000); });
 }
 /* Join a host: other computers running the helper on this network, found by the helper on this computer (Bonjour) */
 const NEAR = {hosts:[], state:'', t:null};
@@ -1491,11 +1570,14 @@ function connAct(act, b){
   if (act==='shareJoin'){ collabJoin(); return true; }
   if (act==='sharePin'){ collabSetPin(); return true; }
   if (act==='shareLock'){ collabSetLock(!COLLAB.lock); return true; }
+  if (act==='sharePush'){ SY.editorPush = !SY.editorPush; try { localStorage.setItem('spotongo.editorPush', SY.editorPush ? '1' : '0'); } catch {} connRender();
+    toast(SY.editorPush ? 'Other computers that can edit may push to Eos through this computer.' : 'Only this computer pushes to Eos. Other computers can still compare and read palettes.'); return true; }
   return false;
 }
 $('#conn').addEventListener('click', e=>{ e.stopPropagation(); connOpen(!CONN.open); });
 $('#connpop').addEventListener('click', e=>{ e.stopPropagation(); const b = e.target.closest('[data-act]'); if (b && !b.disabled) connAct(b.dataset.act, b); });
-$('#connpop').addEventListener('change', e=>{ if (e.target.id==='liveFollow') LIVE.follow = e.target.checked; });
+$('#connpop').addEventListener('change', e=>{ if (e.target.id==='liveFollow') LIVE.follow = e.target.checked;
+  if (e.target.id==='liveCues'){ LC.on = e.target.checked; try { localStorage.setItem(LCUE_KEY, LC.on ? 'on' : 'off'); } catch {} if (!LC.on) lcueStop(); dlog('sync', 'Pick up console cue changes: '+(LC.on?'on':'off')); } });
 $('#connpop').addEventListener('keydown', e=>{ if (e.key==='Enter' && e.target.id==='connHost'){ e.preventDefault(); connAct('joinGo'); } });
 document.addEventListener('click', e=>{ if (CONN.open && !e.target.closest?.('#connwrap') && e.target.isConnected) connOpen(false); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape' && CONN.open){ connOpen(false); $('#conn').focus(); } });
@@ -1518,8 +1600,15 @@ function liveLogStatus(m){
   const t = `Helper${m.version ? ' '+m.version : ''}: console ${m.host ? m.host+':'+(m.port||'') : '(no address set)'} ${m.eos ? 'connected' : 'not connected'}`;
   if (t === LIVE.status) return; const was = /connected$/.test(LIVE.status || '') && !/not connected$/.test(LIVE.status || '');
   LIVE.status = t; dlog('conn', t);
-  if (m.eos && !was) setTimeout(()=>liveSend('/eos/get/version'), 300);
+  if (m.eos && !was) setTimeout(()=>{ liveSend('/eos/get/version'); liveResync(); }, 300);
 }
+/* Eos only reports the active and pending cue when they change, so a console that is mid-show when spotGO connects would
+   stay unmarked until the next Go. /eos/reset makes the console send all of its implicit output again, the active and
+   pending cue included, so the live row lights up and scrolls into view straight away. It also resets the console's OSC
+   settings (OSC user, wheel modes), which Eos sync sets again before each use; /eos/subscribe is sent again for the same reason.
+   The active cue that comes back is the console's state, not a Go, so it does not start a compare-on-Go check. */
+function liveResync(){ if (remoteClient() || !LIVE.on) return; LIVE.resync = Date.now() + 2000; dlog('conn', 'Asking the console for its current cue');
+  liveSend('/eos/reset'); liveSend('/eos/subscribe', [1]); }
 function liveConnect(){
   if (location.protocol!=='file:' && inFrame){ toast('Live follow works in the offline copy of the app. Open the downloaded HTML file in Chrome or Edge.'); LIVE.on=false; liveStatus(); return; }
   if (LIVE.ws && LIVE.ws.readyState < 2) return;
@@ -1530,20 +1619,24 @@ function liveConnect(){
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
     if (LIVE.ws !== ws) return;
     if (/^(welcome|peers|doc|ops)$/.test(m.type)){ collabMessage(m); return; }
+    if (m.type==='eosask'){ syHostAsk(m); return; }
+    if (m.type==='eosreply'){ syAskReply(m); return; }
     if (m.type==='status'){ liveLogStatus(m); if (m.who && typeof m.who==='object') WHO.v = {user:String(m.who.user||''), computer:String(m.who.computer||'')}; LIVE.eos = !!m.eos; LIVE.host = m.host ?? null; if (Array.isArray(m.ips)) LIVE.ips = m.ips; liveStatus();
       if (m.host === '' && !LIVE.asked && LIVE.on && !remoteClient()){ LIVE.asked = true; setTimeout(liveSetHost, 50); } return; }
     if (m.type==='osc'){ dlogOsc(false, m.address, m.args); if (m.address==='/eos/out/get/version') LIVE.eosVer = String(m.args?.[0] ?? ''); }
     if (m.type==='osc' && LIVE.on) syncOsc(m);
     if (m.type!=='osc' || !LIVE.on) return; const a = m.address; let r;
-    if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = {list:r[1], num:r[2]}; liveMark(); if (!was || was.list!==r[1] || was.num!==r[2]) syCueFired(LIVE.active); }
+    if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = {list:r[1], num:r[2]}; liveMark(); if ((!was || was.virt || was.list!==r[1] || was.num!==r[2]) && !(LIVE.resync > Date.now())) syCueFired(LIVE.active); }
     else if ((r = /^\/eos\/out\/pending\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ LIVE.pending = {list:r[1], num:r[2]}; liveMark(); }
     else if (/^\/eos\/out\/active\/cue$/.test(a) && !m.args?.length){ LIVE.active = null; liveMark(); }
+    else if ((r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) lcueNotice(r[1], m.args||[]);
+    else if (LC.read && (r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && r[1]===LC.read.list && lcueReply(r, m.args||[])){}
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list && LIVE.pull.count==null){ const n = +m.args[0]||0; LIVE.pull.count = n;   // only the first count: the cue-list follower asks too
-      if (!n){ toast('Eos reports no cues in list '+r[1]); clearTimeout(LIVE.pull.t); LIVE.pull=null; livePullEnd(); return; } livePullShow(); for (let i=0;i<n;i++) liveSend(`/eos/get/cue/${r[1]}/index/${i}`); }
+      if (!n){ toast('Eos reports no cues in list '+r[1]); clearTimeout(LIVE.pull.t); LIVE.pull=null; livePullEnd(); return; } livePullShow(); livePullMore(); }
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){
       const g = m.args||[]; if (!g.length || r[4]!=='0') return; LIVE.pull.seen.add(String(g[0]));   // list/<first argument>/<argument count> splits one long reply; the cue's index is its first argument   // count by index, not by cue: a cue with parts may take more than one index
       if (r[3]==='0'){ LIVE.pull.cues.set(r[2], {num:r[2], label: typeof g[2]==='string' ? g[2] : '', up: typeof g[3]==='number' ? g[3]/1000 : null, scene: typeof g[28]==='string' ? g[28] : ''}); }
-      if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p, true); } else livePullShow(); }
+      if (LIVE.pull.count!=null && LIVE.pull.seen.size >= LIVE.pull.count){ const p = LIVE.pull; LIVE.pull = null; clearTimeout(p.t); livePullEnd(); livePullApply(p, true); } else { livePullIdle(LIVE.pull); livePullMore(); livePullShow(); } }
   };
   ws.onclose = e => { if (LIVE.ws !== ws) return; dlog('conn', `Helper connection closed${e?.code ? ' (code '+e.code+')' : ''}${wantConn() ? ', retrying in 3 s' : ''}`); LIVE.status = ''; LIVE.ws = null; LIVE.eos = false; COLLAB.peers = []; liveStatus(); if (wantConn()) setTimeout(()=>{ if (wantConn() && !LIVE.ws) liveConnect(); }, 3000); };
   ws.onerror = () => {};
@@ -1669,7 +1762,7 @@ function collabAdopt(name, keepFile){
   dirty = false; isSample = false; readOnly = false; selCue = show.cues[0]?.id; setBanner(''); render();
 }
 function collabMessage(m){
-  if (m.type==='welcome'){ dlog('conn', `Shared show: joined as ${m.role}${m.lock ? ', locked to Show' : ''}`); const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock;
+  if (m.type==='welcome'){ dlog('conn', `Shared show: joined as ${m.role}${m.lock ? ', locked to Show' : ''}`); const was = COLLAB.role; COLLAB.id = m.id; COLLAB.role = m.role; COLLAB.pinReq = !!m.pin; COLLAB.lock = !!m.lock; COLLAB.relay = !!m.relay;
     if (m.denied==='locked') toast('The host has locked everyone to Show.');
     else if (m.denied){ COLLAB.pin = ''; toast(m.denied==='wrong-pin' ? 'That edit PIN is not right.' : 'The host needs an edit PIN.'); if (m.denied==='need-pin') setTimeout(()=>collabRequestEdit(), 50); }
     if (remoteClient()){ VIEWER = !canEdit(); if (canEdit() && was!=='editor') toast('Edit mode. Your changes go to the host and everyone connected.'); if (was==='editor' && !canEdit()) toast(m.lock ? 'The host locked everyone to Show for the run.' : 'The host turned editing off for other computers.'); }
@@ -1750,18 +1843,28 @@ function opSnapshot(){
         for (const f of F) if ((c[f]||'').trim()) o[f] = f==='intensity' ? fmtLvl(c[f]) : f==='time' ? fmtTime(c[f]) : c[f].trim();
         const fr = o.frame || d.tf; if (fr){ o.frameName = colorName(p, fr); o.hex = gelHexes(p, fr).filter(okHex); }
         o.cat = d.cat; const ik = actPick(c.action); if (ik) o.ik = ik; o.tc = d.tc; o.ts = d.ts; o.tf = d.tf; o.lit = d.lit; o.ending = d.ending;
-        return [p.id, o]; })) })) };
+        return [p.id, o]; })) })), vgo: VGO.cur };
 }
 /* While a pull runs the banner shows a spinner and how many cues have answered, so a long list doesn't look stuck. */
 function livePullShow(){ const p = LIVE.pull; if (!p) return; const b = $("#banner"), got = p.seen.size;
   const txt = `Reading cue list ${esc(p.list)} from Eos… ${p.count==null ? 'asking how many cues' : `${got} of ${p.count} cue${p.count===1?'':'s'}`}`;
   if (b.dataset.pull==='1' && !b.hidden) b.querySelector('.ptxt').innerHTML = txt; else { setBanner(`<span class="spin" aria-hidden="true"></span><span class="ptxt" role="status">${txt}</span>`); b.dataset.pull = '1'; } }
 function livePullEnd(){ const b = $('#banner'); if (b.dataset.pull==='1'){ delete b.dataset.pull; setBanner(''); } }
+/* The cue list is read a few cues at a time: at most PULL_WINDOW requests wait for an answer, and each answer sends the
+   next request. A list of thousands of cues never lands on the console as one burst, and Eos answers other clients
+   (and its own work) between requests. The read gives up after PULL_IDLE ms with no answer, not after a fixed total,
+   so a long list can take as long as it needs. */
+const PULL_WINDOW = 8, PULL_IDLE = 8000;
+function livePullMore(){ const P = LIVE.pull; if (!P || P.count==null) return;
+  while (P.next < P.count && P.next - P.seen.size < PULL_WINDOW) liveSend(`/eos/get/cue/${P.list}/index/${P.next++}`); }
+function livePullIdle(P){ clearTimeout(P.t); P.t = setTimeout(()=>{ if (LIVE.pull===P){ LIVE.pull = null; livePullEnd(); if (P.cues.size) livePullApply(P, false); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, PULL_IDLE); }
 function livePull(){
+  if (remoteClient() && !syLink()){ toast(syBlock() || 'Not connected to the host'); return; }
   if (!LIVE.on || !LIVE.eos){ toast('Turn on Eos (top right) and connect to the console first.'); return; }
   const list = show.eos?.list || '1';
+  lcueStop();   // a compare reads everything: a live read in flight would mix its replies in
   clearTimeout(LIVE.pull?.t);   // a second press starts over: the first one's timer must not cut it short
-  const P = LIVE.pull = {list, count:null, seen:new Set(), cues:new Map(), t:setTimeout(()=>{ if (LIVE.pull===P){ const p = LIVE.pull; LIVE.pull = null; livePullEnd(); if (p.cues.size) livePullApply(p, false); else toast('Eos did not answer. Check OSC RX/TX and the TCP format on the console.'); } }, 15000)};
+  const P = LIVE.pull = {list, count:null, next:0, seen:new Set(), cues:new Map(), t:null}; livePullIdle(P);
   dlog('sync', 'Comparing cues with Eos list '+list);
   liveSend(`/eos/get/cue/${list}/count`); livePullShow();
 }
@@ -1774,28 +1877,36 @@ function livePullGone(list, onCon){
   return show.cues.filter(q => q.eos ? String(q.eos.list)===String(list) && !onCon.has(eosNumKey(q.eos.num))
     : /^\d+(\.\d+)?$/.test(String(q.lq||'').trim()) && !onCon.has(eosNumKey(q.lq)));   // an unlinked row counts only with a plain cue number, as the cue highlight matches it
 }
+/* Make the sheet match what the console said about some cues (one undo step): cues present on the console are added or
+   relabelled, and rows in gone (cues the console no longer has) are deleted, or flagged with a red X if they have spot cards. */
+const eosFindCue = (list, num) => liveFind(list, num) || show.cues.find(q => q.eos ? String(q.eos.list)===String(list) && eosNumKey(q.eos.num)===eosNumKey(num) : eosNumKey(q.lq)===eosNumKey(num) && /^\d/.test(String(q.lq||'').trim()));
+function eosApplyCues(list, cues, gone){
+  let added = 0, updated = 0, back = 0; const numOf = q => parseFloat(String(q.eos?.num ?? q.lq).replace(/^\D+/,''));
+  const del = new Set(), flag = [], addedNums = [];
+  mutate(()=>{
+    let scene = '';
+    for (const c of cues){ if (c.scene) scene = c.scene;
+      const ex = eosFindCue(list, c.num);
+      if (ex){ ex.eos = {list, num:c.num}; if (ex.eosDeleted){ ex.eosDeleted = false; back++; } ex.eosMissing = false;
+        if (c.label && ex.label!==c.label){ ex.label = c.label; updated++; } if (c.scene && !ex.scene) ex.scene = c.scene; continue; }
+      const n = parseFloat(c.num); let at = show.cues.length;
+      for (let i=0;i<show.cues.length;i++){ const m = numOf(show.cues[i]); if (isFinite(m) && m > n){ at = i; break; } }
+      const q = newCue(c.num); q.label = c.label; q.scene = scene || (at > 0 ? show.cues[at-1].scene || '' : ''); q.eos = {list, num:c.num};   // no scene from the console yet: the scene of the row above
+      show.cues.splice(at, 0, q); added++; addedNums.push(c.num); }
+    for (const q of gone){ if (cueEmpty(q)) del.add(q.id); else { if (!q.eosDeleted) q.eosDeleted = true; flag.push(q); } }
+    if (del.size) show.cues = show.cues.filter(q=>!del.has(q.id));
+    scenesInCueOrder();
+  });
+  if (del.size){ SY.mism = SY.mism.filter(m=>!del.has(m.cue)); if (del.has(selCue)){ selCue = show.cues[0]?.id; render(); } }
+  return {added, updated, back, del, flag, addedNums};
+}
 async function livePullApply(p, complete){
   const cues = [...p.cues.values()].sort((a,b)=>parseFloat(a.num)-parseFloat(b.num));
   const onCon = new Set(cues.map(c=>eosNumKey(c.num)));
   let gone = complete ? livePullGone(p.list, onCon) : [];
   const linked = show.cues.filter(q => q.eos ? String(q.eos.list)===String(p.list) : /^\d+(\.\d+)?$/.test(String(q.lq||'').trim())).length;
   if (gone.length >= 10 && gone.length > linked/2 && !await ask(`${gone.length} of the ${linked} console cues on this sheet are not in cue list ${p.list} on the console. Is this the right console and show? Delete or flag them?`, 'Delete or flag', 'Only add and update')) gone = [];
-  let added = 0, updated = 0, back = 0; const numOf = q => parseFloat(String(q.eos?.num ?? q.lq).replace(/^\D+/,''));
-  const del = new Set(), flag = [];
-  mutate(()=>{
-    let scene = '';
-    for (const c of cues){ if (c.scene) scene = c.scene;
-      const ex = liveFind(p.list, c.num) || show.cues.find(q => q.eos ? String(q.eos.list)===String(p.list) && eosNumKey(q.eos.num)===eosNumKey(c.num) : eosNumKey(q.lq)===eosNumKey(c.num) && /^\d/.test(String(q.lq||'').trim()));
-      if (ex){ ex.eos = {list:p.list, num:c.num}; if (ex.eosDeleted){ ex.eosDeleted = false; back++; } ex.eosMissing = false;
-        if (c.label && ex.label!==c.label){ ex.label = c.label; updated++; } if (c.scene && !ex.scene) ex.scene = c.scene; continue; }
-      const q = newCue(c.num); q.label = c.label; q.scene = scene; q.eos = {list:p.list, num:c.num}; const n = parseFloat(c.num); let at = show.cues.length;
-      for (let i=0;i<show.cues.length;i++){ const m = numOf(show.cues[i]); if (isFinite(m) && m > n){ at = i; break; } }
-      show.cues.splice(at, 0, q); added++; }
-    for (const q of gone){ if (cueEmpty(q)) del.add(q.id); else { if (!q.eosDeleted) q.eosDeleted = true; flag.push(q); } }
-    if (del.size) show.cues = show.cues.filter(q=>!del.has(q.id));
-    scenesInCueOrder();
-  });
-  if (del.size){ SY.mism = SY.mism.filter(m=>!del.has(m.cue)); if (del.has(selCue)){ selCue = show.cues[0]?.id; render(); } }
+  const {added, updated, back, del, flag} = eosApplyCues(p.list, cues, gone);
   const pl = (n, one, many) => n+' '+(n===1?one:many);
   const parts = [pl(added,'cue added','cues added'), pl(updated,'label corrected','labels corrected'), pl(del.size,'cue deleted','cues deleted')];
   if (back) parts.push(pl(back,'flag cleared (back on the console)','flags cleared (back on the console)'));
@@ -1805,6 +1916,76 @@ async function livePullApply(p, complete){
   dlog('sync', `Compare with Eos list ${p.list}: ${cues.length} on console, ${added} added, ${updated} labels, ${del.size} deleted, ${flag.length} flagged${complete?'':' (partial read)'}`);
   setBanner(msg+' Undo reverses it.'); liveMark();
 }
+
+/* --- cues recorded or deleted on the console, picked up live ---
+   spotGO never polls for this. Eos sends /eos/out/notify/cue/<list>/... by itself whenever a cue is recorded, updated or
+   deleted, naming the cues. The notices are only collected; once the console has been quiet for LCUE_QUIET ms (and no push,
+   compare or palette read is running, and nobody is typing on the cue sheet) spotGO reads just the named cues, PULL_WINDOW
+   at a time. A cue that answers is added or relabelled; one the console answers as empty is gone, and goes the way Compare
+   handles it (deleted, or flagged if it has spot cards). A cue that never answers changes nothing. A notice for a range, or
+   for more than LCUE_MAX cues, reads nothing and offers Compare cues with Eos. Notices while spotGO pushes are its own
+   changes and are ignored. On by default, per computer (Eos menu, top right). */
+const LCUE_QUIET = 3000, LCUE_MAX = 40, LCUE_KEY = 'spotongo.liveCues';
+const LC = {nums:new Set(), big:false, t:null, read:null, on:(()=>{ try { return localStorage.getItem(LCUE_KEY)!=='off'; } catch { return true; } })()};
+const lcueOn = () => LC.on && !VIEWER && !readOnly && syLink();
+const lcueNum = n => typeof n==='number' ? String(+n.toFixed(3)) : eosNumKey(n);   // Eos may send a cue number as a 32-bit float: 18.7 arrives as 18.700000762939453
+function lcueNotice(list, args){
+  if (String(list)!==String(show.eos?.list || '1') || !lcueOn()) return;
+  if (SY.run || Date.now() - (LC.pushEnd||0) < 2000) return;   // spotGO's own push (and its last notices): it changes cues that are already there
+  const R = EosSync.notifyNums(args);
+  dlog('sync', `Console notice: cue list ${list} changed${R.length ? ': '+R.map(([a,b])=>a===b?lcueNum(a):lcueNum(a)+'-'+lcueNum(b)).join(', ') : ' (no cues named)'}`);
+  if (!R.length || R.some(([lo,hi])=>hi-lo>1e-6)) LC.big = true; else R.forEach(([n])=>LC.nums.add(lcueNum(n)));
+  if (LC.nums.size > LCUE_MAX) LC.big = true;
+  lcueLater();
+}
+function lcueLater(ms=LCUE_QUIET){ clearTimeout(LC.t); LC.t = setTimeout(lcueGo, ms); }
+const lcueTyping = () => { const e = document.activeElement; return !!(e && main.contains(e) && e.matches('input, textarea, select')); };
+function lcueGo(){
+  LC.t = null;
+  if (!lcueOn()){ LC.nums.clear(); LC.big = false; return; }
+  if (SY.run || SY.fetch || LIVE.pull || LC.read || lcueTyping()){ lcueLater(1000); return; }
+  const list = String(show.eos?.list || '1');
+  if (LC.big){ LC.nums.clear(); LC.big = false; dlog('sync', 'Console cue list changed in many places: offering Compare instead of reading');
+    setBanner(`Cue list ${esc(list)} changed on the console in many places. <button data-lcue="compare" class="pri">Compare cues with Eos</button>`); return; }
+  const nums = [...LC.nums]; LC.nums.clear(); if (!nums.length) return;
+  const R = LC.read = {list, want:new Set(nums), q:nums.slice(), sent:0, done:0, cues:new Map(), gone:new Set(), t:null};
+  dlog('sync', `Reading ${nums.length} changed cue${nums.length===1?'':'s'} from the console: ${nums.join(', ')}`);
+  lcueIdle(R); lcueMore();
+}
+function lcueMore(){ const R = LC.read; if (!R) return;
+  while (R.q.length && R.sent - R.done < PULL_WINDOW){ liveSend(`/eos/get/cue/${R.list}/${R.q.shift()}`); R.sent++; } }
+function lcueIdle(R){ clearTimeout(R.t); R.t = setTimeout(()=>{ if (LC.read===R) lcueDone(R); }, PULL_IDLE); }
+function lcueStop(){ if (LC.read){ clearTimeout(LC.read.t); LC.read = null; } clearTimeout(LC.t); LC.t = null; LC.nums.clear(); LC.big = false; }
+/* A named cue's reply: /eos/out/get/cue/<list>/<num>/<part>/list/<i>/<count>. Count 0 with no arguments: the console has no such cue. */
+function lcueReply(r, g){
+  const R = LC.read, k = eosNumKey(r[2]); if (!R.want.has(k) || r[4]!=='0' || r[3]!=='0') return !!R.want.has(k);
+  if (+r[5] > 0 && g.length) R.cues.set(k, {num:r[2], label: typeof g[2]==='string' ? g[2] : '', scene: typeof g[28]==='string' ? g[28] : ''});
+  else R.gone.add(k);
+  R.done++; lcueIdle(R);
+  if (R.done >= R.want.size){ clearTimeout(R.t); lcueDone(R); } else lcueMore();
+  return true;
+}
+function lcueDone(R){
+  LC.read = null; if (!lcueOn()) return;
+  const cues = [...R.cues.values()].sort((a,b)=>parseFloat(a.num)-parseFloat(b.num));
+  const gone = show.cues.filter(q => q.eos ? String(q.eos.list)===R.list && R.gone.has(eosNumKey(q.eos.num))
+    : /^\d+(\.\d+)?$/.test(String(q.lq||'').trim()) && R.gone.has(eosNumKey(q.lq)));
+  const silent = R.want.size - R.cues.size - R.gone.size;
+  dlog('sync', `Changed cues read: ${cues.length} on the console, ${R.gone.size} gone, ${silent} did not answer`);
+  const changes = cues.some(c => { const q = eosFindCue(R.list, c.num); return !q || !q.eos || q.eosDeleted || (c.label && q.label!==c.label); });
+  if (!changes && !gone.length) return;   // an Update to a cue the sheet already matches: nothing to do
+  const {added, updated, back, del, flag, addedNums} = eosApplyCues(R.list, cues, gone);
+  const say = [];
+  if (added) say.push(`added cue${added===1?'':'s'} ${addedNums.slice(0, 8).join(', ')}${added>8?', …':''}`);
+  if (updated) say.push(`${updated} label${updated===1?'':'s'} corrected`);
+  if (del.size) say.push(`${del.size} cue${del.size===1?'':'s'} deleted`);
+  if (back) say.push(`${back} flag${back===1?'':'s'} cleared`);
+  const what = say.length ? `From the console: ${say.join(', ')}.` : '';
+  if (flag.length) setBanner(`${esc(what)} <b>Cue${flag.length===1?'':'s'} ${flag.map(q=>esc(q.lq||'?')).join(', ')} ${flag.length===1?'was':'were'} deleted on the console but still ${flag.length===1?'has':'have'} spot cards</b>, marked with a red X. Move the cards, then delete ${flag.length===1?'the row':'those rows'}. Undo reverses it.`);
+  else if (say.length) toast(`${what} ${MAC?'⌘Z':'Ctrl+Z'} undoes it.`);
+  liveMark();
+}
+$('#banner').addEventListener('click', e=>{ const b = e.target.closest('[data-lcue]'); if (!b) return; setBanner(''); livePull(); });
 
 const GENERIC = new Set(['Action','Int','Time','Character','Color','Size','Location','Note','LQ','label']);
 function viewerClean(){ document.body.classList.toggle('viewer', VIEWER);
@@ -2027,12 +2208,12 @@ function printView(){
    <label class="checks"><input type="checkbox" id="ponoff" ${printOnOff?'checked':''}> Pick ups and outs only (hide level, size and color changes while a spot is up)</label>
    <label class="checks" title="${esc(edSince() ? 'Values edited since '+edSince() : 'Values edited since the highlights were last cleared')} (Tools › Clear edit highlights)"><input type="checkbox" id="ped" ${printEd?'checked':''}> Highlight edits</label>
    <label class="checks" title="Only the cues with edits, for each spot"><input type="checkbox" id="pedonly" ${printEdOnly?'checked':''}> Print only edits</label>
-   <span class="sp"></span><button class="pri" data-act="print">Print</button><button data-act="dlSheet">Save as HTML</button></div>
+   <span class="sp"></span><button class="pri" data-act="print">Print</button></div>
    ${ed?`<div class="lbsplit"><aside class="lbx" aria-label="Layout editor">${lbEditor(L)}</aside><div class="preview">${sheetsHTML()}</div></div>`:`<div class="preview">${sheetsHTML()}</div>`}</div>`;
 }
 function colorName(sp, v){ v=(v||'').trim(); if(!/^\d+(\s*\+\s*\d+)*$/.test(v)) return v;
   const names = v.split('+').map(n=>sp.frames[+n-1]).filter(Boolean); return names.length ? `${v} (${names.join(' + ')})` : v; }
-/* Built-in gel swatch list (Gels, from src/gels.js). A gel typed as r2 or Lee 201 becomes its number (R02, L201),
+/* Built-in gel swatch list (Gels, from src/gels.js). A gel typed as r2, Lee 201 or GAM 250 becomes its number (R02, L201, G250),
    and the show's color list gets an entry with its swatch. It carries no manufacturer color names: the Description is
    whatever the user types, and names already saved in a show are kept. A color someone set by hand or from Eos is kept. */
 const GEL_FIELDS = ['permColor','frontFrame','diffusion'];
@@ -2102,6 +2283,16 @@ function sheetsHTML(){
   const note = printEdOnly ? `Changes only: the cues with edits${since}${printEd ? (tick ? '. Edited entries have a magenta check' : '. Edited values are highlighted') : ''}` : `${how}${since || ' since the highlights were last cleared'}`;
   return html.replace(/<div class="sheet(?=[ "])/g, `<div data-ednote="${esc(note)}" class="sheet`);
 }
+/* the color change row before a cue: full width on a one-spot sheet; on a master sheet one row, with each changing spot's
+   bar over that spot's own columns (lead = cue columns before the spots, per = columns for each spot) */
+function ccRow(q, ps, D, shown, lastCol, lead, per){ const ch = {};
+  for (const p of ps){ if (!shown(q,p)) continue; const col = (q.cells[p.id]?.frame || D[q.id][p.id].tf || '').trim();
+    if (col && col!==lastCol[p.id]) ch[p.id] = {hx:gelHexes(p,col).filter(okHex), name:colorName(p,col)}; lastCol[p.id] = col; }
+  const bar = (p, span, cls) => { const {hx, name} = ch[p.id];
+    return `<td colspan="${span}"${cls?` class="${cls}"`:''} style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${esc(name)}</td>`; };
+  if (!Object.keys(ch).length) return '';
+  if (ps.length===1) return `<tr class="cc">${bar(ps[0], lead+per)}</tr>`;
+  return `<tr class="cc ccm">${lead?`<td colspan="${lead}" class="ccx"></td>`:''}${ps.map((p,j)=>ch[p.id] ? bar(p, per, j?'sep':'') : `<td colspan="${per}" class="ccx${j?' sep':''}"></td>`).join('')}</tr>`; }
 /* the edit highlight class for a printed value: ' ed' when Highlight edits is on and one of the fields was edited */
 const pEd = (q, sid, ...fs) => printEd && edF(q, sid, ...fs) ? ' ed' : '';
 function sheetsFor(spots, D, shown){
@@ -2119,9 +2310,7 @@ function sheetsFor(spots, D, shown){
     const lastCol = {};
     return show.cues.map((q,i)=>{ if(!ps.some(p=>shown(q,p))) return '';
       let h=''; if(q.scene && q.scene!==prev) h+=`<tr class="sc${sceneCls(q.scene)}"><td colspan="${ncols}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev=q.scene;
-      if (!printEdOnly) for (const p of ps){ if (!shown(q,p)) continue; const c=q.cells[p.id]||{}, col = (c.frame||D[q.id][p.id].tf||'').trim(); if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col;
-        const hx = gelHexes(p,col).filter(okHex);
-        h+=`<tr class="cc"><td colspan="${ncols}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
+      if (!printEdOnly) h += ccRow(q, ps, D, shown, lastCol, 1, 7);
       const off = ps.every(p=>{ const c=q.cells[p.id]; return !shown(q,p) || isOff(c); });
       return h + `<tr class="${off?'off':''}"><td class="lq${pEd(q,null,'lq','label')}">${lqB(q.lq)}${q.label?`<small>${esc(q.label)}</small>`:''}</td>${ps.map((p,j)=>cellTds(q,p,j===0)).join('')}</tr>`; }).join(''); };
   const L = curLayout(); if (L) return customSheets(spots, D, shown, date, L);
@@ -2148,7 +2337,7 @@ function classicSheets(spots, D, shown, kind){
   const pEd = () => '', tk = (q, p) => printEd && (edCell(q, p.id) || edF(q, null, 'lq', 'label')) ? ' ed' : '';
   const set = CLASSIC_SETS[kind] || CLASSIC_SETS.classic, m = show.meta, SN = spotNums();
   const now = new Date(), date = `${now.toLocaleDateString()} &nbsp; ${now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`;
-  const foot = `<div class="cfoot"><span>${date}</span><span class="so">SPOT ON</span><span></span></div>`;
+  const foot = `<div class="cfoot"><span>${date}</span><span></span><span></span></div>`;
   const up = v => esc(String(v||'').toUpperCase());
   const frameList = p => p.frames.map((f,i)=>`<div><span>${i+1}:</span> ${esc(f)}</div>`).join('');
   const sizeList = () => show.sizes.filter(z=>z.code).map(z=>`<div><span>${esc(z.code)}:</span> ${up(z.desc)}</div>`).join('');
@@ -2241,24 +2430,28 @@ function wkPaginate(){
   const pages = [];
   for (const sheet of sheets){
     const main = [...sheet.querySelectorAll(':scope > table')].reverse().find(t => t.tHead && t.tBodies[0]);
-    if (!main){ const pg = document.createElement('div'); pg.className = 'wkpage'; sheet.replaceWith(pg); pg.append(sheet); pg.style.height = H+'px'; pages.push(pg); continue; }
+    if (!main){ const pg = document.createElement('div'); pg.className = 'wkpage'; sheet.replaceWith(pg); pg.append(sheet); pg.style.height = H+'px'; pages.push(pg);
+      sheet.querySelectorAll('.pgn').forEach(e => { e.textContent = pgText(e.dataset.f, 1, 1); }); continue; }
     const td = main.tFoot?.querySelector('td.tf'), footHTML = td ? td.innerHTML : ''; main.tFoot?.remove();
     // rows joined by rowspan move together; a scene or count heading row stays with the row after it
     const rows = [...main.tBodies[0].rows], units = []; let cur = [], until = -1;
     rows.forEach((r, i) => { cur.push(r); for (const c of r.cells) until = Math.max(until, i + (c.rowSpan || 1) - 1);
-      if (i >= until && !r.matches('.sc,.cc')){ units.push(cur); cur = []; } });
+      if (i >= until && !r.matches('.sc,.cc,.spt')){ units.push(cur); cur = []; } });
     if (cur.length) units.push(cur);
     rows.forEach(r => r.remove());
-    const later = sheet.cloneNode(false); later.append(main.cloneNode(true));   // pages after the first: just the table with its header
+    const later = sheet.cloneNode(false); later.removeAttribute('data-ednote'); later.append(main.cloneNode(true));   // pages after the first: just the table with its header
     const makePage = first => { const pg = document.createElement('div'); pg.className = 'wkpage'; const sh = first ? sheet : later.cloneNode(true);
       const f = document.createElement('div'); f.className = 'wkfoot'; f.innerHTML = footHTML; sh.append(f); pg.append(sh); out.insertBefore(pg, ref); pages.push(pg);
       return {pg, sh, body: [...sh.querySelectorAll(':scope > table')].reverse().find(t => t.tHead).tBodies[0]}; };
     const ref = sheet.nextSibling; sheet.remove();
+    const first = pages.length;
     let p = makePage(true);
     for (const u of units){
       u.forEach(r => p.body.append(r));
       if (p.sh.scrollHeight > H && p.body.rows.length > u.length){ p = makePage(false); u.forEach(r => p.body.append(r)); }
     }
+    // page numbers count the pages of this sheet
+    const mine = pages.slice(first); mine.forEach((pg, i) => pg.querySelectorAll('.pgn').forEach(e => { e.textContent = pgText(e.dataset.f, i+1, mine.length); }));
   }
   for (const pg of pages) pg.style.height = H+'px';
   return {width: paper[0], height: paper[1], landscape, margin};
@@ -2296,12 +2489,34 @@ const LB_ED_CUE = {lq:['lq'], lqLabel:['lq','label'], label:['label'], page:['pa
 const LB_ED_SPOT = {action:['action'], actionText:['action'], icon:['action'], character:['character'], size:['size'], color:['frame'], colorName:['frame'], swatch:['frame'],
   intensity:['intensity'], time:['time'], location:['location'], note:['note'], locNote:['location','note']};
 const LB_BLOCKS = {logo:'Show graphic', title:'Show title', sheet:'Sheet name', kicker:'"Followspot Cue Sheet"', sub:'Info line',
-  venue:'Venue', crew:'LD and ALD', operator:'Operator', frames:'Color frames', sizes:'Iris sizes', from:'Sheets from', date:'Printed date', text:'Your own text'};
+  venue:'Venue', crew:'LD and ALD', operator:'Operator', frames:'Color frames', sizes:'Iris sizes', from:'Sheets from', date:'Printed date', pgnum:'Page number', text:'Your own text'};
+/* page number wording; the numbers are filled in when the app cuts the sheets into pages to print (wkPaginate) */
+const LB_PGFMT = {of:'Page 2 of 5', page:'Page 2', slash:'2 / 5'};
+const pgText = (f, n, t) => f==='page' ? `Page ${n}` : f==='slash' ? `${n} / ${t}` : `Page ${n} of ${t}`;
+/* fonts for a layout: Cabin is built in; the rest print when the computer has them, with a close fallback */
+const LB_FONTS = {'':['Built in (Cabin)',''], arial:['Arial / Helvetica','Arial,Helvetica,sans-serif'], calibri:['Calibri','Calibri,Carlito,Arial,sans-serif'],
+  gill:['Gill Sans','"Gill Sans","Gill Sans MT",Calibri,sans-serif'], trebuchet:['Trebuchet MS','"Trebuchet MS",Arial,sans-serif'], verdana:['Verdana','Verdana,Geneva,sans-serif'],
+  narrow:['Arial Narrow','"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif'], futura:['Futura','Futura,"Century Gothic",Arial,sans-serif'],
+  georgia:['Georgia','Georgia,"Times New Roman",serif'], times:['Times New Roman','"Times New Roman",Times,serif'], courier:['Courier New','"Courier New",Courier,monospace']};
+const LB_RULE = {none:['None','0'], hair:['Hairline','.5px'], thin:['Thin','1px'], medium:['Medium','1.5px'], thick:['Thick','2.5px']};
+/* the look's own colors, shown in the color boxes until a layout picks its own */
+const lbDefColor = (L, k) => ({sceneBg: L.look==='classic' ? '#c9ecf8' : '#000000', songBg: L.look==='classic' ? '#ecc9f8' : '#6a1f8a',
+  actBg: L.look==='classic' ? '#111111' : '#ffffff', lineColor:'#999999', edColor:'#fff27a'})[k];
+const LB_STYLE_DEF = {font:'', grid:'outer', round:false, rowLine:'thin', rowStyle:'solid', lineColor:'', sceneBg:'', songBg:'', actBg:'', gelFill:false, edColor:''};
+/* a layout's style options as sheet classes and CSS variables */
+function lbStyle(L){ const cls = [], v = [`--lbz:${L.scale/100}`], hex = h => parseInt(h.slice(1),16), mix = (h, k) => '#'+[16,8,0].map(b=>Math.round(((hex(h)>>b)&255)*k).toString(16).padStart(2,'0')).join('');
+  if (L.font && LB_FONTS[L.font]){ cls.push('ff'); v.push(`--lbf:${LB_FONTS[L.font][1]}`); }
+  cls.push(L.grid==='none' ? 'g0' : L.grid==='all' ? 'ga' : 'go'); if (L.round) cls.push('rnd');
+  if (L.rowLine!=='thin') v.push(`--lbrw:${LB_RULE[L.rowLine]?.[1] ?? '1px'}`); if (L.rowStyle!=='solid') v.push(`--lbrs:${L.rowStyle}`);
+  if (okHex(L.lineColor)) v.push(`--lbrc:${L.lineColor}`);
+  for (const [k, c, n] of [['sceneBg','csc','sc'],['songBg','cso','so'],['actBg','cac','ac']]) if (okHex(L[k])){ cls.push(c); v.push(`--lb${n}:${L[k]}`, `--lb${n}i:${inkFor([L[k]])}`); }
+  if (okHex(L.edColor)) v.push(`--lbed:${L.edColor}`, `--lbedb:${mix(L.edColor, .72)}`);
+  return {cls: cls.map(c=>' '+c).join(''), vars: v.join(';')}; }
 const LB_ZONES = ['l','c','r'], LB_ZN = {l:'Left', c:'Center', r:'Right'};
 function lbPreset(look){
   const C = f => ({id:uid(), f, w:(LB_CUE[f]||LB_SPOT[f]).w}), B = b => ({id:uid(), b});
-  const L = {id:uid(), name:'My layout', look, orient:'auto', scale:100, dens:'normal', perPage:2, stack:false, scenes:true};
-  if (look==='classic') return {...L, colorRows:false, shadeOff:false, tracked:false, colorAlert:true,
+  const L = {id:uid(), name:'My layout', look, orient:'auto', scale:100, dens:'normal', perPage:2, stack:false, scenes:true, ...LB_STYLE_DEF};
+  if (look==='classic') return {...L, grid:'none', colorRows:false, shadeOff:false, tracked:false, colorAlert:true,
     cueCols:[C('lq')], spotCols:['action','intensity','character','color','size','time','location','note'].map(C),
     header:{l:[B('title'),B('venue'),B('crew'),B('operator')], c:[B('sheet'),B('kicker')], r:[B('logo'),B('frames'),B('sizes'),B('from')]},
     footer:{l:[B('date')], c:[], r:[B('title')]}};
@@ -2319,12 +2534,16 @@ function lbClean(x, freshIds){
   const cols = (a,F) => Array.isArray(a) ? a.filter(c=>c && Object.hasOwn(F, c.f)).slice(0,24).map(c=>({id:id(c.id), f:c.f, w:num(c.w,1,60,F[c.f].w),
     ...(typeof c.h==='string'?{h:str(c.h,40)}:{}), ...(['left','center','right'].includes(c.a)?{a:c.a}:{}), ...(c.b?{b:true}:{}),
     ...(Array.isArray(c.more) && c.more.some(m=>m && Object.hasOwn(F, m.f)) ? {more:c.more.filter(m=>m && Object.hasOwn(F, m.f)).slice(0,4).map(m=>({id:id(m.id), f:m.f}))} : {})})) : null;
-  const blks = a => Array.isArray(a) ? a.filter(b=>b && Object.hasOwn(LB_BLOCKS, b.b)).slice(0,20).map(b=>({id:id(b.id), b:b.b, ...(b.b==='text'?{t:str(b.t)}:{})})) : [];
+  const blks = a => Array.isArray(a) ? a.filter(b=>b && Object.hasOwn(LB_BLOCKS, b.b)).slice(0,20).map(b=>({id:id(b.id), b:b.b, ...(b.b==='text'?{t:str(b.t)}:{}),
+    ...(b.b==='pgnum'?{fmt:Object.hasOwn(LB_PGFMT, b.fmt) ? b.fmt : 'of'}:{})})) : [];
+  const hexOr = v => okHex(v) ? v.toLowerCase() : '';
   const zones = z => Object.fromEntries(LB_ZONES.map(k=>[k, blks(z?.[k])]));
   const pick = (v, ok, d) => ok.includes(v) ? v : d, flag = (v, d) => typeof v==='boolean' ? v : d;
   return {id:id(x.id), name:str(x.name,60).trim() || 'Custom layout', look:base.look, orient:pick(x.orient,['auto','portrait','landscape'],'auto'),
     scale:num(x.scale,70,140,100), dens:pick(x.dens,['compact','normal','roomy'],'normal'), perPage:Math.round(num(x.perPage,1,4,2)), stack:!!x.stack,
-    scenes:flag(x.scenes,true), colorRows:flag(x.colorRows,base.colorRows), shadeOff:flag(x.shadeOff,base.shadeOff), tracked:flag(x.tracked,base.tracked), colorAlert:flag(x.colorAlert,base.colorAlert),
+    scenes:flag(x.scenes,true), font:Object.hasOwn(LB_FONTS, x.font) ? x.font : '', grid:pick(x.grid,['none','outer','all'],base.grid), round:flag(x.round,false),
+    rowLine:Object.hasOwn(LB_RULE, x.rowLine) ? x.rowLine : 'thin', rowStyle:pick(x.rowStyle,['solid','dashed','dotted'],'solid'), lineColor:hexOr(x.lineColor),
+    sceneBg:hexOr(x.sceneBg), songBg:hexOr(x.songBg), actBg:hexOr(x.actBg), gelFill:flag(x.gelFill,false), edColor:hexOr(x.edColor), colorRows:flag(x.colorRows,base.colorRows), shadeOff:flag(x.shadeOff,base.shadeOff), tracked:flag(x.tracked,base.tracked), colorAlert:flag(x.colorAlert,base.colorAlert),
     cueCols:cols(x.cueCols,LB_CUE) ?? base.cueCols, spotCols:cols(x.spotCols,LB_SPOT) ?? base.spotCols,
     header:x.header ? zones(x.header) : base.header, footer:x.footer ? zones(x.footer) : base.footer};
 }
@@ -2346,6 +2565,7 @@ function lbBlock(b, title, ps, date){
     sizes: () => `<div><b>Sizes</b> ${show.sizes.filter(s=>s.code).map(s=>`${esc(s.code)} = ${esc(s.desc)}`).join(' · ')}</div>`,
     from: () => m.sheetsFrom ? `<div class="sfrom">SHEETS FROM:<br><b>${esc(m.sheetsFrom)}</b></div>` : '',
     date: () => `<div>Printed ${esc(date)}</div>`,
+    pgnum: () => `<div class="pgn" data-f="${esc(b.fmt||'of')}">${pgText(b.fmt, '#', '#')}</div>`,
     text: () => b.t ? `<div>${esc(b.t)}</div>` : ''}[b.b];
   const v = h ? h() : ''; return v ? `<div class="lblk lb-${b.b}">${v}</div>` : '';
 }
@@ -2373,31 +2593,32 @@ function customSheets(spots, D, shown, date, L){
     if (on && fr) last[p.id] = fr;
     return L.spotCols.map((col,k)=>{ const sep = j && !k ? ' sep' : ''; if (!on) return `<td class="${sep}"></td>`;
       const hx = () => gelHexes(p, c.frame).filter(okHex);
+      // Fill with the gel color: the color cell takes the gel's color, with black or white text to read on it
+      const fill = (cls, v) => { const h = L.gelFill && c.frame ? hx() : []; return h.length ? [cls+' gf', v, `background:${gelBg(h)};color:${inkFor(h)}`] : [cls, v]; };
       const val = f => ({
         action: () => ['ac', (classic ? (c.action && actPick(c.action)!=='none' ? scrIcon(c.action,d.cat,22)+'<br>' : '') : sheetIcon(c,d)) + esc(c.action)],
         actionText: () => ['ac', esc(c.action)],
         icon: () => ['ac', c.action || !classic ? sheetIcon(c,d) : ''],
         character: () => ['chr'+chrFit(c.character || (L.tracked ? d.tc : '')), trw(c.character, d.tc)],
         size: () => ['sz', tr(c.size, d.ts)],
-        color: () => ['c fr'+(alert?' al':''), tr(c.frame, d.tf)],
-        colorName: () => ['c fr'+(alert?' al':''), c.frame ? esc(colorName(p, c.frame)) : tr('', d.tf && colorName(p, d.tf))],
-        swatch: () => ['c', hx().length ? `<span class="sw" style="background:${gelBg(hx())};color:${inkFor(hx())}">${esc(c.frame)}</span>` : esc(c.frame)],
+        color: () => fill('c fr'+(alert?' al':''), tr(c.frame, d.tf)),
+        colorName: () => fill('c fr'+(alert?' al':''), c.frame ? esc(colorName(p, c.frame)) : tr('', d.tf && colorName(p, d.tf))),
+        swatch: () => L.gelFill ? fill('c', esc(c.frame)) : ['c', hx().length ? `<span class="sw" style="background:${gelBg(hx())};color:${inkFor(hx())}">${esc(c.frame)}</span>` : esc(c.frame)],
         intensity: () => ['int', esc(fmtLvl(c.intensity))], time: () => ['tm', esc(fmtTime(c.time))], location: () => ['lo', esc(c.location)], note: () => ['nt', esc(c.note)],
         locNote: () => ['nt', `${c.location?`<b>${esc(c.location)}</b>`:''}${esc(c.note)}`]}[f]());
       const parts = [col, ...(col.more||[])].map(x=>{ const r = val(x.f); r[0] += pEd(q, p.id, ...(LB_ED_SPOT[x.f]||[])); return r; });
-      return `<td class="${parts.length>1 ? 'stkd' : parts[0][0]}${sep}" style="${sty(col,LB_SPOT)}">${parts.length>1 ? parts.map(([cls,v])=>`<div class="stk ${cls}">${v||'&nbsp;'}</div>`).join('') : parts[0][1]}</td>`; }).join(''); };
+      return `<td class="${parts.length>1 ? 'stkd' : parts[0][0]}${sep}" style="${sty(col,LB_SPOT)}${parts.length===1 && parts[0][2] ? ';'+parts[0][2] : ''}">${parts.length>1 ? parts.map(([cls,v,st])=>`<div class="stk ${cls}"${st?` style="${st}"`:''}>${v||'&nbsp;'}</div>`).join('') : parts[0][1]}</td>`; }).join(''); };
   const body = ps => { let prev = null; const lastCol = {}, n = L.cueCols.length + ps.length*L.spotCols.length; last = {};
     return show.cues.map(q=>{ if (!ps.some(p=>shown(q,p))) return '';
       let h = ''; if (L.scenes && q.scene && q.scene!==prev) h += `<tr class="sc${sceneCls(q.scene)}"><td colspan="${n}">${songMark(q.scene)}${esc(q.scene)}</td></tr>`; prev = q.scene;
-      if (L.colorRows && !printEdOnly) for (const p of ps){ if (!shown(q,p)) continue; const col = (q.cells[p.id]?.frame || D[q.id][p.id].tf || '').trim();
-        if (!col || col===lastCol[p.id]){ lastCol[p.id] = col; continue; } lastCol[p.id] = col; const hx = gelHexes(p,col).filter(okHex);
-        h += `<tr class="cc"><td colspan="${n}" style="${hx.length?`background:${gelBg(hx)};color:${inkFor(hx)}`:''}">Color change: ${ps.length>1?esc(p.name)+': ':''}${esc(colorName(p,col))}</td></tr>`; }
+      if (L.colorRows && !printEdOnly) h += ccRow(q, ps, D, shown, lastCol, L.cueCols.length, L.spotCols.length);
       const off = L.shadeOff && ps.every(p=>!shown(q,p) || isOff(q.cells[p.id]));
       return h + `<tr class="${off?'off':''}">${L.cueCols.map(c=>cueTd(q,c)).join('')}${ps.map((p,j)=>spotTds(q,p,j)).join('')}</tr>`; }).join(''); };
   const nameOf = g => g.length===1 ? g[0].name : L.stack ? 'All spots' : g.map(p=>p.name).join(' + ');
+  const st = lbStyle(L);
   return groups.map(g=>{ const n = L.stack ? 1 : g.length, title = nameOf(g);
     const rows = L.stack ? g.map(p=>`<tr class="spt"><td colspan="${L.cueCols.length+L.spotCols.length}">${esc(p.name)}${p.operator?' · '+esc(p.operator):''}${p.location?' · '+esc(p.location):''}</td></tr>${body([p])}`).join('') : body(g);
-    return `<div class="sheet lb${classic?' classic':''}${lbLandscape(L)?' wide':''} d-${L.dens}" style="--lbz:${L.scale/100}">${lbZones(L.header,'lh',title,g,date)}<table><colgroup>${cols(n)}</colgroup><thead>${head(n)}</thead><tbody>${rows}</tbody>${tfoot(cols(n), lbZones(L.footer,'lf',title,g,date))}</table></div>`; }).join('');
+    return `<div class="sheet lb${classic?' classic':''}${lbLandscape(L)?' wide':''} d-${L.dens}${st.cls}" style="${esc(st.vars)}">${lbZones(L.header,'lh',title,g,date)}<table><colgroup>${cols(n)}</colgroup><thead>${head(n)}</thead><tbody>${rows}</tbody>${tfoot(cols(n), lbZones(L.footer,'lf',title,g,date))}</table></div>`; }).join('');
 }
 
 /* the builder panel, beside the live preview */
@@ -2422,7 +2643,7 @@ function lbEditor(L){
     const it = sel.item, F = sel.key==='cueCols' ? LB_CUE : sel.key==='spotCols' ? LB_SPOT : null;
     if (F && sel.parent) return `<div class="lbi"><b>${esc(F[it.f].n)}</b><span>stacked under ${esc(F[sel.parent.f].n)}</span><span class="btnrow"><button data-act="lbUnstack">Make it its own column</button><button data-act="lbRm">Remove</button></span></div>`;
     const move = `<button data-act="lbMv" data-d="-1" title="Move earlier">${F?'◀':'▲'}</button><button data-act="lbMv" data-d="1" title="Move later">${F?'▶':'▼'}</button><button data-act="lbRm">Remove</button>`;
-    if (!F) return `<div class="lbi"><b>${esc(LB_BLOCKS[it.b])}</b>${it.b==='text'?`<input data-lbc="t" value="${esc(it.t||'')}" placeholder="Text to print">`:''}<span class="btnrow">${move}</span></div>`;
+    if (!F) return `<div class="lbi"><b>${esc(LB_BLOCKS[it.b])}</b>${it.b==='text'?`<input data-lbc="t" value="${esc(it.t||'')}" placeholder="Text to print">`:''}${it.b==='pgnum'?`<label>Shows as <select data-lbc="fmt">${Object.entries(LB_PGFMT).map(([v,t])=>`<option value="${v}" ${(it.fmt||'of')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label><span class="hint">Counts the pages of each sheet. The numbers fill in when you print.</span>`:''}<span class="btnrow">${move}</span></div>`;
     return `<div class="lbi"><b>${esc(F[it.f].n)}</b><label>Heading <input data-lbc="h" value="${esc(it.h ?? F[it.f].h)}"></label>
       <label>Width <input type="number" min="1" max="60" data-lbc="w" value="${it.w}" style="width:64px"></label>
       <label>Align <select data-lbc="a">${[['','Default'],['left','Left'],['center','Center'],['right','Right']].map(([v,t])=>`<option value="${v}" ${(it.a||'')===v?'selected':''}>${t}</option>`).join('')}</select></label>
@@ -2440,12 +2661,25 @@ function lbEditor(L){
      <label>Master sheet ${opt('stack',[['false','Spots side by side'],['true','Grouped by spot, one after another']])}</label>
      ${L.stack?'':`<label>Spots per master page ${opt('perPage',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label>`}</div></section>
    <section><h4>Rows</h4>${chk('scenes','Scene headings (group rows by scene)')}${chk('colorRows','A row for each color change')}${chk('shadeOff','Shade cues where the spot goes out')}${chk('tracked','Show tracked character, size and color in grey')}${chk('colorAlert','Highlight the color cell when it changes')}</section>
+   <section><h4>Style</h4><div class="lbgrid">
+     <label>Font ${opt('font', Object.entries(LB_FONTS).map(([k,v])=>[k,v[0]]))}</label>
+     <label>Cell borders ${opt('grid',[['none','None'],['outer','Around the table'],['all','Every cell']])}</label>
+     <label>Lines between cues ${opt('rowLine', Object.entries(LB_RULE).map(([k,v])=>[k,v[0]]))}</label>
+     ${L.rowLine==='none'?'':`<label>Line style ${opt('rowStyle',[['solid','Solid'],['dashed','Dashed'],['dotted','Dotted']])}</label>`}</div>
+     ${chk('round','Rounded corners')}${chk('gelFill','Fill the color cell with the gel color')}
+     <div class="lbcolors">${[['sceneBg','Scene bars'],['songBg','Song bars'],['actBg','Act bars'],['lineColor','Lines'],['edColor','Edit highlight']].map(([k,t])=>
+       `<label><input type="color" data-lb="${k}" value="${okHex(L[k]) ? L[k] : lbDefColor(L,k)}"> ${esc(t)}${okHex(L[k]) && !ro ? ` <button class="lbrst" data-act="lbReset" data-k="${k}" title="Back to the look's color">↺</button>` : ''}</label>`).join('')}</div>
+     <p class="hint">Fonts other than Cabin print when the computer has them installed.</p></section>
    <section><h4>Header</h4>${zones('header')}${inspect(LB_ZONES.map(z=>'header.'+z))}${pal('b',LB_BLOCKS,'header.c')}</section>
    <section><h4>Columns</h4><p class="hint">Once per cue</p><div class="lbstrip" data-lbdrop="cueCols" data-lbdir="x">${L.cueCols.map(c=>colChip(c,LB_CUE)).join('')}</div>${inspect(['cueCols'])}${pal('c',LB_CUE,'cueCols')}
      <p class="hint">For each spot (repeats across a master sheet)</p><div class="lbstrip" data-lbdrop="spotCols" data-lbdir="x">${L.spotCols.map(c=>colChip(c,LB_SPOT)).join('')}</div>${inspect(['spotCols'])}${pal('s',LB_SPOT,'spotCols')}</section>
    <section><h4>Footer</h4><p class="hint">Repeats at the bottom of each printed page.</p>${zones('footer')}${inspect(LB_ZONES.map(z=>'footer.'+z))}${pal('b',LB_BLOCKS,'footer.l')}</section>
    <p class="hint">Drag pieces from the grey lists onto the page, between zones, or back to a grey list to remove them. Saved with the show.</p>`;
 }
+/* after a width, heading or text edit in the inspector: update the selected chip without redrawing the panel */
+function lbChipRefresh(){ const L = curLayout(), f = L && lbSel && lbFind(L, lbSel), ed = main.querySelector('.lbx'); if (!f || !ed) return;
+  const old = ed.querySelector(`[data-lbid="${f.parent ? f.parent.id : f.item.id}"]`); if (!old) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = lbEditor(L); const nu = tmp.querySelector(`[data-lbid="${old.dataset.lbid}"]`); if (nu) old.replaceWith(nu); }
 function lbPreview(){ const pv = main.querySelector('.preview'); if (pv) pv.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); }
 function lbSet(t){ const L = curLayout(); if (!L) return; const ds = t.dataset, v = t.type==='checkbox' ? t.checked : t.value;
   if (ds.lb){ const k = ds.lb;
@@ -2454,6 +2688,7 @@ function lbSet(t){ const L = curLayout(); if (!L) return; const ds = t.dataset, 
   const it = lbFind(L, lbSel)?.item; if (!it) return; const k = ds.lbc;
   if (k==='w'){ if (v!=='') it.w = Math.min(60, Math.max(1, +v || 1)); } else if (k==='b'){ if (v) it.b = true; else delete it.b; }
   else if (k==='a'){ if (v) it.a = v; else delete it.a; } else if (k==='h') it.h = v.slice(0,40); else if (k==='t') it.t = v.slice(0,200);
+  else if (k==='fmt' && Object.hasOwn(LB_PGFMT, v)) it.fmt = v;
 }
 function lbNewItem(spec){ const [kind, f] = spec.split(':');
   return kind==='b' ? {id:uid(), b:f, ...(f==='text'?{t:'Text'}:{})} : {id:uid(), f, w:(kind==='c'?LB_CUE:LB_SPOT)[f].w}; }
@@ -2488,7 +2723,6 @@ function lbImport(){ const inp = document.createElement('input'); inp.type = 'fi
 function lbExport(L){ const data = JSON.stringify({spotgoLayout:1, app:APP_VERSION, layout:lbClean(JSON.parse(JSON.stringify(L)), true)}, null, 2);
   saveDownload(L.name.replace(/[\\/:*?"<>|]+/g,'')+'.spotlayout', data, 'application/json'); }
 
-function sheetCSS(){ const t = document.querySelector('style').textContent; return t.slice(t.indexOf('/*SHEETCSS_START*/')+18, t.indexOf('/*SHEETCSS_END*/')); }
 
 /* ===== Eos USITT ASCII parser (streams the file; keeps only what the importer needs) ===== */
 async function* eosLines(file, onProgress){
@@ -3447,10 +3681,18 @@ if (typeof module !== 'undefined') module.exports = EosSync;
    (show.eosSync.user), so the programmer's command line and Live/Blind display are never touched. */
 const SY = {labels:{}, fetch:null, spot:'', cellSpot:'', full:false, compare:false, settle:1, every:5, watch:null, unrec:[], fill:false, filled:[], mism:[], reads:{}, raw:{}, log:[], run:null, query:null, wait:null, dlg:null};
 const sySettings = () => (show.eosSync ||= EosSync.defaults());
-const syLink = () => LIVE.ws?.readyState===1 && LIVE.eos && !remoteClient();
+/* On a computer that joined a host, the console is the host's: reads (/eos/get) go through the host's helper and pushes are
+   asked of the host's app (syAskHost), which writes them. Only while this computer can edit. */
+const syLink = () => LIVE.ws?.readyState===1 && LIVE.eos && (!remoteClient() || (LIVE.on && COLLAB.relay && canEdit()));
 const syUser = () => /^\d+$/.test(String(sySettings().user).trim());   // any whole number, including 0 (Eos's background user)
 function syBlock(){
-  if (remoteClient()) return 'Only the computer running the helper can talk to the console.';
+  if (remoteClient()){
+    if (!LIVE.on) return 'Turn on Eos (top right) to use the host\'s console.';
+    if (LIVE.ws?.readyState!==1) return 'The host is not answering.';
+    if (!COLLAB.relay) return 'The host\'s spotGO helper is too old to use the console for other computers. Update spotGO on the host.';
+    if (!canEdit()) return 'Switch to Edit to use the console through the host.';
+    if (!LIVE.eos) return 'The host is not connected to the console.';
+  }
   if (!LIVE.on) return 'Turn on Eos (top right) to reach the console.';
   if (LIVE.ws?.readyState!==1) return 'The helper is not running. Double-click Start spotGO.';
   if (!LIVE.eos) return 'The console is not answering. Check the IP and OSC settings.';
@@ -3569,7 +3811,7 @@ function syncChange(t){
   if (t.id==='syEvery'){ const v = parseFloat(t.value); SY.every = isFinite(v) && v>=0 ? Math.min(Math.max(v, v ? 2 : 0), 120) : 5; return true; }
   if (t.id==='sySettle'){ const v = parseFloat(t.value); SY.settle = isFinite(v) && v>=0 ? Math.min(v, 60) : 1; return true; }
   if (t.id==='syCompare'){ if (t.checked && syBlock()){ toast(syBlock()); t.checked = false; return true; } SY.compare = t.checked;
-    if (SY.compare){ liveSend('/eos/user', [+sySettings().user]); toast('Comparing on each Go'); } render(); return true; }
+    if (SY.compare){ if (!remoteClient()) liveSend('/eos/user', [+sySettings().user]); toast('Comparing on each Go'); } render(); return true; }
   return false;
 }
 
@@ -3579,10 +3821,10 @@ function syncAct(act, b){
   const mm = b.closest('[data-mm]') && SY.mism.find(m=>m.id===b.closest('[data-mm]').dataset.mm);
   if (act==='syLabels'){ syFetchLabels(); return true; }
   if (act==='syGoRun' || act==='syGoSetup'){ setOpen(act==='syGoRun' ? 'eos' : 'eossetup'); return true; }
-  if (act==='syPushAll'){ syPreview(EosSync.plan(show, sySettings(), {full: SY.full}), null, 'every cue'); return true; }
+  if (act==='syPushAll'){ syPreview(syPlan({full: SY.full}), null, 'every cue'); return true; }
   if (act==='syPushCue' || act==='syPushSpot'){ const q = show.cues.find(x=>x.id===selCue); if (!q){ toast('Select a cue on the cue sheet first'); return true; }
     const one = act==='syPushSpot' ? SY.spot : null; if (act==='syPushSpot' && !one){ toast('No spot has an Eos channel'); return true; }
-    syPreview(EosSync.plan(show, sySettings(), {cueIds:[q.id], spots: one ? [one] : undefined, full: SY.full}), null, one ? `${sySpot(one)?.name} in cue ${q.lq}` : `cue ${q.lq}`); return true; }
+    syPreview(syPlan({cueIds:[q.id], spots: one ? [one] : undefined, full: SY.full}), null, one ? `${sySpot(one)?.name} in cue ${q.lq}` : `cue ${q.lq}`); return true; }
   if (act==='syVar'){ const inp = main.querySelector('[data-sylbl="tpl"]'); if (!inp || inp.disabled) return true; const v = '<'+b.dataset.v+'>', a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a;
     inp.value = inp.value.slice(0, a) + v + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a+v.length, a+v.length); syncChange(inp); return true; }
 
@@ -3595,7 +3837,7 @@ function syncAct(act, b){
     const val = mm.field==='level' ? '' : mm.gotValue || (mm.field==='frame' ? syPalLabel(mm.kind, mm.got).replace(/^\s*(frame|fr|colou?r)\s*/i, '') : syPalLabel(mm.kind, mm.got)).trim(); if (mm.field!=='level' && !val) return true;
     mutate(()=>{ const c = q.cells[mm.spot] ||= {}; if (mm.field==='level') c.intensity = mm.got+'%'; else { c[mm.field] = val; const S = sySettings(), k = EosSync.key(val); if (!mm.gotValue && !S.pal[mm.field][k]) S.pal[mm.field][k] = mm.got; } });
     SY.mism = SY.mism.filter(m=>m!==mm); render(); toast('Cue '+q.lq+' updated from the console'); return true; }
-  if (act==='syPush1' && mm){ syPreview(EosSync.plan(show, sySettings(), {cueIds:[mm.cue], spots:[mm.spot], full:true}), mm); return true; }
+  if (act==='syPush1' && mm){ syPreview(syPlan({cueIds:[mm.cue], spots:[mm.spot], full:true}), mm); return true; }
   return true;
 }
 
@@ -3609,11 +3851,11 @@ function syPushFromSheet(q, spotId, labelsOnly){
     if (q && !EosSync.eosCue(q, S.list)){ toast(`Cue ${q.lq||'(blank)'} is not a console cue, so it is not sent`); return; }
     const parts = show.spots.filter(p=>(!sp || sp.includes(p.id)) && EosSync.okNum(p.channel) && EosSync.labelable(S, p.id, S.list));
     if (!parts.length){ toast(spotId ? `${sySpot(spotId)?.name||'That spot'} has no cue part or cue list of its own (Tools › Eos sync setup)` : 'No spot has a cue part or cue list of its own (Tools › Eos sync setup)'); return; }
-    syPreview(EosSync.plan(show, S, {cueIds: q ? [q.id] : undefined, spots: sp || undefined, labelsOnly: true}), null, spotId ? `${sySpot(spotId).name}'s label in cue ${q.lq}` : q ? `spot labels in cue ${q.lq}` : 'spot labels in every cue'); return; }
+    syPreview(syPlan({cueIds: q ? [q.id] : undefined, spots: sp || undefined, labelsOnly: true}), null, spotId ? `${sySpot(spotId).name}'s label in cue ${q.lq}` : q ? `spot labels in cue ${q.lq}` : 'spot labels in every cue'); return; }
   if (!EosSync.eosCue(q, sySettings().list)){ toast(`Cue ${q.lq||'(blank)'} is not a console cue, so it is not sent`); return; }
   if (spotId && !EosSync.okNum(sySpot(spotId)?.channel)){ toast(`${sySpot(spotId)?.name||'That spot'} has no Eos channel (Tools › Eos sync setup)`); return; }
   if (!spotId && !show.spots.some(p=>EosSync.okNum(p.channel))){ toast('No spot has an Eos channel yet (Tools › Eos sync setup)'); return; }
-  syPreview(EosSync.plan(show, sySettings(), {cueIds:[q.id], spots: spotId ? [spotId] : undefined, full: SY.full}), null, spotId ? `${sySpot(spotId).name} in cue ${q.lq}` : `cue ${q.lq}`);
+  syPreview(syPlan({cueIds:[q.id], spots: spotId ? [spotId] : undefined, full: SY.full}), null, spotId ? `${sySpot(spotId).name} in cue ${q.lq}` : `cue ${q.lq}`);
 }
 /* Right-click on a cue's number column or a spot cell. Plain right-click inside a text field with text selected keeps the browser's menu (copy, paste). */
 function syCtxClose(){ $('#ctxmenu')?.remove(); }
@@ -3638,11 +3880,11 @@ function syCtxOpen(e){
     + (!eos ? '' : !syLink() ? `<div class="foot">Not connected to Eos. ${esc(syBlock())}</div>` : EosSync.eosCue(q, sySettings().list) ? '' : `<div class="foot">Cue ${lq} is not a console cue.</div>`);
   document.body.append(m);
   const r = m.getBoundingClientRect(); m.style.left = Math.min(e.clientX, innerWidth - r.width - 8)+'px'; m.style.top = Math.min(e.clientY, innerHeight - r.height - 8)+'px';
-  m.querySelector('[role=menuitem]:not(:disabled)')?.focus();
+  m.querySelector('[role^=menuitem]:not(:disabled)')?.focus();
   m.addEventListener('click', ev=>{ const b = ev.target.closest('[data-ctx]'); if (!b || b.disabled) return; syCtxClose();
     const k = b.dataset.ctx; if (k==='hist') histOpen(q, spot?.id); else if (k==='spot') syPushFromSheet(q, spot.id); else if (k==='cue') syPushFromSheet(q);
     else if (k==='lblSpot') syPushFromSheet(q, spot.id, true); else if (k==='lblCue') syPushFromSheet(q, null, true); else if (k==='check') syCheck(q, 'now'); else { view = 'cues'; setOpen('eos'); } });
-  m.addEventListener('keydown', ev=>{ const b = [...m.querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
+  m.addEventListener('keydown', ev=>{ const b = [...m.querySelectorAll('[role^=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
     if (ev.key==='ArrowDown' || ev.key==='ArrowUp'){ ev.preventDefault(); b[(i + (ev.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
     else if (ev.key==='Escape' || ev.key==='Tab'){ ev.preventDefault(); syCtxClose(); } });
 }
@@ -3658,35 +3900,48 @@ function syPreview(P, mm, what){
   const d = document.createElement('div'); d.className = 'dlg'; SY.dlg = d;
   d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Push to Eos" class="sy-dlg">
    <h2 style="margin:0">Push ${esc(what || (mm ? (sySpot(mm.spot)?.name||'spot')+' in cue '+(show.cues.find(x=>x.id===mm.cue)?.lq||'') : ''))} to Eos</h2>
-   <p>${P.count ? `<b>${P.count} change${P.count>1?'s':''}</b> to <b>${P.cues.length} cue${P.cues.length>1?'s':''}${P.cues.some(c=>c.cue.part)?' or parts':''}</b> in cue list${lists.length>1?'s':''} ${esc(lists.join(', '))}${syLink()?` on console ${esc(LIVE.host||'')}`:''}, written in Blind as OSC user ${esc(P.settings.user||'?')} (${P.settings.cueOnly?'Cue Only':'Track'}).` : 'Nothing to send.'}</p>
+   <p>${P.count ? `<b>${P.count} change${P.count>1?'s':''}</b> to <b>${P.cues.length} cue${P.cues.length>1?'s':''}${P.cues.some(c=>c.cue.part)?' or parts':''}</b> in cue list${lists.length>1?'s':''} ${esc(lists.join(', '))}${syLink()?` on console ${esc(LIVE.host||'')}${remoteClient()?' through the host':''}`:''}, written in Blind as OSC user ${esc(P.settings.user||'?')} (${P.settings.cueOnly?'Cue Only':'Track'}).` : 'Nothing to send.'}</p>
    ${P.warnings.length ? `<div class="sy-warn"><b>${P.warnings.length} note${P.warnings.length>1?'s':''}</b><ul>${P.warnings.map(w=>`<li>${esc(w.text)}</li>`).join('')}</ul></div>` : ''}
    ${P.count ? `<div class="sy-cmds">${P.cues.map(c=>`<div class="sy-cue"><b>${esc(EosSync.cueText(c.cue))}</b>${c.q.label?` <span class="hint">${esc(c.q.label)}</span>`:''}<ul>${c.cmds.map(m=>`<li><code>${esc(m.text)}</code> <span class="hint">${m.field==='label'?(c.cue.part?'part label':'cue label'):`${esc(sySpot(m.spot)?.name||'')} · ${m.field==='level'?'intensity':m.field==='time'?'part time':esc(m.value)}`}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
    <div class="sy-prog" hidden><div class="ei-bar"><i style="width:0%"></i></div><p class="hint"></p><button class="sy-stop" data-r="stop">Stop push</button></div>
    ${blk && P.count ? `<p class="livest warn">${esc(blk)}</p>` : ''}
    <div class="btnrow" style="justify-content:flex-end"><button data-r="copy" ${P.count?'':'disabled'}>Copy commands</button><button data-r="0">${P.count?'Cancel':'Close'}</button>${P.count?`<button class="pri" data-r="go" ${blk?'disabled':''}>Write ${P.count} change${P.count>1?'s':''} to the console</button>`:''}</div></div>`;
   document.body.append(d); d.querySelector('[data-r=go]:not([disabled])')?.focus();
-  const close = () => { if (SY.run) return; d.remove(); if (SY.dlg===d) SY.dlg = null; };
+  const close = () => { if (SY.run || SY.ask) return; d.remove(); if (SY.dlg===d) SY.dlg = null; };
   d.addEventListener('keydown', e=>{ if (e.key==='Escape') close(); });
   d.addEventListener('click', e=>{ const b = e.target.closest('[data-r]'); if (!b && e.target!==d) return;
     const r = b?.dataset.r;
     if (r==='copy'){ (navigator.clipboard?.writeText(all.join('\n')) || Promise.reject()).then(()=>toast('Commands copied'), ()=>toast('Could not copy')); return; }
-    if (r==='go'){ if (syBlock()){ toast(syBlock()); return; } syWrite(P, d, mm); return; }
-    if (r==='stop'){ if (SY.run){ SY.run.stop = true; b.disabled = true; b.textContent = 'Stopping…'; } return; }
+    if (r==='go'){ if (syBlock()){ toast(syBlock()); return; } if (remoteClient()) syAskHost(P, d, mm); else syWrite(P, d, mm); return; }
+    if (r==='stop'){ if (SY.run){ SY.run.stop = true; b.disabled = true; b.textContent = 'Stopping…'; } else if (SY.ask){ syAskStop(); b.disabled = true; b.textContent = 'Stopping…'; } return; }
     close(); });
 }
 async function syWrite(P, d, mm){
-  const msgs = EosSync.script(P), prog = d.querySelector('.sy-prog'), bar = prog.querySelector('i'), txt = prog.querySelector('p');
+  const prog = d.querySelector('.sy-prog'), bar = prog.querySelector('i'), txt = prog.querySelector('p');
   d.querySelectorAll('[data-r]').forEach(b=>b.disabled = b.dataset.r!=='stop'); prog.hidden = false;
   d.addEventListener('keydown', e=>{ if (e.key==='Escape' && SY.run){ SY.run.stop = true; } });
+  const r = await syRun(P, (i, n, t)=>{ bar.style.width = Math.round(i/n*100)+'%'; txt.textContent = t; });
+  if (mm && !r.errs.length && !r.stopped) SY.mism = SY.mism.filter(m=>m!==mm);
+  syWriteDone(d, r.text);
+}
+function syWriteDone(d, text){
+  d.querySelector('[data-r=stop]')?.remove(); const txt = d.querySelector('.sy-prog p'); if (txt) txt.textContent = text;
+  d.querySelectorAll('[data-r]').forEach(b=>{ b.disabled = false; if (b.dataset.r==='go') b.remove(); else if (b.dataset.r==='0') b.textContent = 'Close'; });
+  if (setShowing('eos') || setShowing('eossetup')) render();
+}
+/* Write a push to the console, paced by its replies. tick(i, n, text) reports progress; who names the computer that asked,
+   when it was not this one. Returns {sent, stopped, errs, text}. */
+async function syRun(P, tick, who){
+  const msgs = EosSync.script(P), forWho = who ? ' for '+who : '';
   SY.run = {errors:[], cur:null, prompt:'', confirms:0, replies:0, stop:false};
-  dlog('sync', `Push started: ${P.count} change${P.count>1?'s':''} to ${P.cues.length} cue${P.cues.length>1?'s':''}, ${msgs.length} OSC messages${P.warnings?.length ? '; warnings: '+P.warnings.map(w=>w.text).join(' ') : ''}`);
+  dlog('sync', `Push started${forWho}: ${P.count} change${P.count>1?'s':''} to ${P.cues.length} cue${P.cues.length>1?'s':''}, ${msgs.length} OSC messages${P.warnings?.length ? '; warnings: '+P.warnings.map(w=>w.text).join(' ') : ''}`);
   let sent = 0, stopped = false;
   const wait = ms => new Promise(r=>setTimeout(r, ms));
   for (let i = 0; i < msgs.length; i++){
     if (!syLink()){ SY.run.errors.push('Lost the console part way through, after '+i+' of '+msgs.length+' messages.'); break; }
     if (SY.run.stop){ stopped = true; break; }
     const m = msgs[i]; SY.run.cur = m; SY.run.prompt = ''; const seen = SY.run.replies; liveSend(m.address, m.args);
-    bar.style.width = Math.round((i+1)/msgs.length*100)+'%'; txt.textContent = m.args?.[0] || m.address;
+    tick(i+1, msgs.length, m.args?.[0] || m.address);
     if (m.cmd) sent++;
     // pace by the console: each command line change comes back from Eos within a few ms; never wait more than 60 ms for it
     if (m.address==='/eos/key/blind' || m.address==='/eos/user') await wait(200);
@@ -3701,16 +3956,71 @@ async function syWrite(P, d, mm){
   }
   if (stopped && syLink()){ liveSend('/eos/newcmd', ['']); liveSend('/eos/key/live', []); }   // leave the OSC user's command line clear and back in Live
   await new Promise(r=>setTimeout(r, 400));   // late console replies
-  const errs = SY.run.errors, conf = SY.run.confirms; SY.run = null;
+  const errs = SY.run.errors, conf = SY.run.confirms; SY.run = null; LC.pushEnd = Date.now();
   const when = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-  SY.log.push(`${when}: ${stopped ? `stopped after ${sent} of ${P.count} changes` : `${P.count} change${P.count>1?'s':''}`} to ${P.cues.length} cue${P.cues.length>1?'s':''}${conf?`, ${conf} console prompt${conf>1?'s':''} confirmed`:''}${errs.length?`, ${errs.length} console error${errs.length>1?'s':''}: ${errs.slice(0,3).join('; ')}`:''}`);
+  SY.log.push(`${when}${forWho}: ${stopped ? `stopped after ${sent} of ${P.count} changes` : `${P.count} change${P.count>1?'s':''}`} to ${P.cues.length} cue${P.cues.length>1?'s':''}${conf?`, ${conf} console prompt${conf>1?'s':''} confirmed`:''}${errs.length?`, ${errs.length} console error${errs.length>1?'s':''}: ${errs.slice(0,3).join('; ')}`:''}`);
   dlog('sync', 'Push '+SY.log.at(-1));
-  if (mm && !errs.length && !stopped) SY.mism = SY.mism.filter(m=>m!==mm);
-  d.querySelector('[data-r=stop]')?.remove();
-  txt.textContent = stopped ? `Stopped. ${sent} of ${P.count} change${P.count>1?'s were':' was'} sent before the stop; the rest were not. The console is back in Live for spotGO's user.${errs.length?` Console errors: ${errs.join(' · ')}`:''}` : errs.length ? `Done with ${errs.length} error${errs.length>1?'s':''} from the console: ${errs.join(' · ')}` : `Done. The console accepted every command${conf?` (${conf} confirmation${conf>1?'s':''} answered, such as adding a part to a cue that already had data)`:''}.`;
-  d.querySelectorAll('[data-r]').forEach(b=>{ b.disabled = false; if (b.dataset.r==='go') b.remove(); else if (b.dataset.r==='0') b.textContent = 'Close'; });
-  if (setShowing('eos') || setShowing('eossetup')) render();
+  const text = stopped ? `Stopped. ${sent} of ${P.count} change${P.count>1?'s were':' was'} sent before the stop; the rest were not. The console is back in Live for spotGO's user.${errs.length?` Console errors: ${errs.join(' · ')}`:''}` : errs.length ? `Done with ${errs.length} error${errs.length>1?'s':''} from the console: ${errs.join(' · ')}` : `Done. The console accepted every command${conf?` (${conf} confirmation${conf>1?'s':''} answered, such as adding a part to a cue that already had data)`:''}.`;
+  return {sent, stopped, errs, text};
 }
+
+/* --- pushes from other computers: a computer that joined this host sends what to push (the plan's options) and a
+   fingerprint of the commands it previewed. This app builds the commands from the shared show, checks they are the same,
+   and writes them itself, one push at a time. The asker sees the progress and can stop it, and so can this computer. --- */
+const syPlan = opts => Object.assign(EosSync.plan(show, sySettings(), opts), {opts});
+function sySig(P){ const t = JSON.stringify(EosSync.script(P).map(m=>[m.address, m.args || []])); let h = 2166136261;
+  for (let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return t.length+':'+h.toString(36); }
+const syOpts = o => { const ids = v => Array.isArray(v) ? v.filter(x=>typeof x==='string').slice(0, 5000) : undefined, x = o && typeof o==='object' ? o : {};
+  return {cueIds: ids(x.cueIds), spots: ids(x.spots), full: !!x.full, labelsOnly: !!x.labelsOnly}; };
+SY.editorPush = (()=>{ try { return localStorage.getItem('spotongo.editorPush')!=='0'; } catch { return true; } })();
+function syHostAsk(m){
+  if (remoteClient() || typeof m.from!=='string') return;
+  const reply = o => collabSend(Object.assign({type:'eosreply', to:m.from, id:m.id}, o)), who = String(m.ip || 'another computer');
+  if (m.act==='stop'){ if (SY.run && SY.run.ask===m.id) SY.run.stop = true; return; }
+  if (m.act!=='push'){ reply({ok:false, err:'unknown'}); return; }
+  if (!SY.editorPush){ reply({ok:false, err:'off'}); return; }
+  if (SY.run){ reply({ok:false, err:'busy'}); return; }
+  const blk = syBlock(); if (blk){ reply({ok:false, err:'blocked', text:blk}); return; }
+  const P = syPlan(syOpts(m.opts));
+  if (sySig(P)!==m.sig){ reply({ok:false, err:'differs'}); return; }
+  if (!P.count){ reply({ok:true, state:'done', text:'Nothing to send.'}); return; }
+  reply({ok:true, state:'start', n:P.count});
+  setBanner(`<span class="ptxt" role="status">Pushing ${P.count} change${P.count>1?'s':''} to Eos for ${esc(who)}…</span> <button type="button" id="syHostStop">Stop push</button>`);
+  $('#syHostStop')?.addEventListener('click', e=>{ if (SY.run){ SY.run.stop = true; e.target.disabled = true; e.target.textContent = 'Stopping…'; } });
+  let last = 0;
+  const run = syRun(P, (i, n, t)=>{ const now = Date.now(); if (now - last > 200 || i===n){ last = now; reply({ok:true, state:'prog', i, n, text:t}); } }, who);
+  SY.run.ask = m.id;
+  run.then(r=>{ setBanner(''); reply({ok:true, state:'done', text:r.text, stopped:r.stopped, errs:r.errs.length});
+    toast(`${who} pushed to Eos: ${r.stopped ? 'stopped' : r.errs.length ? r.errs.length+' console error'+(r.errs.length>1?'s':'') : P.count+' change'+(P.count>1?'s':'')}`);
+    if (setShowing('eos') || setShowing('eossetup')) render(); });
+}
+/* this computer joined a host: ask the host's app to write the push previewed here */
+const SY_ASK_ERR = {viewer:'Only computers that can edit may use the console. Switch to Edit.', nohost:'spotGO is not open on the host computer, so nothing was sent.',
+  off:'The host has turned off pushes from other computers (Editors can push to Eos, in its connection panel). Nothing was sent.',
+  busy:'The host is pushing to the console right now. Nothing was sent; try again when it finishes.',
+  differs:'The host\'s copy of the show does not match this one yet, so nothing was sent. Try again in a moment.', unknown:'The host\'s spotGO is too old for this. Update spotGO on the host.'};
+function syAskHost(P, d, mm){
+  collabFlush();   // edits made here reach the host before the request does
+  const prog = d.querySelector('.sy-prog'), id = 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2, 6);
+  d.querySelectorAll('[data-r]').forEach(b=>b.disabled = b.dataset.r!=='stop'); prog.hidden = false; prog.querySelector('p').textContent = 'Asking the host…';
+  SY.ask = {id, P, d, mm, t:null, started:false}; syAskAlive();
+  dlog('sync', `Asked the host to push ${P.count} change${P.count>1?'s':''} to ${P.cues.length} cue${P.cues.length>1?'s':''}`);
+  collabSend({type:'eosask', id, act:'push', opts:P.opts, sig:sySig(P)});
+}
+function syAskAlive(){ const A = SY.ask; if (!A) return; clearTimeout(A.t);
+  A.t = setTimeout(()=>{ if (SY.ask===A) syAskEnd(A.started ? 'The host stopped answering part way through. Check the console: some changes may have been written.' : 'The host did not answer, so nothing was sent.'); }, A.started ? 15000 : 8000); }
+function syAskStop(){ if (SY.ask) collabSend({type:'eosask', id:SY.ask.id, act:'stop'}); }
+function syAskReply(m){
+  const A = SY.ask; if (!A || m.id!==A.id) return; syAskAlive();
+  if (!m.ok){ syAskEnd(m.err==='blocked' ? 'The host cannot reach the console: '+(m.text||'') : SY_ASK_ERR[m.err] || 'The host refused the push.'); return; }
+  if (m.state==='start'){ A.started = true; return; }
+  if (m.state==='prog'){ A.started = true; const p = A.d.querySelector('.sy-prog'); p.querySelector('i').style.width = Math.round(m.i/m.n*100)+'%'; p.querySelector('p').textContent = String(m.text||''); return; }
+  if (m.state==='done'){ if (A.mm && !m.errs && !m.stopped) SY.mism = SY.mism.filter(x=>x!==A.mm);
+    const when = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+    if (A.started) SY.log.push(`${when}, by the host: ${A.P.count} change${A.P.count>1?'s':''} to ${A.P.cues.length} cue${A.P.cues.length>1?'s':''}${m.stopped?' (stopped)':''}${m.errs?`, ${m.errs} console error${m.errs>1?'s':''}`:''}`);
+    syAskEnd(String(m.text||'Done.')); }
+}
+function syAskEnd(text){ const A = SY.ask; if (!A) return; clearTimeout(A.t); SY.ask = null; dlog('sync', 'Push through the host: '+text); syWriteDone(A.d, text); }
 
 /* --- palette picker for the palette number boxes in Eos sync setup --- */
 const PALP = {el:null, inp:null, i:-1};
@@ -3741,11 +4051,15 @@ document.addEventListener('keydown', e=>{ if (!PALP.el || e.target!==PALP.inp) r
 function syFetchLabels(){
   if (!syLink()){ toast(syBlock() || 'Not connected'); return; }
   const S = sySettings(), kinds = [...new Set(EosSync.FIELDS.filter(f=>S.fields[f.k].on).map(f=>S.fields[f.k].kind))];
-  SY.labels = {}; SY.fetch = {left: new Set(kinds), want:{}, got:{}, t: null};
+  SY.labels = {}; SY.fetch = {left: new Set(kinds), want:{}, got:{}, t: null, q: [], sent: 0, done: 0};
   dlog('sync', 'Reading palette labels: '+kinds.join(', '));
   for (const k of kinds){ SY.labels[k] = {}; liveSend(`/eos/get/${EosSync.GET[k]}/count`); }
   SY.fetch.t = setTimeout(syFetchDone, 4000); render();
 }
+/* Palettes are read a few at a time, like the cue list (PULL_WINDOW requests waiting at most, each answer sends the next),
+   so hundreds of palettes never reach the console as one burst. */
+function syFetchMore(){ const F = SY.fetch; if (!F) return;
+  while (F.q.length && F.sent - F.done < PULL_WINDOW){ liveSend(F.q.shift()); F.sent++; } }
 /* A long palette list takes a while: wait as long as the console keeps answering, and finish 3 s after it goes quiet. */
 function syFetchAlive(){ const F = SY.fetch; if (!F) return; clearTimeout(F.t); F.t = setTimeout(syFetchDone, 3000);
   const want = Object.values(F.want).reduce((a,b)=>a+b, 0), got = Object.values(F.got).reduce((a,b)=>a+b, 0), b = document.querySelector('[data-act=syLabels]');
@@ -3787,7 +4101,7 @@ async function syRead(){
   const late = [];
   for (const p of spots){ const ms = SY.query.msgs.filter(m=>m.address===`/eos/out/get/params/${chan(p)}`);
     if (ms.length){ reads[p.id] = EosSync.readout(ms.slice(-1)); SY.raw[p.id] = reads[p.id].raw; } else late.push(p); }
-  if (late.length && syUser()){
+  if (late.length && syUser() && !remoteClient()){   // other computers only read: their helper passes /eos/get and nothing else
     liveSend('/eos/user', [+sySettings().user]); liveSend('/eos/newcmd', ['']);
     for (const p of late){
       SY.query = {msgs:[]}; liveSend('/eos/newcmd', [`Chan ${chan(p)} Enter`]);
@@ -3806,7 +4120,7 @@ async function syGhost(g){
   const S = sySettings(), C = EosSync.check(show, S, EosSync.stateBefore(show, S, g.list, g.num), reads), found = C.diffs;
   const key = 'eos:'+g.list+'/'+g.num; SY.mism = SY.mism.filter(m=>m.cue!==key);
   if (!found.length) return;
-  if (SY.fill && !readOnly && !VIEWER){ const q = syAddRow(g, found); if (q && LIVE.active && liveFind(LIVE.active.list, LIVE.active.num)===q){ SY.watch = {q, base:new Set(), recorded:false, t:null}; syWatchNext(q); } return; }
+  if (SY.fill && !readOnly && !VIEWER){ const q = syAddRow(g, found); if (q && LIVE.active && !LIVE.active.virt && liveFind(LIVE.active.list, LIVE.active.num)===q){ SY.watch = {q, base:new Set(), recorded:false, t:null}; syWatchNext(q); } return; }
   SY.mism.push(...found.map(m=>({...m, id:uid(), cue:key, ghost:g, state:'go'})));
   toast(`Cue ${g.num} is not on the cue sheet but changes ${[...new Set(found.map(m=>sySpot(m.spot)?.name))].join(', ')}`);
   if (setShowing('eos') && !main.contains(document.activeElement)) render(); else renderTop();
@@ -3849,7 +4163,7 @@ async function syCheck(q, phase='now'){
   if (syBlock()){ if (phase!=='watch') toast(syBlock()); return; }
   if (!show.spots.some(p=>EosSync.okNum(p.channel))){ toast('No spot has an Eos channel'); return; }
   const reads = await syRead(); if (!reads){ if (phase!=='now') setTimeout(()=>syCheck(q, phase), 500); return; }   // one check at a time
-  const key = m => m.spot+'|'+m.field, live = LIVE.active && liveFind(LIVE.active.list, LIVE.active.num)===q;
+  const key = m => m.spot+'|'+m.field, live = LIVE.active && !LIVE.active.virt && liveFind(LIVE.active.list, LIVE.active.num)===q;
   if (phase==='go' && live){ SY.watch && clearTimeout(SY.watch.t); SY.watch = {q, base:new Set(), recorded:false, t:null}; }
   const w = SY.watch?.q===q ? SY.watch : null, before = SY.mism.filter(m=>m.cue===q.id);
   const C = EosSync.checkCue(show, sySettings(), q.id, reads);
@@ -3899,9 +4213,9 @@ function syncOsc(m){
   if (SY.fetch){
     const kindOf = t => Object.keys(EosSync.GET).find(k=>EosSync.GET[k]===t.toLowerCase());
     if ((r = /^\/eos\/out\/get\/(cp|fp|bp|ip|preset)\/count$/i.exec(a))){ const k = kindOf(r[1]), n = +g[0]||0; if (!k || !SY.fetch.left.has(k)) return;
-      SY.fetch.want[k] = n; SY.fetch.got[k] = 0; if (!n) SY.fetch.left.delete(k); for (let i=0;i<n;i++) liveSend(`/eos/get/${EosSync.GET[k]}/index/${i}`); syFetchAlive(); }
+      SY.fetch.want[k] = n; SY.fetch.got[k] = 0; if (!n) SY.fetch.left.delete(k); for (let i=0;i<n;i++) SY.fetch.q.push(`/eos/get/${EosSync.GET[k]}/index/${i}`); syFetchMore(); syFetchAlive(); }
     else if ((r = /^\/eos\/out\/get\/(cp|fp|bp|ip|preset)\/([\d.]+)\/list\/(\d+)\/(\d+)$/i.exec(a))){ const k = kindOf(r[1]); if (!k || !SY.fetch.left.has(k)) return;
-      if (r[3]==='0'){ SY.labels[k][r[2]] = typeof g[2]==='string' ? g[2] : ''; if (++SY.fetch.got[k] >= SY.fetch.want[k]) SY.fetch.left.delete(k); syFetchAlive(); } }   // list/<first argument>/<argument count>: 0 is a palette's first message
+      if (r[3]==='0'){ SY.labels[k][r[2]] = typeof g[2]==='string' ? g[2] : ''; SY.fetch.done++; if (++SY.fetch.got[k] >= SY.fetch.want[k]) SY.fetch.left.delete(k); syFetchMore(); syFetchAlive(); } }   // list/<first argument>/<argument count>: 0 is a palette's first message
     if (SY.fetch && !SY.fetch.left.size) syFetchDone();
   }
 }
@@ -3987,21 +4301,21 @@ const eiLQ = q => (EI.scan.lists.length>1 && !eiMixed() ? q.list+'/' : '') + q.n
 /* Gel swatch library: gel number to an on-screen color. Shared by the app (pasted in verbatim) and tests/gels.test.js.
    The list comes from src/gels.csv: after editing it, run `node tests/gels.test.js --write` to refresh the copies.
    It holds numbers and swatch colors only (worked out from published x/y chromaticity), no manufacturer color names.
-   Gels.find('r2'), ('R02'), ('Rosco 2'), ('L201') or ('Lee 201') give {code:'R02', hex:'#ffd1ac'}. */
+   Gels.find('r2'), ('R02'), ('Rosco 2'), ('L201'), ('Lee 201'), ('G250') or ('GAM 250') find a gel; Gels.find('R02') gives {code:'R02', hex:'#ffd1ac'}. */
 var Gels = (function(){
   'use strict';
-  var DATA = /*GEL-DATA*/"R01|FBB39A\nR02|FFD1AC\nR03|FBBA9A\nR04|F9B09A\nR05|FFD7D3\nR06|FCFADB\nR07|FDFAD1\nR08|FFE0B8\nR09|FFCB86\nR10|FFF200\nR11|FFD21A\nR12|FFF64D\nR13|FFD88F\nR14|FCD419\nR15|FECB00\nR16|FFC47D\nR17|FF934B\nR18|FF9343\nR19|FF390B\nR20|FF871C\nR21|FF6613\nR22|FF430A\nR23|FF5A00\nR24|F50014\nR25|E51F00\nR26|D70229\nR27|B00202\nR30|FF7A59\nR31|FF847F\nR32|FF413C\nR33|FFC2D0\nR34|FF8D8D\nR35|FFA7BB\nR36|FF6D96\nR37|F7B1CB\nR38|FFBBE2\nR39|E800BC\nR40|FF4F1F\nR41|FF5D30\nR42|FF1C26\nR43|FF3E93\nR44|FF33B5\nR45|EB016D\nR46|BD045D\nR47|CC4EB9\nR48|C800CF\nR49|C900E6\nR50|BB002C\nR51|E6CBFF\nR52|DDBFFF\nR53|E4DCFF\nR54|E6C7FF\nR55|C0AAFD\nR56|8C2FFF\nR57|B482FF\nR58|933FFD\nR59|7200FF\nR60|CCD8FF\nR61|D3EAFF\nR62|A1CEFF\nR63|A4D3FF\nR64|50AEFD\nR65|00A9FF\nR66|94AEFF\nR67|14A9FF\nR68|447DFF\nR69|00A3F7\nR70|6CE5FF\nR71|0096C7\nR72|55CCFF\nR73|00A4B8\nR74|4200FF\nR75|007AAC\nR76|005773\nR77|014E95\nR78|6F6FFF\nR79|1626FF\nR80|0048FF\nR81|486FFF\nR82|4F34F8\nR83|0228EC\nR84|5767FF\nR85|0049CE\nR86|89FA19\nR87|F0FFBA\nR88|DCFE92\nR89|51F655\nR90|007F06\nR91|005E2C\nR92|19FFC1\nR93|01A3A0\nR94|00985D\nR95|009C91\nR96|F3FF6B\nR97|C0BFC0\nR98|8F8989\nR99|D08864\nR302|FEE5CF\nR303|FF8A4A\nR304|FABCA9\nR305|F5BAB8\nR310|FFEF4F\nR312|FFEA00\nR313|FFE462\nR316|F7AA4F\nR317|FF7418\nR318|FF6F29\nR321|FF943C\nR324|F50F39\nR325|E32B0C\nR331|FF9D8D\nR332|FF2957\nR333|F9C5D8\nR336|FF73B7\nR337|FFAFC2\nR339|FF1283\nR342|FF1562\nR343|FF397F\nR344|FF05D3\nR346|FF2DD5\nR347|D101DD\nR348|DA2DFF\nR349|F000FF\nR351|EFDCFF\nR353|C4ADFF\nR355|A590FF\nR356|C38DFF\nR357|8A2BFF\nR358|8E0AEA\nR359|683FFF\nR360|C9D1FF\nR361|669EFC\nR362|A7BCFF\nR363|ABE9FF\nR364|8CA9FF\nR365|909FFF\nR366|29C0F9\nR367|44A5FF\nR368|448AFF\nR369|00C6FF\nR370|01CDDF\nR371|A3A8FF\nR372|D9DCFF\nR373|E0E9FD\nR374|01A4A6\nR375|00B5DE\nR376|0087B1\nR377|7124FF\nR378|8474FD\nR381|391DE6\nR382|250070\nR383|0022D1\nR384|0500D0\nR385|4F02CF\nR386|7BD300\nR388|D0F54E\nR389|29F433\nR392|009493\nR393|007150\nR395|00726A\nR3202|909FFF\nR3203|B4BEFF\nR3204|C9D1FF\nR3206|D6DCFF\nR3208|E8ECFF\nR3216|EEF1FF\nR3220|3A54FF\nL002|FF6EF5\nL003|EFE2FF\nL004|FFC0BA\nL007|FFF7D5\nL008|FF7461\nL009|FFD4AB\nL010|FFFB00\nL013|FFD396\nL015|FFA600\nL017|FFA47A\nL019|FF0002\nL020|FF8F0F\nL021|FF6800\nL022|FF1200\nL024|FF1F57\nL025|FF5A31\nL026|FF0000\nL027|FF0016\nL029|FF0000\nL035|FFBEE5\nL036|FF94D0\nL046|FF006A\nL048|DD5AFF\nL049|DA00FF\nL052|B69EFF\nL053|D2D5FF\nL058|8D1DFF\nL061|B9D7FF\nL063|A0CDFF\nL068|0071FF\nL071|3800FF\nL075|0064FF\nL079|0033FF\nL085|0026FF\nL088|B9FF55\nL089|00FF68\nL090|00FF47\nL100|F8FF2B\nL101|FFE500\nL102|FFCE5A\nL103|FFF8D9\nL104|FFB200\nL105|FF8200\nL106|FF0000\nL107|FF7EAA\nL108|FFAA94\nL109|FF92B2\nL110|FF8BDB\nL111|FF44C2\nL113|FF006F\nL115|00E9FF\nL116|00E0FF\nL117|57D6FF\nL118|0064FF\nL119|0000FF\nL120|1300FF\nL121|5CFF5F\nL122|00FF73\nL124|00FF7B\nL126|DF00FF\nL127|FF75B4\nL128|FF00C4\nL130|FBF3FF\nL131|00EDFF\nL132|0066FF\nL134|FF8154\nL135|FF0000\nL136|DAB9FF\nL137|967FFF\nL138|C8FFA1\nL139|00FF00\nL140|00C0FF\nL141|0090FF\nL142|7A6DFF\nL143|00A8FF\nL144|00B6FF\nL147|FFA572\nL148|FF008B\nL151|FFBEC6\nL152|FFBEBB\nL153|FFAFC8\nL154|FFC6D1\nL156|FFCAAA\nL157|FF528F\nL158|FF6A00\nL159|FFF4EC\nL161|0091FF\nL162|FFD0D1\nL164|FF0019\nL165|0088FF\nL169|E1D1FF\nL170|D092FF\nL172|00B7FF\nL174|53A1FF\nL176|FF99A1\nL179|FFA400\nL180|7600FF\nL181|4800FF\nL182|FF0000\nL183|0097FF\nL184|FFE8E9\nL186|FFDDF2\nL187|FFDEDF\nL188|FFE4E6\nL189|FFFAE7\nL191|EAF4FF\nL192|FF4FB1\nL194|A184FF\nL195|0000FF\nL196|00A1FF\nL197|0063FF\nL198|3308FF\nL199|3718FF\nL200|207FFF\nL201|7EB2FF\nL202|AFCEFF\nL203|D3DEFF\nL204|FFB173\nL205|FFD1AF\nL206|FFDCD1\nL207|FFAF77\nL208|FFAF6F\nL209|FAF5FF\nL210|F7F3FF\nL211|FAF8FF\nL212|FFF6D3\nL213|EAFFE1\nL218|E9E9FF\nL219|00FFFB\nL223|FFEBE8\nL226|FFF5FE\nL230|FFDAB4\nL232|FFB680\nL236|FFAF82\nL237|FFA583\nL238|FFBBB9\nL241|68DFFF\nL242|94FFF0\nL243|B0FFDB\nL244|DEFFC7\nL245|F1FFE5\nL246|FBFFF7\nL247|FFC0F2\nL248|FFDAFB\nL249|FCE8FF\nL278|FFFDFF\nL279|FDECFF\nL281|8BC4FF\nL283|5694FF\nL285|FFC991\nL286|FFA842\nL287|FF9616\nL298|FCF5FF\nL299|F7F1FF\nL322|00FFE5\nL323|00FFE5\nL327|00FF9E\nL328|FF44F0\nL332|FF009C\nL343|6416FF\nL345|B561FF\nL352|009DFF\nL353|00C2FF\nL354|00D2FF\nL363|0033FF\nL366|3998FF\nL441|FFC174\nL442|FFDEAF\nL443|FFEDD9\nL444|FFF2EF\nL500|5493FF\nL501|9BBCFF\nL502|C6D3FF\nL503|DFE2FF\nL504|B8F4FF\nL505|C4FF3F\nL506|FFD2C3\nL507|FF0000\nL508|4700FF\nL525|0077FF\nL550|FFC010\nL599|62ABFF\nL600|86AAFF\nL601|98BBFF\nL602|B0C9FF\nL603|BBCBFF\nL642|FFBF00\nL650|FFE383\nL651|FFAE6C\nL652|FF7F23\nL653|FF9300\nL700|5F00FF\nL702|CFC8FF\nL703|B67CFF\nL704|C09FFF\nL705|BD9CFF\nL706|672EFF\nL707|5E00FF\nL708|ABC3FF\nL709|96ACFF\nL710|406BFF\nL711|8296FF\nL712|3780FF\nL713|2600FF\nL714|0055FF\nL715|0032FF\nL716|0000FF\nL719|398AFF\nL721|0044FF\nL722|004BFF\nL723|0052FF\nL724|00B1FF\nL725|86CEFF\nL727|00B5FF\nL728|9FE7FF\nL729|00C8FF\nL730|C0FFFE\nL731|D5FFF5\nL733|EAFFE9\nL735|00FF95\nL736|00FF00\nL738|53FF06\nL740|6AFF00\nL741|FFB900\nL742|FFC768\nL744|FFC775\nL746|FFA416\nL747|FFB6A8\nL748|FF87C8\nL749|FFD2DD\nL763|FFEDD1\nL764|FFE5B3\nL765|FFE390\nL767|FFCD00\nL768|FFA700\nL770|\nL773|FFB29D\nL774|FFCDBB\nL775|FFB393\nL776|FFAB86\nL777|FF7600\nL778|FF5700\nL779|FF6B64\nL780|FF4B00\nL787|FF0000\nL789|FF0000\nL790|FFB1B6\nL791|FFB1B8\nL793|FF00B7\nL794|FFA1EB\nL795|FF00FE\nL797|AE00FF\nL798|7A00FF\nL799|4800FF"/*END-GEL-DATA*/;
+  var DATA = /*GEL-DATA*/"R01|FBB39A\nR02|FFD1AC\nR03|FBBA9A\nR04|F9B09A\nR05|FFD7D3\nR06|FCFADB\nR07|FDFAD1\nR08|FFE0B8\nR09|FFCB86\nR10|FFF200\nR11|FFD21A\nR12|FFF64D\nR13|FFD88F\nR14|FCD419\nR15|FECB00\nR16|FFC47D\nR17|FF934B\nR18|FF9343\nR19|FF390B\nR20|FF871C\nR21|FF6613\nR22|FF430A\nR23|FF5A00\nR24|F50014\nR25|E51F00\nR26|D70229\nR27|B00202\nR30|FF7A59\nR31|FF847F\nR32|FF413C\nR33|FFC2D0\nR34|FF8D8D\nR35|FFA7BB\nR36|FF6D96\nR37|F7B1CB\nR38|FFBBE2\nR39|E800BC\nR40|FF4F1F\nR41|FF5D30\nR42|FF1C26\nR43|FF3E93\nR44|FF33B5\nR45|EB016D\nR46|BD045D\nR47|CC4EB9\nR48|C800CF\nR49|C900E6\nR50|BB002C\nR51|E6CBFF\nR52|DDBFFF\nR53|E4DCFF\nR54|E6C7FF\nR55|C0AAFD\nR56|8C2FFF\nR57|B482FF\nR58|933FFD\nR59|7200FF\nR60|CCD8FF\nR61|D3EAFF\nR62|A1CEFF\nR63|A4D3FF\nR64|50AEFD\nR65|00A9FF\nR66|94AEFF\nR67|14A9FF\nR68|447DFF\nR69|00A3F7\nR70|6CE5FF\nR71|0096C7\nR72|55CCFF\nR73|00A4B8\nR74|4200FF\nR75|007AAC\nR76|005773\nR77|014E95\nR78|6F6FFF\nR79|1626FF\nR80|0048FF\nR81|486FFF\nR82|4F34F8\nR83|0228EC\nR84|5767FF\nR85|0049CE\nR86|89FA19\nR87|F0FFBA\nR88|DCFE92\nR89|51F655\nR90|007F06\nR91|005E2C\nR92|19FFC1\nR93|01A3A0\nR94|00985D\nR95|009C91\nR96|F3FF6B\nR97|C0BFC0\nR98|8F8989\nR99|D08864\nR302|FEE5CF\nR303|FF8A4A\nR304|FABCA9\nR305|F5BAB8\nR310|FFEF4F\nR312|FFEA00\nR313|FFE462\nR316|F7AA4F\nR317|FF7418\nR318|FF6F29\nR321|FF943C\nR324|F50F39\nR325|E32B0C\nR331|FF9D8D\nR332|FF2957\nR333|F9C5D8\nR336|FF73B7\nR337|FFAFC2\nR339|FF1283\nR342|FF1562\nR343|FF397F\nR344|FF05D3\nR346|FF2DD5\nR347|D101DD\nR348|DA2DFF\nR349|F000FF\nR351|EFDCFF\nR353|C4ADFF\nR355|A590FF\nR356|C38DFF\nR357|8A2BFF\nR358|8E0AEA\nR359|683FFF\nR360|C9D1FF\nR361|669EFC\nR362|A7BCFF\nR363|ABE9FF\nR364|8CA9FF\nR365|909FFF\nR366|29C0F9\nR367|44A5FF\nR368|448AFF\nR369|00C6FF\nR370|01CDDF\nR371|A3A8FF\nR372|D9DCFF\nR373|E0E9FD\nR374|01A4A6\nR375|00B5DE\nR376|0087B1\nR377|7124FF\nR378|8474FD\nR381|391DE6\nR382|250070\nR383|0022D1\nR384|0500D0\nR385|4F02CF\nR386|7BD300\nR388|D0F54E\nR389|29F433\nR392|009493\nR393|007150\nR395|00726A\nR3202|909FFF\nR3203|B4BEFF\nR3204|C9D1FF\nR3206|D6DCFF\nR3208|E8ECFF\nR3216|EEF1FF\nR3220|3A54FF\nL002|FF6EF5\nL003|EFE2FF\nL004|FFC0BA\nL007|FFF7D5\nL008|FF7461\nL009|FFD4AB\nL010|FFFB00\nL013|FFD396\nL015|FFA600\nL017|FFA47A\nL019|FF0002\nL020|FF8F0F\nL021|FF6800\nL022|FF1200\nL024|FF1F57\nL025|FF5A31\nL026|FF0000\nL027|FF0016\nL029|FF0000\nL035|FFBEE5\nL036|FF94D0\nL046|FF006A\nL048|DD5AFF\nL049|DA00FF\nL052|B69EFF\nL053|D2D5FF\nL058|8D1DFF\nL061|B9D7FF\nL063|A0CDFF\nL068|0071FF\nL071|3800FF\nL075|0064FF\nL079|0033FF\nL085|0026FF\nL088|B9FF55\nL089|00FF68\nL090|00FF47\nL100|F8FF2B\nL101|FFE500\nL102|FFCE5A\nL103|FFF8D9\nL104|FFB200\nL105|FF8200\nL106|FF0000\nL107|FF7EAA\nL108|FFAA94\nL109|FF92B2\nL110|FF8BDB\nL111|FF44C2\nL113|FF006F\nL115|00E9FF\nL116|00E0FF\nL117|57D6FF\nL118|0064FF\nL119|0000FF\nL120|1300FF\nL121|5CFF5F\nL122|00FF73\nL124|00FF7B\nL126|DF00FF\nL127|FF75B4\nL128|FF00C4\nL130|FBF3FF\nL131|00EDFF\nL132|0066FF\nL134|FF8154\nL135|FF0000\nL136|DAB9FF\nL137|967FFF\nL138|C8FFA1\nL139|00FF00\nL140|00C0FF\nL141|0090FF\nL142|7A6DFF\nL143|00A8FF\nL144|00B6FF\nL147|FFA572\nL148|FF008B\nL151|FFBEC6\nL152|FFBEBB\nL153|FFAFC8\nL154|FFC6D1\nL156|FFCAAA\nL157|FF528F\nL158|FF6A00\nL159|FFF4EC\nL161|0091FF\nL162|FFD0D1\nL164|FF0019\nL165|0088FF\nL169|E1D1FF\nL170|D092FF\nL172|00B7FF\nL174|53A1FF\nL176|FF99A1\nL179|FFA400\nL180|7600FF\nL181|4800FF\nL182|FF0000\nL183|0097FF\nL184|FFE8E9\nL186|FFDDF2\nL187|FFDEDF\nL188|FFE4E6\nL189|FFFAE7\nL191|EAF4FF\nL192|FF4FB1\nL194|A184FF\nL195|0000FF\nL196|00A1FF\nL197|0063FF\nL198|3308FF\nL199|3718FF\nL200|207FFF\nL201|7EB2FF\nL202|AFCEFF\nL203|D3DEFF\nL204|FFB173\nL205|FFD1AF\nL206|FFDCD1\nL207|FFAF77\nL208|FFAF6F\nL209|FAF5FF\nL210|F7F3FF\nL211|FAF8FF\nL212|FFF6D3\nL213|EAFFE1\nL218|E9E9FF\nL219|00FFFB\nL223|FFEBE8\nL226|FFF5FE\nL230|FFDAB4\nL232|FFB680\nL236|FFAF82\nL237|FFA583\nL238|FFBBB9\nL241|68DFFF\nL242|94FFF0\nL243|B0FFDB\nL244|DEFFC7\nL245|F1FFE5\nL246|FBFFF7\nL247|FFC0F2\nL248|FFDAFB\nL249|FCE8FF\nL278|FFFDFF\nL279|FDECFF\nL281|8BC4FF\nL283|5694FF\nL285|FFC991\nL286|FFA842\nL287|FF9616\nL298|FCF5FF\nL299|F7F1FF\nL322|00FFE5\nL323|00FFE5\nL327|00FF9E\nL328|FF44F0\nL332|FF009C\nL343|6416FF\nL345|B561FF\nL352|009DFF\nL353|00C2FF\nL354|00D2FF\nL363|0033FF\nL366|3998FF\nL441|FFC174\nL442|FFDEAF\nL443|FFEDD9\nL444|FFF2EF\nL500|5493FF\nL501|9BBCFF\nL502|C6D3FF\nL503|DFE2FF\nL504|B8F4FF\nL505|C4FF3F\nL506|FFD2C3\nL507|FF0000\nL508|4700FF\nL525|0077FF\nL550|FFC010\nL599|62ABFF\nL600|86AAFF\nL601|98BBFF\nL602|B0C9FF\nL603|BBCBFF\nL642|FFBF00\nL650|FFE383\nL651|FFAE6C\nL652|FF7F23\nL653|FF9300\nL700|5F00FF\nL702|CFC8FF\nL703|B67CFF\nL704|C09FFF\nL705|BD9CFF\nL706|672EFF\nL707|5E00FF\nL708|ABC3FF\nL709|96ACFF\nL710|406BFF\nL711|8296FF\nL712|3780FF\nL713|2600FF\nL714|0055FF\nL715|0032FF\nL716|0000FF\nL719|398AFF\nL721|0044FF\nL722|004BFF\nL723|0052FF\nL724|00B1FF\nL725|86CEFF\nL727|00B5FF\nL728|9FE7FF\nL729|00C8FF\nL730|C0FFFE\nL731|D5FFF5\nL733|EAFFE9\nL735|00FF95\nL736|00FF00\nL738|53FF06\nL740|6AFF00\nL741|FFB900\nL742|FFC768\nL744|FFC775\nL746|FFA416\nL747|FFB6A8\nL748|FF87C8\nL749|FFD2DD\nL763|FFEDD1\nL764|FFE5B3\nL765|FFE390\nL767|FFCD00\nL768|FFA700\nL770|\nL773|FFB29D\nL774|FFCDBB\nL775|FFB393\nL776|FFAB86\nL777|FF7600\nL778|FF5700\nL779|FF6B64\nL780|FF4B00\nL787|FF0000\nL789|FF0000\nL790|FFB1B6\nL791|FFB1B8\nL793|FF00B7\nL794|FFA1EB\nL795|FF00FE\nL797|AE00FF\nL798|7A00FF\nL799|4800FF\nG3|FDF3F7\nG6|F8E6DA\nG9|FDDFCA\nG100|D75873\nG101|F5B5F0\nG103|D973B2\nG104|FF9EBD\nG105|FFAED8\nG105X|FFC8D2\nG106|FFBFD8\nG107|FFD1E3\nG108|FFE8F1\nG109|FDF3F7\nG110|FF34AE\nG120|FF369E\nG130|FF3BB7\nG135|E88BAD\nG140|F300B2\nG150|FF2E7E\nG152|FF789E\nG154|FFAECA\nG155|FFAEC8\nG160|FFA3C4\nG170|FF7DA0\nG180|FF2164\nG190|FF9193\nG195|FF9991\nG220|FF1D47\nG235|FF2937\nG245|E10022\nG250|DE0012\nG270|E81300\nG280|FF0D00\nG290|FF2008\nG305|FFC4A8\nG310|FFA994\nG315|FF4F14\nG320|FF6417\nG323|FF8170\nG324|F5BA9A\nG325|FFCDAB\nG327|F8E6DA\nG328|E8A67D\nG330|D7835A\nG335|FF6E00\nG338|FDDFCA\nG340|FFD4B0\nG342|F7AA4F\nG343|FA8E1B\nG345|FF5A00\nG350|FF6D12\nG355|FF7024\nG360|FCC286\nG363|FFEFD9\nG364|FFDFB5\nG365|FFDFBA\nG368|F8A457\nG370|97542A\nG375|FF9343\nG380|B06730\nG382|F59E33\nG385|FFDB75\nG388|FFB11F\nG390|873B12\nG395|FFD036\nG410|FCD419\nG420|FDD62B\nG425|FDDB19\nG430|EED5B0\nG433|EED9B9\nG435|F0E3CE\nG440|FFE7D1\nG450|FFE72E\nG455|FDCE12\nG460|FFF759\nG470|FFF157\nG475|FAFAD2\nG480|FFEB0A\nG510|FFFAD7\nG515|F9FFE3\nG520|F3FFBA\nG525|F2FDCA\nG535|F0FFBA\nG540|DCFE92\nG570|63DC00\nG650|005E19\nG655|007F06\nG660|07DE00\nG666|00CF1C\nG670|007D3A\nG680|00F0B0\nG685|00D79D\nG690|01A4A6\nG710|008797\nG720|B5EAFF\nG725|39D1DC\nG730|6DB4CA\nG740|00B1CC\nG750|00B7FF\nG760|008BB5\nG770|00A2EE\nG780|00A1D7\nG785|CCEDFF\nG790|8CD3FF\nG810|3470FF\nG813|0072D7\nG815|ADC0FF\nG820|BFCFFF\nG830|CCD4FF\nG835|1152F5\nG840|63A4FF\nG841|448AFF\nG842|C2C7FF\nG845|032DFF\nG847|4C73FF\nG848|7569FF\nG850|0537FF\nG855|0B00D4\nG860|8FA2FF\nG870|EEF1FF\nG872|EBEEFF\nG880|8F9CFF\nG882|8793FF\nG885|E8EBFF\nG888|AEB4FF\nG889|5400CA\nG890|004CD9\nG905|5100DE\nG910|6A57FF\nG915|381BF5\nG920|EEDCFF\nG925|5600E1\nG930|29007A\nG940|B38AFF\nG945|8000F8\nG948|8415FF\nG950|9147FF\nG960|CB82FF\nG970|DFB5FF\nG980|E8CCFF\nG982|DA9EFF\nG985|CF09D9\nG987|A000BE\nG990|DE4AFF\nG995|DD17FF\nG1514|D4D3D3\nG1515|C0BFC0\nG1516|8F8989\nG1517|686E67\nG1518|373D27\nG1520|4C73FF\nG1523|8793FF\nG1526|AEB4FF\nG1529|C2C7FF\nG1532|E8EBFF\nG1534|EBEEFF\nG1535|EEF1FF\nG1540|FF6E00\nG1543|FA8E1B\nG1546|F7AA4F\nG1549|FCC286\nG1552|FFDFB5\nG1555|FFEFD9\nG1556|B06730\nG1557|97542A\nG1558|873B12\nG1578|FF9EBD\nG1580|FFAED8\nG1581|FFB8D6\nG1582|FACDE0\nG1583|FFD1E3\nG1584|FFE8F1\nG1585|DCFE92\nG1587|F0FFBA\nG1588|F2FDCA\nG1589|F9FFE3\nG1590|FF8170\nG1592|F8A457\nG1594|F59E33"/*END-GEL-DATA*/;
   var list = [], byKey = {};
   DATA.split('\n').forEach(function(line){
     var f = line.split('|'); if (!f[0]) return;
     var g = {code: f[0], hex: f[1] ? '#' + f[1].toLowerCase() : ''};
     list.push(g); byKey[key(g.code)] = g;
   });
-  function key(code){ var m = /^([RL])0*(\d+)$/i.exec(code); return m ? m[1].toUpperCase() + m[2] : ''; }
-  var NUMBER = /^(roscolux|rosco|r|lee|l) ?[-#]? ?0*(\d+)$/i;
+  function key(code){ var m = /^([RLG])0*(\d+)(X?)$/i.exec(code); return m ? (m[1] + m[2] + m[3]).toUpperCase() : ''; }
+  var NUMBER = /^(roscolux|rosco|r|lee|l|gamcolor|gam|g) ?[-#]? ?0*(\d+)(x?)$/i;
   function find(text){
     var m = NUMBER.exec(String(text || '').trim().replace(/\s+/g, ' '));
-    return m && byKey[m[1].charAt(0).toUpperCase() + m[2]] || null;
+    return m && byKey[(m[1].charAt(0) + m[2] + m[3]).toUpperCase()] || null;
   }
   return {list: list, find: find};
 })();
@@ -4651,12 +4965,12 @@ function recApply(){
 function recPrint(){
   const ds = (EI.recDiffs || recDiffs()).filter(d=>recChoice(d)==='sheet' && d.fix);
   const when = new Date().toLocaleString();
-  $('#printOut').innerHTML = `<div class="sheet recsheet" style="font:12px/1.35 sans-serif;color:#000">
+  $('#printOut').classList.remove('wkm'); $('#printOut').innerHTML = `<div class="sheet recsheet" style="font:12px/1.35 sans-serif;color:#000">
     <h2 style="margin:0 0 2px">Console changes for ${esc(show.meta.title||'this show')}</h2>
     <p style="margin:0 0 10px;color:#444">From ${esc(EI.file.name)} · ${esc(when)} · ${ds.length} change${ds.length===1?'':'s'} so Eos matches spotGO</p>
     <table style="width:100%;border-collapse:collapse">${ds.map((d,i)=>`<tr style="border-top:1px solid #999"><td style="padding:4px 6px;width:18px">☐</td><td style="padding:4px 6px;white-space:nowrap;width:60px"><b>${esc(d.lq)}</b></td><td style="padding:4px 6px;white-space:nowrap;width:150px">${esc(d.spot||'')}</td><td style="padding:4px 6px">${esc(d.fix)}</td></tr>`).join('')}</table></div>`;
   $('#pgsz').textContent = '@page{size:letter portrait;margin:.5in}';
-  try { window.print(); } catch {} if (inFrame) toast('If nothing printed, use Save as HTML and print from your browser.');
+  try { window.print(); } catch {} if (inFrame) toast('If nothing printed, open spotGO in its own browser tab and print from there.');
 }
 
 /* ---------- files ---------- */
@@ -4664,7 +4978,8 @@ const canFSA = !inFrame && 'showOpenFilePicker' in window;
 /* desktop app (Electron): native Open/Save dialogs and .spotgo files opened from Finder or Explorer. Same file format. */
 const DESK = (!inFrame && window.spotongoDesktop) || null;
 // the Mac desktop app calls this before printing: WebKit there needs the sheets cut into pages (wkPaginate)
-window.__spotgoPrintPrep = () => DESK && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Edg/.test(navigator.userAgent) ? wkPaginate() : null;
+const wkMac = () => !!DESK && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Edg/.test(navigator.userAgent);
+window.__spotgoPrintPrep = () => wkMac() ? wkPaginate() : null;
 const deskHandle = f => ({name: f.name, path: f.path, async createWritable(){ let d = ''; return {write: async t => { d += t; }, close: () => DESK.writeFile(f.path, d)}; }});
 function serialize(){ show.formatVersion = FORMAT_VERSION; show.savedBy = 'spotGO '+APP_VERSION; show.savedAt = new Date().toISOString(); return JSON.stringify(show, null, 1); }
 function safeName(){ return (show.meta.title||'Untitled show').replace(/[\\/:*?"<>|]+/g,'').trim() + EXT; }
@@ -4757,9 +5072,11 @@ const TOOLS_MENU = [
   {id:'emptyRows', label:'Delete empty cue rows…', run:deleteEmptyRows, edit:true},
   {id:'clearEdits', label:'Clear edit highlights…', run:clearEdits, edit:true},
   null,
+  {id:'virtualGo', label:'Virtual GO (Space)', run:()=>vgoSet(!VGO.on), checked:()=>VGO.on, hot:()=>MAC ? '⌥G' : 'Alt+G'},
+  null,
   {id:'eosSync', label:'Eos sync…', run:()=>{ view = 'cues'; setOpen('eos'); }, edit:true, badge:()=>SY.mism.length},
   {id:'eosSetup', label:'Eos sync setup…', run:()=>{ view = 'cues'; setOpen('eossetup'); }, edit:true},
-  {id:'eosRows', label:'Compare cues with Eos', run:livePull, edit:true, off:()=>VIEWER || readOnly || !LIVE.on || !LIVE.eos},
+  {id:'eosRows', label:'Compare cues with Eos', run:livePull, edit:true, off:()=>VIEWER || readOnly || !LIVE.on || !LIVE.eos || (remoteClient() && !syLink())},
   null,
   {id:'pushCue', get label(){ const q = syCurCue(); return `Push cue ${q ? q.lq || '(blank)' : ''} to Eos…`.replace('  ', ' '); }, run:()=>syPushFromSheet(syCurCue()), edit:true, off:()=>!syCanPush(syCurCue())},
   {id:'pushSpot', get label(){ const p = sySpot(SY.cellSpot), q = syCurCue(); return p && q ? `Push ${p.name} in cue ${q.lq || '(blank)'} to Eos…` : 'Push this spot to Eos…'; }, run:()=>syPushFromSheet(syCurCue(), SY.cellSpot), edit:true, off:()=>!syCanPush(syCurCue(), SY.cellSpot)},
@@ -4789,13 +5106,13 @@ function fileMenuSync(){
 function menuRender(k){
   const M = MENUS[k];
   $(M.pop).innerHTML = M.items.map(i => { if (!i) return '<div role="separator"></div>'; const n = i.badge?.();
-    return `<button role="menuitem" data-file="${i.id}" tabindex="-1" ${fileOn(i)?'':'disabled'}><span>${esc(i.label)}</span>${n?`<span class="setbadge" title="${n} difference${n>1?'s':''} from the console">${n}</span>`:''}${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>`; }).join('')
+    return `<button role="${i.checked ? 'menuitemcheckbox' : 'menuitem'}" data-file="${i.id}" tabindex="-1" ${i.checked ? `aria-checked="${!!i.checked()}"` : ''} ${fileOn(i)?'':'disabled'}>${i.checked ? `<i class="mchk" aria-hidden="true">${i.checked() ? '✓' : ''}</i>` : ''}<span>${esc(i.label)}</span>${i.hot ? `<kbd>${i.hot()}</kbd>` : ''}${n?`<span class="setbadge" title="${n} difference${n>1?'s':''} from the console">${n}</span>`:''}${i.key && (i.id!=='new' || DESK) ? `<kbd>${fileKey(i)}</kbd>` : ''}</button>`; }).join('')
     + (VIEWER && M.foot ? `<div class="foot">${esc(M.foot)}</div>` : '');
 }
 function menuOpen(k, on, focus){
   if (on) for (const o in MENUS) if (o!==k) menuOpen(o, false);
   const M = MENUS[k], m = $(M.pop); if (on) menuRender(k); m.hidden = !on; $(M.btn).setAttribute('aria-expanded', on);
-  if (on){ const b = [...m.querySelectorAll('[role=menuitem]:not(:disabled)')]; (focus==='last' ? b.at(-1) : b[0])?.focus(); }
+  if (on){ const b = [...m.querySelectorAll('[role^=menuitem]:not(:disabled)')]; (focus==='last' ? b.at(-1) : b[0])?.focus(); }
 }
 function fileRun(id){ const i = fileItem(id); if (!i || (i.edit && VIEWER)) return; i.run(); }
 for (const k in MENUS){ const M = MENUS[k], keys = Object.keys(MENUS);
@@ -4803,7 +5120,7 @@ for (const k in MENUS){ const M = MENUS[k], keys = Object.keys(MENUS);
   $(M.btn).addEventListener('keydown', e => { if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); menuOpen(k, true, e.key==='ArrowUp' ? 'last' : 'first'); } });
   $(M.pop).addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-file]'); if (!b || b.disabled) return; menuOpen(k, false); fileRun(b.dataset.file); });
   $(M.pop).addEventListener('keydown', e => {
-    const b = [...$(M.pop).querySelectorAll('[role=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
+    const b = [...$(M.pop).querySelectorAll('[role^=menuitem]:not(:disabled)')], i = b.indexOf(document.activeElement);
     if (e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); b[(i + (e.key==='ArrowDown' ? 1 : -1) + b.length) % b.length]?.focus(); }
     else if (e.key==='ArrowLeft' || e.key==='ArrowRight'){ e.preventDefault(); const o = keys[(keys.indexOf(k) + (e.key==='ArrowRight' ? 1 : -1) + keys.length) % keys.length]; menuOpen(o, true, 'first'); }
     else if (e.key==='Home' || e.key==='End'){ e.preventDefault(); (e.key==='Home' ? b[0] : b.at(-1))?.focus(); }
@@ -4823,7 +5140,7 @@ function dbgFacts(){
     'Screen': `${screen.width}×${screen.height} at ${devicePixelRatio}x, window ${innerWidth}×${innerHeight}`,
     'Language and time zone': `${navigator.language}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
     'Connection': {'Eos switch': LIVE.on ? 'on' : 'off', 'Helper': ws===1 ? 'connected' : ws===0 ? 'connecting' : 'not connected', 'Helper address': LIVE.server || 'this computer',
-      'Console': LIVE.eos ? 'connected' : 'not connected', 'Console address': LIVE.host ?? '', 'Follow cues': LIVE.follow, 'Sharing': LIVE.share || remoteClient() ? `${COLLAB.role || 'not joined'}, ${COLLAB.peers.length} connected${COLLAB.lock ? ', locked to Show' : ''}` : 'off',
+      'Console': LIVE.eos ? 'connected' : 'not connected', 'Console address': LIVE.host ?? '', 'Follow cues': LIVE.follow, 'Pick up console cue changes': LC.on, 'Sharing': LIVE.share || remoteClient() ? `${COLLAB.role || 'not joined'}, ${COLLAB.peers.length} connected${COLLAB.lock ? ', locked to Show' : ''}` : 'off',
       'Active cue': LIVE.active ? LIVE.active.list+'/'+LIVE.active.num : ''},
     'Show': {'File': fileName, 'Format': `v${show.formatVersion ?? FORMAT_VERSION}${readOnly ? ' (read-only)' : ''}`, 'Unsaved changes': dirty ? 'yes' : 'no', 'Saved by': show.savedBy || '',
       'Size': `${show.cues.length} cues, ${show.spots.length} spots, ${show.characters.length} characters, ${show.colors?.length ?? 0} colors`,
@@ -4957,7 +5274,7 @@ main.addEventListener('input', e=>{
     show.actions[i] = v;
     if (k && v && ActionIcons.norm(old)!==ActionIcons.norm(v)){ if (!show.actions.some((a,j)=>j!==i && ActionIcons.norm(a)===ActionIcons.norm(old))) ActionIcons.set(show.actionIcons, old, ''); if (!actPick(v)) ActionIcons.set(show.actionIcons, v, k); } }
   else if (ds.lst){ const lines = t.value.split('\n').map(s=>s.trim()).filter(Boolean); show[ds.lst] = lines; }
-  else if (ds.lb || ds.lbc){ lbSet(t); lbPreview(); }
+  else if (ds.lb || ds.lbc){ lbSet(t); if (ds.lbc) lbChipRefresh(); lbPreview(); }
   else return;
   if (!dirty) markDirty(); else { clearTimeout(recTimer); recTimer=setTimeout(saveRecovery,800); liveShare(); }
 });
@@ -4976,7 +5293,9 @@ main.addEventListener('change', e=>{
   if (t.id==='playout'){ if (t.value==='__new'){ t.value = printLayout; lbNew(); return; } if (t.value==='__imp'){ t.value = printLayout; lbImport(); return; }
     printLayout = t.value; lbSel = null; render(); return; }
   if (ds.lbstack){ const f = t.value, L = curLayout(), it = L && lbFind(L, lbSel)?.item; if (f && it) mutate(()=>{ it.more = [...(it.more||[]), {id:uid(), f}]; }); return; }
-  if (ds.lb || ds.lbc){ lbSet(t); if (pending && pending.s !== snap()){ undo.push(pending); redo = []; } pending = mark(); markDirty(); render(); return; }
+  if (ds.lb || ds.lbc){ lbSet(t); if (pending && pending.s !== snap()){ undo.push(pending); redo = []; } pending = mark(); markDirty();
+    // width, heading and text change in place: redrawing the panel would swap out the box under the pointer (holding a number box's arrows crashed the app)
+    if (['w','h','t'].includes(ds.lbc)){ lbChipRefresh(); lbPreview(); } else render(); return; }
   if (ds.eich!==undefined){ if (t.value) EI.sel[ds.eich] = t.value; else delete EI.sel[ds.eich]; EI.parsed && (EI.parsed = null); render(); return; }
   if (t.id==='eiList'){ EI.list = t.value; EI.chList = {}; render(); return; }
   if (ds.eilist){ if (t.value===EI.list) delete EI.chList[ds.eilist]; else EI.chList[ds.eilist] = t.value; render(); return; }
@@ -5014,6 +5333,9 @@ function renderSoon(){ if (btnDown) renderLater = true; else render(); }
 function afterPress(){ btnDown = false; if (renderLater){ renderLater = false; render(); } }
 document.addEventListener('mousedown', e=>{ btnDown = !!e.target.closest?.('button,[data-act]'); }, true);
 document.addEventListener('click', ()=>{ btnDown = false; setTimeout(afterPress); }, true);
+/* a press that ends in a drag (or off the button) never clicks: let the held-back redraw happen anyway */
+document.addEventListener('mouseup', ()=>{ if (btnDown) setTimeout(afterPress); }, true);
+document.addEventListener('dragend', ()=>afterPress(), true);
 document.addEventListener('mouseup', ()=>setTimeout(afterPress, 250), true);
 main.addEventListener('keydown', e=>{
   const t = e.target;
@@ -5042,11 +5364,14 @@ main.addEventListener('click', async e=>{
   const b = e.target.closest('[data-act],[data-tog]'); if (!b) return;
   if (b.dataset.tog){ hidden.has(b.dataset.tog)?hidden.delete(b.dataset.tog):hidden.add(b.dataset.tog); render(); return; }
   const act = b.dataset.act;
-  if (act==='print'){ $('#printOut').innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); try{ window.print(); }catch{} if(inFrame) toast('If nothing printed, use Save as HTML and print from your browser.'); return; }
-  if (act==='dlSheet'){ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(show.meta.title)} spot sheets</title><style>body{margin:0}${sheetCSS()}${pageCSS()}@media screen{.sheet{max-width:10.5in;margin:20px auto}}</style></head><body>${sheetsHTML()}</body></html>`;
-    saveDownload((show.meta.title||'Show').replace(/[\\/:*?"<>|]+/g,'')+' spot sheets.html', html, 'text/html'); return; }
+  if (act==='print'){ const out = $('#printOut'); out.classList.remove('wkm'); out.style.width = ''; out.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS();
+    // page numbers need the pages known before printing, so the app cuts the sheets into pages itself (the Mac app always does, before it prints)
+    if (!wkMac() && out.querySelector('.pgn')) wkPaginate();
+    try{ window.print(); }catch{} if(inFrame) toast('If nothing printed, open spotGO in its own browser tab and print from there.'); return; }
   if (act==='goto'){ selCue = cueOf(b).id; view='cues'; render(); main.querySelector(`tr.cue[data-c="${selCue}"]`)?.scrollIntoView({block:'center'}); return; }
   if (act==='jumpLive'){ jumpLive(); return; }
+  if (act==='vgoToggle'){ vgoSet(!VGO.on); return; }
+  if (act==='insToggle'){ insToggle(); return; }
   if (connAct(act)) return;
   if (act==='setClose'){ setClose(); return; }
   if (act==='impClose'){ impClose(); return; }
@@ -5067,6 +5392,7 @@ main.addEventListener('click', async e=>{
       if (j>=0 && j<f.list.length){ lbMove({id:lbSel}, f.key, j + (d>0?1:0)); return; }
       const nz = LB_ZONES[zi+d]; if (nz) lbMove({id:lbSel}, s+'.'+nz, d>0 ? 0 : L[s][nz].length); return; }
     const j = f.i + d; if (j>=0 && j<f.list.length) lbMove({id:lbSel}, f.key, j + (d>0?1:0)); return; }
+  if (act==='lbReset'){ const L = curLayout(), k = b.dataset.k; if (L && Object.hasOwn(LB_STYLE_DEF, k)) mutate(()=>{ L[k] = LB_STYLE_DEF[k]; }); return; }
   if (act==='lbDel'){ const L = curLayout(); if (!L || !await ask(`Delete the print layout "${L.name}" from this show?`, 'Delete')) return;
     mutate(()=>{ show.printLayouts = show.printLayouts.filter(l=>l!==L); printLayout = L.look; lbSel = null; }); return; }
   const qi = show.cues.findIndex(q=>q.id===selCue);
