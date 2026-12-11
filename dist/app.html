@@ -67,6 +67,7 @@ footer.st{display:flex;gap:16px;padding:5px 14px;font-size:12.5px;color:var(--mu
 .insbar{border:0;border-left:1px solid var(--line);border-radius:0;padding:0;min-height:0;background:var(--panel);color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
 .insbar:hover,.insbar:focus-visible{background:var(--acc);color:#fff;outline:0}
 .cueview.nodetail{grid-template-columns:minmax(0,1fr)}
+.jlive[hidden]{display:none}.jlive.away .dot{background:var(--warn,#e0a030)}
 .jlive{display:inline-flex;align-items:center;gap:7px;font-weight:600}.jlive .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.jlive:disabled{opacity:.55;cursor:default}.jlive:disabled .dot{background:var(--mute)}
 .cuetools{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg)}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;font-size:14px;background:var(--panel)}
@@ -784,7 +785,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.26.0';
+const APP_VERSION = '0.26.1';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1245,7 +1246,7 @@ function renderNow(){
   if (view==='cues'){ const g=m.querySelector('.gridwrap'); if(keep!=null){ g.scrollTop=keep; g.scrollLeft=keepX; } refreshDerived(); if (LIVE.on){ const f=LIVE.follow; LIVE.follow=false; liveMark(); LIVE.follow=f; } else liveStatus(); }
   else if (keepV!=null && m.querySelector('.view')) m.querySelector('.view').scrollTop = keepV;
   if (keepLb.length) m.querySelectorAll('.lbx, .lbsplit .preview').forEach((e,i)=>{ if (keepLb[i]!=null) e.scrollTop = keepLb[i]; });
-  if (view==='print'){ $('#printOut').innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); }
+  if (view==='print'){ const o = $('#printOut'); o.classList.remove('wkm'); o.style.width = ''; o.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS(); }
   cmdSync();
 }
 
@@ -1313,7 +1314,7 @@ function cueView(){
     <div class="cuetools"><span class="hint">Spots:</span>${orderedSpots().map(p=>`<button class="chip" data-tog="${p.id}" aria-pressed="${!hidden.has(p.id)}">${esc(p.name)}</button>`).join('')}
       <span class="sp"></span>
       <button class="vgochip" data-act="vgoToggle" aria-pressed="${VGO.on}" title="Virtual GO: Space fires the next spot cue on the sheet and on operator screens (${MAC ? '⌥G' : 'Alt+G'})">Space GO</button>
-      ${LIVE.on ? `<button id="jumpLive" class="jlive" data-act="jumpLive" title="Scroll to the cue that is live on the console"${liveCueRow() ? '' : ' disabled'}><span class="dot"></span>Jump to live cue</button>` : ''}
+      ${jlBtn()}
       ${(()=>{ const ss = sceneStarts(); return ss.length ? `<select id="jumpSc" style="max-width:220px" aria-label="Jump to scene" title="Scroll to the start of a scene or song"><option value="">Jump to scene…</option>${ss.map(s=>`<option value="${s.id}">${isSong(s.scene)?'♪ ':''}${esc(s.scene)}</option>`).join('')}</select>` : ''; })()}
       <label class="hint" for="jump">Jump to LQ</label><input id="jump" style="width:90px" placeholder="e.g. 17">
       <button data-act="add">+ Cue after selected</button></div>
@@ -1359,8 +1360,13 @@ function liveFind(list, num){ return show.cues.find(q => q.eos ? (q.eos.list===l
 function liveQ(v){ return v ? (v.id && show.cues.find(q=>q.id===v.id)) || liveFind(v.list, v.num) : null; }
 /* the cue sheet row of the cue live on the console, if it is on the sheet */
 function liveCueRow(){ const q = liveQ(LIVE.active); return q ? main.querySelector(`tr.cue[data-c="${q.id}"]`) : null; }
-function jumpLive(){ const tr = liveCueRow(); if (!tr){ toast(LIVE.active ? 'Eos cue '+LIVE.active.num+' is not on the cue sheet.' : 'No live cue from Eos yet.'); return; }
+function jumpLive(){ if (vgoAway()){ vgoRefollow(); return; }
+  const tr = liveCueRow(); if (!tr){ toast(LIVE.active ? (LIVE.active.virt ? 'Cue ' : 'Eos cue ')+LIVE.active.num+' is not on the cue sheet.' : LIVE.on ? 'No live cue from Eos yet.' : 'No live cue yet. Press Space to fire one.'); return; }
   tr.scrollIntoView({block:'center', behavior:'smooth'}); }
+/* the button above the sheet: Jump to live cue, or Re-follow Eos once a virtual GO has moved the sheet off the console's cue */
+function jlBtn(){ const away = vgoAway(), e = LIVE.eosA;
+  return `<button id="jumpLive" class="jlive${away ? ' away' : ''}" data-act="jumpLive"${LIVE.on || VGO.on ? '' : ' hidden'} title="${away ? `Go back to the cue live on the console${e ? ' (Eos Q '+esc(e.num)+')' : ''} and follow Eos again` : 'Scroll to the live cue'}"${away || liveCueRow() ? '' : ' disabled'}><span class="dot"></span>${away ? 'Re-follow Eos' : 'Jump to live cue'}</button>`; }
+function jlSync(){ const b = $('#jumpLive'); if (b) b.outerHTML = jlBtn(); }
 /* ---------- Virtual GO: Space fires the next spot cue, for a spot caller running a show by hand or a cue the console doesn't fire.
    Alt+G, Tools › Virtual GO or the Space GO button turns it on (per computer). The cue goes live on the sheet as a console GO would,
    and operator screens play their GO for it: it rides along with the show they are sent, so every helper passes it on.
@@ -1368,24 +1374,51 @@ function jumpLive(){ const tr = liveCueRow(); if (!tr){ toast(LIVE.active ? 'Eos
 const VGO_KEY = 'spotongo.virtualGo';
 const VGO = {on: (()=>{ try { return localStorage.getItem(VGO_KEY)==='on'; } catch { return false; } })(), cur:null};
 const vgoRef = q => q && {list: String(q.eos?.list || show.eos?.list || '1'), num: String(q.eos?.num || q.lq || ''), id: q.id, virt: true};
+/* a virtual GO (or Go to cue) has taken the sheet away from the cue the console says is live */
+function vgoAway(){ const a = LIVE.active; if (!a?.virt || !LIVE.on || !LIVE.eos || remoteClient()) return false;
+  const e = LIVE.eosA, qa = liveQ(a), qe = e && liveQ(e); return !e || !qa || qa !== qe; }
 const spotCue = q => show.spots.some(p => (q.cells[p.id]?.action||'').trim());
 function vgoSet(on){ VGO.on = on; try { localStorage.setItem(VGO_KEY, on ? 'on' : 'off'); } catch {}
-  document.querySelectorAll('[data-act=vgoToggle]').forEach(b=>b.setAttribute('aria-pressed', on));
+  document.querySelectorAll('[data-act=vgoToggle]').forEach(b=>b.setAttribute('aria-pressed', on)); jlSync();
   for (const k in MENUS) if (!$(MENUS[k].pop).hidden) menuRender(k);
   toast(on ? 'Virtual GO on: Space fires the next spot cue. Alt+G turns it off.' + (collabOn() ? '' : ' Turn on Share so operator screens follow it.') : 'Virtual GO off.'); }
 function vgoFire(){
   const cs = show.cues, cur = liveQ(LIVE.active), from = cur ? cs.indexOf(cur) + 1 : Math.max(0, cs.findIndex(q=>q.id===selCue));
   const i = cs.findIndex((q, j) => j >= from && spotCue(q));
   if (i < 0){ toast(cur ? 'No more spot cues after this one.' : 'No spot cues from the selected row on.'); return; }
-  const n = cs.findIndex((q, j) => j > i && spotCue(q));
+  vgoLive(i, 'Virtual GO');
+}
+/* row i goes live (standby on the next spot cue after it) on the sheet and on operator screens */
+function vgoLive(i, why){ const cs = show.cues, n = cs.findIndex((q, j) => j > i && spotCue(q));
   LIVE.active = vgoRef(cs[i]); LIVE.pending = n >= 0 ? vgoRef(cs[n]) : null;
+  dlog('conn', why+': cue '+(cs[i].lq || '(blank)')+' (row '+(i+1)+')');
+  vgoSend(why !== 'Virtual GO'); }
+function vgoSend(show){
   VGO.cur = {seq: Date.now(), active: LIVE.active, pending: LIVE.pending};
-  dlog('conn', 'Virtual GO: cue '+(cs[i].lq || '(blank)')+' (row '+(i+1)+')');
-  liveMark();
+  const f = LIVE.follow; if (show) LIVE.follow = true; liveMark(); LIVE.follow = f;   // Go to cue and Re-follow always scroll to where the show went
   if (collabOn() && LIVE.ws?.readyState===1){ clearTimeout(shareT); try { LIVE.ws.send(JSON.stringify({type:'show', data: opSnapshot()})); } catch {} }
 }
+/* Go to cue (Cmd+G / Ctrl+G while Virtual GO is on), as on Eos: type a cue number and that cue goes live.
+   Space then fires the next spot cue after it. Enter on an empty box takes the selected row. */
+function cueByNum(v){ v = String(v||'').trim().toLowerCase(); if (!v) return null; const l = v.includes('/') ? v.split('/') : null;
+  return show.cues.find(q => q.lq.toLowerCase()===v) || show.cues.find(q => q.lq.toLowerCase().replace(/^in\s*/,'')===v)
+    || show.cues.find(q => q.eos && (l ? q.eos.list===l[0] && q.eos.num===l[1] : q.eos.num===v)); }
+let vgoAsking = false;
+async function vgoGotoAsk(){ if (vgoAsking || !show.cues.length) return; vgoAsking = true;
+  const sel = show.cues.find(q=>q.id===selCue);
+  const v = await askText('Go to cue', '', 'Go', 'Cancel', `<p class="hint" style="margin:6px 0 0">Type the cue number, as on the console.${sel ? ` Leave it empty for the selected cue (${esc(sel.lq || 'row '+(show.cues.indexOf(sel)+1))}).` : ''} Space then fires the next spot cue after it.</p>`);
+  vgoAsking = false; if (v == null) return;
+  const q = v.trim() ? cueByNum(v) : sel;
+  if (!q){ toast(v.trim() ? 'No cue '+v.trim()+' on the cue sheet.' : 'Type a cue number.'); return; }
+  vgoLive(show.cues.indexOf(q), 'Go to cue'); }
+/* back to following the console: the sheet and operator screens take the cue Eos says is live */
+function vgoRefollow(){ if (!LIVE.on || !LIVE.eos){ toast('Eos is not connected.'); return; }
+  LIVE.active = LIVE.eosA; LIVE.pending = LIVE.eosP; dlog('conn', 'Re-follow Eos'+(LIVE.eosA ? ': cue '+LIVE.eosA.num : ''));
+  vgoSend(true); toast(LIVE.eosA ? 'Following Eos again: cue '+LIVE.eosA.num+'.' : 'Following Eos again.'); }
 window.addEventListener('keydown', e=>{
   if (e.code==='KeyG' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); vgoSet(!VGO.on); return; }
+  if (VGO.on && e.code==='KeyG' && (MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.altKey && !e.shiftKey && !document.querySelector('.dlg,.setov')){
+    e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) vgoGotoAsk(); return; }
   if (!VGO.on || e.code!=='Space' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
   const t = e.target;   // typing a space in a field, or using a dialog or menu, stays as it is
   if (t.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role^=menuitem]') || document.querySelector('.dlg,.setov') || [...document.querySelectorAll('.filemenu')].some(m=>!m.hidden)) return;
@@ -1396,7 +1429,7 @@ function liveMark(){
   for (const [k, cls] of [['active','live-a'],['pending','live-p']]){ const v = LIVE[k]; if (!v) continue; const q = liveQ(v); if (!q) continue;
     const tr = main.querySelector(`tr.cue[data-c="${q.id}"]`); if (!tr) continue; tr.classList.add(cls);
     if (k==='active' && LIVE.follow && view==='cues' && !main.contains(document.activeElement) ) tr.scrollIntoView({block:'center', behavior:'smooth'}); }
-  const jl = $('#jumpLive'); if (jl) jl.disabled = !liveCueRow();
+  jlSync();
   liveStatus();
 }
 /* Tiny offline QR code maker (byte mode, error correction M, versions 1 to 6, up to 106 bytes). Returns an SVG string. */
@@ -1550,7 +1583,7 @@ function collabLeave(){
 function liveSwitches(eos = LIVE.on, share = LIVE.share){
   if (LIVE.ws?.readyState===1 && !LIVE.server) LIVE.ws.send(JSON.stringify({type:'switches', eos:!!eos, share:!!share})); }
 function connAct(act, b){
-  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=null; liveSwitches();
+  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=LIVE.eosA=LIVE.eosP=null; liveSwitches();
     if (LIVE.on){ if (LIVE.ws?.readyState===1 && LIVE.host==='' && !remoteClient()) setTimeout(liveSetHost, 50); liveConnect(); } else if (!wantConn()){ LIVE.ws?.close(); LIVE.ws=null; }
     render(); return true; }
   if (act==='shareToggle'){ LIVE.share = !LIVE.share; liveSwitches();
@@ -1626,11 +1659,13 @@ function liveConnect(){
     if (m.type==='osc'){ dlogOsc(false, m.address, m.args); if (m.address==='/eos/out/get/version') LIVE.eosVer = String(m.args?.[0] ?? ''); }
     if (m.type==='osc' && LIVE.on) syncOsc(m);
     if (m.type!=='osc' || !LIVE.on) return; const a = m.address; let r;
-    if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = {list:r[1], num:r[2]}; liveMark(); if ((!was || was.virt || was.list!==r[1] || was.num!==r[2]) && !(LIVE.resync > Date.now())) syCueFired(LIVE.active); }
-    else if ((r = /^\/eos\/out\/pending\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ LIVE.pending = {list:r[1], num:r[2]}; liveMark(); }
-    else if (/^\/eos\/out\/active\/cue$/.test(a) && !m.args?.length){ LIVE.active = null; liveMark(); }
+    if ((r = /^\/eos\/out\/active\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ const was = LIVE.active; LIVE.active = LIVE.eosA = {list:r[1], num:r[2]};
+      if (was?.virt){ const cs = show.cues, at = cs.indexOf(liveQ(LIVE.active)), p = LIVE.eosP && cs.indexOf(liveQ(LIVE.eosP)); LIVE.pending = at >= 0 && p > at ? LIVE.eosP : null; }   // a Go takes over from a virtual GO: drop its standby
+      liveMark(); if ((!was || was.virt || was.list!==r[1] || was.num!==r[2]) && !(LIVE.resync > Date.now())) syCueFired(LIVE.active); }
+    else if ((r = /^\/eos\/out\/pending\/cue\/([^/]+)\/([^/]+)$/.exec(a))){ LIVE.eosP = {list:r[1], num:r[2]}; if (!vgoAway()) LIVE.pending = LIVE.eosP; liveMark(); }   // a virtual GO keeps its own standby until Eos fires or Re-follow
+    else if (/^\/eos\/out\/active\/cue$/.test(a) && !m.args?.length){ LIVE.eosA = null; if (!LIVE.active?.virt) LIVE.active = null; liveMark(); }
     else if ((r = /^\/eos\/out\/notify\/cue\/([^/]+)/.exec(a))) lcueNotice(r[1], m.args||[]);
-    else if (LC.read && (r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && r[1]===LC.read.list && lcueReply(r, m.args||[])){}
+    else if (LC.read && (r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)(?:\/([^/]+)\/list\/(\d+)\/(\d+))?$/.exec(a)) && r[2]!=='count' && r[1]===LC.read.list && lcueReply(r, m.args||[])){}
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/count$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list && LIVE.pull.count==null){ const n = +m.args[0]||0; LIVE.pull.count = n;   // only the first count: the cue-list follower asks too
       if (!n){ toast('Eos reports no cues in list '+r[1]); clearTimeout(LIVE.pull.t); LIVE.pull=null; livePullEnd(); return; } livePullShow(); livePullMore(); }
     else if ((r = /^\/eos\/out\/get\/cue\/([^/]+)\/([^/]+)\/([^/]+)\/list\/(\d+)\/(\d+)$/.exec(a)) && LIVE.pull && r[1]===LIVE.pull.list){
@@ -1922,8 +1957,9 @@ async function livePullApply(p, complete){
    deleted, naming the cues. The notices are only collected; once the console has been quiet for LCUE_QUIET ms (and no push,
    compare or palette read is running, and nobody is typing on the cue sheet) spotGO reads just the named cues, PULL_WINDOW
    at a time. A cue that answers is added or relabelled; one the console answers as empty is gone, and goes the way Compare
-   handles it (deleted, or flagged if it has spot cards). A cue that never answers changes nothing. A notice for a range, or
-   for more than LCUE_MAX cues, reads nothing and offers Compare cues with Eos. Notices while spotGO pushes are its own
+   handles it (deleted, or flagged if it has spot cards). A cue that never answers changes nothing. A range in a notice
+   ("8-10") is a run of neighbouring cues, not a big change: spotGO reads its two ends and the sheet's cues between them.
+   A notice naming no cues, or more than LCUE_MAX in all, reads nothing and offers Compare cues with Eos. Notices while spotGO pushes are its own
    changes and are ignored. On by default, per computer (Eos menu, top right). */
 const LCUE_QUIET = 3000, LCUE_MAX = 40, LCUE_KEY = 'spotongo.liveCues';
 const LC = {nums:new Set(), big:false, t:null, read:null, on:(()=>{ try { return localStorage.getItem(LCUE_KEY)!=='off'; } catch { return true; } })()};
@@ -1934,7 +1970,9 @@ function lcueNotice(list, args){
   if (SY.run || Date.now() - (LC.pushEnd||0) < 2000) return;   // spotGO's own push (and its last notices): it changes cues that are already there
   const R = EosSync.notifyNums(args);
   dlog('sync', `Console notice: cue list ${list} changed${R.length ? ': '+R.map(([a,b])=>a===b?lcueNum(a):lcueNum(a)+'-'+lcueNum(b)).join(', ') : ' (no cues named)'}`);
-  if (!R.length || R.some(([lo,hi])=>hi-lo>1e-6)) LC.big = true; else R.forEach(([n])=>LC.nums.add(lcueNum(n)));
+  const list_ = String(list), known = show.cues.map(q => q.eos ? (String(q.eos.list)===list_ ? q.eos.num : null) : (/^\d+(\.\d+)?$/.test(String(q.lq||'').trim()) ? q.lq : null)).filter(n => n!=null);
+  const nums = R.length ? EosSync.notifyCues(R, known, LCUE_MAX) : null;
+  if (!nums) LC.big = true; else nums.forEach(n => LC.nums.add(n));
   if (LC.nums.size > LCUE_MAX) LC.big = true;
   lcueLater();
 }
@@ -1956,9 +1994,12 @@ function lcueMore(){ const R = LC.read; if (!R) return;
   while (R.q.length && R.sent - R.done < PULL_WINDOW){ liveSend(`/eos/get/cue/${R.list}/${R.q.shift()}`); R.sent++; } }
 function lcueIdle(R){ clearTimeout(R.t); R.t = setTimeout(()=>{ if (LC.read===R) lcueDone(R); }, PULL_IDLE); }
 function lcueStop(){ if (LC.read){ clearTimeout(LC.read.t); LC.read = null; } clearTimeout(LC.t); LC.t = null; LC.nums.clear(); LC.big = false; }
-/* A named cue's reply: /eos/out/get/cue/<list>/<num>/<part>/list/<i>/<count>. Count 0 with no arguments: the console has no such cue. */
+/* A named cue's reply: /eos/out/get/cue/<list>/<num>/<part>/list/<i>/<count>. A cue the console does not have answers
+   with just /eos/out/get/cue/<list>/<num> and no arguments (Eos 3.3), or with count 0. */
 function lcueReply(r, g){
-  const R = LC.read, k = eosNumKey(r[2]); if (!R.want.has(k) || r[4]!=='0' || r[3]!=='0') return !!R.want.has(k);
+  const R = LC.read, k = eosNumKey(r[2]); if (!R.want.has(k)) return false;
+  if (r[3]==null){ r[3] = '0'; r[4] = '0'; r[5] = '0'; }
+  if (r[4]!=='0' || r[3]!=='0' || R.cues.has(k) || R.gone.has(k)) return true;
   if (+r[5] > 0 && g.length) R.cues.set(k, {num:r[2], label: typeof g[2]==='string' ? g[2] : '', scene: typeof g[28]==='string' ? g[28] : ''});
   else R.gone.add(k);
   R.done++; lcueIdle(R);
@@ -2427,6 +2468,11 @@ function wkPaginate(){
   // the page box in CSS pixels; the print operation fits the width, so the height keeps the paper's proportions
   const W = Math.round((pw - 2*margin) * 96), H = Math.floor((ph - 2*margin) * 96 * .98);
   out.classList.add('wkm'); out.style.width = W+'px';
+  // an image still loading has no height yet: give it the most it can take, so the header is not measured short
+  for (const im of out.querySelectorAll('img')) if (!im.complete || !im.naturalHeight){ const mh = parseFloat(getComputedStyle(im).maxHeight); if (mh) im.style.height = mh+'px'; }
+  // WebKit lays the rows out a little taller when it prints than when they are measured here (about 1.5% on a full
+  // page), which pushed the footer off the bottom of full pages. So rows fill the page only to 97%.
+  const fill = Math.floor(H * .97);
   const pages = [];
   for (const sheet of sheets){
     const main = [...sheet.querySelectorAll(':scope > table')].reverse().find(t => t.tHead && t.tBodies[0]);
@@ -2448,13 +2494,26 @@ function wkPaginate(){
     let p = makePage(true);
     for (const u of units){
       u.forEach(r => p.body.append(r));
-      if (p.sh.scrollHeight > H && p.body.rows.length > u.length){ p = makePage(false); u.forEach(r => p.body.append(r)); }
+      if (p.sh.scrollHeight > fill && p.body.rows.length > u.length){ p = makePage(false); u.forEach(r => p.body.append(r)); }
     }
     // page numbers count the pages of this sheet
     const mine = pages.slice(first); mine.forEach((pg, i) => pg.querySelectorAll('.pgn').forEach(e => { e.textContent = pgText(e.dataset.f, i+1, mine.length); }));
   }
   for (const pg of pages) pg.style.height = H+'px';
   return {width: paper[0], height: paper[1], landscape, margin};
+}
+/* Print button. The sheets are laid out fresh, so the show logo and any font not used on screen yet are still loading
+   (WebKit loads data: images after the page asks for them). Cutting pages before they arrive measures a header without
+   its logo, and the page then runs off the paper. So wait for them (at most 1.5 s) before cutting and printing. */
+async function printSheets(){
+  const out = $('#printOut'); out.classList.remove('wkm'); out.style.width = ''; out.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS();
+  out.classList.add('wkm'); void out.offsetHeight;   // lay the sheets out once so their fonts start loading
+  await Promise.race([Promise.all([...out.querySelectorAll('img')].map(i => i.decode().catch(()=>{})).concat(document.fonts?.ready ?? [])),
+    new Promise(r => setTimeout(r, 1500))]);
+  out.classList.remove('wkm');
+  // page numbers need the pages known before printing, so the app cuts the sheets into pages itself (the Mac app always does, before it prints)
+  if (!wkMac() && out.querySelector('.pgn')) wkPaginate();
+  try{ window.print(); }catch{} if(inFrame) toast('If nothing printed, open spotGO in its own browser tab and print from there.');
 }
 const tfoot = (cols, foot) => `<tfoot><tr><td class="tf" colspan="${(cols.match(/<col\b/g)||[]).length}">${foot}</td></tr></tfoot>`;
 const pageCSS = () => { const L = curLayout(); return `@page{size:letter ${(L ? lbLandscape(L) : printMode==='master')?'landscape':'portrait'};margin:.35in}@page legal{size:legal landscape;margin:.35in}`; };
@@ -3658,6 +3717,18 @@ const EosSync = (() => {
     return out;
   }
   const inRanges = (ranges, num) => { const n = parseFloat(num); return isFinite(n) && ranges.some(r => n >= r[0] - 1e-9 && n <= r[1] + 1e-9); };
+  /* The cues to read for a notice. Eos names a run of neighbouring cues as one "lo-hi" range (recording 6 Cue Only can
+     name "8-10", the cues after it; deleting 6 names "6-7", the gap and the next cue), so a range is not "many changes":
+     it is its two ends plus every cue the sheet knows between them. known: cue numbers on the sheet. Numbers come back
+     as keys like "18.7" (a float 18.700000762939453 is rounded). Returns null when that is more than max cues. */
+  function notifyCues(ranges, known, max){
+    const k = n => String(+(+n).toFixed(3)), out = new Set();
+    for (const [lo, hi] of ranges || []){
+      out.add(k(lo)); out.add(k(hi));
+      if (hi - lo > 1e-6) for (const q of known || []){ const n = parseFloat(q); if (isFinite(n) && n > lo + 1e-6 && n < hi - 1e-6) out.add(k(n)); }
+    }
+    return max != null && out.size > max ? null : [...out].sort((a, b) => parseFloat(a) - parseFloat(b));
+  }
 
   /* Fill palette numbers by matching console palette labels to the values used on the cue sheet.
      labels: {CP:{'15':'NELL'}, ...}. Only blank entries are filled unless overwrite. Returns how many were filled. */
@@ -3673,7 +3744,7 @@ const EosSync = (() => {
     return n;
   }
 
-  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, labelable, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, parseTime, target, cueText};
+  return {FIELDS, KIND, KEYWORD, GET, VARS, PART_TPL, key, okNum, defaults, normalize, parseLevel, eosLevel, eosCue, track, groups, usedValues, plan, script, readout, compare, compareState, check, checkCue, palMatch, whichPal, palValues, valLabels, partLabel, labelable, stateBefore, insertIndex, fill, valueFor, matchLabels, notifyNums, inRanges, notifyCues, parseTime, target, cueText};
 })();
 if (typeof module !== 'undefined') module.exports = EosSync;
 /* ---------- Eos sync (Tools › Eos sync…): palette mapping, push to Eos (preview, then write), compare as we run ----------
@@ -5073,6 +5144,8 @@ const TOOLS_MENU = [
   {id:'clearEdits', label:'Clear edit highlights…', run:clearEdits, edit:true},
   null,
   {id:'virtualGo', label:'Virtual GO (Space)', run:()=>vgoSet(!VGO.on), checked:()=>VGO.on, hot:()=>MAC ? '⌥G' : 'Alt+G'},
+  {id:'vgoGoto', label:'Go to cue…', run:vgoGotoAsk, off:()=>!VGO.on || !show.cues.length, hot:()=>MAC ? '⌘G' : 'Ctrl+G'},
+  {id:'vgoRefollow', label:'Re-follow Eos', run:vgoRefollow, off:()=>!vgoAway()},
   null,
   {id:'eosSync', label:'Eos sync…', run:()=>{ view = 'cues'; setOpen('eos'); }, edit:true, badge:()=>SY.mism.length},
   {id:'eosSetup', label:'Eos sync setup…', run:()=>{ view = 'cues'; setOpen('eossetup'); }, edit:true},
@@ -5364,10 +5437,7 @@ main.addEventListener('click', async e=>{
   const b = e.target.closest('[data-act],[data-tog]'); if (!b) return;
   if (b.dataset.tog){ hidden.has(b.dataset.tog)?hidden.delete(b.dataset.tog):hidden.add(b.dataset.tog); render(); return; }
   const act = b.dataset.act;
-  if (act==='print'){ const out = $('#printOut'); out.classList.remove('wkm'); out.style.width = ''; out.innerHTML = sheetsHTML(); $('#pgsz').textContent = pageCSS();
-    // page numbers need the pages known before printing, so the app cuts the sheets into pages itself (the Mac app always does, before it prints)
-    if (!wkMac() && out.querySelector('.pgn')) wkPaginate();
-    try{ window.print(); }catch{} if(inFrame) toast('If nothing printed, open spotGO in its own browser tab and print from there.'); return; }
+  if (act==='print'){ printSheets(); return; }
   if (act==='goto'){ selCue = cueOf(b).id; view='cues'; render(); main.querySelector(`tr.cue[data-c="${selCue}"]`)?.scrollIntoView({block:'center'}); return; }
   if (act==='jumpLive'){ jumpLive(); return; }
   if (act==='vgoToggle'){ vgoSet(!VGO.on); return; }

@@ -13,6 +13,32 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.26.1 (December 10, 2026)
+
+### New
+
+- **Go to cue in Virtual GO.** While Virtual GO is on, Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… asks for a cue
+  number, as on the console, and makes that cue live on the sheet and on operator screens. Space then fires the next
+  spot cue after it. Leave the number empty to go to the selected cue.
+
+### Improved
+
+- **Re-follow Eos after a virtual GO.** When Virtual GO or Go to cue takes the sheet away from the cue the console says
+  is live, the Jump to live cue button turns into **Re-follow Eos** (also in Tools). It puts the console's cue back live
+  on the sheet and operator screens. A GO from the console still takes over on its own. Jump to live cue now also shows
+  when Virtual GO is on without Eos.
+
+### Fixed
+
+- **Cues recorded or deleted on the console are picked up again.** Eos names the cues after a newly recorded cue, and
+  the cue after a deleted one, as a range (for example "8-10"). spotGO took any range as "changed in many places" and
+  offered Compare instead. It now reads the cues in the range. A cue deleted on the console is now also removed from
+  the sheet: Eos answers a cue that is gone in a way spotGO did not recognise.
+- **Printed pages keep their footer.** In the desktop app on a Mac, a full page could print a little longer than
+  planned, so its footer and page number fell off the bottom of the paper. Pages now leave a little room spare.
+- **The first page of each sheet no longer runs off the paper.** The show logo could still be loading when the app
+  cut the sheets into pages, so the page with the header was planned too short. Print now waits for the logo first.
+
 ## 0.26.0 (December 10, 2026)
 
 Comes with desktop app 2.0.3.
