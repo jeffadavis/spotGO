@@ -71,7 +71,7 @@ Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
 - FileMaker Spot On import and export: open a show straight from its setup, characters and tracking FileMaker files
   (`.fmp12`), plus its SceneList file, or from File › Export Records exports (Merge `.mer`, Excel, or `.csv`). Export writes four Merge files
   that FileMaker's Import Records lines up by field name
-- Clean and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show setup
+- spotGO and Classic print layouts on letter paper (portrait per spot, landscape master), with the show graphic (logo) from Show setup
   at the top. It comes in from Spot On's Logo Small field, and export saves it as a picture file to insert back into FileMaker
 - Live Eos follow over OSC (TCP, SLIP) with cue highlight, and Compare cues with Eos (Tools, or the Eos pill): adds the console's new cues, corrects labels, deletes cues deleted on the console, and flags those with spot cards so they can be moved first. Cues recorded or deleted on the console are picked up as they happen, from the console's own change notices (no polling; Eos menu › Pick up cues recorded or deleted on the console)
 - Show setup (File › Show setup, or click the show name) opens over the cue sheet: production, followspots, characters, color frames, beam sizes,

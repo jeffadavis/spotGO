@@ -26,7 +26,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.27.1';
+const BRIDGE_VERSION = '0.28.0';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotGO/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -403,11 +403,23 @@ function setRole(sock, m, want, pin){
   m.role = m.local ? 'host' : want === 'edit' && !SHOW_LOCK && (!EDIT_PIN || String(pin || '') === EDIT_PIN) ? 'editor' : 'viewer';
   const denied = want === 'edit' && m.role === 'viewer' ? (SHOW_LOCK ? 'locked' : pin ? 'wrong-pin' : 'need-pin') : undefined;
   sendTo(sock, {type: 'welcome', id: m.id, role: m.role, pin: !!EDIT_PIN, lock: SHOW_LOCK, relay: true, denied: denied});
+  if (m.pres && !canEdit(m)) presSet(sock, m, null);
   if (before !== m.role && m.role === 'editor') log(`Editing turned on for ${m.ip}`);
 }
+/* Who is editing which field right now: each editor's app says where its cursor is ({c: cue, s: spot, q|f: field}) and the
+   helper passes it to the other computers. Nothing is saved or locked; it is only shown. Cleared when the sender leaves. */
+const presText = (x, n) => typeof x === 'string' ? x.slice(0, n || 60) : '';
+function presSet(sock, m, at, name){
+  const clean = at && typeof at === 'object' && (at.c || at.q || at.f) ? {c: presText(at.c), s: presText(at.s), q: presText(at.q), f: presText(at.f)} : null;
+  m.pres = clean ? {at: clean, name: presText(name, 40)} : null;
+  const t = JSON.stringify({type: 'pres', id: m.id, at: clean, name: m.pres ? m.pres.name : ''});
+  for (const c of clients){ if (c === sock) continue; const cm = meta.get(c); if (cm && cm.collab) wsSend(c, t); }
+}
 function collabMessage(sock, m, msg){
+  if (msg.type === 'pres'){ if (m.collab && canEdit(m)) presSet(sock, m, msg.at, msg.name); return true; }
   if (msg.type === 'hello'){ const first = !m.collab; m.collab = true; setRole(sock, m, msg.want, msg.pin);
-    if (first) sendTo(sock, {type: 'doc', rev: sharedRev, key: sharedKey, name: sharedName, show: shared});
+    if (first){ sendTo(sock, {type: 'doc', rev: sharedRev, key: sharedKey, name: sharedName, show: shared});
+      for (const c of clients){ const cm = meta.get(c); if (c !== sock && cm && cm.collab && cm.pres) sendTo(sock, {type: 'pres', id: cm.id, at: cm.pres.at, name: cm.pres.name}); } }
     sendPeers(); return true; }
   if (msg.type === 'edit'){ setRole(sock, m, msg.want || 'edit', msg.pin); sendPeers(); return true; }
   if (msg.type === 'load'){ if (!canEdit(m) || !msg.show || typeof msg.show !== 'object' || !Array.isArray(msg.show.cues)) return true;
@@ -559,7 +571,7 @@ server.on('upgrade', (req, sock) => {
         else if (msg.type === 'config'){ const h = String(msg.host || '').trim(), pt = +msg.port || 3037;
           if (h !== EOS_HOST || pt !== EOS_PORT){ EOS_HOST = h; EOS_PORT = pt; eosTry = 3038; saveSettings(); log(h ? `Console set to ${h}:${pt}` : 'Console cleared'); connectEos(); } }
         else if (msg.address) sendEos(msg.address, msg.args || []); } catch (e) {} } } });
-  const bye = () => { if (clients.delete(sock)){ const m = meta.get(sock); meta.delete(sock); log(local ? 'App disconnected' : 'Screen disconnected'); if (m && m.collab) sendPeers(); } };
+  const bye = () => { if (clients.delete(sock)){ const m = meta.get(sock); meta.delete(sock); if (m && m.pres) presSet(sock, m, null); log(local ? 'App disconnected' : 'Screen disconnected'); if (m && m.collab) sendPeers(); } };
   sock.on('close', bye); sock.on('error', bye);
 });
 // Share off closes every screen on another device and hides this computer from Join host; this computer's own windows stay
@@ -612,7 +624,8 @@ function connectEos(){
     sendEos('/eos/subscribe', [1]); sendEos('/eos/ping', ['followspot']);
     clearInterval(pingT); pingT = setInterval(() => sendEos('/eos/ping', ['followspot']), 5000); });
   sock.on('data', slipDecoder(pkt => { if (my !== gen) return; try { for (const m of oscDecode(pkt)){ const o = {type: 'osc', address: m.address, args: m.args};
-      if (/^\/eos\/out\/active\/cue(\/[^/]+\/[^/]+)?$/.test(m.address)) lastActive = JSON.stringify(o); else if (/^\/eos\/out\/pending\/cue\/[^/]+\/[^/]+$/.test(m.address)) lastPending = JSON.stringify(o);
+      if (m.address === '/eos/out/active/cue'){ if (!m.args || !m.args.length) lastActive = null; }   // progress of the live cue (with a value) must not replace the cue's name; no cue live clears it
+      else if (/^\/eos\/out\/active\/cue\/[^/]+\/[^/]+$/.test(m.address)) lastActive = JSON.stringify(o); else if (/^\/eos\/out\/pending\/cue\/[^/]+\/[^/]+$/.test(m.address)) lastPending = JSON.stringify(o);
       broadcast(o); } } catch (e) { log('Bad OSC packet', e.message); } }));
   sock.on('error', e => { if (my === gen && !eosUp) log('Eos not reachable:', e.code || e.message); });
   sock.on('close', () => { if (my !== gen) return; const was = eosUp; if (was) log('Lost Eos connection'); eosUp = false; clearInterval(pingT);

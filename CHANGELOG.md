@@ -5,13 +5,27 @@ the next time they open online. When a release also needs a new desktop app, its
 
 <!--
 How to add a release (read by .github/workflows/publish.yml and tools/release_notes.py):
-- Add changes under "## Unreleased" as they merge, in plain words a show's lighting team would use.
-- When you bump APP_VERSION for a release, rename "## Unreleased" to "## <version> (<Month day, year>)"
-  and start a new empty "## Unreleased" above it. Publish refuses to run without a section for the version.
-- Group a release's lines under "### New", "### Improved" and "### Fixed" (leave out any that are empty).
--->
+- Add changes under "## Unreleased
 
-## Unreleased
+## 0.28.0 (December 12, 2026)
+
+### New
+
+- **What's new window.** After spotGO updates itself, a window lists what changed since the version you last used. Close it
+  with Got it, and open it again any time from Help › What's new.
+- **See who is editing where.** In shared editing, the card or cue field someone else is typing in gets an outline in
+  their color with their name on the corner, on every screen. It clears when they leave the field or disconnect. It only
+  warns: nothing is locked, and the later edit still wins. It does not show in print or on operator screens. Hosts on
+  the desktop app need the next desktop release for this.
+- **The live cue shows on joined computers.** A computer joined to a host now marks the live and next cue and offers
+  Jump to live cue from the host's console, without turning on Eos itself, and a screen that joins late sees the live
+  cue right away. Hosts on the desktop app need the next desktop release for the late-joiner part.
+
+### Improved
+
+- **The Clean sheet layout is now called spotGO.** Print sheets, the layout builder and the help text use the new name. Shows and layouts you already saved keep working. New shows start on the Classic layout.
+- **Command line suggestions.** Tab takes the suggestion you arrowed to on a blank entry, and Enter keeps exactly what
+  you typed.
 
 ## 0.27.1 (December 12, 2026)
 
