@@ -5,13 +5,52 @@ the next time they open online. When a release also needs a new desktop app, its
 
 <!--
 How to add a release (read by .github/workflows/publish.yml and tools/release_notes.py):
-- Add changes under "## Unreleased" as they merge, in plain words a show's lighting team would use.
-- When you bump APP_VERSION for a release, rename "## Unreleased" to "## <version> (<Month day, year>)"
-  and start a new empty "## Unreleased" above it. Publish refuses to run without a section for the version.
-- Group a release's lines under "### New", "### Improved" and "### Fixed" (leave out any that are empty).
--->
+- Add changes under "## Unreleased
 
-## Unreleased
+## 0.27.0 (December 12, 2026)
+
+### New
+
+- **Terms of use on first run.** The first time spotGO opens on a device it shows a short "provided as is, no warranty, use
+  at your own risk" notice with an Accept button, and asks again if the wording changes. Help › Terms of use… shows it
+  again any time.
+
+- **Join Discord from the Help menu.** Help › Join Discord opens the spotGO Discord invite in your browser, where you
+  can ask questions, share ideas and hear about new releases. Desktop apps from before this release copy the link
+  instead, for you to paste into a browser.
+
+- **spotON classic cue cards.** Each spot entry on the cue sheet now has the fields where Spot On puts them: action, level
+  and icon across the top, the character beside the location, then color, size and time, with the note across the bottom.
+  Open Display options and pick Compact under Cue card layout to keep the tighter card. It is saved on each device, not
+  in the show.
+
+### Improved
+
+- **Color change bars print at the first chance to change.** On Clean and custom sheets, a spot's color change bar now
+  prints right after the last cue in the old color, such as the cue the spot goes out in, so the operator can change
+  color while the spot is dark. Before, it printed right before the cue that uses the new color. A change with no cues
+  in between prints where it did. Each spot's first color now prints at the top of the sheet, before the first cue.
+
+- **Spot cards only where a spot has a cue.** On the cue sheet, a spot that is off or only tracking no longer shows a
+  card, so you can see at a glance where cues are placed. Click or tab into the empty space and the card comes up to
+  type into; hovering outlines it so it still looks clickable.
+
+- **Lighter console search.** While the Eos window is open, spotGO now asks the network for consoles far less often:
+  once per network instead of also over VPN links, every 10 seconds instead of every 3 once a console is found, and
+  Nomad on the same computer gets one request instead of two and shows up once instead of twice. Needs the next desktop app.
+
+- **Keys for editing a spot entry.** On the cue sheet, Escape now cancels an edit and puts the old value back. Enter
+  saves and stops editing, so a one-off change no longer opens the same field on the next cue. Tab and Shift+Tab save
+  and move between fields. To fill down a column, Cmd+Enter (Ctrl+Enter on Windows) saves and opens the same field on
+  the next cue, adding a cue at the end of the sheet; with Shift it goes to the cue above.
+
+- **New reticle icons.** The app, document and browser tab icons now use the reticle O. The desktop apps pick the new icon up with the next desktop release.
+
+### Fixed
+
+- **Cue sheet on older Macs.** The desktop app for OS X 10.11 to macOS 10.14 draws the cue sheet correctly again, and the
+  highlights in settings and the connection pill use plain colors there. Nothing changes on other computers. This is
+  the last desktop app for those Macs (desktop 1.0.5); macOS 10.15 and later use the current desktop app.
 
 ## 0.26.1 (December 10, 2026)
 

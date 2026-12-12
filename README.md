@@ -39,8 +39,9 @@ Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
 | Download | For |
 | --- | --- |
 | `spotGO-<version>-mac.dmg` | macOS 13 Ventura or later (Intel and Apple Silicon) |
-| `spotGO-<version>-mac-10.11-and-later.zip` | Older Macs, OS X 10.11 El Capitan or later |
 | `spotGO-<version>-windows-setup.exe` | Windows 10 or later |
+
+**Older Macs (OS X 10.11 El Capitan to macOS 10.14 Mojave).** The current desktop app needs macOS 10.15 or later. The last version for older Macs is [desktop 1.0.5](https://github.com/jeffadavis/spotGO/releases/tag/desktop-v1.0.5) (`spotGO-1.0.5-mac-10.11-and-later.zip`). It is no longer updated as an app, but the show editor inside still updates itself each time it opens online.
 
 - **Same files everywhere.** The desktop app and the browser read and write the same `.spotgo` files.
   On an iPad, use the browser version and File › Open.

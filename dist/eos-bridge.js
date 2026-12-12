@@ -26,7 +26,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.26.1';
+const BRIDGE_VERSION = '0.27.0';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotGO/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -450,19 +450,33 @@ function startNearby(){
 }
 /* consoles: Eos consoles and Nomad on this network, for the app's quick connect buttons. Each GET /consoles from the app
    (every 3 seconds, only while its Eos panel or console IP box is open) sends ETC's discovery request, OSC
-   /etc/discovery/request over UDP to port 3034, to each network's broadcast address and to this computer, at most once
-   every 2.5 seconds; nothing is sent between asks, so every console answer is one the app asked for. The list holds the
-   consoles that answered (OSC: port, name, {uid}, version). Eos answers when Setup > Network > Interface > "Visible to
-   remotes" is on. 30 seconds after the last ask the socket closes. SPOTGO_ETC_DISCOVERY_PORT moves the port (for tests). */
+   /etc/discovery/request over UDP to port 3034, once to each real network's broadcast address and to this computer;
+   nothing is sent between asks, so every console answer is one the app asked for. Eos writes a line to its log for every
+   request it gets (and tries to answer on each of its own network links), so the helper asks as little as it can:
+   - only networks a console can be on: no VPN or AirDrop links (utun, awdl, llw...) and no point-to-point /31 or /32
+   - not to 127.0.0.1 once Nomad on this computer has answered a broadcast, so it gets one request, not two
+   - every 2.5 seconds while nothing has answered, then every 10 seconds once a console is listed
+   A console that answers on several networks (or Nomad on this computer, from its own network address) is listed once, by
+   its uid; one on this computer is listed as 127.0.0.1. The list holds the consoles that answered (OSC: port, name, {uid},
+   version). Eos answers when Setup > Network > Interface > "Visible to remotes" is on. 30 seconds after the last ask the
+   socket closes. SPOTGO_ETC_DISCOVERY_PORT moves the port (for tests). */
 const Consoles = (() => {
-  const PORT = +process.env.SPOTGO_ETC_DISCOVERY_PORT || 3034, GAP = 2500, KEEP = 8000, IDLE = 30000;
+  const PORT = +process.env.SPOTGO_ETC_DISCOVERY_PORT || 3034, GAP = 2500, SLOW = 10000, KEEP = 25000, IDLE = 30000;
+  const SKIP = /^(utun|awdl|llw|ipsec|ppp|gif|stf|tun|tap|wg|tailscale|zt)/i;
   const dgram = require('dgram'), found = new Map();
-  let sock = null, idleT = null, sent = 0, err = '';
-  const targets = () => { const out = ['127.0.0.1'];
-    for (const n of [].concat.apply([], Object.values(os.networkInterfaces()))){
-      if (!n || n.family !== 'IPv4' || n.internal || !n.netmask) continue;
-      const a = n.address.split('.').map(Number), m = n.netmask.split('.').map(Number), b = a.map((x, i) => (x | (~m[i] & 255)) & 255).join('.');
-      if (out.indexOf(b) < 0) out.push(b); }
+  let sock = null, idleT = null, sent = 0, err = '', local = null;   // local: {at, ip} when Nomad here last answered a broadcast
+  const ifs = () => [].concat.apply([], Object.entries(os.networkInterfaces()).map(([name, l]) => (l || []).map(n => Object.assign({name}, n))))
+    .filter(n => n.family === 'IPv4' && !n.internal);
+  const networks = () => { const out = [];
+    for (const n of ifs()){
+      if (SKIP.test(n.name) || !n.netmask) continue;
+      const m = n.netmask.split('.').map(Number), bits = m.reduce((c, x) => c + x.toString(2).split('1').length - 1, 0); if (bits >= 31) continue;
+      const a = n.address.split('.').map(Number), b = a.map((x, i) => (x | (~m[i] & 255)) & 255).join('.');
+      if (b !== n.address) out.push({ip: n.address, bcast: b}); }
+    return out; };
+  const targets = () => { const nets = networks(), here = local && Date.now() - local.at <= KEEP && nets.some(n => n.ip === local.ip);
+    const out = here ? [] : ['127.0.0.1'];
+    for (const n of nets) if (out.indexOf(n.bcast) < 0) out.push(n.bcast);
     return out; };
   function ask(){ if (!sock) return; sent = Date.now(); const req = oscEncode('/etc/discovery/request', [sock.address().port, 'spotGO']);
     for (const t of targets()) try { sock.send(req, PORT, t, () => {}); } catch (e) {} }
@@ -471,15 +485,22 @@ const Consoles = (() => {
     err = ''; const s = sock = dgram.createSocket('udp4');
     s.on('error', e => { err = e.message; log('Console discovery is off:', e.message); close(); });
     s.on('message', (buf, rinfo) => { let msgs; try { msgs = oscDecode(buf); } catch (e) { return; }
+      // Nomad on this computer answers a broadcast from this computer's own network address
+      const here = rinfo.address !== '127.0.0.1' && ifs().some(n => n.address === rinfo.address), address = here ? '127.0.0.1' : rinfo.address;
       for (const m of msgs){ if (!/discovery/i.test(m.address) || /request$/i.test(m.address)) continue;
-        const a = m.args || [], str = v => typeof v === 'string' ? v : '', uid = str(a[2]).replace(/^\{|\}$/g, ''), address = rinfo.address;
-        found.set(address, {name: str(a[1]) || address, address, port: typeof a[0] === 'number' ? a[0] : 0, uid, version: str(a[3]), seen: Date.now()}); } });
+        const a = m.args || [], str = v => typeof v === 'string' ? v : '', uid = str(a[2]).replace(/^\{|\}$/g, ''), now = Date.now();
+        if (here) local = {at: now, ip: rinfo.address};
+        // one entry per console, however many networks it answered on; keep the address it was first listed at
+        const key = uid || address, old = found.get(key);
+        if (old && old.address !== address && now - old.seen <= KEEP) old.seen = now;
+        else found.set(key, {name: str(a[1]) || address, address, port: typeof a[0] === 'number' ? a[0] : 0, uid, version: str(a[3]), seen: now}); } });
     s.bind(0, () => { if (sock !== s) return; try { s.setBroadcast(true); } catch (e) {} ask(); });
   }
   return {
     list(){ clearTimeout(idleT); idleT = setTimeout(close, IDLE);
-      if (!sock) open(); else if (Date.now() - sent >= GAP && sent) ask();
       const now = Date.now(); for (const [k, c] of found) if (now - c.seen > KEEP) found.delete(k);
+      // quick while looking; once a console is listed, now and then is enough to keep the list fresh
+      if (!sock) open(); else if (sent && now - sent >= (found.size ? SLOW : GAP)) ask();
       const consoles = Array.from(found.values()).map(c => ({name: c.name, address: c.address, port: c.port, uid: c.uid, version: c.version}))
         .sort((x, y) => x.name.toLowerCase() < y.name.toLowerCase() ? -1 : x.name.toLowerCase() > y.name.toLowerCase() ? 1 : x.address < y.address ? -1 : 1);
       return {on: !err, consoles}; },
