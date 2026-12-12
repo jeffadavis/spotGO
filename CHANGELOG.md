@@ -5,7 +5,35 @@ the next time they open online. When a release also needs a new desktop app, its
 
 <!--
 How to add a release (read by .github/workflows/publish.yml and tools/release_notes.py):
-- Add changes under "## Unreleased
+- Add changes under "## Unreleased" as they merge, in plain words a show's lighting team would use.
+- When you bump APP_VERSION for a release, rename "## Unreleased" to "## <version> (<Month day, year>)"
+  and start a new empty "## Unreleased" above it. Publish refuses to run without a section for the version.
+- Group a release's lines under "### New", "### Improved" and "### Fixed" (leave out any that are empty).
+-->
+
+## Unreleased
+
+## 0.27.1 (December 12, 2026)
+
+### Improved
+
+- **Resize the LQ column.** Drag the right edge of the LQ heading to make it wider or narrower, and double-click to
+  reset it, as with the spot columns.
+- **Spot frames are filled with their color.** The color frames at the top of each spot column now show their color,
+  so they read at a glance.
+- **Narrower classic cards.** The spotON classic card starts at a width closer to the original, and keeps its own saved
+  column widths, separate from the compact card.
+
+### Fixed
+
+- **Dragging a spot column follows the mouse.** Columns now keep exactly the width you set, so the edge stays under
+  the pointer, and typing in a field no longer changes a column's width, on either card layout.
+- **Classic cards had a double border.** The thin cell lines around each card are gone, so the card border is the
+  only line, as in Spot On.
+- **Enter in the command line stays on the row.** It commits the change and stays where you are, so you can make
+  several changes to one cue in a row. Use the arrow keys to move to another cue.
+- **Jump to live cue stays hidden without Eos.** Turning on Space GO no longer shows it when there is no console
+  connected.
 
 ## 0.27.0 (December 12, 2026)
 

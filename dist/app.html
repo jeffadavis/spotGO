@@ -77,27 +77,29 @@ footer.st{display:flex;gap:16px;padding:5px 14px;font-size:12.5px;color:var(--mu
 .filemenu .mchk{width:1em;flex:none;font-style:normal;text-align:center}
 .gridcol{display:grid;grid-template-rows:auto 1fr;min-height:0}
 .gridwrap{overflow:auto;min-height:0}
-table.grid{border-collapse:separate;border-spacing:0}
+table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed}
 .grid th,.grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;vertical-align:top;background:var(--panel)}
 .grid thead th{position:sticky;top:0;z-index:3;padding:6px 8px;text-align:left;font-weight:600}
 .grid .stk{position:sticky;left:0;z-index:2}
 .grid thead .stk{z-index:4}
 .grid .num{width:44px;min-width:44px;text-align:center;font-size:12px;color:var(--mute);padding-top:8px}
-.grid .lq{left:44px;width:112px;min-width:112px;max-width:112px;padding:4px 2px}
+.grid .lq{left:44px;padding:4px 2px;overflow:hidden}
+.grid thead th.lq{position:sticky}
 .grid .lq input{width:100%;font:700 19px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif;text-align:center;padding:4px 2px;background:transparent;border-color:transparent}
 .grid .lq input.pg{font:13px Cabin,Calibri,"Trebuchet MS",sans-serif;color:var(--mute);margin-top:2px;text-overflow:ellipsis}
-.spoth{min-width:350px;width:350px}
+td.cell{overflow:hidden}
 /* drag the right edge of a spot heading to resize that column (per device); double-click resets it */
-.spoth .colrs{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;z-index:1}
-.spoth .colrs::after{content:"";position:absolute;top:5px;bottom:5px;right:2px;width:3px;border-radius:2px;background:var(--acc);opacity:0;transition:opacity .12s}
-.spoth:hover .colrs::after{opacity:.3}.spoth .colrs:hover::after,.spoth .colrs.on::after{opacity:1}
+.colrs{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;z-index:1}
+.colrs::after{content:"";position:absolute;top:5px;bottom:5px;right:2px;width:3px;border-radius:2px;background:var(--acc);opacity:0;transition:opacity .12s}
+.spoth:hover .colrs::after,.grid th.lq:hover .colrs::after{opacity:.3}.colrs:hover::after,.colrs.on::after{opacity:1}
 body.colrsz,body.colrsz *{cursor:col-resize!important;user-select:none}
 .spoth .nm{font:700 17px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif}
 .spoth .op{color:var(--mute);font-weight:400;font-size:13px}
 .frames{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
 .frames span{font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-weight:500}
+.frames span.fc{font-weight:600}
 tr.scene td{background:var(--scene);color:var(--sceneInk);font:700 15px/1 Cabin,Calibri,"Trebuchet MS",sans-serif;letter-spacing:.3px;padding:7px 10px;text-align:center}
-tr.scene td span{position:sticky;left:200px}
+tr.scene td span{position:sticky;left:calc(var(--lqw,112px) + 88px)}
 tr.scene.song td{background:var(--song);color:var(--songInk)}
 tr.scene.act td{background:var(--ink);color:var(--panel);font-size:17px;letter-spacing:1.5px;padding:9px 10px}
 .songmk{font-weight:400;margin-right:6px}
@@ -308,6 +310,7 @@ body:not(.cardclassic) .vals>[data-f=location]:has(+ [data-f=note]:empty)+[data-
 /* spotON classic card (the default; Display options can switch to the compact card). Same fields as the compact card, laid out
    as in Spot On: action | level | icon, character beside location, frame | size | time, note across the bottom */
 body.cardclassic .vals,body.cardclassic .blk{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,22px);grid-auto-rows:22px;gap:0;margin:5px 6px;padding:0;border-radius:3px}
+body.cardclassic .grid td.cell{border-right:0;border-bottom:0}   /* as in Spot On, the cards are not set in a ruled grid: the card border is the only line */
 body.cardclassic .vals:not(:empty),body.cardclassic .blk{border:1.5px solid var(--ink)}
 body.cardclassic .vals>span,body.cardclassic .blk input{border:0 solid var(--line);border-radius:0;background:transparent;padding:0 4px;justify-content:center;text-align:center}
 body.cardclassic .vals>span.al{background:transparent}
@@ -315,7 +318,8 @@ body.cardclassic .blk .act{display:contents}body.cardclassic .blk .act::after{di
 body.cardclassic .vals>[data-f=action],body.cardclassic .blk .act input{grid-column:1 / 4;grid-row:1}
 body.cardclassic .vals>[data-f=intensity],body.cardclassic .blk>[data-f=intensity]{grid-column:4 / 6;grid-row:1;border-left-width:1px}
 body.cardclassic .vals>.ico,body.cardclassic .blk .ic{grid-column:6;grid-row:1;border-left-width:1px;justify-content:center;align-items:center;display:flex}
-body.cardclassic .vals>[data-f=character],body.cardclassic .blk>[data-f=character]{grid-column:1 / 4;grid-row:2 / 4;border-top-width:1px;font:700 16px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif}
+body.cardclassic .vals>[data-f=character],body.cardclassic .blk>[data-f=character]{grid-column:1 / 4;grid-row:2 / 4;border-top-width:1px;font:700 15px/1.1 Cabin,Calibri,"Trebuchet MS",sans-serif}
+body.cardclassic .vals>[data-f=character]{white-space:normal;overflow-wrap:anywhere;line-height:1.05;text-overflow:clip}   /* a long name wraps onto its second line like Spot On's */
 body.cardclassic .vals>[data-f=location],body.cardclassic .blk>[data-f=location]{grid-column:4 / 7;grid-row:2;border-top-width:1px;border-left-width:1px;font-size:14.5px}
 body.cardclassic .vals>[data-f=frame],body.cardclassic .blk>[data-f=frame]{grid-column:4;grid-row:3;border-top-width:1px;border-left-width:1px}
 body.cardclassic .vals>[data-f=size],body.cardclassic .blk>[data-f=size]{grid-column:5;grid-row:3;border-top-width:1px;border-left-width:1px}
@@ -818,7 +822,7 @@ body.viewer td.num{cursor:default}
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.27.0';
+const APP_VERSION = '0.27.1';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1287,12 +1291,20 @@ function renderNow(){
 function spotsRTL(){ try { return localStorage.getItem('spotongo.spotOrder') === 'rtl'; } catch { return false; } }
 const orderedSpots = () => spotsRTL() ? [...show.spots].reverse() : show.spots;
 const visSpots = () => orderedSpots().filter(p=>!hidden.has(p.id));
-const SPOTW = {key:'spotongo.spotWidths', def:350, min:250, max:900};
-function spotWidths(){ try { return JSON.parse(localStorage.getItem(SPOTW.key) || '{}') || {}; } catch { return {}; } }
-const clampW = w => Math.min(SPOTW.max, Math.max(SPOTW.min, Math.round(w)));
-function spotW(id){ const w = +spotWidths()[id]; return w ? clampW(w) : SPOTW.def; }
-const spotNx = w => Math.max(0, Math.round((w - SPOTW.def) * .6));   // width of the note's extra track, see .vals,.blk
-function setSpotW(id, w){ const m = spotWidths(); if (w == null) delete m[id]; else m[id] = clampW(w); try { localStorage.setItem(SPOTW.key, JSON.stringify(m)); } catch {} }
+/* each card layout keeps its own widths: the classic card is much narrower than the compact one, so a width set for one never carries to the other.
+   The LQ column ('lq') is resized the same way, and is shared by both layouts */
+const SPOTW = {compact:{key:'spotongo.spotWidths', def:350, min:250, max:900}, classic:{key:'spotongo.spotWidthsClassic', def:260, min:200, max:900}, lq:{key:'spotongo.lqWidth', def:112, min:70, max:260}};
+const widthSpec = id => id==='lq' ? SPOTW.lq : cardClassic() ? SPOTW.classic : SPOTW.compact;
+function spotWidths(spec = widthSpec()){ try { return JSON.parse(localStorage.getItem(spec.key) || '{}') || {}; } catch { return {}; } }
+const clampW = (w, id) => { const sp = widthSpec(id); return Math.min(sp.max, Math.max(sp.min, Math.round(w))); };
+function spotW(id){ const sp = widthSpec(id), w = id==='lq' ? +localStorage.getItem(sp.key) : +spotWidths(sp)[id]; return w ? clampW(w, id) : sp.def; }
+const spotNx = w => Math.max(0, Math.round((w - SPOTW.compact.def) * .6));   // width of the note's extra track, see .vals,.blk
+function setSpotW(id, w){ const sp = widthSpec(id);
+  try { if (id==='lq'){ if (w == null) localStorage.removeItem(sp.key); else localStorage.setItem(sp.key, String(clampW(w, id))); return; }
+    const m = spotWidths(sp); if (w == null) delete m[id]; else m[id] = clampW(w, id); localStorage.setItem(sp.key, JSON.stringify(m)); } catch {} }
+/* table-layout is fixed, so a column is exactly the width set here whatever is typed in it; the sheet is the sum of its columns */
+const NUM_W = 44;
+const gridWidth = vs => NUM_W + spotW('lq') + vs.reduce((a,p)=>a+spotW(p.id), 0);
 function datalists(){
   return `<datalist id="dlA">${show.actions.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
   <datalist id="dlC">${show.characters.map(c=>`<option value="${esc(c.character)}">`).join('')}</datalist>
@@ -1322,8 +1334,13 @@ function jumpToScene(id){ const g = main.querySelector('.gridwrap'), tr = main.q
   const head = tr.previousElementSibling?.classList.contains('scene') ? tr.previousElementSibling : tr, th = g.querySelector('thead')?.offsetHeight || 0;
   g.scrollTop += head.getBoundingClientRect().top - g.getBoundingClientRect().top - th; selectCue(id); }
 
+/* a color frame at the top of a spot column: filled with its color from the show's color table, and plain with a border where it has none */
+function frameChip(f, n){ const hex = colorEntry(f)?.hex;
+  if (!okHex(hex)) return `<span>${n} ${esc(f)}</span>`;
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16), dark = (r*299 + g*587 + b*114) / 1000 < 140;
+  return `<span class="fc" style="background:${hex};border-color:color-mix(in srgb,${hex} 60%,#000);color:${dark ? '#fff' : '#111'}">${n} ${esc(f)}</span>`; }
 function cueView(){
-  const vs = visSpots(), SN = spotNums(), NX = Object.fromEntries(vs.map(p=>[p.id, spotNx(spotW(p.id))])); let prevScene = null; const classic = cardClassic();
+  const vs = visSpots(), SN = spotNums(), classic = cardClassic(), NX = Object.fromEntries(vs.map(p=>[p.id, classic ? 0 : spotNx(spotW(p.id))])); let prevScene = null;
   const rows = show.cues.map((q,i)=>{
     let h = '';
     if (q.scene !== prevScene && q.scene){ h += `<tr class="scene${sceneCls(q.scene)}"><td colspan="${vs.length+2}"><span>${songMark(q.scene)}${esc(q.scene)}</span></td></tr>`; }
@@ -1358,8 +1375,8 @@ function cueView(){
       ${(()=>{ const ss = sceneStarts(); return ss.length ? `<select id="jumpSc" style="max-width:220px" aria-label="Jump to scene" title="Scroll to the start of a scene or song"><option value="">Jump to scene…</option>${ss.map(s=>`<option value="${s.id}">${isSong(s.scene)?'♪ ':''}${esc(s.scene)}</option>`).join('')}</select>` : ''; })()}
       <label class="hint" for="jump">Jump to LQ</label><input id="jump" style="width:90px" placeholder="e.g. 17">
       <button data-act="add">+ Cue after selected</button></div>
-    <div class="gridwrap"><table class="grid"><thead><tr><th class="num stk">#</th><th class="lq stk" style="text-align:center">LQ</th>
-      ${vs.map(p=>`<th class="spoth" data-s="${p.id}" style="${spotW(p.id)===SPOTW.def?'':`width:${spotW(p.id)}px;min-width:${spotW(p.id)}px`}"><span class="colrs" data-rs="${p.id}" title="Drag to resize · double-click to reset" aria-hidden="true"></span><div class="nm"><span class="spn">${show.spots.indexOf(p)+1}</span>${esc(p.name)} <span class="op">${esc(p.operator)}${p.location?' · '+esc(p.location):''}</span></div><div class="frames">${p.frames.map((f,i)=>f?`<span>${i+1} ${esc(f)}</span>`:'').join('')}</div></th>`).join('')}
+    <div class="gridwrap"><table class="grid" style="width:${gridWidth(vs)}px;--lqw:${spotW('lq')}px"><colgroup><col class="cnum" style="width:${NUM_W}px"><col class="clq" style="width:${spotW('lq')}px">${vs.map(p=>`<col data-s="${p.id}" style="width:${spotW(p.id)}px">`).join('')}</colgroup><thead><tr><th class="num stk">#</th><th class="lq stk" style="text-align:center">LQ<span class="colrs" data-rs="lq" title="Drag to resize · double-click to reset" aria-hidden="true"></span></th>
+      ${vs.map(p=>`<th class="spoth" data-s="${p.id}"><span class="colrs" data-rs="${p.id}" title="Drag to resize · double-click to reset" aria-hidden="true"></span><div class="nm"><span class="spn">${show.spots.indexOf(p)+1}</span>${esc(p.name)} <span class="op">${esc(p.operator)}${p.location?' · '+esc(p.location):''}</span></div><div class="frames">${p.frames.map((f,i)=>f?frameChip(f, i+1):'').join('')}</div></th>`).join('')}
     </tr></thead><tbody>${rows}</tbody></table>
     <div class="addend"><button class="addq" data-act="addEnd" title="Add a cue at the end" aria-label="Add a cue at the end">+</button></div>
     ${vs.length?'':'<div class="empty">All spots are hidden. Turn one on above.</div>'}</div></div>
@@ -1405,7 +1422,7 @@ function jumpLive(){ if (vgoAway()){ vgoRefollow(); return; }
   tr.scrollIntoView({block:'center', behavior:'smooth'}); }
 /* the button above the sheet: Jump to live cue, or Re-follow Eos once a virtual GO has moved the sheet off the console's cue */
 function jlBtn(){ const away = vgoAway(), e = LIVE.eosA;
-  return `<button id="jumpLive" class="jlive${away ? ' away' : ''}" data-act="jumpLive"${LIVE.on || VGO.on ? '' : ' hidden'} title="${away ? `Go back to the cue live on the console${e ? ' (Eos Q '+esc(e.num)+')' : ''} and follow Eos again` : 'Scroll to the live cue'}"${away || liveCueRow() ? '' : ' disabled'}><span class="dot"></span>${away ? 'Re-follow Eos' : 'Jump to live cue'}</button>`; }
+  return `<button id="jumpLive" class="jlive${away ? ' away' : ''}" data-act="jumpLive"${LIVE.on ? '' : ' hidden'} title="${away ? `Go back to the cue live on the console${e ? ' (Eos Q '+esc(e.num)+')' : ''} and follow Eos again` : 'Scroll to the live cue'}"${away || liveCueRow() ? '' : ' disabled'}><span class="dot"></span>${away ? 'Re-follow Eos' : 'Jump to live cue'}</button>`; }
 function jlSync(){ const b = $('#jumpLive'); if (b) b.outerHTML = jlBtn(); }
 /* ---------- Virtual GO: Space fires the next spot cue, for a spot caller running a show by hand or a cue the console doesn't fire.
    Alt+G, Tools › Virtual GO or the Space GO button turns it on (per computer). The cue goes live on the sheet as a console GO would,
@@ -1623,7 +1640,7 @@ function collabLeave(){
 function liveSwitches(eos = LIVE.on, share = LIVE.share){
   if (LIVE.ws?.readyState===1 && !LIVE.server) LIVE.ws.send(JSON.stringify({type:'switches', eos:!!eos, share:!!share})); }
 function connAct(act, b){
-  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=LIVE.eosA=LIVE.eosP=null; liveSwitches();
+  if (act==='liveToggle'){ LIVE.on = !LIVE.on; LIVE.active=LIVE.pending=LIVE.eosA=LIVE.eosP=null; liveSwitches(); jlSync();
     if (LIVE.on){ if (LIVE.ws?.readyState===1 && LIVE.host==='' && !remoteClient()) setTimeout(liveSetHost, 50); liveConnect(); } else if (!wantConn()){ LIVE.ws?.close(); LIVE.ws=null; }
     render(); return true; }
   if (act==='shareToggle'){ LIVE.share = !LIVE.share; liveSwitches();
@@ -5162,14 +5179,16 @@ document.addEventListener('keydown', e=>{ if (e.key==='Escape' && SET.open && !d
 document.addEventListener('click', e=>{ if (e.target.closest?.('[data-setopen]') && !VIEWER){ e.preventDefault(); SET.open ? setClose() : setOpen(); } });
 /* resize a spot column by dragging the right edge of its heading */
 $('#main').addEventListener('pointerdown', e=>{ const h = e.target.closest?.('.colrs'); if (!h || e.button !== 0) return; e.preventDefault(); e.stopPropagation();
-  const th = h.closest('th'), id = h.dataset.rs, x0 = e.clientX, w0 = th.getBoundingClientRect().width;
-  h.setPointerCapture?.(e.pointerId); h.classList.add('on'); document.body.classList.add('colrsz');
-  const tds = main.querySelectorAll(`td.cell[data-s="${id}"]`);
-  const mv = ev => { const w = clampW(w0 + ev.clientX - x0), nx = spotNx(w) + 'px'; th.style.width = th.style.minWidth = w + 'px'; tds.forEach(td => td.style.setProperty('--nx', nx)); };
+  const id = h.dataset.rs, w0 = spotW(id), x0 = e.clientX, tbl = h.closest('table'), col = tbl.querySelector(id==='lq' ? 'col.clq' : `col[data-s="${id}"]`);
+  const tds = id==='lq' ? [] : main.querySelectorAll(`td.cell[data-s="${id}"]`), others = tbl.querySelectorAll('col:not(.cnum)');
+  h.setPointerCapture?.(e.pointerId); h.classList.add('on'); document.body.classList.add('colrsz'); let w = w0;
+  /* the width follows the pointer one to one: the start width and the pointer's start are fixed, and the table is the sum of its columns */
+  const mv = ev => { w = clampW(w0 + ev.clientX - x0, id); col.style.width = w + 'px'; if (id==='lq') tbl.style.setProperty('--lqw', w + 'px'); else { const nx = (cardClassic() ? 0 : spotNx(w)) + 'px'; tds.forEach(td => td.style.setProperty('--nx', nx)); }
+    tbl.style.width = NUM_W + [...others].reduce((a,c)=>a + parseFloat(c.style.width), 0) + 'px'; };
   const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
-    h.classList.remove('on'); document.body.classList.remove('colrsz'); if (th.style.width) setSpotW(id, parseFloat(th.style.width)); };
+    h.classList.remove('on'); document.body.classList.remove('colrsz'); if (w !== w0) setSpotW(id, w); };
   h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up); });
-$('#main').addEventListener('dblclick', e=>{ const h = e.target.closest?.('.colrs'); if (!h) return; setSpotW(h.dataset.rs, null); const th = h.closest('th'); th.style.width = th.style.minWidth = ''; main.querySelectorAll(`td.cell[data-s="${h.dataset.rs}"]`).forEach(td => td.style.removeProperty('--nx')); });
+$('#main').addEventListener('dblclick', e=>{ const h = e.target.closest?.('.colrs'); if (!h) return; setSpotW(h.dataset.rs, null); render(); });
 $('#main').addEventListener('click', e=>{ if (e.target.closest?.('.colrs')) e.stopPropagation(); }, true);
 /* Show/Edit: per computer. A client can edit while the host runs in Show, unless the host locks everyone to Show */
 function setMode(showMode){
@@ -5948,7 +5967,7 @@ function cmdPosAt(x){
 
 function cmdLegend(){
   const k = MAC ? '⌃' : 'Ctrl+';
-  return `<span class="h">Enter: next cue · Tab: next spot · ? keys · ~ off</span>` + show.characters.slice(0,9).filter(c=>c.character).map((c,i)=>`<span class="cc"><b>${k}${i+1}</b>${esc(c.character)}</span>`).join('');
+  return `<span class="h">Enter: commit · Tab: next spot · ? keys · ~ off</span>` + show.characters.slice(0,9).filter(c=>c.character).map((c,i)=>`<span class="cc"><b>${k}${i+1}</b>${esc(c.character)}</span>`).join('');
 }
 function cmdSuggest(){
   const r = CMD.r, el = $('#cmdSugg'); let L = [];
@@ -5986,7 +6005,7 @@ function cmdMove(dq, ds){
 }
 function cmdCommit(next){
   const s = cl.value;
-  if (!s.trim()){ if (next==='down') cmdMove(1,0); else if (next==='right') cmdMove(0,1); else if (next==='left') cmdMove(0,-1); return; }
+  if (!s.trim()){ if (next==='right') cmdMove(0,1); else if (next==='left') cmdMove(0,-1); return; }
   const r = cmdParse(s);
   if (r.add){ const qi = show.cues.findIndex(q=>q.id===selCue); let q; mutate(()=>{ q = insertCueAt(qi+1, newLqAfter(qi)); }); cl.value = ''; selCue = null; selectCue(q.id); cmdSync(); cmdSay(`Added cue ${q.lq}`); return; }
   if (r.errs.length){ toast(r.errs[0]); cl.classList.add('bad'); return; }
@@ -5997,7 +6016,7 @@ function cmdCommit(next){
   cl.value = ''; cmdUnpreview();
   mutate(()=>cmdApply(show, tg, set));
   if (tg.qs.length===1){ selCue = null; selectCue(show.cues[tg.qs[0]].id); if (tg.ss.length===1) CMD.spot = tg.ss[0]; }
-  if (r.cue==null && next==='down') cmdMove(1,0); else if (next==='right') cmdMove(0,1); else if (next==='left') cmdMove(0,-1); else cmdSync();
+  if (next==='right') cmdMove(0,1); else if (next==='left') cmdMove(0,-1); else cmdSync();
 }
 function cmdClearCell(){ const q = show.cues.find(x=>x.id===selCue); if (!q || !hasAny(q.cells[CMD.spot])) return; mutate(()=>{ delete q.cells[CMD.spot]; autoActions(); }); cmdSync(); }
 function cmdCopyAbove(){ const qi = show.cues.findIndex(q=>q.id===selCue); if (qi < 1){ toast('No cue above'); return; } const from = show.cues[qi-1].cells[CMD.spot];
@@ -6017,7 +6036,7 @@ function cmdKeys(){
     ['! text','Set the action by hand. ! alone goes back to working it out'],['Ldsr Enter','No space needed after a key. Enter ends the text, like a label on Eos; Enter again commits'],
     ['L alone','Any text key with nothing after it clears that field'],['a5i3','Keys can run together'],['2 A 50','A leading number picks the spot. 1 + 2 or 1 T 3 for several'],
     ['Q 22','Go to a cue, or make it if it is new'],['Q 17 T 19 I 2','Thru: changes every entry of this spot in the range'],['+','Add a point cue after this one'],
-    ['Enter','Commit, then the same spot on the next cue'],['Tab','Commit, then the next spot. With a suggestion showing, Tab takes it'],['Arrows','Move around when the line is empty'],
+    ['Enter','Commit and stay on the row. Arrow Down (on an empty line) goes to the next cue'],['Tab','Commit, then the next spot. With a suggestion showing, Tab takes it'],['Arrows','Move around when the line is empty'],
     [`${MAC?'⌘':'Ctrl'}+D`,'Copy this spot from the cue above'],['Delete','Clear the cell (line empty)'],['Esc','Clear the line; on an empty line, turn the command line off'],['~','Turn the command line on or off'],
     ['Double-click','A field: turn the command line off and edit that field']];
   const ded = [['Spot was off, gets a level or a character','Pick Up (Bump Up with I 0)'],['Goes to 0','Fade Out (Bump Out with I 0)'],['Higher or lower than before','Fade Up / Fade Down (Bump with I 0)'],
@@ -6046,7 +6065,7 @@ cl.addEventListener('keydown', e => {
   if (CMD.sugg.length && e.key==='Tab' && !e.shiftKey && CMD.r?.open?.text){ e.preventDefault(); cmdTakeSugg(CMD.si); return; }
   if (e.key==='Enter'){ e.preventDefault(); const o = CMD.r?.open;
     if (o && TEXT_FIELDS.has(o.k) && (o.text||'').trim()){ cl.value = cl.value.replace(/\s*$/, '') + ' ↵ '; CMD.si = 0; cmdPreview(); return; }   // Enter after text ends the text; Enter again commits
-    cmdCommit('down'); return; }
+    cmdCommit('stay'); return; }   // Enter stays on the row: several changes often go into one cue in a row. Arrows or a cue number move
   if (e.key==='Tab'){ e.preventDefault(); cmdCommit(e.shiftKey ? 'left' : 'right'); return; }
   if (e.key==='Escape'){ e.preventDefault(); if (cl.value){ cl.value = ''; cmdPreview(); } else setCmd(false); return; }
   if (empty){
