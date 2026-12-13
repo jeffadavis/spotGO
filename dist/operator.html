@@ -146,6 +146,45 @@ footer #sync{color:var(--ink);border-color:var(--sb)}
   footer{padding-top:2px}
   footer button{min-height:36px;padding:2px 10px;font-size:15px}
 }
+
+/* the cue list: only on iPad landscape (below) */
+.lcol{display:contents}
+.cl{display:none}
+.cl .hd{display:flex;align-items:baseline;gap:10px;padding:12px 18px 8px;border-bottom:1px solid var(--line)}
+.cl .hd b{font-size:clamp(17px,2.2vh,22px);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.cl .hd span{margin-left:auto;font-size:clamp(14px,1.9vh,18px);color:var(--dim)}
+.cl .rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:6px 8px;scrollbar-width:none}
+.cl .rows::-webkit-scrollbar{display:none}
+.cl .r{display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:12px;border:2px solid transparent;border-left-width:5px;min-height:clamp(30px,4.2vh,40px);color:var(--dim)}
+.cl .r .n{flex:none;width:3.4em;font-size:clamp(17px,2.4vh,23px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl .r .t{flex:1;min-width:0;font-size:clamp(15px,2vh,19px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* a cue with an action for this spot: the whole row is bigger and brighter */
+.cl .r.mine{flex-direction:column;align-items:stretch;gap:2px;padding:8px 10px;color:var(--ink);background:var(--card2);border-left-color:var(--acc);min-height:clamp(58px,8vh,76px);margin:3px 0}
+.cl .r.mine .l1{display:flex;align-items:center;gap:12px;min-width:0}
+.cl .r.mine .a{flex:1;min-width:0;display:flex;align-items:center;gap:.4em;font-size:clamp(19px,2.8vh,27px);font-weight:700;text-transform:uppercase;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+.cl .r.mine .a span{overflow:hidden;text-overflow:ellipsis}
+.cl .r.mine .a svg{width:1em;height:1em}
+.cl .r.mine .m{display:flex;align-items:center;gap:.5em;padding-left:calc(3.4em + 12px);font-size:clamp(15px,2.1vh,20px);color:var(--mute);white-space:nowrap;overflow:hidden}
+.cl .r.mine .m span{flex:none}
+.cl .r.mine .m .dot{color:var(--dim)}
+.cl .r.past{opacity:.5}
+.cl .r.mine.past{background:none}
+.cl .r.live{border-color:var(--go);background:#2fc56522;color:var(--ink);opacity:1}
+:root[data-theme=light] .cl .r.live{background:#1f9d5524}
+.cl .r.live .n::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.35em;border-radius:50%;background:var(--go);vertical-align:.05em}
+.cl .r.next{border-color:var(--sb);border-left-color:var(--sb)}
+.cl .r.next.sb{background:#e0a52624}
+.cl .r.next .tg{flex:none;font-size:clamp(13px,1.8vh,16px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000;background:var(--sb);border-radius:.3em;padding:.05em .5em}
+.cl .r.live.mine{background:#2fc56533;border-left-color:var(--go)}
+.cl .r.live .tg{flex:none;font-size:clamp(13px,1.8vh,16px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000;background:var(--go);border-radius:.3em;padding:.05em .5em}
+
+/* iPad landscape: the whole cue list follows the show on the right, next to the card */
+@media (orientation:landscape) and (min-width:900px) and (min-height:600px){
+  header,main,footer{max-width:1500px}
+  main{flex-direction:row;gap:clamp(12px,1.6vw,20px)}
+  .lcol{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);flex:1.55;min-width:0;min-height:0}
+  .cl{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
 </style>
 </head>
@@ -197,6 +236,7 @@ var ActionIcons = (function(){
     ['both', 'Two performers', null, '<circle cx="8" cy="7.5" r="3.2" fill="#7c4dbe"/><path d="M2.5 20.5c0-3.8 2.5-6.7 5.5-6.7s5.5 2.9 5.5 6.7z" fill="#7c4dbe"/><circle cx="16.6" cy="8.6" r="2.8" fill="#a77be0"/><path d="M13 20.5c.4-3.2 1.8-5.6 3.6-5.6 2.9 0 4.9 2.6 4.9 5.6z" fill="#a77be0"/>'],
     ['target', 'Mark / target', null, '<circle cx="12" cy="12" r="9" fill="none" stroke="#e8261e" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#e8261e" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#e8261e"/>'],
     ['eye', 'Watch / standby', null, '<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="#0e8a9a" stroke-width="2"/><circle cx="12" cy="12" r="3.3" fill="#0e8a9a"/>'],
+    ['horn', 'Standby / announce', null, '<path d="M3 9.5v5h3.5l1.6 5h3l-1.2-5H11l8 4V5.5l-8 4z" fill="#0e8a9a"/><path d="M21.2 9a4.5 4.5 0 0 1 0 6" fill="none" stroke="#0e8a9a" stroke-width="1.8" stroke-linecap="round"/>'],
     ['clock', 'Timed / wait', null, '<circle cx="12" cy="12" r="9" fill="none" stroke="#5b6abf" stroke-width="2.2"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="#5b6abf" stroke-width="2.2" stroke-linecap="round"/>'],
     ['pause', 'Hold / pause', null, '<rect x="5.5" y="4" width="4.5" height="16" rx="1" fill="#7a7f88"/><rect x="14" y="4" width="4.5" height="16" rx="1" fill="#7a7f88"/>'],
     ['bolt', 'Flash / strobe', null, '<path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="#ffd21f" stroke="#8a6200" stroke-width="1.2" stroke-linejoin="round"/>'],
@@ -365,7 +405,7 @@ function card(q, c, st, focus, mode, extra, gapText){
   }
   const fs = facts.filter(Boolean).join('');
   return `<section class="card ${mode}" data-focus="${focus}">${extra || ''}
-    <div class="top"><span class="tag">${mode === 'go' ? 'Go' : mode === 'sb' ? 'Standby' : 'Next'}</span>${mode === 'go' ? '<span class="left" id="left"></span>' : mode === 'sb' ? '' : `<span class="gap">${esc(gapText || '')}</span>`}<span class="q">Q ${esc(q.lq || q.eos?.num || '')}</span></div>
+    <div class="top"><span class="tag">${mode === 'go' ? 'Go' : mode === 'sb' ? 'Standby' : 'Next'}</span>${mode === 'go' ? '<span class="left" id="left"></span>' : mode === 'sb' && (!gapText || gapText === 'next cue') ? '' : `<span class="gap">${esc(gapText || '')}</span>`}<span class="q">Q ${esc(q.lq || q.eos?.num || '')}</span></div>
     <div class="body"><div class="inner"><div class="act">${actIco(c)}<span>${esc(c.action)}</span></div>${hero}${fs ? `<div class="facts ${focus === 'balanced' ? 'bal' : ''}">${fs}</div>` : ''}${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div></div></section>`;
 }
 
@@ -381,12 +421,15 @@ function render(){
   const nextAfter = from => { for (let i = from + 1; i < cs.length; i++) if (hasAct(i)) return i; return -1; };
   const go = S.go && S.go.spot === sp.id && cs[S.go.row] ? S.go : null;
   const ni = nextAfter(ai), shownRow = go ? go.row : ni, folRow = go ? ni : nextAfter(ni);
+  /* a standby card (the caller's "standby early") at or before the live cue that stands by for the cue shown next: the card goes to Standby now */
+  const armed = ni >= 0 && ai >= 0 && cs.some((q, i) => i <= ai && q.cells[sp.id]?.sb?.to === cs[ni].id);
   S.shown = ni;
 
-  let main;
+  let main; S.sbRow = -1;
   if (shownRow < 0) main = `<section class="card"><div class="top"><span class="tag">Next</span></div><div class="body"><div class="done">No more cues for ${esc(sp.name)}</div></div></section>`;
   else { const q = cs[shownRow], c = q.cells[sp.id], before = trackState(sp.id, shownRow - 1);
-    const gap = ai < 0 ? ni + 1 : ni - ai, mode = go ? 'go' : ni === pi || (pi < 0 && gap === 1) ? 'sb' : '';
+    const gap = ai < 0 ? ni + 1 : ni - ai, mode = go ? 'go' : ni === pi || (pi < 0 && gap === 1) || armed ? 'sb' : '';
+    if (mode === 'sb') S.sbRow = shownRow;   // the cue list marks the same cue as Standby
     const extra = go ? `<div class="wipe" id="wipe" style="--p:${goProgress(go).toFixed(4)}"></div>${performance.now() - go.t0 < 600 ? `<div class="flash" style="animation-delay:-${Math.round(performance.now() - go.t0)}ms"></div>` : ''}` : '';
     main = card(q, c, before, focusOf(c, before), mode, extra, gap <= 1 ? 'next cue' : `in ${gap} cues`); }
 
@@ -399,7 +442,23 @@ function render(){
   const fol = folRow >= 0 ? (() => { const c = cs[folRow].cells[sp.id], ch = c.character && focusOf(c, trackState(sp.id, folRow - 1)) === 'char' ? c.character : '';
     return `<div class="fol"><span class="lbl">Following</span><span class="what"><span>${qn(cs[folRow])}</span><span class="dot">·</span>${actIco(c)}<span>${esc(c.action)}${ch ? ' · ' + esc(ch) : ''}</span></span></div>`; })()
     : `<div class="fol"><span class="lbl">Following</span><span class="what"><span>—</span></span></div>`;
-  $('#main').innerHTML = main + `<div class="foot">${cur}${fol}</div>`;
+  $('#main').innerHTML = `<div class="lcol">${main}<div class="foot">${cur}${fol}</div></div>` + cueList(sp, ai, ni, go);
+  const rows = $('#main .cl .rows'), lv = rows && (rows.querySelector('.live') || rows.querySelector('.next'));
+  if (rows && lv) rows.scrollTop = Math.max(0, lv.offsetTop - rows.clientHeight * .18); }   // live cue near the top, what is coming up fills the rest
+
+/* the whole cue sheet for this spot (iPad landscape): the live cue marked, this spot's own cues big, the rest small */
+function cueList(sp, ai, ni, go){
+  const cs = S.show.cues, live = go ? go.row : ai, nxt = go ? -1 : ni;
+  let html = '';
+  cs.forEach((q, i) => { const c = q.cells[sp.id] || {}, mine = !!c.action, isLive = i === live && live >= 0,
+      cls = ['r', mine ? 'mine' : '', i < live ? 'past' : '', isLive ? 'live' : '', i === nxt ? 'next' : '', i === nxt && i === S.sbRow ? 'sb' : ''].filter(Boolean).join(' ');
+    const n = `<span class="n">${esc(String(q.lq || q.eos?.num || ''))}</span>`;
+    const tag = isLive ? '<span class="tg">Live</span>' : i === nxt ? '<span class="tg">' + (cls.includes(' sb') ? 'Standby' : 'Next') + '</span>' : '';
+    if (!mine){ html += `<div class="${cls}" data-row="${i}">${n}<span class="t">${esc(q.label || q.scene || '')}</span>${tag}</div>`; return; }
+    const fp = frameParts(c), meta = [c.character ? `<span>${esc(c.character)}</span>` : '', fp.short && c.frame ? `${sw(c.hex)}<span>${esc(fp.short)}</span>` : '', c.size ? `<span>${esc(c.size)}</span>` : '', c.intensity ? `<span>${esc(fmtLvl(c.intensity))}</span>` : '',
+      c.time ? `<span>${esc(fmtTime(c.time))}</span>` : ''].filter(Boolean).join('<span class="dot">·</span>');
+    html += `<div class="${cls}" data-row="${i}"><div class="l1">${n}<span class="a">${actIco(c)}<span>${esc(c.action)}</span></span>${tag}</div>${meta ? `<div class="m">${meta}</div>` : ''}</div>`; });
+  return `<aside class="cl" aria-label="Cue list"><div class="hd"><b>Cue list</b><span>${esc(sp.name)}</span></div><div class="rows">${html}</div></aside>`;
 }
 
 /* ---------- GO: the standby cue went. Flash green, wipe green across the card over the spot's time, then show the next standby ---------- */
@@ -452,6 +511,8 @@ function snapFromFile(show, name){
       cells: Object.fromEntries(show.spots.map(p=>{ const c = cells[p.id]||{}, d = D[q.id][p.id], o = {};
         for (const f of F) if (String(c[f]||'').trim()) o[f] = f==='intensity' ? fmtLvl(c[f]) : f==='time' ? fmtTime(c[f]) : String(c[f]).trim();
         const fr = o.frame || d.tf; if (fr){ o.frameName = colorName(p, fr); o.hex = gelHexes(p, fr); }
+        if (c.sb){ const qi = show.cues.indexOf(q); let j = qi + 1; while (j < show.cues.length && (!String((show.cues[j].cells||{})[p.id]?.action||'').trim() || actCat(show.cues[j].cells[p.id].action) === 'color')) j++;
+          if (j < show.cues.length) o.sb = {to: show.cues[j].id}; }   // a standby: the next spot cue that is not a color change
         const ik = ActionIcons.pick(picks, c.action); if (ik) o.ik = ik;
         Object.assign(o, {cat:d.cat, tc:d.tc, ts:d.ts, tf:d.tf, lit:d.lit, ending:d.ending}); return [p.id, o]; })) }; }) };
 }

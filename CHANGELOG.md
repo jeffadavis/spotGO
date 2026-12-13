@@ -5,7 +5,32 @@ the next time they open online. When a release also needs a new desktop app, its
 
 <!--
 How to add a release (read by .github/workflows/publish.yml and tools/release_notes.py):
-- Add changes under "## Unreleased
+- Add changes under "## Unreleased" as they merge, in plain words a show's lighting team would use.
+- When you bump APP_VERSION for a release, rename "## Unreleased" to "## <version> (<Month day, year>)"
+  and start a new empty "## Unreleased" above it. Publish refuses to run without a section for the version.
+- Group a release's lines under "### New", "### Improved" and "### Fixed" (leave out any that are empty).
+-->
+
+## Unreleased
+
+## 0.29.0 (December 13, 2026)
+
+### New
+
+- **Standby action.** Give a spot a Standby card on the cue where you want to call the standby, pick Standby in the action
+  list or type K on the command line. The card looks forward to that spot's next spot cue (skipping color changes) and
+  shows its character, location, color, size, level and time in teal italics as a reference: nothing is recorded or
+  pushed to Eos, and it follows if that cue is edited, moved or deleted. When the cue the standby sits on goes, the spot
+  operator's screen goes to Standby for that cue, the same Standby it shows today. Standby cards print by default
+  (Print sheets › Standby cards turns it off), and Space GO stops on them. Operator screens on a desktop app host need
+  desktop 2.1.2.
+- **User manual.** Help › User manual opens a manual that covers building a cue sheet, the operator screens, Eos sync
+  and printing. It also describes the Standby action and the iPad cue list.
+
+### Improved
+
+- **Cue list on iPad.** On an iPad held sideways, the operator screen shows the whole cue list beside the card, with the
+  Standby and live cues marked.
 
 ## 0.28.0 (December 12, 2026)
 

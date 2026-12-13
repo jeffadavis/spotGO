@@ -1,0 +1,350 @@
+<div id="spotongo-dl">
+<style>
+#spotongo-dl{--acc:#2f86ff;--ink:#16171a;--mute:#5d616b;--line:#dcdde0;--soft:#f4f6fa;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);max-width:1080px;margin:0 auto;text-align:left}
+#spotongo-dl,#spotongo-dl :is(div,p,span,a,b,i,li,ul,h1,h2,h3,img){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important}
+#spotongo-dl .sg-logo,#spotongo-dl .sg-logo span,#spotongo-dl .sg-logo b,#spotongo-dl .sg-logo i{font-family:"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif !important}
+#spotongo-dl code,#spotongo-dl kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace !important}
+#spotongo-dl :is(div,p,span,b,i,li,ul,h1,h2,h3){color:inherit !important}
+#spotongo-dl{color:#16171a !important}
+#spotongo-dl .sg-card p{color:#33363d !important}
+#spotongo-dl .sg-tag,#spotongo-dl .sg-sub,#spotongo-dl .sg-cap,#spotongo-dl .sg-small,#spotongo-dl .sg-for,#spotongo-dl .sg-foot{color:#5d616b !important}
+#spotongo-dl .sg-logo b{color:#2f86ff !important}
+#spotongo-dl a{color:#2f86ff !important}
+#spotongo-dl a.sg-btn{color:#fff !important}#spotongo-dl a.sg-btn.sg-ghost{color:#2f86ff !important}
+#spotongo-dl .sg-cmd{color:#e8eefc !important}
+#spotongo-dl .sg-cmd h2{color:#fff !important}
+#spotongo-dl .sg-cmd p,#spotongo-dl .sg-cmd .sg-keys div{color:#c9d4ea !important}
+#spotongo-dl .sg-cmd .sg-small{color:#9fb0d0 !important}
+#spotongo-dl .sg-cmd code,#spotongo-dl .sg-cmd kbd{color:#fff !important;background:#1d2b47 !important}
+#spotongo-dl *{box-sizing:border-box}
+#spotongo-dl h1,#spotongo-dl h2,#spotongo-dl h3{font-family:inherit;color:var(--ink);margin:0;line-height:1.2;letter-spacing:0;text-transform:none}
+#spotongo-dl p{margin:0 0 10px}
+#spotongo-dl a{color:var(--acc)}
+#spotongo-dl img{max-width:100%;height:auto;display:block;border:0}
+#spotongo-dl .sg-hero{text-align:center;padding:28px 12px 8px}
+#spotongo-dl .sg-logo{display:inline-flex;align-items:center;gap:12px;font:700 46px/1 "Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif}
+#spotongo-dl .sg-logo b{color:var(--acc);font-weight:800}
+#spotongo-dl .sg-logo i{font-style:italic;font-weight:600}
+#spotongo-dl .sg-tag{font-size:21px;color:var(--mute);margin:14px auto 6px;max-width:720px}
+#spotongo-dl .sg-sub{font-size:15px;color:var(--mute)}
+#spotongo-dl .sg-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 6px}
+#spotongo-dl .sg-btn{display:inline-block;padding:11px 20px;border-radius:9px;background:var(--acc);color:#fff !important;text-decoration:none !important;font-weight:600;border:1px solid var(--acc)}
+#spotongo-dl .sg-btn.sg-ghost{background:#fff;color:var(--acc) !important}
+#spotongo-dl .sg-btn:hover{filter:brightness(.94)}
+#spotongo-dl .sg-shot{margin:22px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,30,60,.12)}
+#spotongo-dl .sg-shot img{width:100%}
+#spotongo-dl .sg-cap{font-size:14px;color:var(--mute);text-align:center;margin:-12px 0 24px}
+#spotongo-dl .sg-sec{padding:26px 0 6px;border-top:1px solid var(--line);margin-top:22px}
+#spotongo-dl .sg-sec>h2{font-size:28px;margin-bottom:14px}
+#spotongo-dl .sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+#spotongo-dl .sg-card{background:var(--soft);border-radius:10px;padding:16px 18px}
+#spotongo-dl .sg-card h3{font-size:17px;margin-bottom:6px}
+#spotongo-dl .sg-card p{font-size:15px;color:#33363d;margin:0}
+#spotongo-dl .sg-row{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;margin:18px 0}
+#spotongo-dl .sg-row.sg-flip{grid-template-columns:.9fr 1.1fr}
+#spotongo-dl .sg-row h3{font-size:22px;margin-bottom:8px}
+#spotongo-dl .sg-row .sg-shot{margin:0}
+#spotongo-dl .sg-ops{display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:end}
+#spotongo-dl .sg-ops .sg-shot{margin:0}
+#spotongo-dl ul.sg-list{margin:0 0 10px;padding-left:20px}
+#spotongo-dl ul.sg-list li{margin:4px 0}
+#spotongo-dl .sg-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:8px 0 14px}
+#spotongo-dl .sg-dlc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;background:#fff}
+#spotongo-dl .sg-dlc h3{font-size:18px}
+#spotongo-dl .sg-dlc .sg-for{font-size:14px;color:var(--mute);flex:1}
+#spotongo-dl .sg-dlc .sg-btn{text-align:center;margin-top:6px}
+#spotongo-dl .sg-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+#spotongo-dl .sg-head img{width:56px;height:56px}
+#spotongo-dl .sg-note{background:#fff8e6;border:1px solid #f1d58a;border-radius:10px;padding:14px 18px;font-size:15px}
+#spotongo-dl .sg-note h3{font-size:16px;margin-bottom:6px}
+#spotongo-dl .sg-small{font-size:14px;color:var(--mute)}
+#spotongo-dl .sg-foot{text-align:center;font-size:13px;color:var(--mute);padding:26px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+#spotongo-dl .sg-cmd{background:#0f1a2e;color:#e8eefc;border-radius:14px;padding:26px 26px 20px;margin-top:22px}
+#spotongo-dl .sg-cmd h2{color:#fff;font-size:28px;margin-bottom:8px}
+#spotongo-dl .sg-cmd p{color:#c9d4ea}
+#spotongo-dl .sg-cmd .sg-shot{border-color:#2a3a5c;box-shadow:0 10px 30px rgba(0,0,0,.35);margin:16px 0 18px}
+#spotongo-dl .sg-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:0 0 12px}
+#spotongo-dl .sg-keys div{font-size:15px;color:#c9d4ea}
+#spotongo-dl .sg-cmd code,#spotongo-dl .sg-cmd kbd{font:600 14px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#1d2b47;color:#fff;border:1px solid #33466d;border-radius:5px;padding:1px 6px;white-space:nowrap}
+#spotongo-dl .sg-cmd .sg-small{color:#9fb0d0}
+#spotongo-dl .sg-fm{background:#e8f1ff;border:2px solid #2f86ff;border-radius:14px;padding:26px 26px 18px;margin-top:22px}
+#spotongo-dl .sg-fm h2{font-size:30px;margin-bottom:6px;color:#0a3d8f !important}
+#spotongo-dl .sg-fm .sg-fm-sub{font-size:20px;font-weight:700;color:#2f86ff !important;margin:0 0 12px}
+#spotongo-dl .sg-fm p,#spotongo-dl .sg-fm li{color:#22304a !important}
+#spotongo-dl .sg-fm .sg-shot{margin:16px 0 14px;background:#fff}
+#spotongo-dl .sg-fm .sg-small{color:#4a5873 !important}
+#spotongo-dl .sg-hom{background:#f7f4ee;border:1px solid #e4dccb;border-radius:14px;padding:26px 26px 18px;margin-top:22px}
+#spotongo-dl .sg-hom h2{font-size:28px;margin-bottom:10px}
+#spotongo-dl .sg-hom>p{font-size:17px;color:#2b2e35 !important}
+#spotongo-dl .sg-hom .sg-card{background:#fff}
+#spotongo-dl .sg-hom .sg-sign{font-style:italic;color:#5d616b !important;margin:14px 0 0}
+#spotongo-dl .sg-new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff !important;background:#2f86ff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+#spotongo-dl .sg-sec .sg-shot.sg-dark{border-color:#2a2d33;background:#000}
+@media (max-width:760px){
+ #spotongo-dl .sg-row,#spotongo-dl .sg-row.sg-flip{grid-template-columns:1fr}
+ #spotongo-dl .sg-row.sg-flip .sg-shot{order:2}
+ #spotongo-dl .sg-ops{grid-template-columns:1fr}
+ #spotongo-dl .sg-ops .sg-shot:last-child{max-width:260px;margin:0 auto}
+ #spotongo-dl .sg-logo{font-size:36px}
+}
+</style>
+
+<div class="sg-hero">
+ <div class="sg-logo">
+  <svg width="58" height="58" viewBox="6 0 94 98" aria-hidden="true">
+    <defs>
+      <linearGradient id="sgBeam" x1="1" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#bcd9ff"/>
+        <stop offset=".5" stop-color="#2f86ff" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#2f86ff" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="sgPool" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f86ff"/>
+        <stop offset="1" stop-color="#0a5ce0"/>
+      </linearGradient>
+      <clipPath id="sgClip">
+        <rect width="100" height="88"/>
+      </clipPath>
+    </defs>
+    <path d="M90 4L97 11L82 86L14 86Z" fill="url(#sgBeam)"/>
+    <ellipse cx="48" cy="86" rx="35" ry="9" fill="url(#sgPool)"/>
+    <g clip-path="url(#sgClip)">
+      <circle cx="48" cy="48" r="12.5" fill="#6b6e76"/>
+      <path d="M23 104C23 74 37 64 48 64S73 74 73 104Z" fill="#6b6e76"/>
+    </g>
+  </svg>
+
+<span role="img" aria-label="spotGO">spot<b style="font-weight:600">G<svg
+  width=".78em" height=".78em" viewBox="0 0 32 32"
+  aria-hidden="true" focusable="false"
+  style="display:inline-block; vertical-align:-.065em"
+>
+    <defs>
+      <mask id="sgReticleBreaks" maskUnits="userSpaceOnUse"
+            x="0" y="0" width="32" height="32">
+        <rect width="32" height="32" fill="white"/>
+        <path d="M0 16h10m12 0h10M16 0v10m0 12v10"
+              fill="none" stroke="black" stroke-width="1.65"/>
+      </mask>
+    </defs>
+    <g fill="none" stroke="currentColor">
+      <g mask="url(#sgReticleBreaks)">
+        <circle cx="16" cy="16" r="13.35" stroke-width="3.45"/>
+        <circle cx="16" cy="16" r="7.25" stroke-width="1.75"/>
+      </g>
+      <circle cx="16" cy="16" r="1.95" stroke-width="1.4"/>
+    </g>
+  </svg></b></span>
+</div>
+ <p class="sg-tag">Followspot cue documentation now with live tracking of EOS.</p>
+ <p class="sg-sub">Type spot cues like you're on the console, follow Eos live, and put every operator's next cue on an iPad or phone.</p>
+ <p class="sg-tag">Built on Spot On, free to use, and FileMaker is no longer required.</p>
+ <div class="sg-cta">
+  <a class="sg-btn" href="#sg-download">Download spotGO</a>
+  <a class="sg-btn sg-ghost" href="https://discord.gg/aYAcz5xDVT">Join the DISCORD</a>
+ </div>
+</div>
+
+<div class="sg-hom" id="sg-about">
+ <h2>Built on Spot On, made for everyone</h2>
+ <p>Spot On is the followspot tracking solution Cory Pattak built in FileMaker in 2010, and the lighting community helped make it the industry standard for followspot tracking. spotGO builds on that work and carries it forward. It keeps what made Spot On great, the way it tracks spots, cues and color, and the paperwork operators trust, and takes away the one thing that kept people out: you no longer need to buy FileMaker to use it.</p>
+ <p>It also changes how Spot On grows. For years, the way to make it fit your show was to change your own copy, so good ideas stayed in one designer's file or one shop's version and never reached anyone else. spotGO is one shared app the whole community moves forward together. When someone has an idea, it can become part of spotGO, and everyone gets it in the next update.</p>
+ <div class="sg-grid" style="margin:16px 0 4px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="sg-card"><h3>Free, as it always was</h3><p>Spot On was never a paid app, and spotGO isn't either. It's free to download and use, and it will stay that way.</p></div>
+  <div class="sg-card"><h3>FileMaker no longer required</h3><p>Run it in Chrome or Edge, or as a desktop app on Mac and Windows. Nothing else to buy.</p></div>
+  <div class="sg-card"><h3>Your Spot On shows come along</h3><p>Open your original Spot On files directly, and export back to FileMaker any time. Use both side by side if you like.</p></div>
+  <div class="sg-card"><h3>A show file that travels</h3><p>Each show is one .spotgo file. Email it, put it on a thumb drive or keep it in the cloud, and open it on any computer or iPad.</p></div>
+  <div class="sg-card"><h3>Always up to date</h3><p>spotGO updates itself when it opens online, so everyone on the team runs the same version.</p></div>
+  <div class="sg-card"><h3>Moving forward together</h3><p>Instead of everyone keeping their own edited copy, ideas come to one place and improvements reach everyone. Every production works a little differently, so tell me how you work and what you'd add, and let's grow it to fit more workflows. <a href="https://discord.gg/aYAcz5xDVT">Join the spotGO Discord</a> to share ideas and get help.</p></div>
+ </div>
+ <p class="sg-sign">Thank you to Cory Pattak and to everyone who built, used and improved Spot On. spotGO exists because of you. ~ Jeff A Davis</p>
+</div>
+
+<!-- spotgo-cue-sheet.jpg -->
+<div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-cue-sheet.jpg" alt="spotGO cue sheet following Eos live, with cue 17 highlighted" loading="lazy"></div>
+<p class="sg-cap">The cue sheet following Eos live. Cue 17 is up on the console and cue 18 is next.</p>
+
+<div class="sg-fm" id="sg-filemaker">
+ <h2>Drag your original Spot On FileMaker file directly into spotGO</h2>
+ <p class="sg-fm-sub">No exporting. No manual converting.</p>
+ <p>Drop the show's Spot On FileMaker file (.fmp12) onto spotGO and it reads the file itself, no copy of FileMaker needed. You get the show info, spots and colors, characters with their actor photos, and every tracking cue and note. Save it as a .spotgo file and you're done.</p>
+ <!-- spotgo-filemaker-drop.jpg -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-filemaker-drop.jpg" alt="Import from FileMaker Spot On in spotGO, with a show's setup, characters, tracking and scene list read and ready to open as a new show" loading="lazy"></div>
+ <ul class="sg-list">
+  <li>Works with the one-file version (FS_Track), or drop the separate setup, characters and tracking files together.</li>
+  <li>Going back to FileMaker? spotGO exports three Merge files that FileMaker's Import Records lines up by field name.</li>
+ </ul>
+ <p class="sg-small" style="margin:0">Reads FileMaker 12 and later files. A password-protected file, or one from an older FileMaker, needs File &gt; Export Records first (Merge, Excel or CSV all work).</p>
+</div>
+
+<div class="sg-cmd" id="sg-command-line">
+ <h2>Type cues like you're on an Eos</h2>
+ <p>Press <kbd>~</kbd> and the cue sheet gets a command line that works like the Eos keyboard. Type a level, a time, who to pick up and where, then press Enter and you're on the same spot in the next cue. Leave the action off and spotGO works it out from what changed: Pick Up, Fade Up or Down, Fade Out, Bump, Swap to, Iris In or Out, Change Color or Stay with.</p>
+ <!-- spotgo-command-line.gif -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-command-line.gif" alt="Typing cues on the spotGO command line: a5i2 W hol picks up Mrs. Hollis at 50% in 2 seconds, then L DSR, a3i4 and O fill in Stay with, Fade Down and Fade Out" loading="lazy"></div>
+ <div class="sg-keys">
+  <div><code>A 75</code> or <code>@ 75</code> intensity. <code>A 7</code> is 70%, like Eos.</div>
+  <div><code>A F</code> full, <code>O</code> out</div>
+  <div><code>I 3</code> time. <code>I 0</code> makes it a bump.</div>
+  <div><code>W nell</code> who, with name suggestions</div>
+  <div><code>L DSR</code> location, <code>C 1+5</code> color frame</div>
+  <div><code>S HB</code> size, <code>N text</code> note</div>
+  <div><code>a5i3</code> keys can run together</div>
+  <div><code>Q 17 T 19 I 2</code> change a range of cues</div>
+ </div>
+ <p class="sg-small" style="margin:0">Enter goes to the next cue, Tab to the next spot. Press <kbd>?</kbd> in the app for every key.</p>
+</div>
+
+<div class="sg-sec" id="sg-drag-drop">
+ <h2>Move spot cues with drag and drop</h2>
+ <p>Grab an entry by its action icon and drop it on any other cue or spot. Hand a pick up from one operator to another, or slide it to a different cue, and everything that tracks from it follows. Hold Alt or Ctrl to copy instead of move, and drag a cue's number to move the whole cue.</p>
+ <!-- spotgo-drag-drop.gif -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-drag-drop.gif" alt="Dragging Mrs. Hollis's entries from Spot 3 to Spot 1, one cue at a time" loading="lazy"></div>
+ <p class="sg-cap">Handing Mrs. Hollis from Spot 3 to Spot 1, four cues in a few seconds.</p>
+</div>
+
+<div class="sg-sec" id="sg-eos-import">
+ <h2>Import cues straight from Eos</h2>
+ <p>Drop in an Eos show file (.esf3d), or a CSV or ASCII export. spotGO finds the followspot channels, picks up the operator names, and lets you choose which spot each channel goes to. Focus, color and beam palettes fill in character, color frame and size, and cue numbers, labels, scenes, levels and times come straight from the cue list. Preview it, then merge into your show or start fresh.</p>
+ <!-- spotgo-eos-import.gif -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-eos-import.gif" alt="Dropping an Eos export into spotGO, mapping the followspot channels to spots, reading the cues and importing them" loading="lazy"></div>
+ <p class="sg-cap">A real show: 83 cues from the console's ASCII export, mapped to two spots and imported.</p>
+</div>
+
+<div class="sg-sec" id="sg-eos-push">
+ <h2>Send your spot track to Eos<span class="sg-new">New</span></h2>
+ <p>Push a cue, a scene or the whole show and spotGO writes it to the console for you: each spot's intensity as a level, its character, color and iris size as palettes, and its own cue part with a label the programmer can read at a glance, like <b>Spot 2 | Fade Up | Dickens | DSR PIT | Head</b>. You see every command in a preview first, and it all goes in Blind on its own OSC user, so nothing changes on stage and the programmer's command line is left alone.</p>
+ <!-- spotgo-eos-push.gif -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-eos-push.gif" alt="Pushing every cue to Eos from spotGO: the preview lists the commands, and the console's cue list fills in a labeled part for each spot as they are written" loading="lazy"></div>
+ <p class="sg-cap">Push every cue: the cue list on the right fills in a labeled part for each spot as the console takes the commands.</p>
+ <ul class="sg-list">
+  <li>Set the label template once in Eos sync setup, from the spot, action, who, where, size, color, level and time.</li>
+  <li>From a computer that joined the host, pushes go through the host's console connection. The host sees who asked and can stop it, or turn off <b>Editors can push to Eos</b>.</li>
+  <li>Changed a label template? Tools &gt; Label all spot parts and cue lists on Eos relabels the console without touching any levels.</li>
+ </ul>
+</div>
+
+<div class="sg-sec" id="sg-workflows">
+ <h2>Work the way your show works</h2>
+ <p>Some shows program the console first. Others build the spot track first and send it to the console. And some shows have no Eos at all. spotGO fits all of them.</p>
+ <div class="sg-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+  <div class="sg-card"><h3>Program Eos first</h3><p>Build the show on the console, then bring it in from the show file, a CSV or ASCII export, or pull the cue list live over the network. Map the followspot channels to spots, and cue numbers, labels, scenes, palettes and times fill in for you.</p></div>
+  <div class="sg-card"><h3>Start in spotGO, then send to Eos</h3><p>Track the spots before the console is programmed, typing cues on the command line during rehearsal or paper tech. When the console is ready, map each spot to its channel and each character, color and iris size to a palette, then push a cue, a scene or the whole show to Eos. You see a preview before anything is written.</p></div>
+  <div class="sg-card"><h3>Go back and forth</h3><p>Most shows end up doing both. Import from Eos when the cue list changes and merge it in, or push your spot changes to the console. Compare as we run reads the spot channels after each Go and lists anything that differs, so you can fix it from either side.</p></div>
+  <div class="sg-card"><h3>No Eos? No problem</h3><p>Any console, or none at all. Build the cue sheet by hand or with the command line, and print clean sheets for each spot or a master for the caller. Nothing to connect.</p></div>
+ </div>
+</div>
+
+<div class="sg-sec" id="sg-features">
+ <h2>Features</h2>
+ <div class="sg-grid">
+  <div class="sg-card"><h3>Cue tracking sheet</h3><p>One row per light cue and one column per spot: action, character, color frame, size, intensity, time, location and notes. Values track forward from earlier cues, so you only type what changes.</p></div>
+  <div class="sg-card"><h3>Opens FileMaker Spot On files</h3><p>Drag your original .fmp12 show file straight in. No exporting or converting, and you can send the show back to FileMaker too.</p></div>
+  <div class="sg-card"><h3>Drag and drop</h3><p>Drag an entry to another cue or spot, or drag a cue's number to move the whole cue. Hold Alt or Ctrl to copy.</p></div>
+  <div class="sg-card"><h3>Eos import with spot mapping</h3><p>Read cues from an Eos show file or export, choose which spot each followspot channel feeds, and preview before you import.</p></div>
+  <div class="sg-card"><h3>Eos-style command line</h3><p>Fill in cues from the keyboard with the syntax you already know from the console, like <b>a5i3 W nell L DSR</b>. The action is worked out for you.</p></div>
+  <div class="sg-card"><h3>Eos sync</h3><p>Push spot tracking to the matching Eos cues: intensity as a level, and character, color and iris size as palettes. It edits in Blind for its own OSC user, so nothing changes on stage, and Compare as we run flags any differences as the show runs.</p></div>
+  <div class="sg-card"><h3>Labeled cue parts on the console<span class="sg-new">New</span></h3><p>Each spot gets its own part in the Eos cue, labeled from your template, so the cue list reads like the spot track. Right-click a cue to relabel one part, or relabel them all from Tools.</p></div>
+  <div class="sg-card"><h3>Follows your Eos console</h3><p>The built-in bridge talks to Eos over OSC. The current cue lights up as the show runs, and you can pull cue numbers and labels straight from the console.</p></div>
+  <div class="sg-card"><h3>Finds your console<span class="sg-new">New</span></h3><p>Open the Eos panel and every Eos console and Nomad on the network shows as a button with its name and IP. Click it to connect, with no address to type. The live cue shows as soon as you connect, even mid-show.</p></div>
+  <div class="sg-card"><h3>Picks up console changes<span class="sg-new">New</span></h3><p>Cues recorded or deleted on the console show up on the cue sheet on their own, from the console's change notices, with no polling. Compare cues with Eos adds new cues, fixes labels and cleans up deleted ones in one pass.</p></div>
+  <div class="sg-card"><h3>Use the host's console from any computer<span class="sg-new">New</span></h3><p>A computer that joined the host can compare cues, read palette labels, check a cue and push to Eos through the host's console connection. The host writes each push itself, one at a time, and can stop it.</p></div>
+  <div class="sg-card"><h3>Virtual GO<span class="sg-new">New</span></h3><p>No console in the room? Press Space and spotGO fires the next cue with a spot action: the cue sheet marks it live and the operator screens play their GO and next standby. A real GO from the console takes over again.</p></div>
+  <div class="sg-card"><h3>Operator screens</h3><p>Each spot operator opens a web address on an iPad or iPhone and sees their own next cue, color change and standby, updated as the board operator goes.</p></div>
+  <div class="sg-card"><h3>Edit together</h3><p>Press Share and other computers on the show network can view the cue sheet live. They press Join host to connect, and can switch to editing, optionally behind an Edit PIN.</p></div>
+  <div class="sg-card"><h3>Edit highlights and history</h3><p>Every change on the cue sheet gets a highlighter mark until you clear it, and right-click shows who changed an entry and when.</p></div>
+  <div class="sg-card"><h3>Gel swatches</h3><p>Type a Rosco, Lee or GAM number in a color frame, like <b>R02</b>, <b>L201</b> or <b>G250</b>, and its swatch fills in for you. Change it, name it or reorder the Colors table any time.</p></div>
+  <div class="sg-card"><h3>Dark mode</h3><p>A dark theme for the booth and the tech table. Follow your system setting or pick light or dark with one click.</p></div>
+  <div class="sg-card"><h3>.spotgo show files</h3><p>Your show is one .spotgo file you keep wherever you like. The desktop app and the browser version open the same files.</p></div>
+  <div class="sg-card"><h3>Updates itself</h3><p>spotGO checks for a newer version each time it opens online and updates in place. Offline it runs the newest version it already has. Updates never change your show files.</p></div>
+  <div class="sg-card"><h3>Print sheets</h3><p>spotGO or Classic printed sheets per spot or as a master, with your show logo at the top.</p></div>
+  <div class="sg-card"><h3>Make your own print layout<span class="sg-new">New</span></h3><p>The layout editor lets you drag columns and header blocks, then style the sheet: font, cell borders, the lines between cues, rounded corners, scene and song bar colors, gel-colored color cells and page numbers.</p></div>
+  <div class="sg-card"><h3>See who is editing where<span class="sg-new">New</span></h3><p>In shared editing, the card or cue field someone else is typing in gets an outline in their color with their name on the corner. It only warns, nothing is locked, and it does not show in print or on operator screens.</p></div>
+  <div class="sg-card"><h3>What's new window<span class="sg-new">New</span></h3><p>After spotGO updates itself, a window lists what changed since the version you last used. Open it again any time from Help &gt; What's new.</p></div>
+  <div class="sg-card"><h3>Release notes</h3><p>Every release lists what's new, improved and fixed in plain words. Read them on <a href="https://github.com/jeffadavis/spotGO/blob/main/CHANGELOG.md">What's new in spotGO</a>, or follow the release posts in the Discord.</p></div>
+ </div>
+</div>
+
+<div class="sg-sec">
+ <h2>Operator screens on iPad and iPhone</h2>
+ <p>Operators see their spot's next cue in big type: the action, who to pick up, size, time and any color change, with a standby warning and what is up right now. No app to install on the tablets or phones.</p>
+ <div class="sg-ops">
+  <!-- spotgo-operator-ipad.jpg -->
+  <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-ipad.jpg" alt="Operator screen on an iPad showing the next cue for Spot 1" loading="lazy"></div>
+  <!-- spotgo-operator-iphone.jpg -->
+  <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-iphone.jpg" alt="Operator screen on an iPhone showing the next cue for Spot 2" loading="lazy"></div>
+ </div>
+ <!-- spotgo-operator-go.gif -->
+ <div class="sg-shot sg-dark" style="margin-top:22px"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-go.gif" alt="The operator screen at GO: the standby card for cue 18 flashes green and wipes across over the 3 second color change, then cue 19 comes up on standby and goes the same way" loading="lazy"></div>
+ <p class="sg-cap">At GO the card flashes green and wipes across over the spot's fade time, with a countdown, then the next standby comes up.</p>
+</div>
+
+<div class="sg-sec">
+ <h2>Share the show across the tech table</h2>
+ <div class="sg-grid" style="margin-bottom:6px">
+  <div class="sg-card"><h3>Share</h3><p>On the computer running the show, turn on Share from the connection menu at the top. It lists the address for other computers and a QR code operators scan with a phone or iPad.</p></div>
+  <div class="sg-card"><h3>Join host</h3><p>On another computer, Join host opens the same cue sheet, live, and Edit switches it to editing. Every computer running spotGO's helper shows up in Join host, so there is no address to type.</p></div>
+  <div class="sg-card"><h3>Edit PIN</h3><p>Keeps editing to the people you choose. Without a PIN, anyone on the show network can edit.</p></div>
+  <div class="sg-card"><h3>Viewer mode</h3><p>A read-only sheet for the spot caller that still follows Eos and feeds the operator screens.</p></div>
+ </div>
+ <!-- spotgo-share-panel.jpg -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-share-panel.jpg" alt="The connection menu with Eos and Share turned on, the address for other computers, a QR code for operator screens and the Editors can push to Eos switch" loading="lazy"></div>
+ <p class="sg-cap">One menu for following Eos, sharing and joining, with a QR code for the operator screens.</p>
+ <!-- spotgo-shared-editing-dark.jpg -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-shared-editing-dark.jpg" alt="A second computer connected to the host and editing the shared show, in dark mode" loading="lazy"></div>
+ <p class="sg-cap">A second computer joined to the host and editing, in dark mode.</p>
+ <!-- spotgo-edit-presence.jpg -->
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-edit-presence.jpg" alt="The host's cue sheet with a purple outline and a Booth iPad name tag on the Spot 1 cell another computer is editing" loading="lazy"></div>
+ <p class="sg-cap">See who is editing where: the cell someone else is typing in gets an outline in their color with their name on the corner.</p>
+ <div class="sg-row">
+  <div>
+   <h3>Printed sheets when you want paper</h3>
+   <p>One sheet per spot in portrait or a landscape master, in the spotGO or Classic layouts on letter paper. Color changes, pick ups and outs are easy to spot at a glance.</p>
+  </div>
+  <!-- spotgo-print-sheets.jpg -->
+  <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-print-sheets.jpg" alt="Printed followspot cue sheet for Spot 1" loading="lazy"></div>
+ </div>
+</div>
+
+<div class="sg-sec" id="sg-download">
+ <div class="sg-head">
+  <!-- spotgo-icon.png -->
+  <img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-icon.png" alt="spotGO app icon">
+  <div><h2 style="margin:0">Download spotGO</h2><p class="sg-small" style="margin:4px 0 0">Desktop app 2.1.2 for Mac and Windows, with the spotGO helper built in. Comes with spotGO 0.29.0, and updates itself from there. <a href="https://github.com/jeffadavis/spotGO/blob/main/CHANGELOG.md">What's new</a></p></div>
+ </div>
+ <div class="sg-dl">
+  <div class="sg-dlc"><h3>Mac</h3><div class="sg-for">macOS 10.15 Catalina or later, Intel and Apple Silicon. Disk image, 10 MB.</div><a class="sg-btn" href="https://github.com/jeffadavis/spotGO/releases/download/desktop-v2.1.2/spotGO-2.1.2-mac.dmg">Download for Mac</a></div>
+  <div class="sg-dlc"><h3>Windows</h3><div class="sg-for">Windows 10 or later. Installer, 4 MB.</div><a class="sg-btn" href="https://github.com/jeffadavis/spotGO/releases/download/desktop-v2.1.2/spotGO-2.1.2-windows-setup.exe">Download for Windows</a></div>
+  <div class="sg-dlc"><h3>Older Macs (last version)</h3><div class="sg-for"><b>Deprecated.</b> OS X 10.11 El Capitan to macOS 10.14 Mojave. Desktop app 1.0.5 is the last release for these Macs. Zip file, 80 MB.</div><a class="sg-btn sg-ghost" href="https://github.com/jeffadavis/spotGO/releases/download/desktop-v1.0.5/spotGO-1.0.5-mac-10.11-and-later.zip">Download 1.0.5 for older Macs</a></div>
+ </div>
+
+ <div class="sg-note">
+  <h3>El Capitan and older Macs: last version</h3>
+  <p style="margin:0">Desktop app 1.0.5 is the last release for OS X 10.11 El Capitan through macOS 10.14 Mojave. It will not get any more updates, and it no longer offers newer desktop versions. The show editor inside it may still update itself when it opens online, but new features and fixes may stop working on these Macs over time. To keep getting updates, use <b>macOS 10.15 Catalina or later</b>, or the browser version below.</p>
+ </div>
+
+ <div class="sg-note" style="margin-top:12px">
+  <h3>Opening it the first time</h3>
+  <p style="margin-bottom:6px">spotGO is not signed with an Apple or Microsoft certificate yet, so your computer will ask before the first launch. After that, the desktop app finds new versions itself, asks, then installs and restarts.</p>
+  <ul class="sg-list" style="margin:0">
+   <li><b>Mac:</b> right-click (or Control-click) the app and choose <b>Open</b>, then Open again. On macOS 15 and later, go to System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b>.</li>
+   <li><b>Windows:</b> when SmartScreen appears, click <b>More info</b>, then <b>Run anyway</b>.</li>
+  </ul>
+ </div>
+
+ <div class="sg-row" style="margin-top:22px">
+  <div>
+   <h3>Browser version (This is not for Operator or Client Editing)</h3>
+   <p>Prefer no install, or working on Android? The browser version is the same spotGO in a single file you open in your browser. It reads and writes the same .spotgo files and updates itself the same way. (Running an operator screen or connecting to a host does not require you to have this file)</p>
+  </div>
+  <div class="sg-dlc"><h3>Browser version</h3><div class="sg-for">spotGO 0.29.0 for Chrome or Edge on Mac, Windows or iPad. Zip file with the app, Start files and setup notes.</div><a class="sg-btn sg-ghost" href="https://github.com/jeffadavis/spotGO/raw/main/dist/spotGO.zip">Download spotGO.zip</a></div>
+ </div>
+
+ <div class="sg-card" style="margin-top:8px">
+  <h3>Connecting to Eos</h3>
+  <p>On the console, go to Setup &gt; System &gt; Show Control &gt; OSC. Turn on OSC RX and OSC TX and set OSC TCP Format to OSC 1.1 (SLIP). To have spotGO find the console for you, also turn on Setup &gt; Network &gt; Interface &gt; Visible to remotes. In spotGO, open the connection menu at the top and turn on Eos, then click your console's button or enter its IP address. Turn on Share to see the operator screen address and its QR code for phones and iPads.</p>
+ </div>
+</div>
+
+<div class="sg-foot">spotGO is free, by Davis Entertainment, LLC. Built on Spot On, the FileMaker followspot solution by Cory Pattak.<br>spotGO is an independent, non-affiliated adaptation of the original Spot On and is not endorsed by its creator. FileMaker is a trademark of Claris International Inc.</div>
+</div>
