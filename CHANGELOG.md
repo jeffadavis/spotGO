@@ -13,6 +13,25 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.30.0 (December 12, 2026)
+
+### Improved
+
+- **Cue card dropdowns work with the keyboard.** The Action, Character, Color, Size and Scene lists are now drawn by spotGO,
+  readable in light and dark. Arrow to an option and press Enter to take it (Enter does not commit the card until you press
+  it again), or press Tab to take it and move on.
+- **Move around after committing a card.** After Enter, the card stays selected: arrow keys move between cards and cues,
+  Enter or F2 starts typing again, and Escape goes back to the card.
+- **Command line:** the first arrow press on a blank entry lands on the first option, and Tab takes it, even when it is the
+  only one.
+
+### Fixed
+
+- Clicking another card while editing one now starts editing it right away. It used to take two clicks.
+- Printed standby cards now show the color, size, level, time and location of the cue they stand by for, in grey like
+  other tracked values. Only the character printed before.
+- The field dropdown list was filled with white in light mode, so the options could not be read.
+
 ## 0.29.0 (December 13, 2026)
 
 ### New
