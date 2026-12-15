@@ -13,7 +13,23 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.32.0 (December 15, 2026)
+
+Comes with desktop app 2.2.1. The New, Open, Save and Save As shortcut fix needs it.
+
+### Improved
+
+- **Dragging a classic cue card shows the spot card.** The drag picture is the spot card, held at the pointer.
+- **Go to cue works all the time.** Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… no longer needs Virtual GO. With Virtual GO off it jumps the sheet to the cue you type, like Jump to LQ; with it on, the cue still goes live.
+
+### Fixed
+
+- **Share and Join host are back on Windows.** The desktop app on Windows was hiding the Share and Join host switches in the connection panel.
+- **New, Open, Save and Save As shortcuts work in the desktop app.**
+
 ## 0.31.0 (December 15, 2026)
+
+Comes with desktop app 2.2.0. Open recent and the unsaved-changes check on close need it.
 
 ### New
 
