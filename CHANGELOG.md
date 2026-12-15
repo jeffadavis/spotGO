@@ -13,6 +13,27 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.31.0 (December 15, 2026)
+
+### New
+
+- **The spotGO logo prints at the foot of every sheet.** It sits under the date and show title, small enough to leave the cue rows alone, and it can't be turned off. **Print sheets › Footer logo** moves it left, center or right.
+
+- **File > Open recent.** The File menu lists the last 10 shows you opened or saved. In the desktop app it works on every
+  computer; in Chrome and Edge the browser asks once to let spotGO back into the file. Clear recent list empties it.
+
+### Improved
+
+- **Unsaved changes are checked when you close.** The desktop app asks before closing the window or quitting with
+  unsaved changes. On iPhone and iPad, where a page can't ask, the recovery copy is now saved the moment you switch apps
+  or leave, so a show you didn't save comes back with Recover.
+- **Dragging a spot card shows just the card.** The drag picture is the spot card, not the whole cue row.
+- **Less clutter in the connection panel.** The "Uses the helper on this computer" line is gone.
+
+### Fixed
+
+- **Printed sheets show the same action icons as the cue rows.** Print and print preview now use the icon picked in Show setup > Actions (or the automatic one) exactly as it appears on screen.
+
 ## 0.30.0 (December 12, 2026)
 
 ### Improved
