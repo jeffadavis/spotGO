@@ -13,6 +13,18 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.35.1 (December 16, 2026)
+
+Desktop app 2.2.3 (Mac and Windows).
+
+### Improved
+
+- **The desktop app checks for updates as it opens.** A short "checking for updates" screen shows on launch, and the newest spotGO page opens straight away once the check is done. The desktop app also now includes the helper that lets operator screens on a host say Live spotGO.
+
+### Fixed
+
+- **Spot cue list setup now sends the OOS sync command the way Eos writes it.** The command is "Execute OOS_Sync Enable" (with an underscore), matching what the Eos console records.
+
 ## 0.35.0 (December 16, 2026)
 
 Desktop app 2.2.2 (Mac and Windows).
