@@ -509,7 +509,7 @@ function snapFromFile(show, name){
       d.lit = lit; d.ending = prev && !lit; if (!lit){ ch=''; sz=''; }
       (D[q.id] ||= {})[sp.id] = d; } }
   let n = 0; const F = ['action','intensity','character','frame','size','time','location','note'];
-  return { title: show.meta?.title || '', list: show.eos?.list || '1', at: Date.now(), source: name,
+  return { title: show.meta?.title || '', list: String(show.eosSync?.list || show.eos?.list || '1'), at: Date.now(), source: name,
     spots: show.spots.map(p=>({id:p.id, name:p.name, operator:p.operator||'', location:p.location||''})),
     cues: show.cues.map(q=>{ const cells = q.cells||{}; const any = show.spots.some(p=>(cells[p.id]?.action||'').trim());
       return { id:q.id, lq:q.lq||'', label:q.label||'', scene:q.scene||'', eos:q.eos||null, sn: any ? ++n : 0,
@@ -533,7 +533,8 @@ function connect(){
   S.ws = ws; status();
   ws.onopen = () => status();
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
-    if (m.type === 'status'){ S.eos = !!m.eos; if ('local' in m) S.local = !!m.local;   // only the first status says; later ones are broadcasts status(); render(); return; }
+    if (m.type === 'status'){ S.eos = !!m.eos; if ('local' in m) S.local = !!m.local;   // only the first status says; later ones are broadcasts
+      status(); render(); return; }
     if (m.type === 'show'){ if (S.fileAt && (m.data?.at||0) < S.fileAt) return; S.fileAt = 0; S.show = {...m.data, source:'computer'};
       const v = m.data?.vgo; if (v && v.seq !== S.vgo && v.active){ const first = S.vgo == null; S.vgo = v.seq;   // a virtual GO from the spot caller
         if (first && Date.now() - v.seq > 5000){ S.active = v.active; S.pending = v.pending || null; S.manual = null; S.go = null; render(); return; }   // joined after it went: just show where the show is

@@ -13,6 +13,20 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.36.0 (December 16, 2026)
+
+Desktop app 2.2.4 (Mac and Windows). The desktop app needs this update for operator screens to work again.
+
+### Improved
+
+- **Importing an Eos show file now fills in Eos sync setup.** The cue list you import from becomes the Default (main) cue list, and each spot taken from its own cue list gets that list.
+
+### Fixed
+
+- **Set up spot cue lists on Eos now also turns on OOS sync for the main list.** It sends "Cue N / Execute OOS_Sync Enable" for the main (primary) cue list as well as for each spot list.
+- **Reading cues from Eos follows your primary cue list.** Compare cues with Eos, the live changes and deletes from the console, and the operator screens now use the Default cue list from Eos sync setup, not always cue list 1.
+- **Operator screens show the cues again.** A phone, iPad or browser operator screen on a host stopped updating, and sat on "No helper" or an empty card, while editing computers worked fine. The operator page now loads and follows the show and the console as before.
+
 ## 0.35.1 (December 16, 2026)
 
 Desktop app 2.2.3 (Mac and Windows).

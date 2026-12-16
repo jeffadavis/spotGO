@@ -24,6 +24,19 @@
 }
 </style>
 <div class="rn-head"><h1>What&rsquo;s new in spotGO</h1><p>Each release of spotGO, newest first. The browser version picks up a new release by itself the next time it opens online.</p></div>
+<section class="rn-rel" id="rn-0.36.0"><h2>spotGO 0.36.0 <span class="rn-date">December 16, 2026</span></h2>
+<p>Desktop app 2.2.4 (Mac and Windows). The desktop app needs this update for operator screens to work again.</p>
+<h3>Improved</h3>
+<ul>
+<li><b>Importing an Eos show file now fills in Eos sync setup.</b> The cue list you import from becomes the Default (main) cue list, and each spot taken from its own cue list gets that list.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Set up spot cue lists on Eos now also turns on OOS sync for the main list.</b> It sends "Cue N / Execute OOS_Sync Enable" for the main (primary) cue list as well as for each spot list.</li>
+<li><b>Reading cues from Eos follows your primary cue list.</b> Compare cues with Eos, the live changes and deletes from the console, and the operator screens now use the Default cue list from Eos sync setup, not always cue list 1.</li>
+<li><b>Operator screens show the cues again.</b> A phone, iPad or browser operator screen on a host stopped updating, and sat on "No helper" or an empty card, while editing computers worked fine. The operator page now loads and follows the show and the console as before.</li>
+</ul>
+</section>
 <section class="rn-rel" id="rn-0.35.1"><h2>spotGO 0.35.1 <span class="rn-date">December 16, 2026</span></h2>
 <p>Desktop app 2.2.3 (Mac and Windows).</p>
 <h3>Improved</h3>
