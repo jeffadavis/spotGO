@@ -1,0 +1,535 @@
+<div id="spotongo-rn">
+<style>
+#spotongo-rn{--acc:#2f86ff;--ink:#16171a;--mute:#5d616b;--line:#dcdde0;--soft:#f4f6fa;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;max-width:860px;margin:0 auto;text-align:left;color:var(--ink) !important}
+#spotongo-rn *{box-sizing:border-box}
+#spotongo-rn :is(div,p,span,a,b,i,li,ul,h1,h2,h3){font-family:inherit !important;color:inherit !important}
+#spotongo-rn code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace !important;font-size:.9em;background:var(--soft);border-radius:4px;padding:1px 5px}
+#spotongo-rn h1,#spotongo-rn h2,#spotongo-rn h3{margin:0;line-height:1.2;letter-spacing:0;text-transform:none}
+#spotongo-rn .rn-head{padding:8px 0 4px}
+#spotongo-rn .rn-head h1{font-size:32px}
+#spotongo-rn .rn-head p{color:var(--mute) !important;margin:8px 0 0}
+#spotongo-rn .rn-rel{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+#spotongo-rn .rn-rel h2{font-size:26px;margin-bottom:6px}
+#spotongo-rn .rn-date{font-size:15px;font-weight:400;color:var(--mute) !important;margin-left:6px}
+#spotongo-rn .rn-rel h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc) !important;margin:18px 0 8px}
+#spotongo-rn ul{margin:0;padding:0;list-style:none}
+#spotongo-rn li{background:var(--soft);border-radius:10px;padding:11px 16px;margin:0 0 8px;color:#33363d !important}
+#spotongo-rn li b{color:var(--ink) !important}
+#spotongo-rn a{color:var(--acc) !important}
+#spotongo-rn .rn-foot{margin-top:28px;font-size:14px;color:var(--mute) !important}
+@media (prefers-color-scheme:dark){
+#spotongo-rn{--ink:#eceef2;--mute:#9aa0ad;--line:#2a2d33;--soft:#1c1f25;--acc:#6aa8ff;color:var(--ink) !important}
+#spotongo-rn li{color:#c9ced8 !important}
+#spotongo-rn li b{color:#fff !important}
+}
+</style>
+<div class="rn-head"><h1>What&rsquo;s new in spotGO</h1><p>Each release of spotGO, newest first. The browser version picks up a new release by itself the next time it opens online.</p></div>
+<section class="rn-rel" id="rn-0.35.0"><h2>spotGO 0.35.0 <span class="rn-date">December 16, 2026</span></h2>
+<p>Desktop app 2.2.2 (Mac and Windows).</p>
+<h3>Fixed</h3>
+<ul>
+<li><b>An operator screen on a host always says Live spotGO.</b> A phone, iPad or other computer connected to a spotGO host gets its cues from the host, so it no longer switches to Live Eos when the console is the one moving. Live Eos shows only on the computer that is connected to the console itself. This needs the helper from the next release for the label to follow; older helpers keep the old wording.</li>
+<li><b>Setting up spot cue lists on Eos no longer records a cue.</b> Creating a list now types just the list (for example "Cue 11 /") instead of also typing a cue 1 into it, and the main list fires each spot list with its own command instead of joining them with a plus. The preview shows the new commands.</li>
+<li><b>The desktop app no longer skips a new version it just downloaded.</b> When a new version finished downloading while the app was opening, the app wrongly decided it had failed to start, went back to the older version and ignored the new one for a day. This needs desktop app 2.2.2.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.34.0"><h2>spotGO 0.34.0 <span class="rn-date">December 16, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Set up spot cue lists on Eos from Tools.</b> Tools › Set Up Spot Cue Lists on Eos… creates the cue list for each spot. In the desktop app the menu item needs a newer desktop app; in the browser it is already there.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>The operator screen says who you are following.</b> The status reads Live Eos when it follows the console and Live spotGO when it follows a spotGO caller.</li>
+<li><b>A spot alone on its own cue list sends its cue time to Eos.</b></li>
+<li><b>Setup text no longer asks you to turn on OSC RX and OSC TX.</b> Only the OSC TCP Format setting is listed.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Command line: Full and Out end the level command.</b> Typing F or O after a level no longer carries on into the next part.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.33.0"><h2>spotGO 0.33.0 <span class="rn-date">December 16, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li><b>Master sheet uses the spotGO three-column layout.</b> Spot headers sit above their columns, matching the cue sheet.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Eos sync setup keeps focus when you tab out of a field.</b></li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.32.0"><h2>spotGO 0.32.0 <span class="rn-date">December 15, 2026</span></h2>
+<p>Comes with desktop app 2.2.1. The New, Open, Save and Save As shortcut fix needs it.</p>
+<h3>Improved</h3>
+<ul>
+<li><b>Dragging a classic cue card shows the spot card.</b> The drag picture is the spot card, held at the pointer.</li>
+<li><b>Go to cue works all the time.</b> Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… no longer needs Virtual GO. With Virtual GO off it jumps the sheet to the cue you type, like Jump to LQ; with it on, the cue still goes live.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Share and Join host are back on Windows.</b> The desktop app on Windows was hiding the Share and Join host switches in the connection panel.</li>
+<li><b>New, Open, Save and Save As shortcuts work in the desktop app.</b></li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.31.0"><h2>spotGO 0.31.0 <span class="rn-date">December 15, 2026</span></h2>
+<p>Comes with desktop app 2.2.0. Open recent and the unsaved-changes check on close need it.</p>
+<h3>New</h3>
+<ul>
+<li><b>The spotGO logo prints at the foot of every sheet.</b> It sits under the date and show title, small enough to leave the cue rows alone, and it can't be turned off. <b>Print sheets › Footer logo</b> moves it left, center or right.</li>
+<li><b>File &gt; Open recent.</b> The File menu lists the last 10 shows you opened or saved. In the desktop app it works on every computer; in Chrome and Edge the browser asks once to let spotGO back into the file. Clear recent list empties it.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Unsaved changes are checked when you close.</b> The desktop app asks before closing the window or quitting with unsaved changes. On iPhone and iPad, where a page can't ask, the recovery copy is now saved the moment you switch apps or leave, so a show you didn't save comes back with Recover.</li>
+<li><b>Dragging a spot card shows just the card.</b> The drag picture is the spot card, not the whole cue row.</li>
+<li><b>Less clutter in the connection panel.</b> The "Uses the helper on this computer" line is gone.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Printed sheets show the same action icons as the cue rows.</b> Print and print preview now use the icon picked in Show setup &gt; Actions (or the automatic one) exactly as it appears on screen.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.30.0"><h2>spotGO 0.30.0 <span class="rn-date">December 12, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li><b>Cue card dropdowns work with the keyboard.</b> The Action, Character, Color, Size and Scene lists are now drawn by spotGO, readable in light and dark. Arrow to an option and press Enter to take it (Enter does not commit the card until you press it again), or press Tab to take it and move on.</li>
+<li><b>Move around after committing a card.</b> After Enter, the card stays selected: arrow keys move between cards and cues, Enter or F2 starts typing again, and Escape goes back to the card.</li>
+<li><b>Command line:</b> the first arrow press on a blank entry lands on the first option, and Tab takes it, even when it is the only one.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Clicking another card while editing one now starts editing it right away. It used to take two clicks.</li>
+<li>Printed standby cards now show the color, size, level, time and location of the cue they stand by for, in grey like other tracked values. Only the character printed before.</li>
+<li>The field dropdown list was filled with white in light mode, so the options could not be read.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.29.0"><h2>spotGO 0.29.0 <span class="rn-date">December 13, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Standby action.</b> Give a spot a Standby card on the cue where you want to call the standby, pick Standby in the action list or type K on the command line. The card looks forward to that spot's next spot cue (skipping color changes) and shows its character, location, color, size, level and time in teal italics as a reference: nothing is recorded or pushed to Eos, and it follows if that cue is edited, moved or deleted. When the cue the standby sits on goes, the spot operator's screen goes to Standby for that cue, the same Standby it shows today. Standby cards print by default (Print sheets › Standby cards turns it off), and Space GO stops on them. Operator screens on a desktop app host need desktop 2.1.2.</li>
+<li><b>User manual.</b> Help › User manual opens a manual that covers building a cue sheet, the operator screens, Eos sync and printing. It also describes the Standby action and the iPad cue list.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Cue list on iPad.</b> On an iPad held sideways, the operator screen shows the whole cue list beside the card, with the Standby and live cues marked.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.28.0"><h2>spotGO 0.28.0 <span class="rn-date">December 12, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>What's new window.</b> After spotGO updates itself, a window lists what changed since the version you last used. Close it with Got it, and open it again any time from Help › What's new.</li>
+<li><b>See who is editing where.</b> In shared editing, the card or cue field someone else is typing in gets an outline in their color with their name on the corner, on every screen. It clears when they leave the field or disconnect. It only warns: nothing is locked, and the later edit still wins. It does not show in print or on operator screens. Hosts on the desktop app need the next desktop release for this.</li>
+<li><b>The live cue shows on joined computers.</b> A computer joined to a host now marks the live and next cue and offers Jump to live cue from the host's console, without turning on Eos itself, and a screen that joins late sees the live cue right away. Hosts on the desktop app need the next desktop release for the late-joiner part.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>The Clean sheet layout is now called spotGO.</b> Print sheets, the layout builder and the help text use the new name. Shows and layouts you already saved keep working. New shows start on the Classic layout.</li>
+<li><b>Command line suggestions.</b> Tab takes the suggestion you arrowed to on a blank entry, and Enter keeps exactly what you typed.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.27.1"><h2>spotGO 0.27.1 <span class="rn-date">December 12, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li><b>Resize the LQ column.</b> Drag the right edge of the LQ heading to make it wider or narrower, and double-click to reset it, as with the spot columns.</li>
+<li><b>Spot frames are filled with their color.</b> The color frames at the top of each spot column now show their color, so they read at a glance.</li>
+<li><b>Narrower classic cards.</b> The spotON classic card starts at a width closer to the original, and keeps its own saved column widths, separate from the compact card.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Dragging a spot column follows the mouse.</b> Columns now keep exactly the width you set, so the edge stays under the pointer, and typing in a field no longer changes a column's width, on either card layout.</li>
+<li><b>Classic cards had a double border.</b> The thin cell lines around each card are gone, so the card border is the only line, as in Spot On.</li>
+<li><b>Enter in the command line stays on the row.</b> It commits the change and stays where you are, so you can make several changes to one cue in a row. Use the arrow keys to move to another cue.</li>
+<li><b>Jump to live cue stays hidden without Eos.</b> Turning on Space GO no longer shows it when there is no console connected.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.27.0"><h2>spotGO 0.27.0 <span class="rn-date">December 12, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Terms of use on first run.</b> The first time spotGO opens on a device it shows a short "provided as is, no warranty, use at your own risk" notice with an Accept button, and asks again if the wording changes. Help › Terms of use… shows it again any time.</li>
+<li><b>Join Discord from the Help menu.</b> Help › Join Discord opens the spotGO Discord invite in your browser, where you can ask questions, share ideas and hear about new releases. Desktop apps from before this release copy the link instead, for you to paste into a browser.</li>
+<li><b>spotON classic cue cards.</b> Each spot entry on the cue sheet now has the fields where Spot On puts them: action, level and icon across the top, the character beside the location, then color, size and time, with the note across the bottom. Open Display options and pick Compact under Cue card layout to keep the tighter card. It is saved on each device, not in the show.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Color change bars print at the first chance to change.</b> On Clean and custom sheets, a spot's color change bar now prints right after the last cue in the old color, such as the cue the spot goes out in, so the operator can change color while the spot is dark. Before, it printed right before the cue that uses the new color. A change with no cues in between prints where it did. Each spot's first color now prints at the top of the sheet, before the first cue.</li>
+<li><b>Spot cards only where a spot has a cue.</b> On the cue sheet, a spot that is off or only tracking no longer shows a card, so you can see at a glance where cues are placed. Click or tab into the empty space and the card comes up to type into; hovering outlines it so it still looks clickable.</li>
+<li><b>Lighter console search.</b> While the Eos window is open, spotGO now asks the network for consoles far less often: once per network instead of also over VPN links, every 10 seconds instead of every 3 once a console is found, and Nomad on the same computer gets one request instead of two and shows up once instead of twice. Needs the next desktop app.</li>
+<li><b>Keys for editing a spot entry.</b> On the cue sheet, Escape now cancels an edit and puts the old value back. Enter saves and stops editing, so a one-off change no longer opens the same field on the next cue. Tab and Shift+Tab save and move between fields. To fill down a column, Cmd+Enter (Ctrl+Enter on Windows) saves and opens the same field on the next cue, adding a cue at the end of the sheet; with Shift it goes to the cue above.</li>
+<li><b>New reticle icons.</b> The app, document and browser tab icons now use the reticle O. The desktop apps pick the new icon up with the next desktop release.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Cue sheet on older Macs.</b> The desktop app for OS X 10.11 to macOS 10.14 draws the cue sheet correctly again, and the highlights in settings and the connection pill use plain colors there. Nothing changes on other computers. This is the last desktop app for those Macs (desktop 1.0.5); macOS 10.15 and later use the current desktop app.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.26.1"><h2>spotGO 0.26.1 <span class="rn-date">December 10, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Go to cue in Virtual GO.</b> While Virtual GO is on, Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… asks for a cue number, as on the console, and makes that cue live on the sheet and on operator screens. Space then fires the next spot cue after it. Leave the number empty to go to the selected cue.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Re-follow Eos after a virtual GO.</b> When Virtual GO or Go to cue takes the sheet away from the cue the console says is live, the Jump to live cue button turns into <b>Re-follow Eos</b> (also in Tools). It puts the console's cue back live on the sheet and operator screens. A GO from the console still takes over on its own. Jump to live cue now also shows when Virtual GO is on without Eos.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Cues recorded or deleted on the console are picked up again.</b> Eos names the cues after a newly recorded cue, and the cue after a deleted one, as a range (for example "8-10"). spotGO took any range as "changed in many places" and offered Compare instead. It now reads the cues in the range. A cue deleted on the console is now also removed from the sheet: Eos answers a cue that is gone in a way spotGO did not recognise.</li>
+<li><b>Printed pages keep their footer.</b> In the desktop app on a Mac, a full page could print a little longer than planned, so its footer and page number fell off the bottom of the paper. Pages now leave a little room spare.</li>
+<li><b>The first page of each sheet no longer runs off the paper.</b> The show logo could still be loading when the app cut the sheets into pages, so the page with the header was planned too short. Print now waits for the logo first.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.26.0"><h2>spotGO 0.26.0 <span class="rn-date">December 10, 2026</span></h2>
+<p>Comes with desktop app 2.0.3.</p>
+<h3>New</h3>
+<ul>
+<li><b>Use the host's console from a joined computer.</b> A computer that joined a host can now run Compare cues with Eos, Read palette labels, Compare as we run and Check cue through the host's Eos connection. Pushes to Eos from a joined computer are sent to the host, which checks them against your preview and writes them itself, one push at a time. The host sees a banner naming who asked and can stop the push. A new <b>Editors can push to Eos</b> switch on the host (next to Lock everyone to Show) turns this off. Desktop app hosts need desktop app 2.0.3 for this.</li>
+<li><b>Virtual GO.</b> Turn it on with Alt+G, Tools › Virtual GO, or the Space GO button above the cue sheet. Space then fires the next cue that has a spot action: the cue sheet marks it live and operator screens play their GO and the next Standby, as if the console had fired it. A real GO from the console takes over again.</li>
+<li><b>Cues recorded or deleted on the console show up on their own.</b> While connected, spotGO picks up cues recorded or deleted on the console from the console's own change notices, without polling (Eos menu › Pick up cues recorded or deleted on the console).</li>
+<li><b>GAM gel swatches.</b> Type a GAM number (<code>G250</code>, <code>GAM 250</code>, <code>GamColor 250</code>) and its swatch fills in, the same as Rosco and Lee numbers.</li>
+<li><b>Style your print layouts.</b> The layout editor has a new Style section: font, cell borders (none, around the table, or every cell), the lines between cues (weight, solid, dashed or dotted, and color), rounded corners, the colors of scene, song and act bars and of the edit highlight, and an option to fill the color cell with the gel color. Existing layouts keep their look.</li>
+<li><b>Page numbers.</b> A Page number block for headers and footers shows "Page 2 of 5", "Page 2" or "2 / 5", counted for each sheet.</li>
+<li><b>Fold away the cue inspector.</b> The bar between the cue sheet and the inspector folds it out of the way and opens it again. Each computer remembers its choice.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>The live cue shows as soon as you connect.</b> Connecting to Eos in the middle of a show now marks the live and pending cues right away, instead of waiting for the next GO.</li>
+<li><b>Gentler on big cue lists.</b> Compare cues with Eos asks the console for a few cues at a time, and Read palette labels do the same, so a list of thousands of cues no longer arrives at the console all at once. A slow console still finishes the read.</li>
+<li><b>Quieter console discovery.</b> spotGO only looks for consoles on the network while the Eos panel or the console IP box is open.</li>
+<li><b>Eos 3.3.9 and later.</b> The helper connects on the newer OSC port (3038) and falls back to 3037 for older consoles on its own.</li>
+<li><b>Operator screens.</b> The Standby tag pulses amber again.</li>
+<li><b>Master sheets.</b> A color change on a master sheet is one bar per cue, over each changing spot's own columns, instead of a stack of full-width bars.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Layout editor: holding a Width arrow no longer crashes the editor, and dragging columns or blocks shows the change at once instead of after the next click.</li>
+<li>Classic and Classic (Pattak) footers no longer print "SPOT ON".</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>Save as HTML is gone from Print sheets. If printing is blocked inside an embedded page, spotGO now says to open it in its own browser tab.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.25.1"><h2>spotGO 0.25.1 <span class="rn-date">December 9, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>A spot on its own Eos cue list with no cue part now gets its cue labeled on that list, from the same template as part labels.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.25.0"><h2>spotGO 0.25.0 <span class="rn-date">December 9, 2026</span></h2>
+<p>Comes with desktop app 2.0.2.</p>
+<h3>New</h3>
+<ul>
+<li><b>Find consoles on the network.</b> While the Eos panel or the console IP box is open, every Eos console and Nomad that answers shows as a button with its name and IP. Click it to connect, with no address to type. The console answers when Setup › Network › Interface › Visible to remotes is on.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Compare cues with Eos</b> (was Insert cue rows from Eos) now also cleans up after cues deleted on the console. An empty row for a deleted cue is removed. A row that still has spot cards stays, with a red box and X over the cue number, until the cards are moved. If more than half of the sheet's console cues seem to be missing, spotGO asks before changing anything, and a read that times out never deletes.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.24.2"><h2>spotGO 0.24.2 <span class="rn-date">December 9, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li>Show setup opens, closes and switches sections much faster on big shows.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.24.1"><h2>spotGO 0.24.1 <span class="rn-date">December 9, 2026</span></h2>
+<p>Comes with desktop app 2.0.1.</p>
+<h3>Fixed</h3>
+<ul>
+<li>Mac app: printed sheets get their headers and footers on every page, and use the chosen paper size, orientation and margins.</li>
+<li>Mac app: dropping files on the window imports them again.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.24.0"><h2>spotGO 0.24.0 <span class="rn-date">December 9, 2026</span></h2>
+<p>Comes with desktop app 2.0, a new desktop app with the spotGO helper built in.</p>
+<h3>New</h3>
+<ul>
+<li><b>Desktop app 2.0.</b> The same spotGO in its own window, with no Node.js or Terminal window needed. It updates itself from signed releases: it finds a new version, asks, then installs and restarts.</li>
+<li>The Eos and Share switches now really turn the console connection and sharing off, not just what the window shows. The desktop app starts with both off, so nothing reaches the console or the network until you turn them on.</li>
+<li>On Windows, the installer adds a firewall rule for private and work networks so other computers can join without a prompt.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><b>Delete empty cue rows</b> removes every row with no spot cards, even if it has a cue number, label, page or notes. Undo brings them back.</li>
+<li>The debug log names the desktop app's web view and its version.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.23.0"><h2>spotGO 0.23.0 <span class="rn-date">December 9, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li><b>spotONgo is now spotGO.</b> Show files save as <code>.spotgo</code>. Older <code>.spoton</code> files still open, and the first Save asks for a new <code>.spotgo</code> file instead of writing over the old one.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.22.0"><h2>spotGO 0.22.0 <span class="rn-date">December 8, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Find shows nearby.</b> Every computer running the helper (the desktop app or Start spotGO) shows up in Join host, so joining another computer needs no address. Phones and iPads still use the QR code or address.</li>
+<li><b>Debug log.</b> Help › Debug log keeps a record of what spotGO sent and received, for support. Copy or save it from the dialog.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>The Eos helper is now called the spotGO helper, since it also shares the show and serves operator screens.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.21.2"><h2>spotGO 0.21.2 <span class="rn-date">December 8, 2026</span></h2>
+<h3>Fixed</h3>
+<ul>
+<li>Levels from 1% to 9% pushed to Eos are sent as <code>01</code> to <code>09</code>. Eos read <code>At 8</code> as 80%.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.21.1"><h2>spotGO 0.21.1 <span class="rn-date">December 8, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li>Reading palette labels keeps going while the console answers, so long palette lists on a busy console finish.</li>
+<li>Palette number boxes open a list of the console's palettes that scrolls, filters as you type and works with the arrow keys.</li>
+<li>Eos push and label items are greyed out while the console isn't connected, and the right-click menu says why.</li>
+<li>Part labels default to spot, action, who, where and size.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.21.0"><h2>spotGO 0.21.0 <span class="rn-date">December 8, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>A <b>- Frame</b> button in Followspots setup removes a spot's last color frame once it has more than six.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Eos sync uses OSC user 0 (the background user) by default.</li>
+<li>Pull cues from Eos is now <b>Insert cue rows from Eos</b>, and it is also in the Tools menu.</li>
+<li>A push sends every value typed on each spot card, so a block or console edit can't leave one out.</li>
+<li>Scenes from an Eos import stay in cue sheet order.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>Follow the console's cue list. It didn't pick up new cues reliably on a real console and slowed pushes down.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.20.0"><h2>spotGO 0.20.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li>Eos sync pushes are much faster, and a <b>Stop push</b> button (or Escape) stops one part way.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Pull cues from Eos no longer stops after a few cues, and shows a spinner with how many cues have answered.</li>
+<li>Buttons no longer miss a click when the screen redraws while you press them.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.19.1"><h2>spotGO 0.19.1 <span class="rn-date">December 7, 2026</span></h2>
+<h3>Fixed</h3>
+<ul>
+<li>The desktop app's cue sheet loads again.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.19.0"><h2>spotGO 0.19.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>Eos sync can follow the console's cue list and add rows for newly recorded cues. (Removed again in 0.21.0.)</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.18.0"><h2>spotGO 0.18.0 <span class="rn-date">December 7, 2026</span></h2>
+<p>Comes with desktop app 1.0.4.</p>
+<h3>New</h3>
+<ul>
+<li><b>Edit highlights.</b> Every value changed on the cue sheet gets a highlighter mark. Tools › Clear edit highlights clears them. Printed sheets can highlight edits or print only the edits, and Classic sheets check the entry's box in magenta.</li>
+<li><b>Edit history.</b> Right-click a spot entry or cue and choose View edit history to see who changed what, and when. Set your name in Display options, or spotGO uses the computer's name.</li>
+<li>A <b>Show edit highlights</b> switch in Display options hides the marks on this device.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.17.0"><h2>spotGO 0.17.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Compare an Eos file with the show.</b> Drop an Eos file on a show that was imported from Eos to see every difference: levels, times, characters, colors, sizes, labels, scenes and deleted cues. Keep spotGO's value or take the console's, and print a checklist of changes to make on the console.</li>
+<li>Eos import reads each channel's own intensity time from show files and ASCII exports.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.16.1"><h2>spotGO 0.16.1 <span class="rn-date">December 7, 2026</span></h2>
+<h3>Fixed</h3>
+<ul>
+<li>Eos sync accepts OSC user 0.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.16.0"><h2>spotGO 0.16.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>Label cue parts on Eos from the cue sheet: right-click a spot cell, or use Tools › Label all cue parts on Eos.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Pushes answer the console's confirm prompt when adding a part to a cue.</li>
+<li>Compare as we run checks intensity only.</li>
+<li>Double-click a value on the command line to edit it again.</li>
+<li>Edit fields on the cue sheet no longer draw over their neighbours.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.15.0"><h2>spotGO 0.15.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Eos sync setup</b> in Tools, and push one spot, one cue or the whole show to Eos from the cue sheet or its right-click menu, with a preview first. Part labels come from a template.</li>
+<li><b>Jump to live cue</b> button above the cue sheet while Eos is on.</li>
+<li><b>Operator screens</b> lead with the action and what it changes (new color, character, size or level). When the cue goes, the card flashes green and a wipe runs over the fade time, then the next action comes up on standby.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>A bare number typed as a level becomes a percentage (80 becomes 80%), and a bare time becomes seconds.</li>
+<li>The LQ column is narrower, with the full label on hover.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.14.0"><h2>spotGO 0.14.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Tools menu</b> with Delete empty cue rows and Eos sync. Show settings is renamed Show setup.</li>
+<li><b>Action icons.</b> Pick an icon for each action in Show setup › Actions, or None for text only. It shows on the cue sheet, operator screens and printed sheets.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>The note in a spot cell grows when you widen the column, and the color and size fields are wider.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.13.0"><h2>spotGO 0.13.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>Drag the edge of a spot heading to resize that column. Double-click the edge to reset it.</li>
+<li>Display options adds spot order, left to right or right to left.</li>
+<li>Reorder the Colors table with up and down arrows.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Imports start with the file picker and open over the cue sheet. Cancel leaves you where you were.</li>
+<li>The app uses the Cabin font everywhere, so it looks the same on every computer.</li>
+<li>Follow Eos and Share are independent: following the console no longer shares the show.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.12.0"><h2>spotGO 0.12.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>File menu</b> with New, Open, Save, Save As, the Eos and FileMaker imports, and the FileMaker export.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>The command line shows changes in the cell as you type again.</li>
+<li>Up and Down arrows move between cells again.</li>
+<li>A click between fields keeps the spot entry open.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.11.0"><h2>spotGO 0.11.0 <span class="rn-date">December 7, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li>The command line shows each key as its full command name (Level, Time, Character...), like an Eos command line.</li>
+<li>Eos tracking colors is now called Highlight tracking values.</li>
+<li>Typing a gel number fills in its swatch only. The Description column is for your own name for the color.</li>
+<li>Switching to Show mode no longer turns on Follow Eos or sharing.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.10.1"><h2>spotGO 0.10.1 <span class="rn-date">December 6, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Show / Edit switch</b> in the status bar (Cmd+E or Ctrl+E). Show locks the sheet against changes while following the console keeps going. The host can lock every other computer to Show.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Lighter type on the cue sheet, and clicking into a cell no longer changes its size.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.10.0"><h2>spotGO 0.10.0 <span class="rn-date">December 6, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Show settings</b> opens over the cue sheet, with Production, Followspots, Characters, Color frames, Beam sizes, Scenes and songs, Actions and Eos sync.</li>
+<li><b>Eos sync.</b> Map each spot to its channel and each character, color and size to a palette, push the selected cue, scene or whole show to Eos, and compare the console with the sheet as the show runs.</li>
+<li>Spot entries read as values, with tracked values in magenta and level changes in blue or green.</li>
+<li>A View pop-over with light, dark or auto, and the tracking colors switch.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.9.0"><h2>spotGO 0.9.0 <span class="rn-date">December 6, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Print layout builder.</b> Print sheets › Customize starts your own layout from Clean or Classic: drag columns and header and footer pieces into place, stack fields, and set text size, spacing and paper, with a live preview. Layouts are saved with the show and can be exported.</li>
+<li><b>Classic sheets rebuilt after Spot On</b>, plus Classic (Pattak).</li>
+<li><b>Import straight from an Eos show file</b> (<code>.esf3d</code>), with no export needed.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.8.0"><h2>spotGO 0.8.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Show graphic</b> on printed sheets, set in Show setup or brought in from a FileMaker Spot On show.</li>
+<li>A QR code for the operator screen address in the Share panel.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Long character names on printed sheets stay in their column.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.7.0"><h2>spotGO 0.7.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>Improved</h3>
+<ul>
+<li>Follow Eos, Share and Join host live in one connection pill at the top right that shows the connection at a glance.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.6.0"><h2>spotGO 0.6.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>Type a gel number (<code>R02</code>, <code>r2</code>, <code>L201</code>) in a spot's color frames, perm color or the Colors table and its swatch fills in.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.5.0"><h2>spotGO 0.5.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>Mark scenes as songs or act breaks. Their headings are colored on the cue sheet and printed sheets.</li>
+<li><b>Jump to scene</b> scrolls the cue sheet to a scene's first cue.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.4.0"><h2>spotGO 0.4.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>FileMaker Spot On import and export.</b> Open a show straight from its Spot On FileMaker files or their exports, and export Merge files that Spot On imports.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.3.0"><h2>spotGO 0.3.0 <span class="rn-date">December 4, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Command line.</b> Press <code>~</code> to type cues like on Eos (<code>A 75 I 3 W nell L DSR</code>). Leave the action off and it is worked out from what changed.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.8"><h2>spotGO 0.2.8 <span class="rn-date">December 3, 2026</span></h2>
+<h3>Fixed</h3>
+<ul>
+<li>Operator screens and shared editing work with large shows.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.7"><h2>spotGO 0.2.7 <span class="rn-date">December 3, 2026</span></h2>
+<h3>Fixed</h3>
+<ul>
+<li>Edit PIN, Join host and the console IP work in the desktop app.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.6"><h2>spotGO 0.2.6 <span class="rn-date">December 3, 2026</span></h2>
+<p>Comes with desktop app 1.0.2.</p>
+<h3>New</h3>
+<ul>
+<li>Share the show without following Eos, and host from the desktop app.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.5"><h2>spotGO 0.2.5 <span class="rn-date">December 3, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li><b>Shared editing.</b> Other computers open the host's address, see the show live and can edit it, optionally behind an edit PIN.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.4"><h2>spotGO 0.2.4 <span class="rn-date">December 3, 2026</span></h2>
+<p>Comes with desktop app 1.0.1.</p>
+<h3>New</h3>
+<ul>
+<li>New logo and app icons.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.3"><h2>spotGO 0.2.3 <span class="rn-date">December 3, 2026</span></h2>
+<h3>New</h3>
+<ul>
+<li>The Mac and Windows desktop app, and a light and dark appearance.</li>
+</ul>
+</section>
+<section class="rn-rel" id="rn-0.2.0"><h2>spotGO 0.2.0 <span class="rn-date">December 2, 2026</span></h2>
+<p>The first release: a followspot cue sheet with Eos import, live Eos follow, operator screens, print layouts and an app</p>
+<p>that updates itself.</p>
+</section>
+</div>

@@ -13,6 +13,16 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.35.0 (December 16, 2026)
+
+Desktop app 2.2.2 (Mac and Windows).
+
+### Fixed
+
+- **An operator screen on a host always says Live spotGO.** A phone, iPad or other computer connected to a spotGO host gets its cues from the host, so it no longer switches to Live Eos when the console is the one moving. Live Eos shows only on the computer that is connected to the console itself. This needs the helper from the next release for the label to follow; older helpers keep the old wording.
+- **Setting up spot cue lists on Eos no longer records a cue.** Creating a list now types just the list (for example "Cue 11 /") instead of also typing a cue 1 into it, and the main list fires each spot list with its own command instead of joining them with a plus. The preview shows the new commands.
+- **The desktop app no longer skips a new version it just downloaded.** When a new version finished downloading while the app was opening, the app wrongly decided it had failed to start, went back to the older version and ignored the new one for a day. This needs desktop app 2.2.2.
+
 ## 0.34.0 (December 16, 2026)
 
 ### New

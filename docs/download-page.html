@@ -34,6 +34,8 @@
 #spotongo-dl .sg-shot{margin:22px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,30,60,.12)}
 #spotongo-dl .sg-shot img{width:100%}
 #spotongo-dl .sg-cap{font-size:14px;color:var(--mute);text-align:center;margin:-12px 0 24px}
+#spotongo-dl .sg-gal .sg-shot{margin:0}
+#spotongo-dl .sg-gal .sg-cap{margin:8px 0 0}
 #spotongo-dl .sg-sec{padding:26px 0 6px;border-top:1px solid var(--line);margin-top:22px}
 #spotongo-dl .sg-sec>h2{font-size:28px;margin-bottom:14px}
 #spotongo-dl .sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -161,8 +163,8 @@
 </div>
 
 <!-- spotgo-cue-sheet.jpg -->
-<div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-cue-sheet.jpg" alt="spotGO cue sheet following Eos live, with cue 17 highlighted" loading="lazy"></div>
-<p class="sg-cap">The cue sheet following Eos live. Cue 17 is up on the console and cue 18 is next.</p>
+<div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-cue-sheet.jpg" alt="spotGO cue sheet following Eos live, with cue 22 highlighted" loading="lazy"></div>
+<p class="sg-cap">The cue sheet following Eos live. Cue 22 is up on the console and cue 23 is next.</p>
 
 <div class="sg-fm" id="sg-filemaker">
  <h2>Drag your original Spot On FileMaker file directly into spotGO</h2>
@@ -181,7 +183,7 @@
  <h2>Type cues like you're on an Eos</h2>
  <p>Press <kbd>~</kbd> and the cue sheet gets a command line that works like the Eos keyboard. Type a level, a time, who to pick up and where, then press Enter and you're on the same spot in the next cue. Leave the action off and spotGO works it out from what changed: Pick Up, Fade Up or Down, Fade Out, Bump, Swap to, Iris In or Out, Change Color or Stay with.</p>
  <!-- spotgo-command-line.gif -->
- <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-command-line.gif" alt="Typing cues on the spotGO command line: a5i2 W hol picks up Mrs. Hollis at 50% in 2 seconds, then L DSR, a3i4 and O fill in Stay with, Fade Down and Fade Out" loading="lazy"></div>
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-command-line.gif" alt="Typing cues on the spotGO command line: a5i2 W marl picks up Marley at 50% in 2 seconds, then L Fireplace, a3i4 and O change it to a Fade Down and a Fade Out" loading="lazy"></div>
  <div class="sg-keys">
   <div><code>A 75</code> or <code>@ 75</code> intensity. <code>A 7</code> is 70%, like Eos.</div>
   <div><code>A F</code> full, <code>O</code> out</div>
@@ -199,8 +201,8 @@
  <h2>Move spot cues with drag and drop</h2>
  <p>Grab an entry by its action icon and drop it on any other cue or spot. Hand a pick up from one operator to another, or slide it to a different cue, and everything that tracks from it follows. Hold Alt or Ctrl to copy instead of move, and drag a cue's number to move the whole cue.</p>
  <!-- spotgo-drag-drop.gif -->
- <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-drag-drop.gif" alt="Dragging Mrs. Hollis's entries from Spot 3 to Spot 1, one cue at a time" loading="lazy"></div>
- <p class="sg-cap">Handing Mrs. Hollis from Spot 3 to Spot 1, four cues in a few seconds.</p>
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-drag-drop.gif" alt="Dragging the Fan's entries from Spot 3 to Spot 1, one cue at a time" loading="lazy"></div>
+ <p class="sg-cap">Handing the Fan from Spot 3 to Spot 1, two cues in a few seconds.</p>
 </div>
 
 <div class="sg-sec" id="sg-eos-import">
@@ -213,7 +215,7 @@
 
 <div class="sg-sec" id="sg-eos-push">
  <h2>Send your spot track to Eos<span class="sg-new">New</span></h2>
- <p>Push a cue, a scene or the whole show and spotGO writes it to the console for you: each spot's intensity as a level, its character, color and iris size as palettes, and its own cue part with a label the programmer can read at a glance, like <b>Spot 2 | Fade Up | Dickens | DSR PIT | Head</b>. You see every command in a preview first, and it all goes in Blind on its own OSC user, so nothing changes on stage and the programmer's command line is left alone.</p>
+ <p>Push a cue, a scene or the whole show and spotGO writes it to the console for you: each spot's intensity as a level, its character, color and iris size as palettes, and its own cue part with a label the programmer can read at a glance, like <b>Spot 2 | Fade Up | YOUNG SCROOGE | Desk USL | Both</b>. You see every command in a preview first, and it all goes in Blind on its own OSC user, so nothing changes on stage and the programmer's command line is left alone.</p>
  <!-- spotgo-eos-push.gif -->
  <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-eos-push.gif" alt="Pushing every cue to Eos from spotGO: the preview lists the commands, and the console's cue list fills in a labeled part for each spot as they are written" loading="lazy"></div>
  <p class="sg-cap">Push every cue: the cue list on the right fills in a labeled part for each spot as the console takes the commands.</p>
@@ -232,6 +234,53 @@
   <div class="sg-card"><h3>Start in spotGO, then send to Eos</h3><p>Track the spots before the console is programmed, typing cues on the command line during rehearsal or paper tech. When the console is ready, map each spot to its channel and each character, color and iris size to a palette, then push a cue, a scene or the whole show to Eos. You see a preview before anything is written.</p></div>
   <div class="sg-card"><h3>Go back and forth</h3><p>Most shows end up doing both. Import from Eos when the cue list changes and merge it in, or push your spot changes to the console. Compare as we run reads the spot channels after each Go and lists anything that differs, so you can fix it from either side.</p></div>
   <div class="sg-card"><h3>No Eos? No problem</h3><p>Any console, or none at all. Build the cue sheet by hand or with the command line, and print clean sheets for each spot or a master for the caller. Nothing to connect.</p></div>
+ </div>
+</div>
+
+<div class="sg-sec" id="sg-closer-look">
+ <h2>A closer look</h2>
+ <p>A few more places in spotGO, shown with a demo show of A Christmas Carol.</p>
+ <div class="sg-grid sg-gal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px">
+  <div>
+   <!-- features/standby-cards.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/standby-cards.jpg" alt="The cue sheet around cue 10, where each spot has a Standby card ahead of Marley's entrance, with the cue it stands by for shown on the card" loading="lazy"></div>
+   <p class="sg-cap">Standby cards. Put a Standby on a spot ahead of its cue and it shows the cue it stands by for, then drops out of the tracking.</p>
+  </div>
+  <div>
+   <!-- features/setup-actions.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/setup-actions.jpg" alt="Show setup, Actions: the list of actions with an icon beside each one, and the list of people notes can be sent to" loading="lazy"></div>
+   <p class="sg-cap">Pick the icon for each action in Show setup. The cue sheet, operator screens and printed sheets all use it.</p>
+  </div>
+  <div>
+   <!-- features/setup-colors.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/setup-colors.jpg" alt="Show setup, Color frames: each gel with a description, a swatch and its hex color" loading="lazy"></div>
+   <p class="sg-cap">Gel numbers fill in their swatch for you. Name a color anything you like and put the colors in your own order.</p>
+  </div>
+  <div>
+   <!-- features/setup-scenes.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/setup-scenes.jpg" alt="Show setup, Scenes and songs: each scene with Song and Act break checkboxes and how many cues are in it" loading="lazy"></div>
+   <p class="sg-cap">Scenes and songs, with act breaks. The cue sheet and printed sheets show them as bars between the cues.</p>
+  </div>
+  <div>
+   <!-- features/cue-card-dropdown.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/cue-card-dropdown.jpg" alt="A cue card on the cue sheet with its Action list open, showing Standby, Pick Up, Fade Out and the other actions" loading="lazy"></div>
+   <p class="sg-cap">Cue card lists work from the keyboard. Arrow to an option and press Enter or Tab.</p>
+  </div>
+  <div>
+   <!-- features/cue-sheet-dark.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/cue-sheet-dark.jpg" alt="The spotGO cue sheet in dark mode during Act Two of A Christmas Carol" loading="lazy"></div>
+   <p class="sg-cap">Dark mode for the booth and the tech table.</p>
+  </div>
+  <div>
+   <!-- features/whats-new.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/whats-new.jpg" alt="The What's new window that opens after spotGO updates itself, listing what changed in each version" loading="lazy"></div>
+   <p class="sg-cap">After spotGO updates itself, a window lists what changed since you last used it.</p>
+  </div>
+  <div>
+   <!-- features/setup-characters.jpg -->
+   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/features/setup-characters.jpg" alt="Show setup, Characters: each character with the actor and costume notes" loading="lazy"></div>
+   <p class="sg-cap">Characters with the actor and costume, for the printed sheets and the command line suggestions.</p>
+  </div>
  </div>
 </div>
 
@@ -261,7 +310,7 @@
   <div class="sg-card"><h3>Make your own print layout<span class="sg-new">New</span></h3><p>The layout editor lets you drag columns and header blocks, then style the sheet: font, cell borders, the lines between cues, rounded corners, scene and song bar colors, gel-colored color cells and page numbers.</p></div>
   <div class="sg-card"><h3>See who is editing where<span class="sg-new">New</span></h3><p>In shared editing, the card or cue field someone else is typing in gets an outline in their color with their name on the corner. It only warns, nothing is locked, and it does not show in print or on operator screens.</p></div>
   <div class="sg-card"><h3>What's new window<span class="sg-new">New</span></h3><p>After spotGO updates itself, a window lists what changed since the version you last used. Open it again any time from Help &gt; What's new.</p></div>
-  <div class="sg-card"><h3>Release notes</h3><p>Every release lists what's new, improved and fixed in plain words. Read them on <a href="https://github.com/jeffadavis/spotGO/blob/main/CHANGELOG.md">What's new in spotGO</a>, or follow the release posts in the Discord.</p></div>
+  <div class="sg-card"><h3>Release notes</h3><p>Every release lists what's new, improved and fixed in plain words. Read them on <a href="/release-notes.html">What's new in spotGO</a>, or follow the release posts in the Discord.</p></div>
  </div>
 </div>
 
@@ -275,7 +324,7 @@
   <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-iphone.jpg" alt="Operator screen on an iPhone showing the next cue for Spot 2" loading="lazy"></div>
  </div>
  <!-- spotgo-operator-go.gif -->
- <div class="sg-shot sg-dark" style="margin-top:22px"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-go.gif" alt="The operator screen at GO: the standby card for cue 18 flashes green and wipes across over the 3 second color change, then cue 19 comes up on standby and goes the same way" loading="lazy"></div>
+ <div class="sg-shot sg-dark" style="margin-top:22px"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-operator-go.gif" alt="The operator screen at GO: the standby card for cue 14 flashes green and wipes across over the 3 second color change, then cue 15 comes up on standby and goes the same way" loading="lazy"></div>
  <p class="sg-cap">At GO the card flashes green and wipes across over the spot's fade time, with a countdown, then the next standby comes up.</p>
 </div>
 
@@ -294,7 +343,7 @@
  <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-shared-editing-dark.jpg" alt="A second computer connected to the host and editing the shared show, in dark mode" loading="lazy"></div>
  <p class="sg-cap">A second computer joined to the host and editing, in dark mode.</p>
  <!-- spotgo-edit-presence.jpg -->
- <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-edit-presence.jpg" alt="The host's cue sheet with a purple outline and a Booth iPad name tag on the Spot 1 cell another computer is editing" loading="lazy"></div>
+ <div class="sg-shot"><img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-edit-presence.jpg" alt="The host's cue sheet with a purple outline and a Booth iPad name tag on the Spot 2 cell another computer is editing" loading="lazy"></div>
  <p class="sg-cap">See who is editing where: the cell someone else is typing in gets an outline in their color with their name on the corner.</p>
  <div class="sg-row">
   <div>

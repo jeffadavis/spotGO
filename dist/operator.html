@@ -304,7 +304,7 @@ const actIco = c => c.ik === 'none' ? '' : c.ik ? (ICON[c.ik] ? icon(c.ik) : Act
 const bg = h => !h || !h.length ? '' : h.length === 1 ? h[0] : `linear-gradient(90deg,${h.join(',')})`;
 const sw = h => h && h.length ? `<span class="sw" style="background:${bg(h)}"></span>` : '';
 
-const S = { vgo:null, fileAt:0, show:null, spot: localStorage.getItem('op.spot') || '', active:null, pending:null, eos:false, ws:null, manual:null, go:null, shown:-1 };
+const S = { vgo:null, fileAt:0, show:null, spot: localStorage.getItem('op.spot') || '', active:null, pending:null, eos:false, local:true, ws:null, manual:null, go:null, shown:-1 };
 const hashSpot = () => decodeURIComponent((location.hash.match(/spot=([^&]+)/)||[])[1]||'');
 if (hashSpot()) S.spot = hashSpot();
 try { const f = JSON.parse(localStorage.getItem('op.file')||'null'); if (f){ S.show = f; S.fileAt = f.at || 1; } } catch {}
@@ -324,12 +324,17 @@ function curSpot(){ const sp = S.show?.spots || []; if (!sp.find(p => p.id === S
 function spotList(cur){ const sp = S.show?.spots || [];
   $('#spots').innerHTML = sp.map(p => `<button data-spot="${esc(p.id)}" aria-pressed="${p === cur}">${esc(p.name)}${p.operator ? `<small>${esc(p.operator)}</small>` : ''}</button>`).join(''); }
 
+// A screen on another device always follows the host's spotGO, which has the console's cues; only the computer
+// that holds the console connection itself says Live Eos.
+function liveLabel(s){
+  if (!s.local) return {text:'Live spotGO', cls:'st ok'};
+  if (!s.eos && s.active?.virt) return {text:'Live spotGO', cls:'st ok'};
+  if (!s.eos) return {text:'Console offline', cls:'st warn'};
+  return {text:'Live Eos', cls:'st ok'}; }
 function status(){ const el = $('#st');
   if (S.manual != null){ el.textContent = 'Manual'; el.className = 'st warn'; }
   else if (!S.ws || S.ws.readyState !== 1){ el.textContent = S.show && S.fileAt ? 'File' : 'No helper'; el.className = S.show && S.fileAt ? 'st' : 'st bad'; }
-  else if (!S.eos && S.active?.virt){ el.textContent = 'Live spotGO'; el.className = 'st ok'; }
-  else if (!S.eos){ el.textContent = 'Console offline'; el.className = 'st warn'; }
-  else { el.textContent = 'Live Eos'; el.className = 'st ok'; }
+  else { const l = liveLabel(S); el.textContent = l.text; el.className = l.cls; }
   $('#eosq').textContent = S.active && S.active.virt ? 'Q' + (/^[a-z]/i.test(S.active.num) ? ' ' : '') + S.active.num : S.active && S.eos ? 'Eos Q' + S.active.num : '';
   $('#sync').hidden = S.manual == null || !S.eos; }
 
@@ -528,7 +533,7 @@ function connect(){
   S.ws = ws; status();
   ws.onopen = () => status();
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
-    if (m.type === 'status'){ S.eos = !!m.eos; status(); render(); return; }
+    if (m.type === 'status'){ S.eos = !!m.eos; if ('local' in m) S.local = !!m.local;   // only the first status says; later ones are broadcasts status(); render(); return; }
     if (m.type === 'show'){ if (S.fileAt && (m.data?.at||0) < S.fileAt) return; S.fileAt = 0; S.show = {...m.data, source:'computer'};
       const v = m.data?.vgo; if (v && v.seq !== S.vgo && v.active){ const first = S.vgo == null; S.vgo = v.seq;   // a virtual GO from the spot caller
         if (first && Date.now() - v.seq > 5000){ S.active = v.active; S.pending = v.pending || null; S.manual = null; S.go = null; render(); return; }   // joined after it went: just show where the show is
