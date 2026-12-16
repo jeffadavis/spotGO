@@ -13,6 +13,16 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.33.0 (December 16, 2026)
+
+### Improved
+
+- **Master sheet uses the spotGO three-column layout.** Spot headers sit above their columns, matching the cue sheet.
+
+### Fixed
+
+- **Eos sync setup keeps focus when you tab out of a field.**
+
 ## 0.32.0 (December 15, 2026)
 
 Comes with desktop app 2.2.1. The New, Open, Save and Save As shortcut fix needs it.
