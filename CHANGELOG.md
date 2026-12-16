@@ -13,6 +13,22 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.34.0 (December 16, 2026)
+
+### New
+
+- **Set up spot cue lists on Eos from Tools.** Tools › Set Up Spot Cue Lists on Eos… creates the cue list for each spot. In the desktop app the menu item needs a newer desktop app; in the browser it is already there.
+
+### Improved
+
+- **The operator screen says who you are following.** The status reads Live Eos when it follows the console and Live spotGO when it follows a spotGO caller.
+- **A spot alone on its own cue list sends its cue time to Eos.**
+- **Setup text no longer asks you to turn on OSC RX and OSC TX.** Only the OSC TCP Format setting is listed.
+
+### Fixed
+
+- **Command line: Full and Out end the level command.** Typing F or O after a level no longer carries on into the next part.
+
 ## 0.33.0 (December 16, 2026)
 
 ### Improved

@@ -327,9 +327,9 @@ function spotList(cur){ const sp = S.show?.spots || [];
 function status(){ const el = $('#st');
   if (S.manual != null){ el.textContent = 'Manual'; el.className = 'st warn'; }
   else if (!S.ws || S.ws.readyState !== 1){ el.textContent = S.show && S.fileAt ? 'File' : 'No helper'; el.className = S.show && S.fileAt ? 'st' : 'st bad'; }
-  else if (!S.eos && S.active?.virt){ el.textContent = 'Live'; el.className = 'st ok'; }
+  else if (!S.eos && S.active?.virt){ el.textContent = 'Live spotGO'; el.className = 'st ok'; }
   else if (!S.eos){ el.textContent = 'Console offline'; el.className = 'st warn'; }
-  else { el.textContent = 'Live'; el.className = 'st ok'; }
+  else { el.textContent = 'Live Eos'; el.className = 'st ok'; }
   $('#eosq').textContent = S.active && S.active.virt ? 'Q' + (/^[a-z]/i.test(S.active.num) ? ' ' : '') + S.active.num : S.active && S.eos ? 'Eos Q' + S.active.num : '';
   $('#sync').hidden = S.manual == null || !S.eos; }
 
