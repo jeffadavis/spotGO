@@ -13,6 +13,18 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.37.0 (December 17, 2026)
+
+Desktop app 2.2.5 (Mac and Windows). The Windows installer is now signed.
+
+### Improved
+
+- **The Windows desktop app installer is now signed.** Windows shows who published it, and SmartScreen is less likely to warn when you install.
+
+### Fixed
+
+- **Label all cues no longer creates cues.** Spots with no card in a cue get no label, and if the console asks to create a cue, spotGO declines and skips it instead of confirming. Other pushes are unchanged. The push summary says how many cues were skipped.
+
 ## 0.36.0 (December 16, 2026)
 
 Desktop app 2.2.4 (Mac and Windows). The desktop app needs this update for operator screens to work again.
