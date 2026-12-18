@@ -13,6 +13,14 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.38.0 (December 17, 2026)
+
+### Fixed
+
+- **Leaving a host no longer says the show is still shared.** The show name now reads "(no longer shared)", so nobody thinks edits are still going to the host.
+- **A computer that was away from a shared show no longer overwrites the host's edits when it comes back.** Before, a computer that dropped off and returned could put its old copy of the show over what the host had changed. Now only what that computer changed while away is sent back. If it changed something the host also changed, it asks which to keep, and the host sees a note that changes were added.
+- **Joining a host never throws away your open show without asking.** If the show open on your computer has unsaved changes, you can save it as a copy, discard it, or not join. After leaving a host and joining again, you choose whether to add your changes, save them as a copy, or discard them, and adding them needs edit access on the host.
+
 ## 0.37.0 (December 17, 2026)
 
 Desktop app 2.2.5 (Mac and Windows). The Windows installer is now signed.
