@@ -13,6 +13,12 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.39.2 (December 21, 2026)
+
+### Fixed
+
+- **Done in Show setup closes the pop-over on the Script tab.** With the experimental Script tab showing, changing something in Show setup and pressing Done left the pop-over on screen while the app treated it as closed, so none of its buttons worked until you clicked around. It now closes.
+
 ## 0.39.1 (December 21, 2026)
 
 ### Fixed
