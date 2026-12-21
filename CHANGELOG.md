@@ -13,11 +13,17 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.39.1 (December 21, 2026)
+
+### Fixed
+
+- **Done in Show setup works after you edit a field.** Pressing Tab from a field you had just changed (a spot, scene, color or action) could leave the focus nowhere, so Done and the other buttons seemed dead until you clicked around. The focus now stays where Tab sent it. On a long show Done also redrew the cue sheet twice and now redraws it once.
+
 ## 0.39.0 (December 21, 2026)
 
 ### New
 
-- **Suggest characters from the script.** On the Characters page, "Suggest from script" reads a script (a PDF or a text file) and lists the names that speak, with how many speeches each has. The frequent ones are ticked, the rare ones are not, and names already in your list are left out. Reading a PDF needs an internet connection; a text version works offline.
+- **Suggest characters from the script.** On the Characters page, "Suggest from script" reads a script (a PDF or a text file) and lists the names that speak, with how many occurrences each has. The frequent ones are ticked, the rare ones are not, and names already in your list are left out. Reading a PDF needs an internet connection; a text version works offline.
 - **Script (experimental).** Turn it on in Tools > Experimental features. A Script tab shows your script PDF with each spot cue in the margin. spotGO reads the script's words and guesses where each pick up and fade out falls (an entrance in the stage directions, or a character's first or last line), shows how sure it is, and lets you drag any cue to the right word. Cues stay tied to the words, so a reprinted or lightly revised script still lines up. You can also click the script to add a cue row where the cue belongs, with the character filled in when you click a name. Off by default; nothing changes until you switch it on.
 
 ### Fixed
