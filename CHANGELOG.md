@@ -13,6 +13,18 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.39.0 (December 21, 2026)
+
+### New
+
+- **Suggest characters from the script.** On the Characters page, "Suggest from script" reads a script (a PDF or a text file) and lists the names that speak, with how many speeches each has. The frequent ones are ticked, the rare ones are not, and names already in your list are left out. Reading a PDF needs an internet connection; a text version works offline.
+- **Script (experimental).** Turn it on in Tools > Experimental features. A Script tab shows your script PDF with each spot cue in the margin. spotGO reads the script's words and guesses where each pick up and fade out falls (an entrance in the stage directions, or a character's first or last line), shows how sure it is, and lets you drag any cue to the right word. Cues stay tied to the words, so a reprinted or lightly revised script still lines up. You can also click the script to add a cue row where the cue belongs, with the character filled in when you click a name. Off by default; nothing changes until you switch it on.
+
+### Fixed
+
+- **Typing a cue number on a new row and pressing Tab now goes to the next field.** It used to jump up to the view buttons at the top of the page.
+- **Dragging a spot card whose action is empty works again.** A card with no action typed in it can be picked up and moved like any other.
+
 ## 0.38.0 (December 17, 2026)
 
 ### Fixed

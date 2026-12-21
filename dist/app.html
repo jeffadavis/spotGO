@@ -790,6 +790,30 @@ body.viewer td.num{cursor:default}
  #printOut{display:block}
  #printOut .sheet{box-shadow:none;padding:0;width:auto}
 }
+
+/* Script (experimental) */
+nav.tabs button .expbadge,.expbadge{font:600 10px/1 Cabin,Calibri,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--color);border:1px solid var(--color);border-radius:999px;padding:2px 6px;margin-left:4px;vertical-align:middle}
+.expd{width:min(520px,94vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.expd .impbody{padding:14px 16px}.expd .tg{width:100%;justify-content:space-between;border-radius:10px;padding:10px 12px;white-space:normal;text-align:left}
+:root{--scrG:#ffd27a;--scrC:#9be7da}:root[data-theme=dark]{--scrG:#e0a53a;--scrC:#2fb8a6}
+.scr{display:grid;grid-template-rows:auto 1fr;height:100%}.scrbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.scrbar button.on{background:var(--accSoft);border-color:var(--acc)}.scrbar .sp{flex:1}.scrname{color:var(--mute);max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scrmsg{color:var(--mute);font-size:13px}
+.scrp1 input{width:5em;margin-left:4px}.scrchk{display:flex;gap:4px;align-items:center;color:var(--mute)}
+.scrsplit{display:grid;grid-template-columns:var(--scrw,50%) 6px 1fr;height:100%;min-height:0}.scrcue{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}.scrcue .gridwrap{flex:1;min-height:0}
+.scrdiv{cursor:col-resize;background:var(--line)}.scrdiv:hover,.scrdiv:focus{background:var(--acc);outline:none}.scrsplit>.scr{min-width:0;min-height:0}.scrsplit .scrpage{min-height:0}
+.scrdot{display:inline-block;min-width:20px;margin-left:4px;padding:0 4px;border-radius:999px;font:700 10px/16px Cabin,sans-serif;text-align:center;color:#111;cursor:grab;vertical-align:middle}.scrdot.g{background:var(--scrG)}.scrdot.c{background:var(--scrC)}.scrdot.p,.scrdot.s,.scrdot.n{background:#d4d6db}.scrdot.lost{outline:2px solid var(--down)}
+/* beside the script the inspector sits under the sheet instead of taking a column */
+.scrcue .cueview,.scrcue .cueview.inscol{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.scrcue .insbar{display:none}.scrcue .cueview.inscol aside.detail{display:grid}.scrcue aside.detail{border-left:0;border-top:1px solid var(--line);max-height:22vh;padding:8px 12px}.scrcue aside.detail .btnrow{position:sticky;top:-8px;background:var(--panel);padding:4px 0;z-index:1}.scrcue aside.detail h2{font-size:16px}
+tr.cue.scrsel td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+.scrcards{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:13px;color:var(--mute)}.scrcard i{display:inline-block;width:15px;height:15px;border-radius:50%;text-align:center;font:700 10px/15px Cabin,sans-serif;color:#111;margin-right:3px;font-style:normal}
+.sd.s1,.sdot.s1{background:#60a5fa;fill:#60a5fa}.sd.s2,.sdot.s2{background:#c084fc;fill:#c084fc}.sd.s3,.sdot.s3{background:#34d399;fill:#34d399}.sd.s4,.sdot.s4{background:#f472b6;fill:#f472b6}
+.scrchip{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;color:#111;margin-left:4px}.scrchip.g{background:var(--scrG)}.scrchip.c{background:var(--scrC)}.scrchip.p,.scrchip.s,.scrchip.n{background:#d4d6db}
+.scrbad{color:var(--down)}.scrpage{overflow:auto;padding:12px;background:var(--bg);text-align:center}.scrempty{max-width:520px;margin:50px auto;text-align:left}
+.scrnav{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px;flex-wrap:wrap}.scrwrap{position:relative;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.35);background:#fff}
+.scrwrap canvas,.scrwrap svg{position:absolute;left:0;top:0}#scrSvg{overflow:visible;touch-action:none}
+#scrSvg .hl{cursor:grab;stroke-width:1}#scrSvg .hl.g{fill:rgba(245,165,36,.5);stroke:#b86e00;stroke-dasharray:3 2}#scrSvg .hl.c{fill:rgba(45,212,191,.4);stroke:#0d8f80}#scrSvg .hl.sel{stroke:#2563eb;stroke-width:1.6;stroke-dasharray:none}
+#scrSvg .ghost{fill:rgba(96,165,250,.45);stroke:#2563eb;pointer-events:none}#scrSvg .tab{cursor:grab}#scrSvg .tab rect{stroke:#8a6a1f;stroke-width:.7}#scrSvg .tab.c rect{stroke:#0d8f80}#scrSvg .tab.s rect,#scrSvg .tab.p rect{stroke-dasharray:2 2;stroke:#666}#scrSvg .tab.sel rect{stroke:#2563eb;stroke-width:1.6}
+#scrSvg text{font-family:Cabin,Calibri,sans-serif;fill:#111;pointer-events:none}#scrSvg .tq{font-size:8.5px;font-weight:700}#scrSvg .tn{font-size:6.5px;font-weight:700}#scrSvg .tt{font-size:7.5px;font-weight:700}
+#scrSvg .ld{stroke:#b86e00;stroke-dasharray:3 2;opacity:.55}#scrSvg .ld.c{stroke:#0d8f80}#scrSvg .ov{fill:none;stroke:#c4b;stroke-dasharray:4 3;pointer-events:none}#scrSvg .ov.col{stroke:#2a9d4a}#scrSvg .ovt{font-size:8px;fill:#2a9d4a}
 </style>
 <script>/* theme: 'light' or 'dark' saved by the header button; nothing saved follows the system */(function(){var t;try{t=localStorage.getItem('spotongo.theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
 <style id="pgsz">@page{size:letter portrait;margin:.35in}</style>
@@ -830,6 +854,7 @@ body.viewer td.num{cursor:default}
    <button role="tab" data-v="cues">Cue sheet</button>
    <button role="tab" data-v="notes">Notes</button>
    <button role="tab" data-v="print">Print sheets</button>
+   <button role="tab" data-v="script" id="tabScript" hidden>Script <span class="expbadge">experimental</span></button>
   </nav>
  </div>
  <main id="main"></main>
@@ -845,13 +870,14 @@ body.viewer td.num{cursor:default}
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop a show file to open it</div>
 <input type="file" id="fileIn" accept=".spotgo,.spoton,.spotshow,.json,application/json" hidden>
-<input type="file" id="photoIn" accept="image/*" hidden><input type="file" id="logoIn" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+<input type="file" id="photoIn" accept="image/*" hidden><input type="file" id="scriptIn" accept=".pdf,.txt,.text,.fountain,application/pdf,text/plain" hidden><input type="file" id="logoIn" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+<input type="file" id="scrIn" accept=".pdf,application/pdf" hidden>
 <input type="file" id="eosIn" accept=".esf3d,.esf,.csv,.asc,.txt,text/plain,text/csv" hidden>
 <input type="file" id="fmIn" accept=".fmp12,.mer,.csv,.tab,.txt,.xlsx" multiple hidden>
 <script>
 {
 const FORMAT_VERSION = 2;
-const APP_VERSION = '0.38.0';
+const APP_VERSION = '0.39.0';
 const EXT = '.spotgo';
 const DEFAULT_ACTIONS = ['Pick Up','Fade Out','Fade Up','Fade Down','Fade in Place','Bump Up','Bump Out','Swap to','Slide to','Stay with','Iris In','Iris Out','Iris/Fade Up','Iris/Fade Dn','Iris/Fade Out','Iris/Bump Dn','Iris to Include','Iris to Both','Up & Out','Dump & Restore','Crossfade Up','Crossfade Dn','Bump Color','Roll Color','Change Color','Ballyhoo','Dip','Bump Dn','Dip Out and Up'];
 const DEFAULT_SIZES = [['Head','Face only'],['H&S','Head & shoulders'],['HB','Half body, bottom of spot at waist'],['3/4','Bottom of spot at knees'],['FB','Full body, include feet'],['Both','Include both performers']].map(([code,desc])=>({code,desc}));
@@ -1070,6 +1096,7 @@ function normalize(s){
   s.characters.forEach(c => { c.id ||= uid(); });
   s.printLayouts = Array.isArray(s.printLayouts) ? s.printLayouts.map(x=>lbClean(x)) : [];
   if (s.eosSync) s.eosSync = EosSync.normalize(s.eosSync);
+  if (s.script && typeof s.script==='object' && !Array.isArray(s.script)){ s.script.rows = s.script.rows && typeof s.script.rows==='object' ? s.script.rows : {}; s.script.tabs = s.script.tabs && typeof s.script.tabs==='object' ? s.script.tabs : {}; } else delete s.script;   // Script (experimental)
   if (!s.cues.length) s.cues.push(newCue());
   return s;
 }
@@ -1126,6 +1153,7 @@ function sampleShow(){
 const VIEWER_URL = /[?#&](viewer|show)(?=$|&)/.test(location.search+location.hash) || /\/viewer\/?$/.test(location.pathname);   // Show mode from the address
 let VIEWER = VIEWER_URL;
 let show = blankShow(), fileName = 'Not saved yet', fileHandle = null, dirty = false, readOnly = false, isSample = false;
+const cuesShown = () => view==='cues' || view==='script';   // the Script tab shows the cue sheet beside the script
 let view = 'cues', selCue = show.cues[0].id, hidden = new Set(), printSel = null, printMode = 'each', printOnOff = false, printEd = false, printEdOnly = false, printSb = true, printLayout = 'classic';
 let undo = [], redo = [], pending = null, photoFor = null, downloads = null, recTimer = null;
 const snap = () => JSON.stringify(show);
@@ -1324,15 +1352,23 @@ let rendering = false;
 /* While a button is held down, a re-render (an Eos notify, a peer's edit) would swap the button for a new one and the
    click would land on nothing. Hold those re-renders until the press ends; the click's own handler renders as usual. */
 let btnDown = false, renderLater = false;
-function render(){ if (btnDown){ renderLater = true; return; } if (rendering) return; rendering = true; try { renderNow(); presApply(); } finally { rendering = false; } }   // a blur during re-render must not re-enter
+/* the field being edited, so a redraw puts the cursor back in the same box instead of dropping it */
+function focusKey(){ const a = document.activeElement, tr = a?.closest?.('#main tr.cue'); if (!tr || !a.matches('input')) return null;
+  const td = a.closest('td.cell'); return {c:tr.dataset.c, s:td?.dataset.s, f:a.dataset.f, q:a.dataset.q}; }
+function focusBack(k){ if (!k) return; const tr = document.querySelector(`#main tr.cue[data-c="${k.c}"]`); if (!tr) return;
+  const sel = k.f ? `td.cell[data-s="${k.s}"] [data-f="${k.f}"]` : k.q ? `[data-q="${k.q}"]` : null;
+  const el = sel && tr.querySelector(sel); if (el && el !== document.activeElement) el.focus({preventScroll:true}); }
+function render(){ if (btnDown){ renderLater = true; return; } if (rendering) return; rendering = true; const fk = focusKey(); try { renderNow(); presApply(); if (view==='cues') focusBack(fk); } finally { rendering = false; } }   // a blur during re-render must not re-enter
 function renderNow(){
   renderTop(); liveShare(); if (VIEWER){ view = 'cues'; SET.open = false; IMP = null; }
+  if (view==='script' && !scrOn()) view = 'cues';
   if (/^(setup|chars|sync)$/.test(view)){ SET.open = true; SET.sec = {setup:'production', chars:'chars', sync:'eos'}[view]; view = 'cues'; }
   const m = $('#main'), keep = m.querySelector('.gridwrap')?.scrollTop, keepX = m.querySelector('.gridwrap')?.scrollLeft, keepV = m.querySelector('.view')?.scrollTop, keepLb = [...m.querySelectorAll('.lbx, .lbsplit .preview')].map(e=>e.scrollTop);
   const keepSet = m.querySelector('.setbody')?.scrollTop, keepSec = m.querySelector('.setbody')?.dataset.sec, impWas = m.querySelector('.impbody')?.dataset.imp, keepImp = m.querySelector('.impbody')?.scrollTop;
   if (view==='cues') m.innerHTML = cueView();
   else if (view==='notes') m.innerHTML = `<div class="view"><div class="pad">${notesView()}</div></div>`;
   else if (view==='print') m.innerHTML = printView();
+  else if (view==='script'){ scrRecompute(); scrSplit(m, keep, keepX); }
   if (SET.open){ m.insertAdjacentHTML('beforeend', settingsHTML()); const b = m.querySelector('.setbody'); if (b && keepSet!=null && keepSec===SET.sec) b.scrollTop = keepSet; }
   if (IMP){ m.insertAdjacentHTML('beforeend', impHTML()); const b = m.querySelector('.impbody'); if (impWas===IMP && keepImp!=null) b.scrollTop = keepImp; else m.querySelector('.imp [role=dialog]').focus(); }
   document.body.classList.toggle('seton', SET.open);
@@ -1549,7 +1585,7 @@ function liveMark(){
   main.querySelectorAll('tr.cue.live-a, tr.cue.live-p').forEach(tr=>tr.classList.remove('live-a','live-p'));
   for (const [k, cls] of [['active','live-a'],['pending','live-p']]){ const v = LIVE[k]; if (!v) continue; const q = liveQ(v); if (!q) continue;
     const tr = main.querySelector(`tr.cue[data-c="${q.id}"]`); if (!tr) continue; tr.classList.add(cls);
-    if (k==='active' && LIVE.follow && view==='cues' && !main.contains(document.activeElement) ) tr.scrollIntoView({block:'center', behavior:'smooth'}); }
+    if (k==='active' && LIVE.follow && cuesShown() && !main.contains(document.activeElement) ) tr.scrollIntoView({block:'center', behavior:'smooth'}); }
   jlSync();
   liveStatus();
 }
@@ -2398,7 +2434,9 @@ function valsHTML(c, d, hx, ed={}, rf=null){
   const cell = (f, cls, val, tr, extra='') => val ? `<span class="${cls}${tr?' t':E(f)}" data-f="${f}">${extra}${esc(val)}</span>` : `<span data-f="${f}"></span>`;
   const icTip = 'Drag to move this entry to another cue or spot (hold Alt or Ctrl to copy)', classic = cardClassic();
   const act = a ? (classic ? `<span class="a${c.auto?' auto':''}${E('action')}" data-f="action">${esc(a)}</span><span class="ico ic" data-f="action" draggable="true" title="${icTip}">${scrIcon(a, d.cat)}</span>`
-    : `<span class="a${c.auto?' auto':''}${E('action')}" data-f="action"><span class="ic" draggable="true" title="${icTip}">${scrIcon(a, d.cat)}</span>${esc(a)}</span>`) : '<span data-f="action"></span>';
+    : `<span class="a${c.auto?' auto':''}${E('action')}" data-f="action"><span class="ic" draggable="true" title="${icTip}">${scrIcon(a, d.cat)}</span>${esc(a)}</span>`)
+    : classic ? `<span data-f="action"></span><span class="ico ic" data-f="action" draggable="true" title="${icTip}">${scrIcon('', d.cat)}</span>`
+    : `<span data-f="action"><span class="ic" draggable="true" title="${icTip}">${scrIcon('', d.cat)}</span></span>`;
   const lvl = v('intensity') ? `<span class="n${d.dir?' '+d.dir:''}${E('intensity')}" data-f="intensity">${esc(fmtLvl(v('intensity')))}</span>` : cell('intensity','n', on ? fmtLvl(d.ti) : '', true);
   const frv = v('frame') || (on ? d.tf : ''), frT = !v('frame');
   const fr = !frv ? '<span data-f="frame"></span>' : `<span class="n${frT?' t':E('frame')}" data-f="frame">${hx.length && !frT ? `<i class="sw" style="background:${gelBg(hx)}"></i>` : ''}<span class="${d.alert && !hx.length ? 'al' : ''}">${esc(frv)}</span></span>`;
@@ -2531,7 +2569,7 @@ function settingsHTML(){
    it took a third to half a second on a long show in the Mac app. Closing redraws everything if the show changed. */
 function renderSet(){
   const m = $('#main');
-  if (view!=='cues' || IMP || VIEWER || btnDown || !m.querySelector(':scope > .gridwrap, :scope .gridwrap')){ render(); return; }
+  if (!cuesShown() || IMP || VIEWER || btnDown || !m.querySelector(':scope > .gridwrap, :scope .gridwrap')){ render(); return; }
   const old = m.querySelector(':scope > .setov'), b0 = old?.querySelector('.setbody'), keepSet = b0?.scrollTop, keepSec = b0?.dataset.sec;
   old?.remove(); renderTop();
   if (SET.open){ m.insertAdjacentHTML('beforeend', settingsHTML()); const b = m.querySelector('.setbody'); if (b && keepSet!=null && keepSec===SET.sec) b.scrollTop = keepSet; }
@@ -2547,7 +2585,8 @@ function scenesSetup(){
   <table class="list" style="max-width:640px"><thead><tr><th>Scene or song</th><th style="width:60px;text-align:center">Song</th><th style="width:70px;text-align:center">Act break</th><th class="num-r" style="width:60px">Cues</th><th style="width:130px"></th></tr></thead><tbody>
   ${list.map((s,i)=>`<tr data-sci="${i}" class="${sceneCls(s).trim()}"><td><input data-scn value="${esc(s)}" aria-label="Scene name"></td><td style="text-align:center"><input type="checkbox" data-flag="songs" data-scene="${esc(s)}" ${isSong(s)?'checked':''} aria-label="Song"></td><td style="text-align:center"><input type="checkbox" data-flag="actBreaks" data-scene="${esc(s)}" ${isAct(s)?'checked':''} aria-label="Act break"></td><td class="num-r">${used[s]||''}</td>
     <td style="white-space:nowrap"><button class="ghost" data-act="scUp" aria-label="Move up" ${i?'':'disabled'}>↑</button><button class="ghost" data-act="scDn" aria-label="Move down" ${i<list.length-1?'':'disabled'}>↓</button><button class="ghost" data-act="scDel" aria-label="Remove scene" ${used[s]?'disabled title="Cues use this scene"':''}>✕</button></td></tr>`).join('')}
-  <tr><td colspan="5"><input id="scNew" placeholder="New scene or song, then Enter" aria-label="New scene"></td></tr></tbody></table>`;
+  <tr><td colspan="5"><input id="scNew" placeholder="New scene or song, then Enter" aria-label="New scene"></td></tr></tbody></table>
+  ${scrOn() && SCR.ex && scrScenesNew().length?`<div class="btnrow" style="margin-top:8px"><button data-act="scScr" title="Acts, scenes and numbered songs found in the script, added in script order">Add ${scrScenesNew().length} scene${scrScenesNew().length>1?'s':''} and songs from the script <span class="expbadge">experimental</span></button></div>`:''}`;
 }
 /* ---------- characters ---------- */
 function charView(){
@@ -2559,8 +2598,9 @@ function charView(){
     <td><input data-cf="character" value="${esc(c.character)}" style="text-transform:uppercase;font-weight:700"></td><td><input data-cf="actor" value="${esc(c.actor)}"></td>
     <td><input data-cf="costume" value="${esc(c.costume)}"></td><td class="num-r">${used[(c.character||'').toUpperCase()]||0}</td>
     <td><button class="ghost" data-act="chUp" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ghost" data-act="chDel" aria-label="Remove">✕</button>${c.photo?'<button class="ghost" data-act="phDel">No photo</button>':''}</td></tr>`).join('')}
-  </tbody></table><div class="btnrow" style="margin-top:8px"><button data-act="chAdd">+ Character</button>
-  ${unknown.length?`<button data-act="chFill">Add ${unknown.length} name${unknown.length>1?'s':''} used on the cue sheet</button>`:''}</div>`;
+  </tbody></table><div class="btnrow" style="margin-top:8px"><button data-act="chAdd">+ Character</button><button data-act="chSuggest" title="Read a script (PDF or text) and suggest the speakers as characters">Suggest from script</button>
+  ${unknown.length?`<button data-act="chFill">Add ${unknown.length} name${unknown.length>1?'s':''} used on the cue sheet</button>`:''}
+  ${scrOn() && SCR.ex && scrCharsNew().length?`<button data-act="chScr" title="Speakers found in the script that are not in this list yet">Add ${scrCharsNew().length} name${scrCharsNew().length>1?'s':''} from the script <span class="expbadge">experimental</span></button>`:''}</div>`;
 }
 /* ---------- notes ---------- */
 let noteFilter = '';
@@ -4354,7 +4394,7 @@ function syPushFromSheet(q, spotId, labelsOnly){
 /* Right-click on a cue's number column or a spot cell. Plain right-click inside a text field with text selected keeps the browser's menu (copy, paste). */
 function syCtxClose(){ $('#ctxmenu')?.remove(); }
 function syCtxOpen(e){
-  if (view!=='cues' || SET.open) return;
+  if (!cuesShown() || SET.open) return;
   const tr = e.target.closest?.('tr.cue[data-c]'); if (!tr || !main.contains(tr)) return;
   const t = e.target, f = t.closest('input,textarea'); if (f && f.selectionStart !== f.selectionEnd) return;
   const q = show.cues.find(x=>x.id===tr.dataset.c); if (!q) return;
@@ -4695,10 +4735,10 @@ async function syCheck(q, phase='now'){
 }
 function syRefresh(q, force){
   const a = document.activeElement, cell = a?.closest?.('td.cell'), row = a?.closest?.('tr.cue');
-  if (force && view==='cues' && a?.dataset?.f && cell && row){   // keep the cursor where it was across the re-render
+  if (force && cuesShown() && a?.dataset?.f && cell && row){   // keep the cursor where it was across the re-render
     const sel = `tr.cue[data-c="${row.dataset.c}"] td.cell[data-s="${cell.dataset.s}"] .blk [data-f="${a.dataset.f}"]`, pos = a.selectionStart;
     a.blur(); render(); const b = main.querySelector(sel); if (b){ b.focus(); try { b.setSelectionRange(pos, pos); } catch {} } return; }
-  if ((setShowing('eos') || view==='cues') && (force || !main.contains(document.activeElement))) render();
+  if ((setShowing('eos') || cuesShown()) && (force || !main.contains(document.activeElement))) render();
   else { const tr = main.querySelector(`tr.cue[data-c="${q.id}"] .marks`); if (tr){ tr.querySelector('.eosmm')?.remove(); tr.insertAdjacentHTML('beforeend', syMark(q)); } }
 }
 
@@ -5586,6 +5626,8 @@ const TOOLS_MENU = [
   {id:'emptyRows', label:'Delete empty cue rows…', run:deleteEmptyRows, edit:true},
   {id:'clearEdits', label:'Clear edit highlights…', run:clearEdits, edit:true},
   null,
+  {id:'experimental', label:'Experimental features…', run:()=>scrExpDialog()},
+  null,
   {id:'virtualGo', label:'Virtual GO (Space)', run:()=>vgoSet(!VGO.on), checked:()=>VGO.on, hot:()=>MAC ? '⌥G' : 'Alt+G'},
   {id:'vgoGoto', label:'Go to cue…', run:vgoGotoAsk, off:()=>!show.cues.length, hot:()=>MAC ? '⌘G' : 'Ctrl+G'},
   {id:'vgoRefollow', label:'Re-follow Eos', run:vgoRefollow, off:()=>!vgoAway()},
@@ -5782,7 +5824,7 @@ function termsHtml(){ return TERMS.paras.map(t => { const m = /^\*\*(.+?)\*\*\s*
 /* What's new: the release notes (CHANGELOG.md, put into the app by build.py) for versions newer than the last one this device
    showed. Shown once when a new version first opens; Help › What's new… shows the latest releases any time. A first run
    (terms not accepted yet) just records the version. A device from before this window shows only the current version. */
-const RELEASE_NOTES = [{"v": "0.38.0", "date": "December 17, 2026", "sections": [{"h": "Fixed", "items": ["**Leaving a host no longer says the show is still shared.** The show name now reads \"(no longer shared)\", so nobody thinks edits are still going to the host.", "**A computer that was away from a shared show no longer overwrites the host's edits when it comes back.** Before, a computer that dropped off and returned could put its old copy of the show over what the host had changed. Now only what that computer changed while away is sent back. If it changed something the host also changed, it asks which to keep, and the host sees a note that changes were added.", "**Joining a host never throws away your open show without asking.** If the show open on your computer has unsaved changes, you can save it as a copy, discard it, or not join. After leaving a host and joining again, you choose whether to add your changes, save them as a copy, or discard them, and adding them needs edit access on the host."]}]}, {"v": "0.37.0", "date": "December 17, 2026", "sections": [{"h": "Improved", "items": ["**The Windows desktop app installer is now signed.** Windows shows who published it, and SmartScreen is less likely to warn when you install."]}, {"h": "Fixed", "items": ["**Label all cues no longer creates cues.** Spots with no card in a cue get no label, and if the console asks to create a cue, spotGO declines and skips it instead of confirming. Other pushes are unchanged. The push summary says how many cues were skipped."]}]}, {"v": "0.36.0", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**Importing an Eos show file now fills in Eos sync setup.** The cue list you import from becomes the Default (main) cue list, and each spot taken from its own cue list gets that list."]}, {"h": "Fixed", "items": ["**Set up spot cue lists on Eos now also turns on OOS sync for the main list.** It sends \"Cue N / Execute OOS_Sync Enable\" for the main (primary) cue list as well as for each spot list.", "**Reading cues from Eos follows your primary cue list.** Compare cues with Eos, the live changes and deletes from the console, and the operator screens now use the Default cue list from Eos sync setup, not always cue list 1.", "**Operator screens show the cues again.** A phone, iPad or browser operator screen on a host stopped updating, and sat on \"No helper\" or an empty card, while editing computers worked fine. The operator page now loads and follows the show and the console as before."]}]}, {"v": "0.35.1", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**The desktop app checks for updates as it opens.** A short \"checking for updates\" screen shows on launch, and the newest spotGO page opens straight away once the check is done. The desktop app also now includes the helper that lets operator screens on a host say Live spotGO."]}, {"h": "Fixed", "items": ["**Spot cue list setup now sends the OOS sync command the way Eos writes it.** The command is \"Execute OOS_Sync Enable\" (with an underscore), matching what the Eos console records."]}]}, {"v": "0.35.0", "date": "December 16, 2026", "sections": [{"h": "Fixed", "items": ["**An operator screen on a host always says Live spotGO.** A phone, iPad or other computer connected to a spotGO host gets its cues from the host, so it no longer switches to Live Eos when the console is the one moving. Live Eos shows only on the computer that is connected to the console itself. This needs the helper from the next release for the label to follow; older helpers keep the old wording.", "**Setting up spot cue lists on Eos no longer records a cue.** Creating a list now types just the list (for example \"Cue 11 /\") instead of also typing a cue 1 into it, and the main list fires each spot list with its own command instead of joining them with a plus. The preview shows the new commands.", "**The desktop app no longer skips a new version it just downloaded.** When a new version finished downloading while the app was opening, the app wrongly decided it had failed to start, went back to the older version and ignored the new one for a day. This needs desktop app 2.2.2."]}]}, {"v": "0.34.0", "date": "December 16, 2026", "sections": [{"h": "New", "items": ["**Set up spot cue lists on Eos from Tools.** Tools › Set Up Spot Cue Lists on Eos… creates the cue list for each spot. In the desktop app the menu item needs a newer desktop app; in the browser it is already there."]}, {"h": "Improved", "items": ["**The operator screen says who you are following.** The status reads Live Eos when it follows the console and Live spotGO when it follows a spotGO caller.", "**A spot alone on its own cue list sends its cue time to Eos.**", "**Setup text no longer asks you to turn on OSC RX and OSC TX.** Only the OSC TCP Format setting is listed."]}, {"h": "Fixed", "items": ["**Command line: Full and Out end the level command.** Typing F or O after a level no longer carries on into the next part."]}]}, {"v": "0.33.0", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**Master sheet uses the spotGO three-column layout.** Spot headers sit above their columns, matching the cue sheet."]}, {"h": "Fixed", "items": ["**Eos sync setup keeps focus when you tab out of a field.**"]}]}, {"v": "0.32.0", "date": "December 15, 2026", "sections": [{"h": "Improved", "items": ["**Dragging a classic cue card shows the spot card.** The drag picture is the spot card, held at the pointer.", "**Go to cue works all the time.** Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… no longer needs Virtual GO. With Virtual GO off it jumps the sheet to the cue you type, like Jump to LQ; with it on, the cue still goes live."]}, {"h": "Fixed", "items": ["**Share and Join host are back on Windows.** The desktop app on Windows was hiding the Share and Join host switches in the connection panel.", "**New, Open, Save and Save As shortcuts work in the desktop app.**"]}]}, {"v": "0.31.0", "date": "December 15, 2026", "sections": [{"h": "New", "items": ["**The spotGO logo prints at the foot of every sheet.** It sits under the date and show title, small enough to leave the cue rows alone, and it can't be turned off. **Print sheets › Footer logo** moves it left, center or right.", "**File > Open recent.** The File menu lists the last 10 shows you opened or saved. In the desktop app it works on every computer; in Chrome and Edge the browser asks once to let spotGO back into the file. Clear recent list empties it."]}, {"h": "Improved", "items": ["**Unsaved changes are checked when you close.** The desktop app asks before closing the window or quitting with unsaved changes. On iPhone and iPad, where a page can't ask, the recovery copy is now saved the moment you switch apps or leave, so a show you didn't save comes back with Recover.", "**Dragging a spot card shows just the card.** The drag picture is the spot card, not the whole cue row.", "**Less clutter in the connection panel.** The \"Uses the helper on this computer\" line is gone."]}, {"h": "Fixed", "items": ["**Printed sheets show the same action icons as the cue rows.** Print and print preview now use the icon picked in Show setup > Actions (or the automatic one) exactly as it appears on screen."]}]}, {"v": "0.30.0", "date": "December 12, 2026", "sections": [{"h": "Improved", "items": ["**Cue card dropdowns work with the keyboard.** The Action, Character, Color, Size and Scene lists are now drawn by spotGO, readable in light and dark. Arrow to an option and press Enter to take it (Enter does not commit the card until you press it again), or press Tab to take it and move on.", "**Move around after committing a card.** After Enter, the card stays selected: arrow keys move between cards and cues, Enter or F2 starts typing again, and Escape goes back to the card.", "**Command line:** the first arrow press on a blank entry lands on the first option, and Tab takes it, even when it is the only one."]}, {"h": "Fixed", "items": ["Clicking another card while editing one now starts editing it right away. It used to take two clicks.", "Printed standby cards now show the color, size, level, time and location of the cue they stand by for, in grey like other tracked values. Only the character printed before.", "The field dropdown list was filled with white in light mode, so the options could not be read."]}]}, {"v": "0.29.0", "date": "December 13, 2026", "sections": [{"h": "New", "items": ["**Standby action.** Give a spot a Standby card on the cue where you want to call the standby, pick Standby in the action list or type K on the command line. The card looks forward to that spot's next spot cue (skipping color changes) and shows its character, location, color, size, level and time in teal italics as a reference: nothing is recorded or pushed to Eos, and it follows if that cue is edited, moved or deleted. When the cue the standby sits on goes, the spot operator's screen goes to Standby for that cue, the same Standby it shows today. Standby cards print by default (Print sheets › Standby cards turns it off), and Space GO stops on them. Operator screens on a desktop app host need desktop 2.1.2.", "**User manual.** Help › User manual opens a manual that covers building a cue sheet, the operator screens, Eos sync and printing. It also describes the Standby action and the iPad cue list."]}, {"h": "Improved", "items": ["**Cue list on iPad.** On an iPad held sideways, the operator screen shows the whole cue list beside the card, with the Standby and live cues marked."]}]}, {"v": "0.28.0", "date": "December 12, 2026", "sections": [{"h": "New", "items": ["**What's new window.** After spotGO updates itself, a window lists what changed since the version you last used. Close it with Got it, and open it again any time from Help › What's new.", "**See who is editing where.** In shared editing, the card or cue field someone else is typing in gets an outline in their color with their name on the corner, on every screen. It clears when they leave the field or disconnect. It only warns: nothing is locked, and the later edit still wins. It does not show in print or on operator screens. Hosts on the desktop app need the next desktop release for this.", "**The live cue shows on joined computers.** A computer joined to a host now marks the live and next cue and offers Jump to live cue from the host's console, without turning on Eos itself, and a screen that joins late sees the live cue right away. Hosts on the desktop app need the next desktop release for the late-joiner part."]}, {"h": "Improved", "items": ["**The Clean sheet layout is now called spotGO.** Print sheets, the layout builder and the help text use the new name. Shows and layouts you already saved keep working. New shows start on the Classic layout.", "**Command line suggestions.** Tab takes the suggestion you arrowed to on a blank entry, and Enter keeps exactly what you typed."]}]}, {"v": "0.27.1", "date": "December 12, 2026", "sections": [{"h": "Improved", "items": ["**Resize the LQ column.** Drag the right edge of the LQ heading to make it wider or narrower, and double-click to reset it, as with the spot columns.", "**Spot frames are filled with their color.** The color frames at the top of each spot column now show their color, so they read at a glance.", "**Narrower classic cards.** The spotON classic card starts at a width closer to the original, and keeps its own saved column widths, separate from the compact card."]}, {"h": "Fixed", "items": ["**Dragging a spot column follows the mouse.** Columns now keep exactly the width you set, so the edge stays under the pointer, and typing in a field no longer changes a column's width, on either card layout.", "**Classic cards had a double border.** The thin cell lines around each card are gone, so the card border is the only line, as in Spot On.", "**Enter in the command line stays on the row.** It commits the change and stays where you are, so you can make several changes to one cue in a row. Use the arrow keys to move to another cue.", "**Jump to live cue stays hidden without Eos.** Turning on Space GO no longer shows it when there is no console connected."]}]}, {"v": "0.27.0", "date": "December 12, 2026", "sections": [{"h": "New", "items": ["**Terms of use on first run.** The first time spotGO opens on a device it shows a short \"provided as is, no warranty, use at your own risk\" notice with an Accept button, and asks again if the wording changes. Help › Terms of use… shows it again any time.", "**Join Discord from the Help menu.** Help › Join Discord opens the spotGO Discord invite in your browser, where you can ask questions, share ideas and hear about new releases. Desktop apps from before this release copy the link instead, for you to paste into a browser.", "**spotON classic cue cards.** Each spot entry on the cue sheet now has the fields where Spot On puts them: action, level and icon across the top, the character beside the location, then color, size and time, with the note across the bottom. Open Display options and pick Compact under Cue card layout to keep the tighter card. It is saved on each device, not in the show."]}, {"h": "Improved", "items": ["**Color change bars print at the first chance to change.** On Clean and custom sheets, a spot's color change bar now prints right after the last cue in the old color, such as the cue the spot goes out in, so the operator can change color while the spot is dark. Before, it printed right before the cue that uses the new color. A change with no cues in between prints where it did. Each spot's first color now prints at the top of the sheet, before the first cue.", "**Spot cards only where a spot has a cue.** On the cue sheet, a spot that is off or only tracking no longer shows a card, so you can see at a glance where cues are placed. Click or tab into the empty space and the card comes up to type into; hovering outlines it so it still looks clickable.", "**Lighter console search.** While the Eos window is open, spotGO now asks the network for consoles far less often: once per network instead of also over VPN links, every 10 seconds instead of every 3 once a console is found, and Nomad on the same computer gets one request instead of two and shows up once instead of twice. Needs the next desktop app.", "**Keys for editing a spot entry.** On the cue sheet, Escape now cancels an edit and puts the old value back. Enter saves and stops editing, so a one-off change no longer opens the same field on the next cue. Tab and Shift+Tab save and move between fields. To fill down a column, Cmd+Enter (Ctrl+Enter on Windows) saves and opens the same field on the next cue, adding a cue at the end of the sheet; with Shift it goes to the cue above.", "**New reticle icons.** The app, document and browser tab icons now use the reticle O. The desktop apps pick the new icon up with the next desktop release."]}, {"h": "Fixed", "items": ["**Cue sheet on older Macs.** The desktop app for OS X 10.11 to macOS 10.14 draws the cue sheet correctly again, and the highlights in settings and the connection pill use plain colors there. Nothing changes on other computers. This is the last desktop app for those Macs (desktop 1.0.5); macOS 10.15 and later use the current desktop app."]}]}, {"v": "0.26.1", "date": "December 10, 2026", "sections": [{"h": "New", "items": ["**Go to cue in Virtual GO.** While Virtual GO is on, Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… asks for a cue number, as on the console, and makes that cue live on the sheet and on operator screens. Space then fires the next spot cue after it. Leave the number empty to go to the selected cue."]}, {"h": "Improved", "items": ["**Re-follow Eos after a virtual GO.** When Virtual GO or Go to cue takes the sheet away from the cue the console says is live, the Jump to live cue button turns into **Re-follow Eos** (also in Tools). It puts the console's cue back live on the sheet and operator screens. A GO from the console still takes over on its own. Jump to live cue now also shows when Virtual GO is on without Eos."]}, {"h": "Fixed", "items": ["**Cues recorded or deleted on the console are picked up again.** Eos names the cues after a newly recorded cue, and the cue after a deleted one, as a range (for example \"8-10\"). spotGO took any range as \"changed in many places\" and offered Compare instead. It now reads the cues in the range. A cue deleted on the console is now also removed from the sheet: Eos answers a cue that is gone in a way spotGO did not recognise.", "**Printed pages keep their footer.** In the desktop app on a Mac, a full page could print a little longer than planned, so its footer and page number fell off the bottom of the paper. Pages now leave a little room spare.", "**The first page of each sheet no longer runs off the paper.** The show logo could still be loading when the app cut the sheets into pages, so the page with the header was planned too short. Print now waits for the logo first."]}]}, {"v": "0.26.0", "date": "December 10, 2026", "sections": [{"h": "New", "items": ["**Use the host's console from a joined computer.** A computer that joined a host can now run Compare cues with Eos, Read palette labels, Compare as we run and Check cue through the host's Eos connection. Pushes to Eos from a joined computer are sent to the host, which checks them against your preview and writes them itself, one push at a time. The host sees a banner naming who asked and can stop the push. A new **Editors can push to Eos** switch on the host (next to Lock everyone to Show) turns this off. Desktop app hosts need desktop app 2.0.3 for this.", "**Virtual GO.** Turn it on with Alt+G, Tools › Virtual GO, or the Space GO button above the cue sheet. Space then fires the next cue that has a spot action: the cue sheet marks it live and operator screens play their GO and the next Standby, as if the console had fired it. A real GO from the console takes over again.", "**Cues recorded or deleted on the console show up on their own.** While connected, spotGO picks up cues recorded or deleted on the console from the console's own change notices, without polling (Eos menu › Pick up cues recorded or deleted on the console).", "**GAM gel swatches.** Type a GAM number (`G250`, `GAM 250`, `GamColor 250`) and its swatch fills in, the same as Rosco and Lee numbers.", "**Style your print layouts.** The layout editor has a new Style section: font, cell borders (none, around the table, or every cell), the lines between cues (weight, solid, dashed or dotted, and color), rounded corners, the colors of scene, song and act bars and of the edit highlight, and an option to fill the color cell with the gel color. Existing layouts keep their look.", "**Page numbers.** A Page number block for headers and footers shows \"Page 2 of 5\", \"Page 2\" or \"2 / 5\", counted for each sheet.", "**Fold away the cue inspector.** The bar between the cue sheet and the inspector folds it out of the way and opens it again. Each computer remembers its choice."]}, {"h": "Improved", "items": ["**The live cue shows as soon as you connect.** Connecting to Eos in the middle of a show now marks the live and pending cues right away, instead of waiting for the next GO.", "**Gentler on big cue lists.** Compare cues with Eos asks the console for a few cues at a time, and Read palette labels do the same, so a list of thousands of cues no longer arrives at the console all at once. A slow console still finishes the read.", "**Quieter console discovery.** spotGO only looks for consoles on the network while the Eos panel or the console IP box is open.", "**Eos 3.3.9 and later.** The helper connects on the newer OSC port (3038) and falls back to 3037 for older consoles on its own.", "**Operator screens.** The Standby tag pulses amber again.", "**Master sheets.** A color change on a master sheet is one bar per cue, over each changing spot's own columns, instead of a stack of full-width bars."]}, {"h": "Fixed", "items": ["Layout editor: holding a Width arrow no longer crashes the editor, and dragging columns or blocks shows the change at once instead of after the next click.", "Classic and Classic (Pattak) footers no longer print \"SPOT ON\"."]}, {"h": "Removed", "items": ["Save as HTML is gone from Print sheets. If printing is blocked inside an embedded page, spotGO now says to open it in its own browser tab."]}]}, {"v": "0.25.1", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["A spot on its own Eos cue list with no cue part now gets its cue labeled on that list, from the same template as part labels."]}]}, {"v": "0.25.0", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["**Find consoles on the network.** While the Eos panel or the console IP box is open, every Eos console and Nomad that answers shows as a button with its name and IP. Click it to connect, with no address to type. The console answers when Setup › Network › Interface › Visible to remotes is on."]}, {"h": "Improved", "items": ["**Compare cues with Eos** (was Insert cue rows from Eos) now also cleans up after cues deleted on the console. An empty row for a deleted cue is removed. A row that still has spot cards stays, with a red box and X over the cue number, until the cards are moved. If more than half of the sheet's console cues seem to be missing, spotGO asks before changing anything, and a read that times out never deletes."]}]}, {"v": "0.24.2", "date": "December 9, 2026", "sections": [{"h": "Improved", "items": ["Show setup opens, closes and switches sections much faster on big shows."]}]}, {"v": "0.24.1", "date": "December 9, 2026", "sections": [{"h": "Fixed", "items": ["Mac app: printed sheets get their headers and footers on every page, and use the chosen paper size, orientation and margins.", "Mac app: dropping files on the window imports them again."]}]}, {"v": "0.24.0", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["**Desktop app 2.0.** The same spotGO in its own window, with no Node.js or Terminal window needed. It updates itself from signed releases: it finds a new version, asks, then installs and restarts.", "The Eos and Share switches now really turn the console connection and sharing off, not just what the window shows. The desktop app starts with both off, so nothing reaches the console or the network until you turn them on.", "On Windows, the installer adds a firewall rule for private and work networks so other computers can join without a prompt."]}, {"h": "Improved", "items": ["**Delete empty cue rows** removes every row with no spot cards, even if it has a cue number, label, page or notes. Undo brings them back.", "The debug log names the desktop app's web view and its version."]}]}, {"v": "0.23.0", "date": "December 9, 2026", "sections": [{"h": "Improved", "items": ["**spotONgo is now spotGO.** Show files save as `.spotgo`. Older `.spoton` files still open, and the first Save asks for a new `.spotgo` file instead of writing over the old one."]}]}, {"v": "0.22.0", "date": "December 8, 2026", "sections": [{"h": "New", "items": ["**Find shows nearby.** Every computer running the helper (the desktop app or Start spotGO) shows up in Join host, so joining another computer needs no address. Phones and iPads still use the QR code or address.", "**Debug log.** Help › Debug log keeps a record of what spotGO sent and received, for support. Copy or save it from the dialog."]}, {"h": "Improved", "items": ["The Eos helper is now called the spotGO helper, since it also shares the show and serves operator screens."]}]}, {"v": "0.21.2", "date": "December 8, 2026", "sections": [{"h": "Fixed", "items": ["Levels from 1% to 9% pushed to Eos are sent as `01` to `09`. Eos read `At 8` as 80%."]}]}, {"v": "0.21.1", "date": "December 8, 2026", "sections": [{"h": "Improved", "items": ["Reading palette labels keeps going while the console answers, so long palette lists on a busy console finish.", "Palette number boxes open a list of the console's palettes that scrolls, filters as you type and works with the arrow keys.", "Eos push and label items are greyed out while the console isn't connected, and the right-click menu says why.", "Part labels default to spot, action, who, where and size."]}]}, {"v": "0.21.0", "date": "December 8, 2026", "sections": [{"h": "New", "items": ["A **- Frame** button in Followspots setup removes a spot's last color frame once it has more than six."]}, {"h": "Improved", "items": ["Eos sync uses OSC user 0 (the background user) by default.", "Pull cues from Eos is now **Insert cue rows from Eos**, and it is also in the Tools menu.", "A push sends every value typed on each spot card, so a block or console edit can't leave one out.", "Scenes from an Eos import stay in cue sheet order."]}, {"h": "Removed", "items": ["Follow the console's cue list. It didn't pick up new cues reliably on a real console and slowed pushes down."]}]}, {"v": "0.20.0", "date": "December 7, 2026", "sections": [{"h": "Improved", "items": ["Eos sync pushes are much faster, and a **Stop push** button (or Escape) stops one part way."]}, {"h": "Fixed", "items": ["Pull cues from Eos no longer stops after a few cues, and shows a spinner with how many cues have answered.", "Buttons no longer miss a click when the screen redraws while you press them."]}]}, {"v": "0.19.1", "date": "December 7, 2026", "sections": [{"h": "Fixed", "items": ["The desktop app's cue sheet loads again."]}]}, {"v": "0.19.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Eos sync can follow the console's cue list and add rows for newly recorded cues. (Removed again in 0.21.0.)"]}]}, {"v": "0.18.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Edit highlights.** Every value changed on the cue sheet gets a highlighter mark. Tools › Clear edit highlights clears them. Printed sheets can highlight edits or print only the edits, and Classic sheets check the entry's box in magenta.", "**Edit history.** Right-click a spot entry or cue and choose View edit history to see who changed what, and when. Set your name in Display options, or spotGO uses the computer's name.", "A **Show edit highlights** switch in Display options hides the marks on this device."]}]}, {"v": "0.17.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Compare an Eos file with the show.** Drop an Eos file on a show that was imported from Eos to see every difference: levels, times, characters, colors, sizes, labels, scenes and deleted cues. Keep spotGO's value or take the console's, and print a checklist of changes to make on the console.", "Eos import reads each channel's own intensity time from show files and ASCII exports."]}]}, {"v": "0.16.1", "date": "December 7, 2026", "sections": [{"h": "Fixed", "items": ["Eos sync accepts OSC user 0."]}]}, {"v": "0.16.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Label cue parts on Eos from the cue sheet: right-click a spot cell, or use Tools › Label all cue parts on Eos."]}, {"h": "Improved", "items": ["Pushes answer the console's confirm prompt when adding a part to a cue.", "Compare as we run checks intensity only.", "Double-click a value on the command line to edit it again.", "Edit fields on the cue sheet no longer draw over their neighbours."]}]}, {"v": "0.15.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Eos sync setup** in Tools, and push one spot, one cue or the whole show to Eos from the cue sheet or its right-click menu, with a preview first. Part labels come from a template.", "**Jump to live cue** button above the cue sheet while Eos is on.", "**Operator screens** lead with the action and what it changes (new color, character, size or level). When the cue goes, the card flashes green and a wipe runs over the fade time, then the next action comes up on standby."]}, {"h": "Improved", "items": ["A bare number typed as a level becomes a percentage (80 becomes 80%), and a bare time becomes seconds.", "The LQ column is narrower, with the full label on hover."]}]}, {"v": "0.14.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Tools menu** with Delete empty cue rows and Eos sync. Show settings is renamed Show setup.", "**Action icons.** Pick an icon for each action in Show setup › Actions, or None for text only. It shows on the cue sheet, operator screens and printed sheets."]}, {"h": "Improved", "items": ["The note in a spot cell grows when you widen the column, and the color and size fields are wider."]}]}, {"v": "0.13.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Drag the edge of a spot heading to resize that column. Double-click the edge to reset it.", "Display options adds spot order, left to right or right to left.", "Reorder the Colors table with up and down arrows."]}, {"h": "Improved", "items": ["Imports start with the file picker and open over the cue sheet. Cancel leaves you where you were.", "The app uses the Cabin font everywhere, so it looks the same on every computer.", "Follow Eos and Share are independent: following the console no longer shares the show."]}]}, {"v": "0.12.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**File menu** with New, Open, Save, Save As, the Eos and FileMaker imports, and the FileMaker export."]}, {"h": "Fixed", "items": ["The command line shows changes in the cell as you type again.", "Up and Down arrows move between cells again.", "A click between fields keeps the spot entry open."]}]}, {"v": "0.11.0", "date": "December 7, 2026", "sections": [{"h": "Improved", "items": ["The command line shows each key as its full command name (Level, Time, Character...), like an Eos command line.", "Eos tracking colors is now called Highlight tracking values.", "Typing a gel number fills in its swatch only. The Description column is for your own name for the color.", "Switching to Show mode no longer turns on Follow Eos or sharing."]}]}, {"v": "0.10.1", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Show / Edit switch** in the status bar (Cmd+E or Ctrl+E). Show locks the sheet against changes while following the console keeps going. The host can lock every other computer to Show."]}, {"h": "Improved", "items": ["Lighter type on the cue sheet, and clicking into a cell no longer changes its size."]}]}, {"v": "0.10.0", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Show settings** opens over the cue sheet, with Production, Followspots, Characters, Color frames, Beam sizes, Scenes and songs, Actions and Eos sync.", "**Eos sync.** Map each spot to its channel and each character, color and size to a palette, push the selected cue, scene or whole show to Eos, and compare the console with the sheet as the show runs.", "Spot entries read as values, with tracked values in magenta and level changes in blue or green.", "A View pop-over with light, dark or auto, and the tracking colors switch."]}]}, {"v": "0.9.0", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Print layout builder.** Print sheets › Customize starts your own layout from Clean or Classic: drag columns and header and footer pieces into place, stack fields, and set text size, spacing and paper, with a live preview. Layouts are saved with the show and can be exported.", "**Classic sheets rebuilt after Spot On**, plus Classic (Pattak).", "**Import straight from an Eos show file** (`.esf3d`), with no export needed."]}]}, {"v": "0.8.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**Show graphic** on printed sheets, set in Show setup or brought in from a FileMaker Spot On show.", "A QR code for the operator screen address in the Share panel."]}, {"h": "Fixed", "items": ["Long character names on printed sheets stay in their column."]}]}, {"v": "0.7.0", "date": "December 4, 2026", "sections": [{"h": "Improved", "items": ["Follow Eos, Share and Join host live in one connection pill at the top right that shows the connection at a glance."]}]}, {"v": "0.6.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["Type a gel number (`R02`, `r2`, `L201`) in a spot's color frames, perm color or the Colors table and its swatch fills in."]}]}, {"v": "0.5.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["Mark scenes as songs or act breaks. Their headings are colored on the cue sheet and printed sheets.", "**Jump to scene** scrolls the cue sheet to a scene's first cue."]}]}, {"v": "0.4.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**FileMaker Spot On import and export.** Open a show straight from its Spot On FileMaker files or their exports, and export Merge files that Spot On imports."]}]}, {"v": "0.3.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**Command line.** Press `~` to type cues like on Eos (`A 75 I 3 W nell L DSR`). Leave the action off and it is worked out from what changed."]}]}, {"v": "0.2.8", "date": "December 3, 2026", "sections": [{"h": "Fixed", "items": ["Operator screens and shared editing work with large shows."]}]}, {"v": "0.2.7", "date": "December 3, 2026", "sections": [{"h": "Fixed", "items": ["Edit PIN, Join host and the console IP work in the desktop app."]}]}, {"v": "0.2.6", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["Share the show without following Eos, and host from the desktop app."]}]}, {"v": "0.2.5", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["**Shared editing.** Other computers open the host's address, see the show live and can edit it, optionally behind an edit PIN."]}]}, {"v": "0.2.4", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["New logo and app icons."]}]}, {"v": "0.2.3", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["The Mac and Windows desktop app, and a light and dark appearance."]}]}, {"v": "0.2.0", "date": "December 2, 2026", "sections": []}];
+const RELEASE_NOTES = [{"v": "0.39.0", "date": "December 21, 2026", "sections": [{"h": "New", "items": ["**Suggest characters from the script.** On the Characters page, \"Suggest from script\" reads a script (a PDF or a text file) and lists the names that speak, with how many speeches each has. The frequent ones are ticked, the rare ones are not, and names already in your list are left out. Reading a PDF needs an internet connection; a text version works offline.", "**Script (experimental).** Turn it on in Tools > Experimental features. A Script tab shows your script PDF with each spot cue in the margin. spotGO reads the script's words and guesses where each pick up and fade out falls (an entrance in the stage directions, or a character's first or last line), shows how sure it is, and lets you drag any cue to the right word. Cues stay tied to the words, so a reprinted or lightly revised script still lines up. You can also click the script to add a cue row where the cue belongs, with the character filled in when you click a name. Off by default; nothing changes until you switch it on."]}, {"h": "Fixed", "items": ["**Typing a cue number on a new row and pressing Tab now goes to the next field.** It used to jump up to the view buttons at the top of the page.", "**Dragging a spot card whose action is empty works again.** A card with no action typed in it can be picked up and moved like any other."]}]}, {"v": "0.38.0", "date": "December 17, 2026", "sections": [{"h": "Fixed", "items": ["**Leaving a host no longer says the show is still shared.** The show name now reads \"(no longer shared)\", so nobody thinks edits are still going to the host.", "**A computer that was away from a shared show no longer overwrites the host's edits when it comes back.** Before, a computer that dropped off and returned could put its old copy of the show over what the host had changed. Now only what that computer changed while away is sent back. If it changed something the host also changed, it asks which to keep, and the host sees a note that changes were added.", "**Joining a host never throws away your open show without asking.** If the show open on your computer has unsaved changes, you can save it as a copy, discard it, or not join. After leaving a host and joining again, you choose whether to add your changes, save them as a copy, or discard them, and adding them needs edit access on the host."]}]}, {"v": "0.37.0", "date": "December 17, 2026", "sections": [{"h": "Improved", "items": ["**The Windows desktop app installer is now signed.** Windows shows who published it, and SmartScreen is less likely to warn when you install."]}, {"h": "Fixed", "items": ["**Label all cues no longer creates cues.** Spots with no card in a cue get no label, and if the console asks to create a cue, spotGO declines and skips it instead of confirming. Other pushes are unchanged. The push summary says how many cues were skipped."]}]}, {"v": "0.36.0", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**Importing an Eos show file now fills in Eos sync setup.** The cue list you import from becomes the Default (main) cue list, and each spot taken from its own cue list gets that list."]}, {"h": "Fixed", "items": ["**Set up spot cue lists on Eos now also turns on OOS sync for the main list.** It sends \"Cue N / Execute OOS_Sync Enable\" for the main (primary) cue list as well as for each spot list.", "**Reading cues from Eos follows your primary cue list.** Compare cues with Eos, the live changes and deletes from the console, and the operator screens now use the Default cue list from Eos sync setup, not always cue list 1.", "**Operator screens show the cues again.** A phone, iPad or browser operator screen on a host stopped updating, and sat on \"No helper\" or an empty card, while editing computers worked fine. The operator page now loads and follows the show and the console as before."]}]}, {"v": "0.35.1", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**The desktop app checks for updates as it opens.** A short \"checking for updates\" screen shows on launch, and the newest spotGO page opens straight away once the check is done. The desktop app also now includes the helper that lets operator screens on a host say Live spotGO."]}, {"h": "Fixed", "items": ["**Spot cue list setup now sends the OOS sync command the way Eos writes it.** The command is \"Execute OOS_Sync Enable\" (with an underscore), matching what the Eos console records."]}]}, {"v": "0.35.0", "date": "December 16, 2026", "sections": [{"h": "Fixed", "items": ["**An operator screen on a host always says Live spotGO.** A phone, iPad or other computer connected to a spotGO host gets its cues from the host, so it no longer switches to Live Eos when the console is the one moving. Live Eos shows only on the computer that is connected to the console itself. This needs the helper from the next release for the label to follow; older helpers keep the old wording.", "**Setting up spot cue lists on Eos no longer records a cue.** Creating a list now types just the list (for example \"Cue 11 /\") instead of also typing a cue 1 into it, and the main list fires each spot list with its own command instead of joining them with a plus. The preview shows the new commands.", "**The desktop app no longer skips a new version it just downloaded.** When a new version finished downloading while the app was opening, the app wrongly decided it had failed to start, went back to the older version and ignored the new one for a day. This needs desktop app 2.2.2."]}]}, {"v": "0.34.0", "date": "December 16, 2026", "sections": [{"h": "New", "items": ["**Set up spot cue lists on Eos from Tools.** Tools › Set Up Spot Cue Lists on Eos… creates the cue list for each spot. In the desktop app the menu item needs a newer desktop app; in the browser it is already there."]}, {"h": "Improved", "items": ["**The operator screen says who you are following.** The status reads Live Eos when it follows the console and Live spotGO when it follows a spotGO caller.", "**A spot alone on its own cue list sends its cue time to Eos.**", "**Setup text no longer asks you to turn on OSC RX and OSC TX.** Only the OSC TCP Format setting is listed."]}, {"h": "Fixed", "items": ["**Command line: Full and Out end the level command.** Typing F or O after a level no longer carries on into the next part."]}]}, {"v": "0.33.0", "date": "December 16, 2026", "sections": [{"h": "Improved", "items": ["**Master sheet uses the spotGO three-column layout.** Spot headers sit above their columns, matching the cue sheet."]}, {"h": "Fixed", "items": ["**Eos sync setup keeps focus when you tab out of a field.**"]}]}, {"v": "0.32.0", "date": "December 15, 2026", "sections": [{"h": "Improved", "items": ["**Dragging a classic cue card shows the spot card.** The drag picture is the spot card, held at the pointer.", "**Go to cue works all the time.** Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… no longer needs Virtual GO. With Virtual GO off it jumps the sheet to the cue you type, like Jump to LQ; with it on, the cue still goes live."]}, {"h": "Fixed", "items": ["**Share and Join host are back on Windows.** The desktop app on Windows was hiding the Share and Join host switches in the connection panel.", "**New, Open, Save and Save As shortcuts work in the desktop app.**"]}]}, {"v": "0.31.0", "date": "December 15, 2026", "sections": [{"h": "New", "items": ["**The spotGO logo prints at the foot of every sheet.** It sits under the date and show title, small enough to leave the cue rows alone, and it can't be turned off. **Print sheets › Footer logo** moves it left, center or right.", "**File > Open recent.** The File menu lists the last 10 shows you opened or saved. In the desktop app it works on every computer; in Chrome and Edge the browser asks once to let spotGO back into the file. Clear recent list empties it."]}, {"h": "Improved", "items": ["**Unsaved changes are checked when you close.** The desktop app asks before closing the window or quitting with unsaved changes. On iPhone and iPad, where a page can't ask, the recovery copy is now saved the moment you switch apps or leave, so a show you didn't save comes back with Recover.", "**Dragging a spot card shows just the card.** The drag picture is the spot card, not the whole cue row.", "**Less clutter in the connection panel.** The \"Uses the helper on this computer\" line is gone."]}, {"h": "Fixed", "items": ["**Printed sheets show the same action icons as the cue rows.** Print and print preview now use the icon picked in Show setup > Actions (or the automatic one) exactly as it appears on screen."]}]}, {"v": "0.30.0", "date": "December 12, 2026", "sections": [{"h": "Improved", "items": ["**Cue card dropdowns work with the keyboard.** The Action, Character, Color, Size and Scene lists are now drawn by spotGO, readable in light and dark. Arrow to an option and press Enter to take it (Enter does not commit the card until you press it again), or press Tab to take it and move on.", "**Move around after committing a card.** After Enter, the card stays selected: arrow keys move between cards and cues, Enter or F2 starts typing again, and Escape goes back to the card.", "**Command line:** the first arrow press on a blank entry lands on the first option, and Tab takes it, even when it is the only one."]}, {"h": "Fixed", "items": ["Clicking another card while editing one now starts editing it right away. It used to take two clicks.", "Printed standby cards now show the color, size, level, time and location of the cue they stand by for, in grey like other tracked values. Only the character printed before.", "The field dropdown list was filled with white in light mode, so the options could not be read."]}]}, {"v": "0.29.0", "date": "December 13, 2026", "sections": [{"h": "New", "items": ["**Standby action.** Give a spot a Standby card on the cue where you want to call the standby, pick Standby in the action list or type K on the command line. The card looks forward to that spot's next spot cue (skipping color changes) and shows its character, location, color, size, level and time in teal italics as a reference: nothing is recorded or pushed to Eos, and it follows if that cue is edited, moved or deleted. When the cue the standby sits on goes, the spot operator's screen goes to Standby for that cue, the same Standby it shows today. Standby cards print by default (Print sheets › Standby cards turns it off), and Space GO stops on them. Operator screens on a desktop app host need desktop 2.1.2.", "**User manual.** Help › User manual opens a manual that covers building a cue sheet, the operator screens, Eos sync and printing. It also describes the Standby action and the iPad cue list."]}, {"h": "Improved", "items": ["**Cue list on iPad.** On an iPad held sideways, the operator screen shows the whole cue list beside the card, with the Standby and live cues marked."]}]}, {"v": "0.28.0", "date": "December 12, 2026", "sections": [{"h": "New", "items": ["**What's new window.** After spotGO updates itself, a window lists what changed since the version you last used. Close it with Got it, and open it again any time from Help › What's new.", "**See who is editing where.** In shared editing, the card or cue field someone else is typing in gets an outline in their color with their name on the corner, on every screen. It clears when they leave the field or disconnect. It only warns: nothing is locked, and the later edit still wins. It does not show in print or on operator screens. Hosts on the desktop app need the next desktop release for this.", "**The live cue shows on joined computers.** A computer joined to a host now marks the live and next cue and offers Jump to live cue from the host's console, without turning on Eos itself, and a screen that joins late sees the live cue right away. Hosts on the desktop app need the next desktop release for the late-joiner part."]}, {"h": "Improved", "items": ["**The Clean sheet layout is now called spotGO.** Print sheets, the layout builder and the help text use the new name. Shows and layouts you already saved keep working. New shows start on the Classic layout.", "**Command line suggestions.** Tab takes the suggestion you arrowed to on a blank entry, and Enter keeps exactly what you typed."]}]}, {"v": "0.27.1", "date": "December 12, 2026", "sections": [{"h": "Improved", "items": ["**Resize the LQ column.** Drag the right edge of the LQ heading to make it wider or narrower, and double-click to reset it, as with the spot columns.", "**Spot frames are filled with their color.** The color frames at the top of each spot column now show their color, so they read at a glance.", "**Narrower classic cards.** The spotON classic card starts at a width closer to the original, and keeps its own saved column widths, separate from the compact card."]}, {"h": "Fixed", "items": ["**Dragging a spot column follows the mouse.** Columns now keep exactly the width you set, so the edge stays under the pointer, and typing in a field no longer changes a column's width, on either card layout.", "**Classic cards had a double border.** The thin cell lines around each card are gone, so the card border is the only line, as in Spot On.", "**Enter in the command line stays on the row.** It commits the change and stays where you are, so you can make several changes to one cue in a row. Use the arrow keys to move to another cue.", "**Jump to live cue stays hidden without Eos.** Turning on Space GO no longer shows it when there is no console connected."]}]}, {"v": "0.27.0", "date": "December 12, 2026", "sections": [{"h": "New", "items": ["**Terms of use on first run.** The first time spotGO opens on a device it shows a short \"provided as is, no warranty, use at your own risk\" notice with an Accept button, and asks again if the wording changes. Help › Terms of use… shows it again any time.", "**Join Discord from the Help menu.** Help › Join Discord opens the spotGO Discord invite in your browser, where you can ask questions, share ideas and hear about new releases. Desktop apps from before this release copy the link instead, for you to paste into a browser.", "**spotON classic cue cards.** Each spot entry on the cue sheet now has the fields where Spot On puts them: action, level and icon across the top, the character beside the location, then color, size and time, with the note across the bottom. Open Display options and pick Compact under Cue card layout to keep the tighter card. It is saved on each device, not in the show."]}, {"h": "Improved", "items": ["**Color change bars print at the first chance to change.** On Clean and custom sheets, a spot's color change bar now prints right after the last cue in the old color, such as the cue the spot goes out in, so the operator can change color while the spot is dark. Before, it printed right before the cue that uses the new color. A change with no cues in between prints where it did. Each spot's first color now prints at the top of the sheet, before the first cue.", "**Spot cards only where a spot has a cue.** On the cue sheet, a spot that is off or only tracking no longer shows a card, so you can see at a glance where cues are placed. Click or tab into the empty space and the card comes up to type into; hovering outlines it so it still looks clickable.", "**Lighter console search.** While the Eos window is open, spotGO now asks the network for consoles far less often: once per network instead of also over VPN links, every 10 seconds instead of every 3 once a console is found, and Nomad on the same computer gets one request instead of two and shows up once instead of twice. Needs the next desktop app.", "**Keys for editing a spot entry.** On the cue sheet, Escape now cancels an edit and puts the old value back. Enter saves and stops editing, so a one-off change no longer opens the same field on the next cue. Tab and Shift+Tab save and move between fields. To fill down a column, Cmd+Enter (Ctrl+Enter on Windows) saves and opens the same field on the next cue, adding a cue at the end of the sheet; with Shift it goes to the cue above.", "**New reticle icons.** The app, document and browser tab icons now use the reticle O. The desktop apps pick the new icon up with the next desktop release."]}, {"h": "Fixed", "items": ["**Cue sheet on older Macs.** The desktop app for OS X 10.11 to macOS 10.14 draws the cue sheet correctly again, and the highlights in settings and the connection pill use plain colors there. Nothing changes on other computers. This is the last desktop app for those Macs (desktop 1.0.5); macOS 10.15 and later use the current desktop app."]}]}, {"v": "0.26.1", "date": "December 10, 2026", "sections": [{"h": "New", "items": ["**Go to cue in Virtual GO.** While Virtual GO is on, Cmd+G (Ctrl+G on Windows) or Tools › Go to cue… asks for a cue number, as on the console, and makes that cue live on the sheet and on operator screens. Space then fires the next spot cue after it. Leave the number empty to go to the selected cue."]}, {"h": "Improved", "items": ["**Re-follow Eos after a virtual GO.** When Virtual GO or Go to cue takes the sheet away from the cue the console says is live, the Jump to live cue button turns into **Re-follow Eos** (also in Tools). It puts the console's cue back live on the sheet and operator screens. A GO from the console still takes over on its own. Jump to live cue now also shows when Virtual GO is on without Eos."]}, {"h": "Fixed", "items": ["**Cues recorded or deleted on the console are picked up again.** Eos names the cues after a newly recorded cue, and the cue after a deleted one, as a range (for example \"8-10\"). spotGO took any range as \"changed in many places\" and offered Compare instead. It now reads the cues in the range. A cue deleted on the console is now also removed from the sheet: Eos answers a cue that is gone in a way spotGO did not recognise.", "**Printed pages keep their footer.** In the desktop app on a Mac, a full page could print a little longer than planned, so its footer and page number fell off the bottom of the paper. Pages now leave a little room spare.", "**The first page of each sheet no longer runs off the paper.** The show logo could still be loading when the app cut the sheets into pages, so the page with the header was planned too short. Print now waits for the logo first."]}]}, {"v": "0.26.0", "date": "December 10, 2026", "sections": [{"h": "New", "items": ["**Use the host's console from a joined computer.** A computer that joined a host can now run Compare cues with Eos, Read palette labels, Compare as we run and Check cue through the host's Eos connection. Pushes to Eos from a joined computer are sent to the host, which checks them against your preview and writes them itself, one push at a time. The host sees a banner naming who asked and can stop the push. A new **Editors can push to Eos** switch on the host (next to Lock everyone to Show) turns this off. Desktop app hosts need desktop app 2.0.3 for this.", "**Virtual GO.** Turn it on with Alt+G, Tools › Virtual GO, or the Space GO button above the cue sheet. Space then fires the next cue that has a spot action: the cue sheet marks it live and operator screens play their GO and the next Standby, as if the console had fired it. A real GO from the console takes over again.", "**Cues recorded or deleted on the console show up on their own.** While connected, spotGO picks up cues recorded or deleted on the console from the console's own change notices, without polling (Eos menu › Pick up cues recorded or deleted on the console).", "**GAM gel swatches.** Type a GAM number (`G250`, `GAM 250`, `GamColor 250`) and its swatch fills in, the same as Rosco and Lee numbers.", "**Style your print layouts.** The layout editor has a new Style section: font, cell borders (none, around the table, or every cell), the lines between cues (weight, solid, dashed or dotted, and color), rounded corners, the colors of scene, song and act bars and of the edit highlight, and an option to fill the color cell with the gel color. Existing layouts keep their look.", "**Page numbers.** A Page number block for headers and footers shows \"Page 2 of 5\", \"Page 2\" or \"2 / 5\", counted for each sheet.", "**Fold away the cue inspector.** The bar between the cue sheet and the inspector folds it out of the way and opens it again. Each computer remembers its choice."]}, {"h": "Improved", "items": ["**The live cue shows as soon as you connect.** Connecting to Eos in the middle of a show now marks the live and pending cues right away, instead of waiting for the next GO.", "**Gentler on big cue lists.** Compare cues with Eos asks the console for a few cues at a time, and Read palette labels do the same, so a list of thousands of cues no longer arrives at the console all at once. A slow console still finishes the read.", "**Quieter console discovery.** spotGO only looks for consoles on the network while the Eos panel or the console IP box is open.", "**Eos 3.3.9 and later.** The helper connects on the newer OSC port (3038) and falls back to 3037 for older consoles on its own.", "**Operator screens.** The Standby tag pulses amber again.", "**Master sheets.** A color change on a master sheet is one bar per cue, over each changing spot's own columns, instead of a stack of full-width bars."]}, {"h": "Fixed", "items": ["Layout editor: holding a Width arrow no longer crashes the editor, and dragging columns or blocks shows the change at once instead of after the next click.", "Classic and Classic (Pattak) footers no longer print \"SPOT ON\"."]}, {"h": "Removed", "items": ["Save as HTML is gone from Print sheets. If printing is blocked inside an embedded page, spotGO now says to open it in its own browser tab."]}]}, {"v": "0.25.1", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["A spot on its own Eos cue list with no cue part now gets its cue labeled on that list, from the same template as part labels."]}]}, {"v": "0.25.0", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["**Find consoles on the network.** While the Eos panel or the console IP box is open, every Eos console and Nomad that answers shows as a button with its name and IP. Click it to connect, with no address to type. The console answers when Setup › Network › Interface › Visible to remotes is on."]}, {"h": "Improved", "items": ["**Compare cues with Eos** (was Insert cue rows from Eos) now also cleans up after cues deleted on the console. An empty row for a deleted cue is removed. A row that still has spot cards stays, with a red box and X over the cue number, until the cards are moved. If more than half of the sheet's console cues seem to be missing, spotGO asks before changing anything, and a read that times out never deletes."]}]}, {"v": "0.24.2", "date": "December 9, 2026", "sections": [{"h": "Improved", "items": ["Show setup opens, closes and switches sections much faster on big shows."]}]}, {"v": "0.24.1", "date": "December 9, 2026", "sections": [{"h": "Fixed", "items": ["Mac app: printed sheets get their headers and footers on every page, and use the chosen paper size, orientation and margins.", "Mac app: dropping files on the window imports them again."]}]}, {"v": "0.24.0", "date": "December 9, 2026", "sections": [{"h": "New", "items": ["**Desktop app 2.0.** The same spotGO in its own window, with no Node.js or Terminal window needed. It updates itself from signed releases: it finds a new version, asks, then installs and restarts.", "The Eos and Share switches now really turn the console connection and sharing off, not just what the window shows. The desktop app starts with both off, so nothing reaches the console or the network until you turn them on.", "On Windows, the installer adds a firewall rule for private and work networks so other computers can join without a prompt."]}, {"h": "Improved", "items": ["**Delete empty cue rows** removes every row with no spot cards, even if it has a cue number, label, page or notes. Undo brings them back.", "The debug log names the desktop app's web view and its version."]}]}, {"v": "0.23.0", "date": "December 9, 2026", "sections": [{"h": "Improved", "items": ["**spotONgo is now spotGO.** Show files save as `.spotgo`. Older `.spoton` files still open, and the first Save asks for a new `.spotgo` file instead of writing over the old one."]}]}, {"v": "0.22.0", "date": "December 8, 2026", "sections": [{"h": "New", "items": ["**Find shows nearby.** Every computer running the helper (the desktop app or Start spotGO) shows up in Join host, so joining another computer needs no address. Phones and iPads still use the QR code or address.", "**Debug log.** Help › Debug log keeps a record of what spotGO sent and received, for support. Copy or save it from the dialog."]}, {"h": "Improved", "items": ["The Eos helper is now called the spotGO helper, since it also shares the show and serves operator screens."]}]}, {"v": "0.21.2", "date": "December 8, 2026", "sections": [{"h": "Fixed", "items": ["Levels from 1% to 9% pushed to Eos are sent as `01` to `09`. Eos read `At 8` as 80%."]}]}, {"v": "0.21.1", "date": "December 8, 2026", "sections": [{"h": "Improved", "items": ["Reading palette labels keeps going while the console answers, so long palette lists on a busy console finish.", "Palette number boxes open a list of the console's palettes that scrolls, filters as you type and works with the arrow keys.", "Eos push and label items are greyed out while the console isn't connected, and the right-click menu says why.", "Part labels default to spot, action, who, where and size."]}]}, {"v": "0.21.0", "date": "December 8, 2026", "sections": [{"h": "New", "items": ["A **- Frame** button in Followspots setup removes a spot's last color frame once it has more than six."]}, {"h": "Improved", "items": ["Eos sync uses OSC user 0 (the background user) by default.", "Pull cues from Eos is now **Insert cue rows from Eos**, and it is also in the Tools menu.", "A push sends every value typed on each spot card, so a block or console edit can't leave one out.", "Scenes from an Eos import stay in cue sheet order."]}, {"h": "Removed", "items": ["Follow the console's cue list. It didn't pick up new cues reliably on a real console and slowed pushes down."]}]}, {"v": "0.20.0", "date": "December 7, 2026", "sections": [{"h": "Improved", "items": ["Eos sync pushes are much faster, and a **Stop push** button (or Escape) stops one part way."]}, {"h": "Fixed", "items": ["Pull cues from Eos no longer stops after a few cues, and shows a spinner with how many cues have answered.", "Buttons no longer miss a click when the screen redraws while you press them."]}]}, {"v": "0.19.1", "date": "December 7, 2026", "sections": [{"h": "Fixed", "items": ["The desktop app's cue sheet loads again."]}]}, {"v": "0.19.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Eos sync can follow the console's cue list and add rows for newly recorded cues. (Removed again in 0.21.0.)"]}]}, {"v": "0.18.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Edit highlights.** Every value changed on the cue sheet gets a highlighter mark. Tools › Clear edit highlights clears them. Printed sheets can highlight edits or print only the edits, and Classic sheets check the entry's box in magenta.", "**Edit history.** Right-click a spot entry or cue and choose View edit history to see who changed what, and when. Set your name in Display options, or spotGO uses the computer's name.", "A **Show edit highlights** switch in Display options hides the marks on this device."]}]}, {"v": "0.17.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Compare an Eos file with the show.** Drop an Eos file on a show that was imported from Eos to see every difference: levels, times, characters, colors, sizes, labels, scenes and deleted cues. Keep spotGO's value or take the console's, and print a checklist of changes to make on the console.", "Eos import reads each channel's own intensity time from show files and ASCII exports."]}]}, {"v": "0.16.1", "date": "December 7, 2026", "sections": [{"h": "Fixed", "items": ["Eos sync accepts OSC user 0."]}]}, {"v": "0.16.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Label cue parts on Eos from the cue sheet: right-click a spot cell, or use Tools › Label all cue parts on Eos."]}, {"h": "Improved", "items": ["Pushes answer the console's confirm prompt when adding a part to a cue.", "Compare as we run checks intensity only.", "Double-click a value on the command line to edit it again.", "Edit fields on the cue sheet no longer draw over their neighbours."]}]}, {"v": "0.15.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Eos sync setup** in Tools, and push one spot, one cue or the whole show to Eos from the cue sheet or its right-click menu, with a preview first. Part labels come from a template.", "**Jump to live cue** button above the cue sheet while Eos is on.", "**Operator screens** lead with the action and what it changes (new color, character, size or level). When the cue goes, the card flashes green and a wipe runs over the fade time, then the next action comes up on standby."]}, {"h": "Improved", "items": ["A bare number typed as a level becomes a percentage (80 becomes 80%), and a bare time becomes seconds.", "The LQ column is narrower, with the full label on hover."]}]}, {"v": "0.14.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**Tools menu** with Delete empty cue rows and Eos sync. Show settings is renamed Show setup.", "**Action icons.** Pick an icon for each action in Show setup › Actions, or None for text only. It shows on the cue sheet, operator screens and printed sheets."]}, {"h": "Improved", "items": ["The note in a spot cell grows when you widen the column, and the color and size fields are wider."]}]}, {"v": "0.13.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["Drag the edge of a spot heading to resize that column. Double-click the edge to reset it.", "Display options adds spot order, left to right or right to left.", "Reorder the Colors table with up and down arrows."]}, {"h": "Improved", "items": ["Imports start with the file picker and open over the cue sheet. Cancel leaves you where you were.", "The app uses the Cabin font everywhere, so it looks the same on every computer.", "Follow Eos and Share are independent: following the console no longer shares the show."]}]}, {"v": "0.12.0", "date": "December 7, 2026", "sections": [{"h": "New", "items": ["**File menu** with New, Open, Save, Save As, the Eos and FileMaker imports, and the FileMaker export."]}, {"h": "Fixed", "items": ["The command line shows changes in the cell as you type again.", "Up and Down arrows move between cells again.", "A click between fields keeps the spot entry open."]}]}, {"v": "0.11.0", "date": "December 7, 2026", "sections": [{"h": "Improved", "items": ["The command line shows each key as its full command name (Level, Time, Character...), like an Eos command line.", "Eos tracking colors is now called Highlight tracking values.", "Typing a gel number fills in its swatch only. The Description column is for your own name for the color.", "Switching to Show mode no longer turns on Follow Eos or sharing."]}]}, {"v": "0.10.1", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Show / Edit switch** in the status bar (Cmd+E or Ctrl+E). Show locks the sheet against changes while following the console keeps going. The host can lock every other computer to Show."]}, {"h": "Improved", "items": ["Lighter type on the cue sheet, and clicking into a cell no longer changes its size."]}]}, {"v": "0.10.0", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Show settings** opens over the cue sheet, with Production, Followspots, Characters, Color frames, Beam sizes, Scenes and songs, Actions and Eos sync.", "**Eos sync.** Map each spot to its channel and each character, color and size to a palette, push the selected cue, scene or whole show to Eos, and compare the console with the sheet as the show runs.", "Spot entries read as values, with tracked values in magenta and level changes in blue or green.", "A View pop-over with light, dark or auto, and the tracking colors switch."]}]}, {"v": "0.9.0", "date": "December 6, 2026", "sections": [{"h": "New", "items": ["**Print layout builder.** Print sheets › Customize starts your own layout from Clean or Classic: drag columns and header and footer pieces into place, stack fields, and set text size, spacing and paper, with a live preview. Layouts are saved with the show and can be exported.", "**Classic sheets rebuilt after Spot On**, plus Classic (Pattak).", "**Import straight from an Eos show file** (`.esf3d`), with no export needed."]}]}, {"v": "0.8.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**Show graphic** on printed sheets, set in Show setup or brought in from a FileMaker Spot On show.", "A QR code for the operator screen address in the Share panel."]}, {"h": "Fixed", "items": ["Long character names on printed sheets stay in their column."]}]}, {"v": "0.7.0", "date": "December 4, 2026", "sections": [{"h": "Improved", "items": ["Follow Eos, Share and Join host live in one connection pill at the top right that shows the connection at a glance."]}]}, {"v": "0.6.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["Type a gel number (`R02`, `r2`, `L201`) in a spot's color frames, perm color or the Colors table and its swatch fills in."]}]}, {"v": "0.5.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["Mark scenes as songs or act breaks. Their headings are colored on the cue sheet and printed sheets.", "**Jump to scene** scrolls the cue sheet to a scene's first cue."]}]}, {"v": "0.4.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**FileMaker Spot On import and export.** Open a show straight from its Spot On FileMaker files or their exports, and export Merge files that Spot On imports."]}]}, {"v": "0.3.0", "date": "December 4, 2026", "sections": [{"h": "New", "items": ["**Command line.** Press `~` to type cues like on Eos (`A 75 I 3 W nell L DSR`). Leave the action off and it is worked out from what changed."]}]}, {"v": "0.2.8", "date": "December 3, 2026", "sections": [{"h": "Fixed", "items": ["Operator screens and shared editing work with large shows."]}]}, {"v": "0.2.7", "date": "December 3, 2026", "sections": [{"h": "Fixed", "items": ["Edit PIN, Join host and the console IP work in the desktop app."]}]}, {"v": "0.2.6", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["Share the show without following Eos, and host from the desktop app."]}]}, {"v": "0.2.5", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["**Shared editing.** Other computers open the host's address, see the show live and can edit it, optionally behind an edit PIN."]}]}, {"v": "0.2.4", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["New logo and app icons."]}]}, {"v": "0.2.3", "date": "December 3, 2026", "sections": [{"h": "New", "items": ["The Mac and Windows desktop app, and a light and dark appearance."]}]}, {"v": "0.2.0", "date": "December 2, 2026", "sections": []}];
 const SEEN_KEY = 'spotongo.seenVersion';
 const verCmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i]||0) - (y[i]||0); if (d) return d; } return 0; };
@@ -6020,16 +6062,16 @@ main.addEventListener('change', e=>{
   if (t.type==='checkbox'){
     const q = cueOf(t);
     mutate(()=>{ if (ds.q) q[ds.q] = t.checked; else if (ds.rto!==undefined){ q.rehTo = t.checked ? [...q.rehTo, ds.rto] : q.rehTo.filter(r=>r!==ds.rto); } else if ('given' in ds) q.rehGiven = t.checked; },
-      view!=='cues' || ds.q==='bookmark' || ds.rto!==undefined || ds.q==='rehGiven');
+      !cuesShown() || ds.q==='bookmark' || ds.rto!==undefined || ds.q==='rehGiven');
     return;
   }
   const gel = gelChange(t); if (gel) markDirty();
-  if (ds.f && view==='cues'){ autoRefreshGrid(); refreshDerived(); }
-  if (pending && pending.s !== snap()){ if (trackEdits(pending.s) && view==='cues') refreshDerived(); undo.push(pending); redo=[]; pending = mark(); renderTop(); }
+  if (ds.f && cuesShown()){ autoRefreshGrid(); refreshDerived(); }
+  if (pending && pending.s !== snap()){ if (trackEdits(pending.s) && cuesShown()) refreshDerived(); undo.push(pending); redo=[]; pending = mark(); renderTop(); }
   if ((ds.colf || ds.fr!==undefined || gel) && SET.open){ renderSoon(); return; }
   if (ds.q==='scene' || ds.q==='rehNote' || ds.q==='callerNote' || ds.q==='lq' || ds.q==='label' || ds.p==='name' || ds.fr!==undefined || ds.p==='operator' || ds.p==='location' || ds.lst==='actions' || ds.actn!==undefined){
     if (ds.actn!==undefined && !t.value.trim()){ const i = +t.closest('[data-ai]').dataset.ai; if (show.actions.length>1) mutate(()=>show.actions.splice(i,1)); else t.value = show.actions[i]; return; }
-    if (view==='cues') { renderSoon(); } }
+    if (cuesShown()) { if (ds.q==='lq' || ds.q==='label') setTimeout(renderSoon); else renderSoon(); } }   // after Tab has moved on, so the redraw keeps the new field focused
 });
 /* Leaving a field by pressing a button (the + bubble, insert, etc.) used to re-render the sheet between mouse down and
    mouse up, so the button was replaced and the click was lost. While a button is held, wait until after its click. */
@@ -6155,10 +6197,15 @@ main.addEventListener('click', async e=>{
     case 'chAdd': mutate(()=>show.characters.push({id:uid(),character:'',actor:'',costume:'',photo:''})); main.querySelector('tr[data-ch]:last-child [data-cf=character]')?.focus(); break;
     case 'chDel': if (await ask(`Remove ${show.characters[ci].character||'this character'} from the list? Cue rows keep the name.`,'Remove')) mutate(()=>show.characters.splice(ci,1)); break;
     case 'chUp': mutate(()=>{ const [c]=show.characters.splice(ci,1); show.characters.splice(ci-1,0,c); }); break;
+    case 'chSuggest': $('#scriptIn').value=''; $('#scriptIn').click(); break;
     case 'phDel': mutate(()=>show.characters[ci].photo=''); break;
     case 'logo': $('#logoIn').value=''; $('#logoIn').click(); break;
     case 'logoDel': mutate(()=>show.meta.logo=''); break;
     case 'photo': photoFor = chId; $('#photoIn').value=''; $('#photoIn').click(); break;
+    case 'chScr': { const names = scrCharsNew(); mutate(()=>names.forEach(n=>show.characters.push({id:uid(),character:n,actor:'',costume:'',photo:''}))); toast(names.length + ' character' + (names.length>1?'s':'') + ' added from the script.'); break; }
+    case 'scScr': { const add = scrScenesNew();
+      mutate(()=>{ show.scenes = [...sceneList(), ...add.map(x=>x.name)]; add.forEach(x => { if (x.song && !show.songs.includes(x.name)) show.songs.push(x.name); if (x.act && !show.actBreaks.includes(x.name)) show.actBreaks.push(x.name); }); });
+      toast(add.length + ' scene' + (add.length>1?'s':'') + ' and songs added from the script.'); break; }
     case 'chFill': { const have = new Set(show.characters.map(c=>c.character.toUpperCase()));
       const names = [...new Set(show.cues.flatMap(q=>Object.values(q.cells).map(c=>(c.character||'').toUpperCase().trim())))].filter(n=>n && !n.includes('/') && !have.has(n));
       mutate(()=>names.forEach(n=>show.characters.push({id:uid(),character:n,actor:'',costume:'',photo:''}))); break; }
@@ -6212,6 +6259,74 @@ $('#logoIn').addEventListener('change', e=>{ const f=e.target.files[0]; if(!f) r
     const url = /png|gif|webp/.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg',.9); URL.revokeObjectURL(img.src); mutate(()=>{ show.meta.logo = url; }); };
   img.onerror=()=>{ URL.revokeObjectURL(img.src); toast('That file is not a picture spotGO can read'); };
   img.src=URL.createObjectURL(f); });
+/* ---------- suggest characters from a script ----------
+   ScriptNames.speakers(text) finds who speaks in a script's plain text, with a count of speeches each. A speech starts at a line that is a
+   speaker name in capitals, either with a colon ("GOMEZ: Hello") or alone on its line (optionally with a direction in brackets) followed by
+   the words spoken. Stage-direction words (ACT, SCENE, BLACKOUT...) and numbers are skipped. */
+const ScriptNames = (() => {
+  const SKIP = /^(ACT|SCENE|PROLOGUE|EPILOGUE|INTERMISSION|CURTAIN|BLACKOUT|LIGHTS?|END|THE END|CUT TO|FADE (IN|OUT)|INT|EXT|SONG|MUSIC|SFX|SOUND|CUE|PAGE|TIME|PLACE|SETTING|AT RISE|CONTINUED|CONT'D|MORE|TITLE|CHARACTERS?|CAST|SYNOPSIS|NOTE|LYRICS?|REPRISE|TRANSITION|SCRIM|PROJECTION|VOICE ?OVER|V\.?O\.?|O\.?S\.?|OFFSTAGE|ONSTAGE|STAGE|ENTER|EXIT|EXEUNT|BEAT|PAUSE|SILENCE|END OF .*|.*\b(ACT|SCENE)\s+[IVX\d]+)$/;
+  const GROUP = /^(ALL|EVERYONE|EVERYBODY|BOTH|EACH|OTHERS|CROWD|COMPANY|ENSEMBLE|CHORUS)$/;
+  const NAME = "[A-Z][A-Z0-9'’.\\-]*(?: [A-Z0-9][A-Z0-9'’.\\-]*){0,3}";
+  const LABEL = new RegExp('^(' + NAME + ')\\s*(?:\\([^)]*\\)\\s*)?:\\s*(\\S.*)?$');
+  const ALONE = new RegExp('^(' + NAME + ')\\s*(?:\\([^)]*\\))?\\s*$');
+  const isCaps = l => /[A-Z]/.test(l) && l === l.toUpperCase();
+  function speakers(text){
+    const lines = String(text).split(/\r?\n/).map(l => l.replace(/\s+/g,' ').trim()), count = new Map();
+    /* lone letters (J J) are lyrics, not names */
+    const add = n => { n = n.replace(/\s+/g,' ').replace(/[.\-]+$/,'').trim(); if (n.length<2 || SKIP.test(n) || /^\d/.test(n) || n.split(' ').every(w => w.length<2 || /^\d+$/.test(w))) return; count.set(n, (count.get(n)||0)+1); };
+    lines.forEach((l, i) => {
+      if (!l || /\(\s*CON[’'`]?T(?:'?D|INUED)?\.?\s*\)/i.test(l)) return;   // "ALL (CON'T)" after a page break is the same speech
+      let m = LABEL.exec(l);
+      if (m && isCaps(m[1])) { add(m[1]); return; }
+      m = ALONE.exec(l);
+      if (m && isCaps(m[1])) {
+        const rest = lines.slice(i+1, i+5).filter(x => x), spoken = rest.find(x => !/^\(.*\)$/.test(x));
+        if (spoken && !isCaps(spoken)) add(m[1]);
+      }
+    });
+    return [...count].map(([name, n]) => ({name, n, group: GROUP.test(name)})).sort((a,b) => b.n-a.n || a.name.localeCompare(b.name));
+  }
+  /* frequent speakers start ticked, rare ones and crowd names (ALL, EVERYONE) do not */
+  const FREQUENT = 3;
+  return {speakers, FREQUENT};
+})();
+async function readScriptText(file){
+  if (!/\.pdf$/i.test(file.name) && file.type!=='application/pdf') return file.text();
+  const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/', lib = await import(base+'pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc = base+'pdf.worker.min.mjs';
+  const pdf = await lib.getDocument({data: await file.arrayBuffer()}).promise, out = [];
+  for (let i=1; i<=pdf.numPages; i++){
+    const tc = await (await pdf.getPage(i)).getTextContent(), rows = [];
+    for (const it of tc.items){ if (!it.str.trim()) continue; const y = it.transform[5], r = rows.find(r=>Math.abs(r.y-y)<=3); if (r) r.its.push(it); else rows.push({y, its:[it]}); }
+    rows.sort((a,b)=>b.y-a.y).forEach(r => out.push(r.its.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')));
+  }
+  return out.join('\n');
+}
+async function suggestFromScript(file){
+  let text; toast('Reading the script…');
+  try { text = await readScriptText(file); }
+  catch(e){ dlog('error', 'script read failed: '+(e&&e.message||e)); toast(/\.pdf$/i.test(file.name) ? 'Could not read that PDF (the PDF reader needs an internet connection). A text version of the script works offline.' : 'Could not read that file'); return; }
+  const have = new Set(show.characters.map(c=>c.character.toUpperCase().trim())), found = ScriptNames.speakers(text);
+  const list = found.filter(f => !have.has(f.name.toUpperCase()));
+  if (!found.length){ toast('No speaker names found. Speakers should be in capitals, like GOMEZ: or on a line of their own.'); return; }
+  if (!list.length){ toast('Every speaker in the script is already in the character list'); return; }
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Suggest characters from the script" style="max-width:520px;max-height:90vh;grid-template-rows:auto auto minmax(0,1fr) auto"><h2 style="margin:0;font-size:20px">Suggest characters from the script</h2>
+    <p class="hint">Names found as speakers in the script. Pick the ones to add.</p>
+    <div style="overflow:auto;border-top:1px solid var(--line)">${list.map((f,i)=>`<label style="display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-n="${i}" ${f.n>=ScriptNames.FREQUENT && !f.group ? 'checked' : ''}><span style="flex:1">${esc(f.name)}</span><span class="hint">${f.n} speech${f.n>1?'es':''}</span></label>`).join('')}</div>
+    <div class="btnrow" style="justify-content:flex-end"><button data-r="0">Cancel</button><button class="pri" data-r="1"></button></div></div>`;
+  document.body.append(d);
+  const add = d.querySelector('.pri'), boxes = [...d.querySelectorAll('input[data-n]')];
+  const sync = () => { const n = boxes.filter(b=>b.checked).length; add.textContent = `Add ${n} character${n===1?'':'s'}`; add.disabled = !n; };
+  sync(); d.addEventListener('change', sync); add.focus();
+  d.addEventListener('keydown', e => { if (e.key==='Escape') d.remove(); });
+  d.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b && e.target!==d) return; d.remove();
+    if (b?.dataset.r !== '1') return;
+    const picked = boxes.filter(x=>x.checked).map(x=>list[+x.dataset.n]);
+    mutate(() => picked.forEach(f => show.characters.push({id:uid(), character:f.name.toUpperCase(), actor:'', costume:'', photo:''})));
+    toast(`Added ${picked.length} character${picked.length===1?'':'s'} from the script`); });
+}
+$('#scriptIn').addEventListener('change', e => { const f = e.target.files[0]; if (f) suggestFromScript(f); });
 $('#photoIn').addEventListener('change', e=>{ const f=e.target.files[0]; if(!f||!photoFor) return; const img=new Image();
   img.onload=()=>{ const s=Math.min(1,240/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     const url=c.toDataURL('image/jpeg',.82); URL.revokeObjectURL(img.src); mutate(()=>{ const ch=show.characters.find(x=>x.id===photoFor); if(ch) ch.photo=url; }); };
@@ -6233,7 +6348,7 @@ const pctOf = v => { v = String(v||'').trim().toUpperCase(); if (!v) return null
 const secsOf = v => { v = String(v||'').trim(); if (!v) return null; const m = v.match(/^(\d+):(\d+(?:\.\d+)?)/); if (m) return +m[1]*60 + +m[2]; const n = parseFloat(v); return isNaN(n) ? null : n; };
 const lvlText = n => (Math.round(Math.min(100, Math.max(0, n))*10)/10) + '%';
 const lqNum = s => { const n = parseFloat(String(s).replace(/^[^\d.]+/, '')); return isNaN(n) ? null : n; };
-const cmdAllowed = () => view==='cues' && !SET.open && !VIEWER && !readOnly;
+const cmdAllowed = () => cuesShown() && !SET.open && !VIEWER && !readOnly;
 const cellTd = (qid, sid) => main.querySelector(`tr.cue[data-c="${qid}"] td.cell[data-s="${sid}"]`);
 
 /* the action from what changed, given the spot's state just before this cue */
@@ -6670,6 +6785,656 @@ applyCardLayout(); applyTrackHighlight(); applyEditHighlight(); applyTheme(getTh
 document.addEventListener('click', e=>{ if (e.target.id==='autoUpd'){ e.preventDefault(); const off = localStorage.getItem('spotongo.autoupdate')==='off';
   localStorage.setItem('spotongo.autoupdate', off ? 'on' : 'off'); renderTop(); toast(off ? 'Auto-update on: newer versions load when this file opens online.' : 'Auto-update off: this file keeps running the version it has.'); } });
 if (SERVED && !inFrame){ LIVE.share = true; liveConnect(); }
+/* ===== Script module (experimental). Same text as src/script.js (tests/script.test.js checks); the screen code follows. ===== */
+/* ===== Script module (experimental): reads the text of a script PDF, guesses where spot cues go, and keeps each cue tied to the words. =====
+   No page images and no screen code in here. The page drawing and menus are in app.html.
+   Input is "positioned text": doc = {name, pages:[{w, h, items:[{x, y, s, w, cw, fs}]}]}  (y is the top of the line, in points).
+   Everything is rules; nothing is sent anywhere. */
+const ScriptMod = (() => {
+  const norm = s => s.toLowerCase().replace(/[^a-z']/g, '');
+  const hash = s => { let h = 5381; for (const ch of String(s)) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(16); };
+
+  /* ---------- text: rows, bands, columns, reading order ---------- */
+  function groupRows(items){
+    const rows = [];
+    for (const it of [...items].sort((a, b) => a.y - b.y || a.x - b.x)){
+      let r = rows.find(r => Math.abs(r.y - it.y) <= 3 * ((it.fs || 12) / 12));
+      if (!r){ r = {y: it.y, its: []}; rows.push(r); }
+      r.its.push(it);
+    }
+    for (const r of rows){
+      r.its.sort((a, b) => a.x - b.x); r.segs = [];
+      for (const it of r.its){
+        const l = r.segs[r.segs.length - 1];
+        if (l && it.x - (l.x + l.w) < 12 * (it.cw / 7.2)){ l.items.push(it); l.w = it.x + it.w - l.x; }
+        else r.segs.push({x: it.x, w: it.w, items: [it]});
+      }
+    }
+    return rows;
+  }
+  function fits(b, segs){
+    if (!b.multi) return segs.length === 1;
+    if (segs.length > b.cols.length) return false;
+    const used = new Set();
+    for (const s of segs){
+      const ci = b.cols.findIndex(c => Math.abs(c.x0 - s.x) <= 10);
+      if (ci < 0 || used.has(ci)) return false; used.add(ci);
+      const n = b.cols[ci + 1]; if (n && s.x + s.w > n.x0 - 4) return false;
+    }
+    return true;
+  }
+  function makeBands(rows){
+    const bands = []; let cur = null;
+    for (const r of rows){
+      if (!(cur && fits(cur, r.segs))){ cur = {multi: r.segs.length > 1, cols: r.segs.map(s => ({x0: s.x, items: []}))}; bands.push(cur); }
+      for (const s of r.segs){
+        const ci = cur.multi ? cur.cols.findIndex(c => Math.abs(c.x0 - s.x) <= 10) : 0;
+        s.items.forEach(i => cur.cols[ci].items.push(i));
+      }
+    }
+    return bands;
+  }
+  /* doc -> {pages:[{toks, bands}], flat}. A token is one word with its page, position, band, column and line. */
+  function extract(doc){
+    const flat = [], pages = [];
+    doc.pages.forEach((pg, pi) => {
+      const bands = makeBands(groupRows(pg.items)), toks = [];
+      bands.forEach((b, bi) => b.cols.forEach((col, ci) => {
+        col.items.sort((a, b) => a.y - b.y);
+        col.items.forEach((it, li) => {
+          const re = /\S+/g; let m;
+          while ((m = re.exec(it.s))){
+            const g = it.mx ? it.mx(m.index, m[0].length) : {x: it.x + m.index * it.cw, w: m[0].length * it.cw};
+            const t = {pg: pi, text: m[0], norm: norm(m[0]), x: g.x, y: it.y, w: g.w, fs: it.fs || 12, band: bi, col: ci, ncols: b.cols.length, li, gi: flat.length, ls: m.index === 0};
+            toks.push(t); flat.push(t);
+          }
+        });
+      }));
+      let o = 0; toks.forEach((t, i) => { t.pi = i; t.off = o; o += t.text.length + 1; });
+      pages.push({toks, bands, w: pg.w || 612, h: pg.h || 792});
+    });
+    return {pages, flat};
+  }
+  /* The first page that looks like script (not a title page): enough words to be a page of dialogue. */
+  function guessPage1(ex){
+    const counts = ex.pages.map(p => p.toks.length), sorted = [...counts].sort((a, b) => a - b), med = sorted[sorted.length >> 1] || 0;
+    const head = ex.pages.findIndex(p => /^(act (one|i|1)\b|scene (one|1)\b)/i.test(p.toks.slice(0, 4).map(t => t.text).join(' ')));   // a page that opens with "ACT ONE" or "SCENE 1"
+    if (head >= 0) return head;
+    const i = counts.findIndex(c => c >= Math.max(30, med * .5)); return i < 0 ? 0 : i;
+  }
+
+  /* ---------- names ---------- */
+  const GENERIC = new Set(['mr', 'mrs', 'ms', 'miss', 'young', 'old', 'the', 'of', 'ghost', 'and', 'little', 'dr', 'sir', 'lady', 'lord', 'christmas', 'all', 'chorus']);
+  const nameTokens = s => String(s).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(w => w && !GENERIC.has(w));
+  function lev1(a, b){
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+  const tokMatch = (a, b) => a === b || (a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a))) || (a.length >= 5 && b.length >= 5 && lev1(a, b));
+  /* does a cue card's character ("Past", "Fezzi", "Jameson") mean this script name ("CHRISTMAS PAST", "FEZZIWIG", "JAMISON")? */
+  function sameName(a, b){ const A = nameTokens(a), B = nameTokens(b); return A.some(x => B.some(y => tokMatch(x, y))); }
+
+  /* speaker labels at the start of a line: "SCROOGE:", "MRS. FEZZIWIG:", "CHRISTMAS PAST:" */
+  function findLabels(ex, names = []){
+    const F = ex.flat, out = [];
+    for (let i = 0; i < F.length; i++){
+      const t = F[i]; if (!t.ls) continue;
+      let j = i; const parts = [];
+      while (j < F.length && parts.length < 4 && F[j].pg === t.pg && F[j].col === t.col && /^[A-Z][A-Z'.0-9]*:?$/.test(F[j].text)){ parts.push(F[j].text); if (F[j].text.endsWith(':')) break; j++; }
+      if (parts.length && parts[parts.length - 1].endsWith(':')){
+        const name = parts.join(' ').slice(0, -1); if (/[A-Z]{2}/.test(name) && !/^(ACT|SCENE|NOTE|SFX|CUE)\b/.test(name)) out.push({i, j, name, gi: t.gi, tok: t});
+      }
+    }
+    /* scripts that put the speaker on a line of its own, centred, with no colon: GOMEZ / GOMEZ (CON'T) / GOMEZ & MORTICIA.
+       Lines of capitals followed by more capitals (sung lyrics) count only when every word is a name the show lists. */
+    for (let i = 0; i < F.length; i++){
+      const t = F[i]; if (!t.ls || (i && sameLn(F[i - 1], t)) || out.some(l => l.i === i)) continue;
+      let j = i; const parts = [];
+      while (j < F.length && sameLn(t, F[j]) && parts.length < 6){ parts.push(F[j]); j++; }
+      const nx = F[j]; if (!nx || nx.pg !== t.pg) continue;
+      const words = parts.map(p => p.text.replace(/[()]/g, '')).filter(w => !/^(CON'?T|CONT'?D|&|AND|\/)$/i.test(w));
+      if (!words.length || words.length > 4 || !words.every(w => w === w.toUpperCase() && /^[A-Z][A-Z'.]*$/.test(w) && w.length > 1)) continue;
+      const listed = words.every(w => names.some(n => sameName(n, w)));
+      const lineOf = [], k0 = j; for (let k = k0; k < F.length && sameLn(nx, F[k]); k++) lineOf.push(F[k].text);
+      if (!listed && !(/[a-z]/.test(lineOf.join(' ')) || lineOf[0].startsWith('('))) continue;   // an unlisted name must be followed by spoken text, not more capitals
+      out.push({i, j: j - 1, name: words.join(' '), gi: t.gi, tok: t, bare: true});
+    }
+    out.sort((a, b) => a.gi - b.gi);
+    return out;
+  }
+  /* column headers in song layouts: a lone upper-case name at the top of a column */
+  function findHeaders(ex, known){
+    const F = ex.flat, out = [];
+    F.forEach((t, i) => {
+      if (!(t.ls && t.ncols > 1 && t.li === 0 && t.text === t.text.toUpperCase() && /^[A-Z][A-Z'.]+$/.test(t.text))) return;
+      const nx = F[i + 1]; if (nx && nx.li === t.li && nx.col === t.col && nx.band === t.band) return;
+      if (known.some(k => sameName(k, t.text))) out.push({i, j: i, name: t.text, gi: t.gi, tok: t, header: true});
+    });
+    return out;
+  }
+
+  /* ---------- scenes and songs: headings such as "SCENE 2", "ACT ONE", "#4 WEDNESDAY'S GROWING UP" ---------- */
+  const sameLn = (a, b) => a.pg === b.pg && a.band === b.band && a.col === b.col && Math.abs(a.y - b.y) < (a.fs || 12) * .5;
+  function findSections(ex){
+    const out = [], F = ex.flat;
+    for (let i = 0; i < F.length; i++){
+      const t = F[i]; if (i && sameLn(F[i - 1], t)) continue;   // only the first word of a line
+      let j = i; const w = [];
+      while (j < F.length && sameLn(t, F[j])){ w.push(F[j].text); j++; }
+      const line = w.join(' '); if (w.length > 9 || line !== line.toUpperCase()) continue;
+      let m;
+      if ((m = /^#\s*(\d+[A-Z]?)\.?\s+(\S.*)$/.exec(line))) out.push({gi: t.gi, pg: t.pg, kind: 'song', num: m[1], name: m[2].replace(/\s+/g, ' ').trim()});
+      else if ((m = /^SCENE\s+(\d+[A-Z]?|[A-Z]+)\b[:.]?\s*(.*)$/.exec(line)) && (m[2] === '' || w.length <= 6)) out.push({gi: t.gi, pg: t.pg, kind: 'scene', num: m[1], name: ('SCENE ' + m[1] + (m[2] ? ': ' + m[2] : '')).trim()});
+      else if ((m = /^ACT\s+(ONE|TWO|THREE|FOUR|\d+|I{1,3}|IV)\b[:.]?$/.exec(line))) out.push({gi: t.gi, pg: t.pg, kind: 'act', num: m[1], name: 'ACT ' + m[1]});
+    }
+    return out;
+  }
+  /* the heading a word falls under: the nearest scene or number above it */
+  function sectionAt(secs, gi){ let hit = null; for (const s of secs){ if (s.gi > gi) break; if (s.kind !== 'act') hit = s; } return hit; }
+  /* ---------- rules: events ---------- */
+  const PICK = [['walks', 'in'], ['walks', 'on'], ['runs', 'in'], ['rushes', 'in'], ['crosses', 'in'], ['comes', 'in'], ['steps', 'in'], ['wanders', 'in'], ['enters'], ['entering'], ['enter'], ['appears'], ['arrives'], ['returns'], ['rejoins']];
+  const FADE = [['walks', 'off'], ['crosses', 'off'], ['runs', 'off'], ['goes', 'off'], ['slips', 'out'], ['sweeps', 'out'], ['exits'], ['exiting'], ['exit'], ['exeunt'], ['leaves'], ['disappears'], ['blackout']];
+  const NEG = ['not', 'never', 'doesnt', 'didnt', 'wont', 'cant', 'without'];
+  const PRON = new Set(['he', 'she', 'they']);
+  function matchVerb(words, i){
+    for (const [type, list] of [['pickup', PICK], ['fade', FADE]])
+      for (const ph of list) if (ph.every((w, k) => words[i + k] && words[i + k].norm === w)) return {type, len: ph.length, phrase: ph.join(' ')};
+    return null;
+  }
+  const bare = s => s.replace(/[^A-Za-z]/g, '');
+  /* opts: {names:[extra character names from the show]}. Returns {events, labels}. */
+  function findEvents(ex, opts = {}){
+    const F = ex.flat, ev = [];
+    const labels = findLabels(ex, opts.names || []);
+    const seen = {}; labels.forEach(l => { seen[l.name] = (seen[l.name] || 0) + 1; });
+    const speakers = labels.filter(l => seen[l.name] >= 2 || labels.length < 8);       // a "label" said once is probably not a character
+    const known = [...new Set([...speakers.map(l => l.name), ...(opts.names || [])])];
+    const heads = findHeaders(ex, known);
+    // words that name a character in running text
+    const nameWord = {};
+    known.forEach(k => nameTokens(k).forEach(w => { if (w.length >= 3) nameWord[w] = nameWord[w] || k; }));
+    const labelAt = new Map(); [...speakers, ...heads].forEach(l => labelAt.set(l.i, l));
+    const skip = new Set(); speakers.forEach(l => { for (let k = l.i + 1; k <= l.j; k++) skip.add(k); });
+    const mentions = [], unk = [];
+    let depth = 0, clause = [], inParen = false, afterLabel = null, labelSeen = false, prev = null, curSpeaker = null;
+    const nameOf = t => { const w = norm(t.text).replace(/'s$/, ''); return nameWord[w] ? w : null; };
+    const flush = () => { if (clause.length && inParen) analyze(clause, afterLabel); clause = []; afterLabel = null; };
+    function analyze(words, lblSpeaker){
+      const verbs = [];
+      for (let i = 0; i < words.length; i++){
+        const v = matchVerb(words, i);
+        if (v){ v.i = i; if (!words.slice(Math.max(0, i - 2), i).some(w => NEG.includes(w.norm))) verbs.push(v); i += v.len - 1; }
+      }
+      const col = words[0].ncols > 1 ? 'song column ' + (words[0].col + 1) + ' of ' + words[0].ncols : '';
+      verbs.forEach((v, vi) => {
+        const from = vi ? verbs[vi - 1].i + verbs[vi - 1].len : 0, to = vi + 1 < verbs.length ? verbs[vi + 1].i : words.length;
+        const vt = words[v.i], q = '“' + v.phrase + '”';
+        const mk = (name, conf, why, extra = {}) => ev.push({type: v.type, name, tok: vt, len: v.len, conf, why: [...why, ...(col ? [col] : [])], kind: 'stage', ...extra});
+        if (v.phrase === 'blackout'){ mk('*', .4, ['“Blackout” applies to every spot'], {kind: 'blackout'}); return; }
+        let nm = words.slice(from, v.i).map(nameOf).filter(Boolean);
+        if (nm.length){ [...new Set(nm)].forEach(w => mk(nameWord[w], .92, ['Name “' + w.toUpperCase() + '” + ' + q + ' in the same stage direction'])); return; }
+        if (lblSpeaker && vi === 0){ mk(lblSpeaker, .8, [q + ' directly follows the speaker label ' + lblSpeaker + ':']); return; }
+        nm = words.slice(v.i + v.len, to).map(nameOf).filter(Boolean);
+        if (nm.length){ [...new Set(nm)].forEach(w => mk(nameWord[w], .85, [q + ' followed by the name “' + w.toUpperCase() + '”'])); return; }
+        const pr = words.slice(from, v.i).find(w => PRON.has(w.norm));
+        if (pr){
+          const cand = []; for (const m of mentions) if (m.gi >= vt.gi - 80 && !cand.some(c => sameName(c, m.name))) cand.push(m.name);
+          if (cand.length === 1) mk(cand[0], .72, ['“' + pr.text + '” - the only recent character is ' + cand[0]]);
+          else cand.slice(-2).forEach(c => mk(c, .5, ['“' + pr.text + '” could be ' + cand.slice(-2).join(' or ') + ' - please check'], {amb: true}));
+        } else if (v.type === 'pickup') unk.push({tok: vt, len: v.len, phrase: v.phrase});
+      });
+    }
+    F.forEach((t, idx) => {
+      if (prev && (t.pg !== prev.pg || t.band !== prev.band || t.col !== prev.col)){ flush(); depth = 0; inParen = false; curSpeaker = null; }
+      const lab = labelAt.get(idx);
+      if (lab){
+        flush(); curSpeaker = lab.name; mentions.push({gi: t.gi, name: lab.name}); labelSeen = lab.header ? false : true;
+        prev = t; return;
+      }
+      if (skip.has(idx)){ prev = t; return; }                                   // the rest of a multi-word label
+      const opens = /^[(\[]/.test(t.text);
+      if (opens){ flush(); afterLabel = labelSeen && curSpeaker && F[idx - 1] && /:$/.test(F[idx - 1].text) ? curSpeaker : null; inParen = true; }
+      const nw = nameOf(t); if (nw) mentions.push({gi: t.gi, name: nameWord[nw]});
+      labelSeen = false;
+      clause.push(t);
+      const closes = (t.text.match(/[)\]]/g) || []).length, openN = (t.text.match(/[(\[]/g) || []).length; depth += openN - closes;
+      if (/[.!?][)\]]*$/.test(t.text) || (closes && depth <= 0)){ flush(); if (depth <= 0){ depth = 0; inParen = false; } }
+      prev = t;
+    });
+    flush();
+    /* an entrance that names nobody ("A man in a frayed jacket enters"): it belongs to the next new speaker */
+    const lbl = [...speakers].sort((a, b) => a.gi - b.gi);
+    unk.forEach(u => {
+      const before = lbl.filter(l => l.gi < u.tok.gi).slice(-2).map(l => l.name);
+      const nx = lbl.find(l => l.gi > u.tok.gi && l.gi < u.tok.gi + 160 && !before.some(b => sameName(b, l.name)));
+      if (nx) ev.push({type: 'pickup', name: nx.name, tok: u.tok, len: u.len, conf: .8, kind: 'unnamed', why: ['An entrance with no name (“' + u.phrase + '”), then ' + nx.name + ' is the next new speaker']});
+    });
+    /* dialogue: a character's first line after a break is a pick up; the end of their last line is a fade out */
+    const breaks = F.filter(t => ['blackout', 'lights', 'transition', 'snaps', 'fade', 'sparkles', 'music', 'curtain'].includes(t.norm) || (t.text === 'SCENE' && t.ls)).map(t => t.gi);
+    const byName = {}; speakers.forEach((l, k) => { l.k = k; (byName[l.name] = byName[l.name] || []).push(l); });
+    const GAP = 6;
+    Object.entries(byName).forEach(([name, ls]) => {
+      let run = [ls[0]];
+      const close = r => {
+        const first = r[0], last = r[r.length - 1];
+        ev.push({type: 'pickup', name, tok: first.tok, len: 1, conf: .55, kind: 'run', why: ['First line of ' + name + ' after a break or a quiet stretch']});
+        const nx = speakers[last.k + 1]; let ei = nx ? nx.i - 1 : Math.min(F.length - 1, last.i + 40);
+        while (ei > 0 && /^\d+$/.test(F[ei].text)) ei--;                          // not the printed page number
+        ev.push({type: 'fade', name, tok: F[ei], len: 1, conf: .45, kind: 'run', why: ['End of the last line of ' + name + ' before they stop speaking']});
+      };
+      for (let n = 1; n < ls.length; n++){
+        const a = ls[n - 1], b = ls[n];
+        if (b.k - a.k > GAP || breaks.some(x => x > a.gi && x < b.gi)){ close(run); run = [b]; } else run.push(b);
+      }
+      close(run);
+    });
+    ev.sort((a, b) => a.tok.gi - b.tok.gi);
+    return {events: ev, labels: speakers, names: known};
+  }
+
+  /* ---------- placing the cue list on the script ----------
+     rows: [{id, label, cards:[{char, type}], fixed?:{tok, len}}], in cue order (fixed = a person placed it). A row has ONE location: it takes the earliest of its cards' guesses.
+     The whole list is fitted in order at once, so a single wrong guess cannot throw off the rest. */
+  function planRows(rows, events){
+    const matches = (c, e) => e.type === c.type && (e.name === '*' || sameName(c.char, e.name));
+    const L = [], pick = new Map();
+    rows.forEach(rw => {
+      const lab = String(rw.label || '').toLowerCase(), cand = new Set();
+      if (rw.fixed) cand.add({type: '*', name: '*', tok: rw.fixed.tok, len: rw.fixed.len || 1, conf: 1, why: ['Placed by you'], kind: 'fixed'});     // placed by a person: the only choice, and it holds the others in order
+      else rw.cards.forEach(c => events.forEach(e => { if (matches(c, e)) cand.add(e); }));
+      cand.forEach(e => {
+        let sc = rw.fixed ? 20 : e.conf;
+        if (e.name !== '*' && nameTokens(e.name).some(w => w.length > 2 && lab.includes(w))) sc += .1;
+        if ((e.type === 'pickup' && /enter|come|spot/.test(lab)) || (e.type === 'fade' && /exit|leave|out\b/.test(lab))) sc += .05;
+        let best = 0, ptr = null;
+        for (const p of L) if (p.tok.gi < e.tok.gi && p.total > best){ best = p.total; ptr = p; }
+        L.push({row: rw, e, tok: e.tok, total: best + sc, ptr});
+      });
+    });
+    let top = null; L.forEach(n => { if (!top || n.total > top.total) top = n; });
+    for (let n = top; n; n = n.ptr) pick.set(n.row, n);
+    let prevGi = -1; const out = new Map();
+    rows.forEach(rw => {
+      const n = pick.get(rw); if (!n) return;
+      let best = n.e;
+      if (!rw.fixed) rw.cards.forEach(c => events.forEach(x => { if (matches(c, x) && x.conf >= .6 && x.tok.gi > prevGi && x.tok.gi < best.tok.gi && n.tok.gi - x.tok.gi <= 60) best = x; }));
+      prevGi = best.tok.gi; out.set(rw.id, {tok: best.tok, len: best.len, conf: best.conf, why: best.why, kind: best.kind});
+    });
+    return out;
+  }
+  /* a page for the rows with no guess: between the pages of the nearest placed rows before and after */
+  function suggestPages(rows, placed, lastPage){
+    const out = new Map();
+    rows.forEach((rw, i) => {
+      if (placed.has(rw.id)) return;
+      let a = i - 1; while (a >= 0 && !placed.has(rows[a].id)) a--;
+      let b = i + 1; while (b < rows.length && !placed.has(rows[b].id)) b++;
+      const pa = a >= 0 ? placed.get(rows[a].id).pg : 0, pb = b < rows.length ? placed.get(rows[b].id).pg : lastPage;
+      const ia = a >= 0 ? a : -1, ib = b < rows.length ? b : rows.length;
+      out.set(rw.id, pa === pb ? pa : Math.round(pa + (pb - pa) * (i - ia) / (ib - ia)));
+    });
+    return out;
+  }
+
+  /* ---------- anchors: a place in the text, kept as words rather than x/y ---------- */
+  function anchorOf(ex, tok, len){
+    const P = ex.pages[tok.pg].toks, qn = Math.max(len || 1, 2);
+    const q = P.slice(tok.pi, tok.pi + qn), pre = P.slice(Math.max(0, tok.pi - 5), tok.pi), suf = P.slice(tok.pi + q.length, tok.pi + q.length + 4);
+    return {pg: tok.pg, off: tok.off, band: tok.band + 1, col: tok.col + 1, ncols: tok.ncols, q: q.map(x => x.text), pre: pre.map(x => x.text), suf: suf.map(x => x.text), len: len || 1};
+  }
+  /* find an anchor again in a (possibly different) copy of the script. method: exact, context, fuzzy or lost. */
+  function resolveAnchor(a, ex){
+    const qw = a.q.map(norm), pw = a.pre.map(norm), sw = a.suf.map(norm); let best = null;
+    ex.flat.forEach(t => {
+      if (t.norm !== qw[0]) return;
+      const P = ex.pages[t.pg].toks, i = t.pi;
+      const win = P.slice(i, i + qw.length + 1).map(x => x.norm), q = qw.filter(w => win.includes(w)).length / qw.length;
+      const bef = P.slice(Math.max(0, i - pw.length - 2), i).map(x => x.norm), p = pw.length ? pw.filter(w => bef.includes(w)).length / pw.length : 1;
+      const aft = P.slice(i + qw.length, i + qw.length + sw.length + 2).map(x => x.norm), s = sw.length ? sw.filter(w => aft.includes(w)).length / sw.length : 1;
+      const strict = qw.every((w, k) => P[i + k] && P[i + k].norm === w) && pw.every((w, k) => P[i - pw.length + k] && P[i - pw.length + k].norm === w) && sw.every((w, k) => P[i + qw.length + k] && P[i + qw.length + k].norm === w);
+      const score = .35 * q + .3 * p + .3 * s + .05 * ((t.col + 1 === a.col && t.ncols === a.ncols) ? 1 : 0);
+      if (!best || score > best.score) best = {tok: t, score, strict, exactOff: t.off === a.off && t.pg === a.pg};
+    });
+    if (!best || best.score < .6) return {method: 'lost'};
+    return {tok: best.tok, score: best.score, method: best.strict && best.exactOff ? 'exact' : best.score >= .9 ? 'context' : 'fuzzy'};
+  }
+
+  return {extract, guessPage1, findEvents, findSections, sectionAt, planRows, suggestPages, anchorOf, resolveAnchor, sameName, nameTokens, norm, hash};
+})();
+if (typeof module !== 'undefined') module.exports = ScriptMod;
+/* ===== Script (experimental): the tab, the PDF page, and moving cues on it. Logic is ScriptMod above. =====
+   Off by default (Tools › Experimental features…). While off nothing here runs and the PDF reader is never loaded. */
+const SCR_KEY = 'spotongo.exp.script';
+const scrOn = () => { try { return localStorage.getItem(SCR_KEY)==='1'; } catch { return false; } };
+const SCR = {pdf:null, doc:null, ex:null, ev:null, labels:[], page1:0, pv:1, sel:null, cols:false, add:false, all:false, res:new Map(), tabs:new Map(), busy:'', fileName:'', zoom:1.3, sug:new Map(), lost:new Set(), rend:0};
+const SCR_PDFJS = () => window.SPOTONGO_PDFJS || 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/';
+const scrCan = () => !VIEWER && !readOnly;
+const scrNo = pg => pg - SCR.page1 + 1;                               // script page number of a PDF page index
+const scrType = a => /^pick ?up$/i.test((a||'').trim()) ? 'pickup' : /^fade out$/i.test((a||'').trim()) ? 'fade' : null;
+const scrSaved = () => show.script && show.script.rows ? show.script : null;
+/* cue rows as the rules see them: one place per row, the spot cards inside it */
+function scrRows(){
+  return show.cues.map(q => {
+    const cards = [];
+    show.spots.forEach((p, i) => { const c = q.cells[p.id]; const type = c && scrType(c.action); if (type && (c.character||'').trim()) cards.push({char:c.character.trim(), type, spot:i+1}); });
+    return {id:q.id, label:q.label, lq:q.lq, cards, q};
+  });
+}
+function scrExpDialog(){
+  if ($('#expDlg')) return;
+  const d = document.createElement('div'); d.className = 'dlg'; d.id = 'expDlg';
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="expT" tabindex="-1" class="expd"><header class="imphead"><h2 id="expT">Experimental features</h2><button class="ghost" data-x="close" aria-label="Close">✕</button></header>
+   <div class="impbody"><p class="hint">Work in progress. These can change or go away, and they are kept on this computer only. Everything stays off until you turn it on.</p>
+   <button class="tg" role="switch" id="expScript" aria-checked="${scrOn()}"><span><b>Script</b> <span class="expbadge">experimental</span><br><span class="hint">Load a script PDF, see where each spot cue falls in it, and drag cues onto the text. The cue positions are saved in the show file. The PDF reader downloads the first time you open a script (needs the internet then).</span></span><span class="sw"></span></button></div></div>`;
+  document.body.appendChild(d);
+  const close = () => { d.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key==='Escape') close(); };
+  document.addEventListener('keydown', esc_);
+  d.addEventListener('click', e => {
+    if (e.target===d || e.target.closest('[data-x=close]')) return close();
+    const t = e.target.closest('#expScript'); if (!t) return;
+    const on = !scrOn(); try { on ? localStorage.setItem(SCR_KEY, '1') : localStorage.removeItem(SCR_KEY); } catch {}
+    t.setAttribute('aria-checked', on); scrApply(); if (on) { view = 'script'; close(); }
+    render();
+  });
+  d.querySelector('[role=dialog]').focus();
+}
+function scrApply(){ const b = $('#tabScript'); if (b) b.hidden = !scrOn(); if (!scrOn() && view==='script') view = 'cues'; }
+
+/* ---- reading the PDF (pdf.js, loaded the first time) ---- */
+let scrLib = null;
+async function scrLoadLib(){
+  if (scrLib) return scrLib;
+  const base = SCR_PDFJS();
+  const lib = await import(base + 'pdf.min.mjs');
+  try { const w = await (await fetch(base + 'pdf.worker.min.mjs')).text(); lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([w], {type:'text/javascript'})); }
+  catch { globalThis.pdfjsWorker = await import(base + 'pdf.worker.min.mjs'); }       // where a separate worker is not allowed, read on the page itself (slower)
+  return scrLib = lib;
+}
+async function scrOpenPdf(file){
+  SCR.busy = 'Reading ' + file.name + '…'; scrRefresh();
+  try {
+    const lib = await scrLoadLib(), pdf = await lib.getDocument({data: await file.arrayBuffer()}).promise, pages = [], cv = document.createElement('canvas').getContext('2d');
+    for (let n = 1; n <= pdf.numPages; n++){
+      const pg = await pdf.getPage(n), vp = pg.getViewport({scale:1}), tc = await pg.getTextContent(), items = [];
+      for (const it of tc.items){
+        if (!it.str || !it.str.trim()) continue;
+        const fs = Math.hypot(it.transform[2], it.transform[3]) || 12, x = it.transform[4], y = vp.height - it.transform[5] - fs * .82, w = it.width, s = it.str;
+        cv.font = fs + 'px sans-serif'; const full = cv.measureText(s).width || 1, k = w / full;
+        items.push({x, y, s, w, fs, cw: w / s.length, mx:(i0, len) => ({x: x + cv.measureText(s.slice(0, i0)).width * k, w: cv.measureText(s.slice(i0, i0 + len)).width * k})});
+      }
+      pages.push({w:vp.width, h:vp.height, items});
+      if (n % 10 === 0){ SCR.busy = 'Reading page ' + n + ' of ' + pdf.numPages + '…'; scrRefresh(); await new Promise(r => setTimeout(r)); }
+    }
+    SCR.pdf = pdf; SCR.doc = {name:file.name, pages}; SCR.fileName = file.name;
+    scrAnalyse(); SCR.busy = ''; SCR.pv = Math.max(1, SCR.page1 + 1);
+    toast('Read ' + pdf.numPages + ' pages of ' + file.name + '.');
+  } catch (e) { SCR.busy = ''; dlog('script', 'PDF read failed: ' + (e && e.message)); toast('Could not read that PDF' + (SCR.pdf ? '' : '. The PDF reader loads from the internet the first time; check the connection.')); }
+  scrRefresh();
+}
+function scrAnalyse(){
+  SCR.ex = ScriptMod.extract(SCR.doc);
+  const ss = scrSaved(); SCR.page1 = ss && Number.isInteger(ss.page1) && ss.page1 < SCR.ex.pages.length ? ss.page1 : ScriptMod.guessPage1(SCR.ex);
+  const r = ScriptMod.findEvents(SCR.ex, {names: show.characters.map(c => c.character).filter(Boolean)});
+  SCR.ev = r.events; SCR.labels = r.labels; SCR.secs = ScriptMod.findSections(SCR.ex); scrRecompute();
+}
+/* confirmed cues are found again by their words; guesses are fitted around them */
+function scrRecompute(){
+  if (!SCR.ex) return;
+  const ss = scrSaved(), rows = scrRows(), fixed = new Map(); SCR.lost = new Set(); SCR.res = new Map();
+  for (const r of rows){
+    const sv = ss && ss.rows[r.id]; if (!sv || !sv.a) continue;
+    const f = ScriptMod.resolveAnchor(sv.a, SCR.ex);
+    if (f.tok) { fixed.set(r.id, {tok:f.tok, len:sv.a.len || 1, method:f.method}); } else SCR.lost.add(r.id);
+  }
+  const plan = ScriptMod.planRows(rows.filter(r => r.cards.length || fixed.has(r.id)).map(r => ({id:r.id, label:r.label, cards:r.cards, fixed:fixed.get(r.id)})), SCR.ev);
+  for (const r of rows){
+    if (fixed.has(r.id)){ const f = fixed.get(r.id); SCR.res.set(r.id, {st:'c', tok:f.tok, len:f.len, conf:1, why:['Placed by you' + (f.method==='fuzzy' ? ' (the script wording changed a little; check it)' : '')], pg:f.tok.pg}); continue; }
+    const p = plan.get(r.id); if (p) SCR.res.set(r.id, {st:'g', tok:p.tok, len:p.len, conf:p.conf, why:p.why, pg:p.tok.pg});
+  }
+  const want = rows.filter(r => r.cards.length || (r.q.page||'').trim());
+  want.forEach(r => { if (SCR.res.has(r.id)) return; const n = parseInt(r.q.page, 10); if (n >= 1 && SCR.page1 + n - 1 < SCR.ex.pages.length) SCR.res.set(r.id, {st:'p', conf:0, why:['Page ' + n + ' from the cue’s page box'], pg:SCR.page1 + n - 1}); });
+  const placed = new Map(); SCR.res.forEach((v, id) => { if (v.st !== 'p') placed.set(id, {pg:v.pg}); });
+  SCR.sug = ScriptMod.suggestPages(want, placed, SCR.ex.pages.length - 1);
+  SCR.sug.forEach((pg, id) => { if (!SCR.res.has(id)) SCR.res.set(id, {st:'s', conf:0, why:['No match in the text; suggested page from the cues around it'], pg}); });
+}
+
+/* ---- saving what the user decided ---- */
+function scrSave(fn){
+  if (!scrCan()) return;
+  mutate(() => { const s = show.script ||= {v:1, rows:{}, tabs:{}}; s.name = SCR.fileName || s.name; s.page1 = SCR.page1; s.rows ||= {}; s.tabs ||= {}; fn(s); });
+  scrRecompute(); scrRefresh();
+}
+/* scene or song under a word, written the way the show already spells it when it can */
+const scrNk = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
+function scrSecName(h){ const n = scrNk, have = sceneList().find(x => n(x) === n(h.name) || n(x) === n(h.num + h.name) || (h.kind==='song' && n(x).endsWith(n(h.name)) && n(h.name).length > 4)); return have || h.name; }
+function scrSceneAt(tok){
+  const h = SCR.secs && ScriptMod.sectionAt(SCR.secs, tok.gi); if (!h) return null;
+  return {name: scrSecName(h), song: h.kind === 'song'};
+}
+/* what the Show setup buttons can add: speakers named often enough in the script, and its scene, song and act headings */
+function scrCharsNew(){
+  const cnt = new Map(); (SCR.labels || []).forEach(l => { const n = l.name.replace(/[.]+$/, '').trim().toUpperCase(); if (n.length < 3 || /[&\/]/.test(n) || /^(AH|OH|II|III|ACT|SCENE)$/.test(n)) return; cnt.set(n, (cnt.get(n) || 0) + 1); });
+  const have = show.characters.map(c => c.character);
+  return [...cnt].filter(([n, k]) => k >= 3 && !have.some(h => h.toUpperCase() === n || ScriptMod.sameName(h, n))).map(([n]) => n);
+}
+function scrScenesNew(){
+  const have = new Set(sceneList().map(scrNk)), out = [];
+  for (const h of SCR.secs || []){ const name = h.kind==='act' ? h.name : scrSecName(h); if (have.has(scrNk(name))) continue; have.add(scrNk(name)); out.push({name, song: h.kind==='song', act: h.kind==='act'}); }
+  return out;
+}
+function scrPlace(id, tok, len = 1){
+  const q = show.cues.find(c => c.id===id); if (!q) return;
+  /* a scene the app set follows the cue; one that was typed by hand is asked about (Enter says yes) */
+  const i0 = show.cues.indexOf(q), above = i0 > 0 ? show.cues[i0 - 1].scene : '', old = SCR.res.get(id), oldSc = old && old.tok ? scrSceneAt(old.tok) : null;
+  const sc = scrSceneAt(tok), fill = sc && (!q.scene || q.scene === above || (oldSc && q.scene === oldSc.name));   // blank, copied from the cue above, or given by its old spot: just follows the cue
+  scrSave(s => { s.rows[id] = {a: ScriptMod.anchorOf(SCR.ex, tok, len)}; delete s.tabs[id]; q.page = String(scrNo(tok.pg)); if (fill){ q.scene = sc.name; if (sc.song && !show.songs.includes(sc.name)) show.songs.push(sc.name); } });
+  if (sc && q.scene && q.scene !== sc.name) ask(`The script puts this cue in “${sc.name}”, but its scene is “${q.scene}”. Change the scene?`, 'Change scene', 'Keep').then(ok => {
+    if (!ok) return; const c = show.cues.find(x => x.id===id); if (!c) return;
+    mutate(() => { c.scene = sc.name; if (sc.song && !show.songs.includes(sc.name)) show.songs.push(sc.name); }); render();
+  });
+}
+function scrAcceptAll(min){
+  const todo = [...SCR.res].filter(([id, v]) => v.st==='g' && v.conf >= min); if (!todo.length) return toast('Nothing to accept.');
+  scrSave(s => todo.forEach(([id, v]) => { s.rows[id] = {a: ScriptMod.anchorOf(SCR.ex, v.tok, v.len)}; const q = show.cues.find(c => c.id===id); if (q) q.page = String(scrNo(v.tok.pg)); }));
+  toast('Accepted ' + todo.length + ' guesses.');
+}
+function scrUnplace(id){ scrSave(s => { delete s.rows[id]; delete s.tabs[id]; }); }
+
+/* ---- the Script tab: the real cue sheet on the left, the script page on the right ---- */
+const scrW = () => { try { return Math.max(360, Math.min(innerWidth - 420, +localStorage.getItem('spotongo.scrw') || Math.round(innerWidth * .5))); } catch { return Math.round(innerWidth * .5); } };
+function scrSplit(m, keep, keepX){
+  if (!m.querySelector('.scrsplit')) m.innerHTML = `<div class="scrsplit" style="--scrw:${scrW()}px"><div class="scrcue" id="scrCue"></div><div class="scrdiv" id="scrDiv" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to resize"></div><div class="scr"><div class="scrbar" id="scrBar"></div><div class="scrpage" id="scrPage"></div></div></div>`;
+  const c = $('#scrCue'); c.innerHTML = cueView();
+  const g = c.querySelector('.gridwrap'); if (g && keep != null){ g.scrollTop = keep; g.scrollLeft = keepX; }
+  refreshDerived(); scrRefresh();
+}
+/* each cue row gets a small mark on its number: its state on the script, and a handle to drag onto the page */
+function scrDecorate(){
+  const can = scrCan();
+  document.querySelectorAll('#scrCue .scrdot').forEach(d => d.remove());
+  document.querySelectorAll('#scrCue tr.cue[data-c]').forEach(tr => {
+    const id = tr.dataset.c, v = SCR.res.get(id), st = v ? v.st : (SCR.ex ? 'n' : 'x'); if (st==='x') return;
+    const txt = st==='c' ? '✓' : st==='g' ? Math.round(v.conf * 100) : st==='p' ? 'p' : st==='s' ? '~' : '·';
+    const tip = st==='c' ? 'Placed. Drag onto the script to move it.' : st==='g' ? 'Guessed at ' + Math.round(v.conf*100) + '%. Click to see it; drag onto the script to place it.' : st==='p' ? 'Page only. Drag onto a line to place it.' : st==='s' ? 'Suggested page only. Drag onto a line to place it.' : 'Not placed. Drag onto the script, or select this row and click a word.';
+    const el = document.createElement('span'); el.className = 'scrdot ' + st; el.dataset.scrid = id; el.title = tip; el.textContent = txt; if (can) el.draggable = true;
+    (tr.querySelector('td.num') || tr.firstElementChild).appendChild(el);
+    if (SCR.lost.has(id)) el.classList.add('lost');
+  });
+  scrMarkSel();
+}
+function scrMarkSel(){ document.querySelectorAll('#scrCue tr.cue.scrsel').forEach(t => t.classList.remove('scrsel')); const t = document.querySelector(`#scrCue tr.cue[data-c="${selCue}"]`); if (t) t.classList.add('scrsel'); }
+/* a row was picked (in the cue sheet or on the script): both sides follow */
+function scrSelect(id, fromSheet){
+  SCR.sel = id; selCue = id; const v = SCR.res.get(id); if (v && v.pg != null) SCR.pv = v.pg + 1;
+  document.querySelectorAll('#scrCue tr.cue.sel').forEach(t => t.classList.remove('sel')); const tr = document.querySelector(`#scrCue tr.cue[data-c="${id}"]`); if (tr){ tr.classList.add('sel'); if (!fromSheet) tr.scrollIntoView({block:'center'}); }
+  scrMarkSel(); scrRefresh();
+}
+/* after placing a cue, move on to the next one that still needs a spot: place, place, place */
+function scrAdvance(id){
+  const i = show.cues.findIndex(c => c.id===id), rows = new Map(scrRows().map(r => [r.id, r]));
+  for (let k = i + 1; k < show.cues.length; k++){ const r = rows.get(show.cues[k].id), v = SCR.res.get(r.id); if (r.cards.length && !(v && v.st==='c')){ scrSelect(r.id); return r; } }
+  return null;
+}
+function scrRefresh(){
+  if (view !== 'script' || !$('#scrBar')) return;
+  scrDecorate();
+  const can = scrCan(), has = !!SCR.ex, n = {g:0, c:0, p:0, s:0};
+  SCR.res.forEach(v => { n[v.st] = (n[v.st]||0) + 1; });
+  const selV = SCR.sel && SCR.res.get(SCR.sel);
+  $('#scrBar').innerHTML = `<button class="${has?'':'pri'}" data-sc="load">${has ? 'Load another PDF…' : 'Load script PDF…'}</button>
+   ${has ? `<span class="scrname" title="${esc(SCR.fileName || '')}">${esc(SCR.fileName || (show.script && show.script.name) || '')}</span><label class="scrp1">Page 1 = PDF page <input type="number" min="1" max="${SCR.ex.pages.length}" value="${SCR.page1+1}" data-sc="p1" ${can?'':'disabled'}></label>
+   <button data-sc="auto" ${can?'':'disabled'} title="Guess spots again for everything you haven't placed yourself">Re-guess</button><button data-sc="acceptall" ${can&&n.g?'':'disabled'} title="Confirm every guess of 80% or more">Accept ≥ 80%</button>
+   ${selV && selV.st==='g' ? '<button class="pri" data-sc="accept" ' + (can?'':'disabled') + ' title="Confirm the guess for the selected cue and go to the next one">Accept this guess</button>' : ''}
+   <button data-sc="add" class="${SCR.add?'on':''}" ${can?'':'disabled'} aria-pressed="${SCR.add}" title="Click a word, or drag across a few, to add a new cue row there. A character name fills in the character.">＋ Cue from script</button>
+   <label class="scrchk"><input type="checkbox" data-sc="cols" ${SCR.cols?'checked':''}> Columns</label>` : ''}
+   <span class="sp"></span><span class="scrmsg">${esc(SCR.busy || (has ? n.g + ' guessed · ' + n.c + ' placed · ' + (n.p||0) + ' page only' : ''))}</span>`;
+  if (!has){ SCR.shell = ''; $('#scrPage').innerHTML = `<div class="scrempty"><h3>Script <span class="expbadge">experimental</span></h3><p>${show.script && show.script.rows && Object.keys(show.script.rows).length ? '<b>This show has ' + Object.keys(show.script.rows).length + ' saved cue positions.</b> Load the same script PDF to see them. ' : ''}Load the script as a PDF. spotGO reads its text on this computer, guesses where each spot cue falls (an entrance, an exit, a first line), and marks it on the cue sheet and in the margin. Select a cue and click a word to place it, or drag it. Positions are saved in the show file; the PDF is not.</p>${SCR.busy ? `<p><b>${esc(SCR.busy)}</b></p>` : '<p><button class="pri" data-sc="load">Load script PDF…</button></p>'}</div>`; return; }
+  scrPage();
+}
+async function scrPage(){
+  const ex = SCR.ex, pi = Math.min(Math.max(SCR.pv, 1), ex.pages.length) - 1, pg = ex.pages[pi];
+  const avail = ($('#scrPage').clientWidth || 800) - 28, Z = Math.max(.3, Math.min(SCR.zoom, avail / pg.w));   // the page shrinks to fit a narrow pane
+  if (!SCR.ro && window.ResizeObserver){ let lw = 0; SCR.ro = new ResizeObserver(() => { const h = $('#scrPage'); if (!h || view !== 'script' || Math.abs(h.clientWidth - lw) < 6) return; lw = h.clientWidth; clearTimeout(SCR.rt); SCR.rt = setTimeout(() => { if (view === 'script' && SCR.ex) scrPage(); }, 80); }); }
+  if (SCR.ro){ SCR.ro.disconnect(); SCR.ro.observe($('#scrPage')); }
+  SCR.pv = pi + 1;
+  const sn = scrNo(pi), host = $('#scrPage'), key = pi + '@' + Z.toFixed(2) + '@' + ex.pages.length;
+  const nav = `<button data-sc="prev" ${pi? '':'disabled'}>◀</button><b>PDF page ${pi+1} of ${ex.pages.length}</b><span class="hint">${sn>=1 ? 'script page ' + sn : 'before page 1'}</span><button data-sc="next" ${pi<ex.pages.length-1?'':'disabled'}>▶</button>
+   <span class="hint scrtip">${SCR.add ? '＋ Click a word, or drag across a few, to add a cue there.' : SCR.sel ? 'Click a word to place the selected cue. Drag a tab or the yellow word to move it.' : 'Select a cue on the left, then click a word. Or drag a cue here.'}</span>`;
+  if (SCR.shell === key && host.querySelector('#scrSvg')){ host.querySelector('.scrnav').innerHTML = nav; scrOverlay(pi); return; }   // same page: leave the picture alone
+  SCR.shell = key; const my = ++SCR.rend;
+  host.innerHTML = `<div class="scrnav">${nav}</div><div class="scrwrap" style="width:${pg.w*Z}px;height:${pg.h*Z}px"><canvas id="scrCv"></canvas><svg id="scrSvg" viewBox="0 0 ${pg.w} ${pg.h}" width="${pg.w*Z}" height="${pg.h*Z}"></svg></div>`;
+  scrOverlay(pi);
+  if (SCR.pdf){
+    try {
+      const page = await SCR.pdf.getPage(pi + 1), dpr = Math.min(2, window.devicePixelRatio || 1), vp = page.getViewport({scale: Z * dpr}), cv = $('#scrCv');
+      if (!cv || my !== SCR.rend) return;
+      cv.width = vp.width; cv.height = vp.height; cv.style.width = pg.w*Z + 'px'; cv.style.height = pg.h*Z + 'px';
+      await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise;
+    } catch {}
+  } else $('#scrSvg').style.background = '#fff';
+}
+/* highlight boxes, the word each cue sits on, and the stacked tabs in the left margin */
+function scrOverlay(pi){
+  const ex = SCR.ex, pg = ex.pages[pi], svg = $('#scrSvg'); if (!svg) return;
+  const rows = scrRows(), byId = new Map(rows.map(r => [r.id, r])), items = [];
+  SCR.res.forEach((v, id) => { if (v.pg === pi && byId.has(id)) items.push({id, v, r:byId.get(id)}); });
+  const order = new Map(show.cues.map((q, i) => [q.id, i])); items.sort((a, b) => order.get(a.id) - order.get(b.id));
+  let s = '';
+  let hs = '';
+  items.forEach(({id, v}) => { if (v.tok){ const t = v.tok; for (let k = 0; k < Math.max(v.len,1); k++){ const w = ex.flat[t.gi + k]; if (w && w.pg===pi) hs += `<rect class="hl ${v.st}${SCR.sel===id?' sel':''}" data-hl="${id}" x="${w.x-1}" y="${w.y-1}" width="${Math.max(w.w,10)+2}" height="${w.fs*1.25}" rx="2"/>`; } } });
+  const minX = Math.min(...pg.toks.map(t => t.x), 72), tabW = 40;
+  let tabs = '', yb = -20; const tp = show.script && show.script.tabs || {};
+  const withY = items.map(it => ({...it, y: it.v.tok ? it.v.tok.y : null}));
+  withY.forEach((it, k) => { if (it.y == null){ let lo = 60, hi = pg.h - 60, n = 0, m = 0; for (let j = k-1; j >= 0; j--){ if (withY[j].y != null){ lo = withY[j].y; break; } n++; } for (let j = k+1; j < withY.length; j++){ if (withY[j].y != null){ hi = withY[j].y; break; } m++; } it.y = lo + (hi-lo) * (n+1) / (n+m+2); } });
+  withY.forEach(it => {
+    const cs = it.r.cards.length ? it.r.cards : [{spot:'', type:''}], H = 12 + cs.length * 10, pos = tp[it.id], free = pos && pos.pg === pi;
+    const tk = it.v.tok, base = tk ? tk.y - 1 + tk.fs * 1.25 : it.y + 11;   // the foot of the word box: the line runs along it, under the text, so it never crosses a word
+    const top = free ? pos.y : Math.max(base - H, yb + 2); if (!free) yb = top + H;   // the cue box sits on the line
+    const dx = free ? Math.max(1, Math.min(minX - tabW - 2, pos.x)) - 1 : 0, fill = it.v.st==='c' ? 'var(--scrC)' : it.v.st==='g' ? 'var(--scrG)' : '#e5e7eb';
+    if (it.v.tok) tabs += `<line class="ld ${it.v.st}" x1="${tabW+dx}" y1="${top+H}" x2="${tk.x-1}" y2="${base}"/>`;
+    tabs += `<g class="tab ${it.v.st}${SCR.sel===it.id?' sel':''}" data-tab="${it.id}" data-top="${top}" data-h="${H}" transform="translate(${dx},0)"><rect x="1" y="${top}" width="${tabW}" height="${H}" rx="5" fill="${fill}"/><text x="4" y="${top+9}" class="tq">${esc(it.r.lq||'·')}</text>`
+      + cs.map((c, k) => `<circle cx="9" cy="${top+17+k*10}" r="4" class="sdot s${c.spot}"/><text x="9" y="${top+19.4+k*10}" text-anchor="middle" class="tn">${c.spot}</text><text x="16" y="${top+19.6+k*10}" class="tt">${c.type==='pickup'?'PU':c.type==='fade'?'FO':''}</text>`).join('') + '</g>';
+  });
+  svg.innerHTML = s + hs + tabs + '<rect id="scrGhost" class="ghost" height="12" rx="2" style="display:none"/>';
+  if (SCR.cols) pg.bands.forEach((b, bi) => { if (!b.box) return; svg.insertAdjacentHTML('afterbegin', `<rect class="ov band" x="${b.box[0]-4}" y="${b.box[1]-4}" width="${b.box[2]-b.box[0]+8}" height="${b.box[3]-b.box[1]+6}"/>` + (b.cols.length>1 ? b.cols.map((c, ci) => `<rect class="ov col" x="${c.box[0]-2}" y="${c.box[1]-2}" width="${c.box[2]-c.box[0]+4}" height="${c.box[3]-c.box[1]+4}"/><text class="ovt" x="${c.box[0]}" y="${c.box[1]-4}">read ${ci+1}</text>`).join('') : '')); });
+}
+/* the word nearest a point on the current page, and the tab/box drags */
+function scrSnap(pi, px, py){
+  const toks = SCR.ex.pages[pi].toks; let best = null, bd = 1e9;
+  for (const t of toks){ const dy = Math.abs(py - (t.y + t.fs*.6)), dx = px < t.x ? t.x - px : px > t.x + t.w ? px - t.x - t.w : 0, d = dy*2.5 + dx*.6; if (d < bd){ bd = d; best = t; } }
+  return best;
+}
+function scrPt(e){ const svg = $('#scrSvg'), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
+function scrNewCue(toks){
+  if (!scrCan()) return; toks.sort((a, b) => a.gi - b.gi); const first = toks[0], ex = SCR.ex;
+  let char = '', action = '';
+  const names = show.characters.map(c => c.character).filter(Boolean);
+  for (const t of toks){ const w = t.text.replace(/[^A-Za-z]/g, ''); if (w.length > 2){ const hit = names.find(n => ScriptMod.sameName(n, w)); if (hit){ char = hit; break; } } }
+  if (!char){ const t = toks.find(t => /^[A-Z][A-Z'.]{2,}:$/.test(t.text)); if (t) char = t.text.slice(0, -1); }   // a speaker label clicked as-is
+  if (!char){   // no name in the clicked words: a name on the same line, else whoever is speaking there
+    const pgT = ex.pages[first.pg].toks;
+    for (const t of pgT){ if (Math.abs(t.y - first.y) < first.fs * .6 && t.col === first.col){ const w = t.text.replace(/[^A-Za-z]/g, ''); if (w.length > 2){ const hit = names.find(n => ScriptMod.sameName(n, w)); if (hit){ char = hit; break; } } } }
+    if (!char){ let lb = null; for (const l of SCR.labels || []){ if (l.gi <= first.gi && first.gi - l.gi < 500) lb = l; else if (l.gi > first.gi) break; } if (lb){ const m = names.find(n => ScriptMod.sameName(n, lb.name)); char = m || lb.name; } }   // a speaker the show doesn't list yet is typed as the script spells it
+  }
+  const ev = SCR.ev.filter(e => e.kind !== 'run' && e.name !== '*' && !e.amb && e.conf >= .6 && toks.some(t => t.gi >= e.tok.gi && t.gi < e.tok.gi + e.len) || (char && e.kind !== 'run' && !e.amb && e.conf >= .6 && ScriptMod.sameName(char, e.name) && Math.abs(e.tok.gi - first.gi) <= 12 && e.tok.pg === first.pg));
+  const hit = ev.find(e => !char || ScriptMod.sameName(char, e.name));
+  if (hit){ if (!char){ const m = names.find(n => ScriptMod.sameName(n, hit.name)); if (m) char = m; } if (!char || ScriptMod.sameName(char, hit.name)) action = hit.type==='pickup' ? 'Pick Up' : 'Fade Out'; }
+  const q = newCue(), sp = orderedSpots()[0] || show.spots[0], sc = scrSceneAt(first);
+  let idx = 0; show.cues.forEach((c, i) => { const v = SCR.res.get(c.id); if (v && v.tok && v.st==='c' && v.tok.gi < first.gi) idx = i + 1; });
+  scrSave(s => { if ((char || action) && sp) q.cells[sp.id] = {action, character:char, intensity:'', time:'', frame:'', size:'', location:'', note:''}; q.page = String(scrNo(first.pg)); if (sc){ q.scene = sc.name; if (sc.song && !show.songs.includes(sc.name)) show.songs.push(sc.name); } show.cues.splice(idx, 0, q); s.rows[q.id] = {a: ScriptMod.anchorOf(ex, first, Math.min(2, toks.length))}; });
+  SCR.sel = q.id; selCue = q.id; SCR.add = false; scrRefresh();
+  toast('New cue row added' + (sc ? ' in ' + sc.name : '') + (char ? ' for ' + char + (action ? ' · ' + action : '') : ' (blank, fill in the card on the Cue sheet)') + '.');
+}
+function scrBind(){
+  const main = $('#main');
+  document.addEventListener('keydown', e => { if (e.key==='Escape' && view==='script' && (SCR.add || SCR.sel) && !document.querySelector('.dlg')){ SCR.add = false; SCR.sel = null; scrRefresh(); } });
+  main.addEventListener('click', e => {
+    const b = e.target.closest('[data-sc]'); if (b){
+      const k = b.dataset.sc;
+      if (k==='load') $('#scrIn').click();
+      else if (k==='auto'){ scrRecompute(); scrRefresh(); }
+      else if (k==='acceptall') scrAcceptAll(.8);
+      else if (k==='accept'){ const v = SCR.res.get(SCR.sel), id = SCR.sel; if (v && v.tok){ scrPlace(id, v.tok); toast('Guess accepted.'); setTimeout(() => scrAdvance(id), 0); } }
+      else if (k==='add'){ SCR.add = !SCR.add; SCR.sel = null; scrRefresh(); }
+      else if (k==='prev'){ SCR.pv--; scrRefresh(); } else if (k==='next'){ SCR.pv++; scrRefresh(); }
+      else if (k==='cols'){ SCR.cols = b.checked; scrRefresh(); } else if (k==='all'){ SCR.all = b.checked; scrRefresh(); }
+      return;
+    }
+    const dot = e.target.closest('.scrdot'), tr = e.target.closest('#scrCue tr.cue[data-c]');
+    if (tr && !e.target.closest('input,select,textarea,button')){ const id = tr.dataset.c; setTimeout(() => { if (view==='script') scrSelect(id, !dot); }, 0); }
+  });
+  main.addEventListener('pointerdown', e => { const d = e.target.closest?.('#scrDiv'); if (!d) return; e.preventDefault(); const box = d.parentElement;
+    const mv = ev => { const w = Math.max(360, Math.min(box.clientWidth - 420, ev.clientX - box.getBoundingClientRect().left)); box.style.setProperty('--scrw', w + 'px'); try { localStorage.setItem('spotongo.scrw', Math.round(w)); } catch {} };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+  main.addEventListener('change', e => { const t = e.target.closest('[data-sc=p1]'); if (t && SCR.ex){ const n = Math.max(1, Math.min(SCR.ex.pages.length, +t.value || 1)) - 1; scrSave(s => { s.page1 = n; SCR.page1 = n; show.cues.forEach(q => { const sv = s.rows[q.id]; const v = SCR.res.get(q.id); if (sv && v && v.tok) q.page = String(scrNo(v.tok.pg)); }); }); } });
+  $('#scrIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) scrOpenPdf(f); });
+  // sidebar rows dragged onto the page
+  main.addEventListener('dragstart', e => { const r = e.target.closest?.('.scrdot'); if (r){ e.dataTransfer.setData('text/plain', 'scr:' + r.dataset.scrid); e.dataTransfer.effectAllowed = 'move'; } });
+  main.addEventListener('dragover', e => { if (e.target.closest?.('#scrSvg') && [...(e.dataTransfer?.types||[])].includes('text/plain')) e.preventDefault(); });
+  main.addEventListener('drop', e => { const svg = e.target.closest?.('#scrSvg'); const d = e.dataTransfer?.getData('text/plain') || ''; if (!svg || !d.startsWith('scr:')) return; e.preventDefault();
+    const p = scrPt(e), t = scrSnap(SCR.pv - 1, p.x, p.y); if (t){ const id = d.slice(4); scrPlace(id, t); SCR.sel = id; selCue = id; toast('Cue placed on “' + t.text + '”.'); setTimeout(() => scrAdvance(id), 0); } });
+  // tabs and word boxes
+  main.addEventListener('pointerdown', e => {
+    const el = e.target.closest?.('#scrSvg [data-tab], #scrSvg [data-hl]'), svg = $('#scrSvg');
+    if (!el || !svg) {
+      if (!e.target.closest?.('#scrSvg')) return;
+      if (SCR.add) scrStartPick(e);
+      else if (SCR.sel && scrCan()){ const id = SCR.sel, pi = SCR.pv - 1, up = ev => { removeEventListener('pointerup', up); if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > 4) return; const p = scrPt(ev), t = scrSnap(pi, p.x, p.y); if (t){ scrPlace(id, t); toast('Cue placed on “' + t.text + '”.'); setTimeout(() => scrAdvance(id), 0); } }; addEventListener('pointerup', up); }
+      return;
+    }
+    e.preventDefault();
+    if (!scrCan()){ SCR.sel = el.dataset.tab ?? el.dataset.hl; scrRefresh(); return; }
+    const isTab = el.dataset.tab != null, id = isTab ? el.dataset.tab : el.dataset.hl, pi = SCR.pv - 1, ex = SCR.ex;
+    const pg = ex.pages[pi], minX = Math.min(...pg.toks.map(t => t.x), 72);
+    let moved = false, tgt = null; const ghost = $('#scrGhost'), H = +(el.dataset.h || 0), top0 = +(el.dataset.top || 0);
+    SCR.sel = id; selCue = id;
+    const mv = ev => {
+      if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > 4) moved = true; if (!moved) return;
+      const p = scrPt(ev); if (isTab) el.setAttribute('transform', `translate(${p.x - 21},${p.y - H/2 - top0})`);
+      tgt = (isTab && p.x < minX - 4) ? null : scrSnap(pi, p.x, p.y);
+      ghost.style.display = tgt ? '' : 'none'; if (tgt){ ghost.setAttribute('x', tgt.x - 1); ghost.setAttribute('y', tgt.y - 1); ghost.setAttribute('width', Math.max(tgt.w, 10) + 2); ghost.setAttribute('height', tgt.fs * 1.25); }
+    };
+    const up = ev => {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+      if (!moved){ scrSelect(id); return; }
+      const p = scrPt(ev);
+      if (isTab && p.x < minX - 4){ scrSave(s => { s.tabs[id] = {pg:pi, x:Math.max(1, p.x - 21), y:Math.max(0, Math.min(pg.h - H, p.y - H/2))}; }); return; }   // tidy only: the cue stays on its word
+      if (tgt){ scrPlace(id, tgt); toast('Cue placed on “' + tgt.text + '”.'); setTimeout(() => scrAdvance(id), 0); } else scrRefresh();
+    };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+  // adding a cue from the text: a click, or a drag across words
+  function scrStartPick(e){
+    e.preventDefault(); const pi = SCR.pv - 1, a = scrSnap(pi, scrPt(e).x, scrPt(e).y); if (!a) return;
+    const up = ev => { removeEventListener('pointerup', up); const b = scrSnap(pi, scrPt(ev).x, scrPt(ev).y) || a;
+      const lo = Math.min(a.pi, b.pi), hi = Math.max(a.pi, b.pi), toks = SCR.ex.pages[pi].toks.slice(lo, Math.min(hi, lo + 5) + 1); scrNewCue(toks); };
+    addEventListener('pointerup', up);
+  }
+}
+scrApply(); scrBind();
 recentLoad();
 render();
 if (DESK) DESK.onOpenFile(async f => { if (dirty && !await ask('Discard unsaved changes to this show?','Discard')) return; await loadText(f.text, f.name, deskHandle(f)); });

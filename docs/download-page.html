@@ -361,6 +361,7 @@
   <img src="https://raw.githubusercontent.com/jeffadavis/spotGO/main/docs/screenshots/spotgo-icon.png" alt="spotGO app icon">
   <div><h2 style="margin:0">Download spotGO</h2><p class="sg-small" style="margin:4px 0 0">Desktop app 2.2.5 for Mac and Windows, with the spotGO helper built in. Comes with spotGO 0.37.0, and updates itself from there. <a href="/release-notes.html">What's new</a></p></div>
  </div>
+ <p class="sg-small" id="sg-total-dl" hidden style="margin:0 0 12px"></p>
  <div class="sg-dl">
   <div class="sg-dlc"><h3>Mac</h3><div class="sg-for">macOS 10.15 Catalina or later, Intel and Apple Silicon. Disk image, 10 MB.</div><a class="sg-btn" href="https://github.com/jeffadavis/spotGO/releases/download/desktop-v2.2.5/spotGO-2.2.5-mac.dmg">Download for Mac</a></div>
   <div class="sg-dlc"><h3>Windows</h3><div class="sg-for">Windows 10 or later. Installer, 4 MB.</div><a class="sg-btn" href="https://github.com/jeffadavis/spotGO/releases/download/desktop-v2.2.5/spotGO-2.2.5-windows-setup.exe">Download for Windows</a></div>
@@ -397,3 +398,43 @@
 
 <div class="sg-foot">spotGO is free, by Davis Entertainment, LLC. Built on Spot On, the FileMaker followspot solution by Cory Pattak.<br>spotGO is an independent, non-affiliated adaptation of the original Spot On and is not endorsed by its creator. FileMaker is a trademark of Claris International Inc.</div>
 </div>
+
+<script>
+(function(){
+  /* Total downloads of the Mac and Windows installers across every desktop release. Hidden if anything goes wrong. */
+  var el=document.getElementById('sg-total-dl');
+  if(!el)return;
+  var KEY='spotgo-total-dl',TTL=3600000;
+  function show(n){
+    if(!(n>0))return;
+    el.textContent='Downloaded '+n.toLocaleString('en-US')+' times for Mac and Windows, all versions.';
+    el.hidden=false;
+  }
+  try{
+    var c=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(c&&Date.now()-c.t<TTL){show(c.n);return;}
+  }catch(e){}
+  var total=0;
+  function page(i){
+    if(i>5)return done();
+    fetch('https://api.github.com/repos/jeffadavis/spotGO/releases?per_page=100&page='+i,{headers:{Accept:'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(list){
+        list.forEach(function(rel){
+          if(rel.draft||String(rel.tag_name).indexOf('desktop-v')!==0)return;
+          (rel.assets||[]).forEach(function(a){
+            /* installers only: not update files (.tar.gz, .sig, .json, .blockmap, .yml) */
+            if(/(\.dmg|-setup\.exe|-mac[^\/]*\.zip)$/.test(a.name))total+=a.download_count||0;
+          });
+        });
+        if(list.length===100)page(i+1);else done();
+      })
+      .catch(function(){});
+  }
+  function done(){
+    try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),n:total}));}catch(e){}
+    show(total);
+  }
+  page(1);
+})();
+</script>
