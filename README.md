@@ -49,9 +49,9 @@ Get it from [Releases](https://github.com/jeffadavis/spotGO/releases/latest):
   browser, and downloads a newer show editor and Eos helper. It uses its own certificates, so this
   works on old macOS too. A version that fails to start is set aside and the previous one runs. When a new version of the desktop
   app itself comes out (rare), it shows a message with a Download button.
-- **First launch.** The app is not signed with an Apple or Microsoft certificate yet. On a Mac,
-  right-click the app and choose Open the first time (on macOS 15 and later, use System Settings >
-  Privacy & Security > Open Anyway). On Windows, choose More info > Run anyway.
+- **First launch.** The Mac app is signed and notarized by Apple, so macOS may only ask you to confirm that you want to open an app
+  downloaded from the internet. The Windows installer is signed too, but on a new release SmartScreen can still ask: choose
+  More info > Run anyway.
 - **Operator screens.** Help > Operator Screen Addresses lists the addresses to open on phones and iPads.
 
 ## Features

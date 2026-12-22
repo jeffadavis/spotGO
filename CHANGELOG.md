@@ -13,6 +13,18 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.39.3 (December 22, 2026)
+
+Comes with desktop app 2.2.6. The Mac app is now signed and notarized by Apple, so it opens without the "unidentified developer" warning.
+
+### Improved
+
+- **The Script tab reads script PDFs the same way the Characters page does.** A PDF opened in the Script tab is read with the same reader as "Suggest from script", so the words and cue positions match.
+
+### Fixed
+
+- **The Eos and Share switches redraw right away when you turn them off.** They used to keep showing On until something else on the page changed.
+
 ## 0.39.2 (December 21, 2026)
 
 ### Fixed
