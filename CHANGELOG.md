@@ -13,6 +13,13 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.0 (December 23, 2026)
+
+### New
+- **Touch entry for tablets.** A **Touch** switch beside Show and Edit. With it on, tap a spot card or a cue number and it
+  opens large, with buttons for action, character, intensity, size, color frame, time and location, and a keypad for cue
+  numbers. Tap outside it to save, or press **Discard**. It starts on for tablets and off for computers.
+
 ## 0.39.3 (December 22, 2026)
 
 Comes with desktop app 2.2.6. The Mac app is now signed and notarized by Apple, so it opens without the "unidentified developer" warning.
