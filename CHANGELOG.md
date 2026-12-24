@@ -13,6 +13,12 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.2 (December 23, 2026)
+
+### Improved
+- On a tablet, the **Script** tab has one row of buttons above the page, so more of the script fits. Loading another PDF,
+  the first script page, **Re-guess**, **Accept ≥ 80%** and **Columns** are under the ⚙ button.
+
 ## 0.40.1 (December 23, 2026)
 
 ### Fixed
