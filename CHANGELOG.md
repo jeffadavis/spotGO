@@ -13,6 +13,17 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.4 (December 23, 2026)
+
+### Improved
+- Typing values into the cue sheet, or filling in a touch card, now works out the action for you, as the command line
+  does: changing the level, character, size or color reworks it, as does a time going to
+  or from zero (on the command line too).
+
+### Fixed
+- Printing from the iPad app fits as many cue rows on a page as the desktop app again.
+- Printing from the desktop and iPad apps no longer shaves the right-hand border of the sheet.
+
 ## 0.40.3 (December 23, 2026)
 
 ### Fixed
