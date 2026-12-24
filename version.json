@@ -1,5 +1,5 @@
 {
-  "version": "0.40.2",
+  "version": "0.40.3",
   "app": "dist/app.html",
   "launcher": "dist/spotGO.html",
   "bridge": "dist/eos-bridge.js",

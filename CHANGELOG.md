@@ -13,6 +13,11 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.3 (December 23, 2026)
+
+### Fixed
+- Printing from the iPad app: the footer should now stay on the page it belongs to, not land on the next one.
+
 ## 0.40.2 (December 23, 2026)
 
 ### Improved
