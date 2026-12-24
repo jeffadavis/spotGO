@@ -13,6 +13,14 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.1 (December 23, 2026)
+
+### Fixed
+- In shared editing, a card or cue someone has open with **Touch** now shows their outline and name, as typing does.
+- With **Touch**, a tap outside a pop-over now only closes it. It no longer also opens the field underneath.
+- In the iPad app (from its next TestFlight build), the Edit PIN prompt no longer squeezes the whole app up when the
+  keyboard opens.
+
 ## 0.40.0 (December 23, 2026)
 
 ### New
