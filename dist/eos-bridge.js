@@ -26,7 +26,7 @@ let EOS_PORT = +opt('port', saved.port || 3037);
 let EDIT_PIN = String(saved.pin || '');   // blank: anyone on the network can edit from another computer
 const saveSettings = () => { try { fs.writeFileSync(SETTINGS, JSON.stringify({host: EOS_HOST, port: EOS_PORT, pin: EDIT_PIN})); } catch (e) { log('Could not save settings:', e.message); } };
 const OPEN_APP = args.includes('--open');
-const BRIDGE_VERSION = '0.40.4';
+const BRIDGE_VERSION = '0.40.5';
 const UPDATE_URL = process.env.SPOTONGO_UPDATE_URL || 'https://raw.githubusercontent.com/jeffadavis/spotGO/main/version.json';
 // next to this file; in the desktop app, also its resources folder (an updated helper runs from the settings folder)
 const APP_DIRS = [__dirname, process.resourcesPath, path.join(path.dirname(process.execPath), '..', 'Resources'), path.join(path.dirname(process.execPath), 'resources')].filter(Boolean);
@@ -598,7 +598,7 @@ server.listen(WS_PORT, LOCAL_ONLY ? '127.0.0.1' : '0.0.0.0', () => {
 server.on('error', e => { if (e.code === 'EADDRINUSE'){ log(`The bridge is already running.`); if (OPEN_APP && APP_FILES.some(x => fs.existsSync(x))){ const u = `http://localhost:${WS_PORT}/app`; cp.exec(process.platform === 'darwin' ? `open "${u}"` : process.platform === 'win32' ? `start "" "${u}"` : `xdg-open "${u}"`, () => {}); } setTimeout(() => process.exit(0), 1500); return; } log(e.message); process.exit(1); });
 
 /* ---------- Eos TCP connection with auto-reconnect ---------- */
-let eos = null, eosUp = false, pingT = null;
+let eos = null, eosUp = false;
 function sendEos(address, list){ if (eos && eosUp) eos.write(slipEncode(oscEncode(address, list))); }
 let gen = 0, retryT = null;
 /* Eos 3.3.9 and later take third-party OSC on TCP 3038; earlier versions on 3037. Unless --port names one, the helper tries
@@ -610,7 +610,7 @@ const eosPort = () => autoPort() ? eosTry : EOS_PORT;
 const status = () => broadcast({type: 'status', eos: eosUp, host: EOS_HOST, port: eosPort(), ips: lanIps(), version: BRIDGE_VERSION});
 function lanIps(){ if (LOCAL_ONLY) return []; try { return [].concat.apply([], Object.values(os.networkInterfaces())).filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address); } catch (e){ return []; } }
 function connectEos(){
-  const my = ++gen; clearTimeout(retryT); clearInterval(pingT);
+  const my = ++gen; clearTimeout(retryT);
   if (eos){ try { eos.removeAllListeners(); eos.on('error', () => {}); eos.destroy(); } catch (e) {} eos = null; }
   if (eosUp){ eosUp = false; } status();
   if (!EOS_ON) return;
@@ -619,16 +619,16 @@ function connectEos(){
   log(`Connecting to Eos at ${EOS_HOST}:${port} ...`);
   const sock = eos = net.createConnection({host: EOS_HOST, port: port});
   sock.setNoDelay(true);
+  sock.setKeepAlive(true, 5000);   // TCP's own probes notice a console that has gone silent, and add nothing to the Eos log
   if (auto) sock.setTimeout(3000, () => { if (!eosUp) sock.destroy(); });   // a console that drops the port, rather than refusing it
   sock.on('connect', () => { if (my !== gen) return; sock.setTimeout(0); eosUp = true; log('Connected to Eos'); status();
-    sendEos('/eos/subscribe', [1]); sendEos('/eos/ping', ['followspot']);
-    clearInterval(pingT); pingT = setInterval(() => sendEos('/eos/ping', ['followspot']), 5000); });
+    sendEos('/eos/subscribe', [1]); sendEos('/eos/ping', ['followspot']); });
   sock.on('data', slipDecoder(pkt => { if (my !== gen) return; try { for (const m of oscDecode(pkt)){ const o = {type: 'osc', address: m.address, args: m.args};
       if (m.address === '/eos/out/active/cue'){ if (!m.args || !m.args.length) lastActive = null; }   // progress of the live cue (with a value) must not replace the cue's name; no cue live clears it
       else if (/^\/eos\/out\/active\/cue\/[^/]+\/[^/]+$/.test(m.address)) lastActive = JSON.stringify(o); else if (/^\/eos\/out\/pending\/cue\/[^/]+\/[^/]+$/.test(m.address)) lastPending = JSON.stringify(o);
       broadcast(o); } } catch (e) { log('Bad OSC packet', e.message); } }));
   sock.on('error', e => { if (my === gen && !eosUp) log('Eos not reachable:', e.code || e.message); });
-  sock.on('close', () => { if (my !== gen) return; const was = eosUp; if (was) log('Lost Eos connection'); eosUp = false; clearInterval(pingT);
+  sock.on('close', () => { if (my !== gen) return; const was = eosUp; if (was) log('Lost Eos connection'); eosUp = false;
     if (!was && auto){ eosTry = port === 3038 ? 3037 : 3038;
       if (port === 3038){ log('Trying port 3037 (Eos before 3.3.9) ...'); retryT = setTimeout(connectEos, 0); return; } }
     status(); retryT = setTimeout(connectEos, 3000); });

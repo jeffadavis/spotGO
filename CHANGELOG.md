@@ -13,6 +13,12 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.40.5 (December 26, 2026)
+
+### Improved
+- spotGO no longer pings the console every few seconds, so the Eos log stays clean. It still notices a lost
+  connection and reconnects. Comes with desktop app 2.2.7.
+
 ## 0.40.4 (December 23, 2026)
 
 ### Improved
