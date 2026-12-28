@@ -198,9 +198,9 @@ footer #sync{color:var(--ink);border-color:var(--sb)}
 </header>
 <main id="main"><div class="empty">Waiting for the cue sheet.<br><br>Either open a show file (tap the gear above), or open the show in spotGO on the computer running the helper and turn on Eos.</div></main>
 <footer>
-  <button id="prev" aria-label="Previous cue">◀ Back</button>
+  <button id="prev" aria-label="Previous cue">◀&#xFE0E; Back</button>
   <button id="sync" hidden>Follow Eos</button>
-  <button id="nextb" aria-label="Next cue">Next ▶</button>
+  <button id="nextb" aria-label="Next cue">Next ▶&#xFE0E;</button>
 </footer>
 <div id="sheet" hidden><div class="pan" role="dialog" aria-label="Settings">
   <div><h2 id="title">Spot operator</h2><div class="src" id="src"></div></div>
@@ -285,7 +285,17 @@ $('#theme').onclick = () => { THEME = THEME === 'light' ? 'dark' : 'light'; try 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* a level with no unit is a percentage (80 -> 80%), a time with no unit is in seconds (3 -> 3s, 3/5 -> 3s/5s), as in the app */
 const NUM_RE = /^\d+(?:\.\d+)?$/;
-const fmtLvl = v => { const t = String(v ?? '').trim(); return NUM_RE.test(t) ? t + '%' : t; };
+/* A level can be a pair, "50/100": the spot card says 50% and the console is programmed at 100% (a robospot operator dims
+   under the console's level). The first is the card's level: operator screens, printed sheets, tracking and actions use it.
+   The second is the console's: Eos push and compare use it. One number is both. */
+const LVL_PAIR = /^\s*(\d+(?:\.\d*)?|\.\d+|fl|full|f|out|o)\s*%?\s*\/\s*(\d+(?:\.\d*)?|\.\d+|fl|full|f|out|o)\s*%?\s*$/i;
+const lvlSide = (v, i) => { const t = String(v ?? '').trim(), m = LVL_PAIR.exec(t); return m ? (/^f/i.test(m[i]) ? '100' : /^o/i.test(m[i]) ? '0' : String(+m[i])) : t; };
+const cardLvl = v => lvlSide(v, 1), deskLvl = v => lvlSide(v, 2);
+const fmtLvl = v => { let t = String(v ?? '').trim();
+  if (LVL_PAIR.test(t)){ const a = cardLvl(t), b = deskLvl(t); if (a !== b) return a + '/' + b; t = a; }
+  return NUM_RE.test(t) ? t + '%' : t; };
+/* what a spot operator reads: the card's side only */
+const opLvl = v => fmtLvl(cardLvl(v));
 const fmtTime = v => { const t = String(v ?? '').trim(); if (NUM_RE.test(t)) return t + 's';
   const m = t.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); return m ? m[1] + 's/' + m[2] + 's' : t; };
 const ICON = {
@@ -490,7 +500,7 @@ function afterMove(was){ const now = curRow(); if (now === was) return;
 function actCat(a){ a=(a||'').toLowerCase().trim(); if(!a) return '';
   if(/^(fade|crossfade) ?(up|down|dn)$|^bump ?(down|dn)$/.test(a)) return /up/.test(a) ? 'lvlup' : 'lvldn'; if(/colou?r/.test(a)) return 'color'; if(/^iris/.test(a)) return 'iris'; if(/stay/.test(a)) return 'hold';
   if(/swap|slide/.test(a)) return 'move'; if(/out|dn|down|dip/.test(a)) return 'down'; if(/up|pick|place|plce/.test(a)) return 'up'; return 'other'; }
-const isOff = c => /^(fade out|bump out|iris\/fade out|up & out)$/i.test((c.action||'').trim()) || /^0\s*%?$/.test((c.intensity||'').trim());
+const isOff = c => /^(fade out|bump out|iris\/fade out|up & out)$/i.test((c.action||'').trim()) || /^0\s*%?$/.test(cardLvl(c.intensity));
 function snapFromFile(show, name){
   if (!show || !Array.isArray(show.cues) || !Array.isArray(show.spots)) throw new Error('This is not a Followspot Tracking show file.');
   const colors = Array.isArray(show.colors) ? show.colors : [], picks = ActionIcons.clean(show.actionIcons);
@@ -514,7 +524,7 @@ function snapFromFile(show, name){
     cues: show.cues.map(q=>{ const cells = q.cells||{}; const any = show.spots.some(p=>(cells[p.id]?.action||'').trim());
       return { id:q.id, lq:q.lq||'', label:q.label||'', scene:q.scene||'', eos:q.eos||null, sn: any ? ++n : 0,
       cells: Object.fromEntries(show.spots.map(p=>{ const c = cells[p.id]||{}, d = D[q.id][p.id], o = {};
-        for (const f of F) if (String(c[f]||'').trim()) o[f] = f==='intensity' ? fmtLvl(c[f]) : f==='time' ? fmtTime(c[f]) : String(c[f]).trim();
+        for (const f of F) if (String(c[f]||'').trim()) o[f] = f==='intensity' ? opLvl(c[f]) : f==='time' ? fmtTime(c[f]) : String(c[f]).trim();
         const fr = o.frame || d.tf; if (fr){ o.frameName = colorName(p, fr); o.hex = gelHexes(p, fr); }
         if (c.sb){ const qi = show.cues.indexOf(q); let j = qi + 1; while (j < show.cues.length && (!String((show.cues[j].cells||{})[p.id]?.action||'').trim() || actCat(show.cues[j].cells[p.id].action) === 'color')) j++;
           if (j < show.cues.length) o.sb = {to: show.cues[j].id}; }   // a standby: the next spot cue that is not a color change

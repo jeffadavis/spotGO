@@ -13,6 +13,18 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.41.0 (December 27, 2026)
+
+### New
+- Two intensities for robospots: type `50/100` and the spot operator is told 50% while Eos is set to 100%. Operator
+  screens and printed sheets show the first number; Eos push and compare use the second. One number still sets both.
+
+### Improved
+- Dropping an Eos file on a show typed by hand now offers Compare, matching cues by their numbers.
+
+### Fixed
+- The arrows on Back and Next, the cue inspector and a few other buttons no longer show as emoji on iPhone and iPad.
+
 ## 0.40.5 (December 26, 2026)
 
 ### Improved
