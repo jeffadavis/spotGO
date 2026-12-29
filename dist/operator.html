@@ -56,7 +56,9 @@ main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:6px c
 .act{display:flex;align-items:center;gap:.45em;font-size:clamp(20px,min(4.6vw,3.8vh),36px);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);line-height:1.1}
 .act svg{width:1.05em;height:1.05em}
 .hero{display:flex;align-items:center;gap:clamp(16px,4vw,40px);min-width:0}
-.hero .hv{font-size:clamp(46px,min(14vw,12.5vh),170px);font-weight:700;line-height:.98;letter-spacing:.005em;overflow-wrap:anywhere}
+.hero>div{min-width:0}
+.hero .hv{font-size:clamp(46px,min(14vw,12.5vh),170px);font-weight:700;line-height:.98;letter-spacing:.005em;overflow-wrap:break-word}
+.hero .hv.one{white-space:nowrap}   /* FRAME 4 */
 .hero .hv.up,.facts b.up{text-transform:uppercase}
 .card[data-focus=color] .hero .hv{font-size:clamp(40px,min(11vw,12vh),150px)}
 .hero .hs{font-size:clamp(22px,min(5.4vw,4.4vh),44px);color:var(--mute);margin-top:.2em;overflow-wrap:anywhere}
@@ -66,7 +68,7 @@ main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:6px c
 .hero.lvl .hv{display:flex;align-items:center;gap:.15em}.hero.lvl .hv svg{width:.62em;height:.62em}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,40%),1fr));gap:clamp(10px,1.8vh,20px) clamp(16px,3vw,36px)}
 .facts i{display:block;font-style:normal;font-size:clamp(13px,min(2.6vw,2vh),18px);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.25em}
-.facts b{display:flex;align-items:center;gap:.35em;font-size:clamp(24px,min(6vw,4.4vh),46px);font-weight:700;line-height:1.05;overflow-wrap:anywhere}
+.facts b{display:flex;align-items:center;gap:.35em;font-size:clamp(24px,min(6vw,4.4vh),46px);font-weight:700;line-height:1.05;overflow-wrap:break-word}
 .facts b.trk{font-style:italic}
 .facts small{display:block;font-size:clamp(17px,min(3.8vw,3vh),28px);color:var(--mute);margin-top:.25em}
 .facts .sw{width:.85em;height:.85em}
@@ -84,6 +86,9 @@ main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:6px c
 @keyframes flash{0%{opacity:.85}100%{opacity:0}}
 .card .left{font-size:clamp(15px,min(2.6vw,2.4vh),20px);color:var(--goInk);font-variant-numeric:tabular-nums}
 
+/* read from the top: what the spot is doing now, the card for what is next, then what follows */
+.foot{display:contents}
+.cur{order:-1;flex:none}
 /* current: what the spot is doing now */
 .cur{background:var(--card2);border-radius:16px;padding:clamp(10px,1.6vh,16px) clamp(16px,3vw,28px)}
 .lbl{font-size:clamp(13px,min(2.6vw,2vh),18px);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -99,6 +104,17 @@ main{flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;padding:6px c
 .fol .what span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fol .what span:first-child{flex:none}
 .fol .what .dot{color:var(--dim)}
+.fol{flex:none}
+/* two lines that never change height, so the card under them never moves: color, size and level beside the label,
+   then up or out and the name */
+@media (orientation:portrait),(min-height:521px){
+  .cur{--cf:clamp(22px,min(5.2vw,3.8vh),36px);display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:calc(var(--cf) * 1.25) calc(var(--cf) * 1.25);align-items:center;column-gap:clamp(12px,2.6vw,24px)}
+  .cur .row{display:contents;font-size:var(--cf)}
+  .cur .lbl{grid-area:1/1}
+  .cur .spec{grid-area:1/2;justify-self:end;font-size:calc(var(--cf) * .8)}
+  .cur .state{grid-area:2/1;font-size:var(--cf)}
+  .cur .who{grid-area:2/2;font-size:var(--cf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 .sw{display:inline-block;width:.9em;height:.9em;border-radius:4px;vertical-align:-.1em;border:1px solid #fff3;flex:none}
 :root[data-theme=light] .sw,:root[data-theme=light] .bigsw{border-color:#0002}
 
@@ -120,12 +136,6 @@ footer #sync{color:var(--ink);border-color:var(--sb)}
 .openb{font-size:16px;padding:8px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 #theme{display:inline-flex;align-items:center;gap:8px;background:var(--card2)}
 
-/* wide screens (iPad landscape): current and following side by side */
-@media (min-width:900px) and (min-height:600px){
-  .foot{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch}
-  .fol{flex-direction:column;align-items:flex-start;justify-content:center;background:var(--card2);border-radius:16px;padding:clamp(10px,1.6vh,16px) clamp(16px,3vw,28px);gap:4px}
-  .fol .what{margin-left:0;text-align:left;max-width:100%}
-}
 /* phone on its side: card on the left, current and following on the right */
 @media (orientation:landscape) and (max-height:520px){
   header{padding-top:4px}
@@ -183,6 +193,7 @@ footer #sync{color:var(--ink);border-color:var(--sb)}
   header,main,footer{max-width:1500px}
   main{flex-direction:row;gap:clamp(12px,1.6vw,20px)}
   .lcol{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);flex:1.55;min-width:0;min-height:0}
+  .facts{display:flex;flex-wrap:wrap}.facts>div{flex:1 0 21%}   /* a quarter each, wider when a name needs it */
   .cl{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -400,7 +411,7 @@ function card(q, c, st, focus, mode, extra, gapText){
   const newColor = !!c.frame, facts = [];
   let hero = '';
   if (focus === 'color'){
-    hero = `<div class="hero">${c.hex && c.hex.length ? `<span class="bigsw" style="background:${bg(c.hex)}"></span>` : ''}<div><div class="hv up">${esc(fp.main)}</div>${fp.sub ? `<div class="hs">${esc(fp.sub)}</div>` : ''}</div></div>`;
+    hero = `<div class="hero">${c.hex && c.hex.length ? `<span class="bigsw" style="background:${bg(c.hex)}"></span>` : ''}<div><div class="hv up${/^Frames? /.test(fp.main) ? ' one' : ''}">${esc(fp.main)}</div>${fp.sub ? `<div class="hs">${esc(fp.sub)}</div>` : ''}</div></div>`;
     facts.push(fact('Character', ch, {trk: chTrk, sub: loc, up: 1}), fact('Size', c.size, {up: 1}), fact('Level', fmtLvl(c.intensity)), fact('Time', time));
   } else if (focus === 'char'){
     const from = /swap|slide/i.test(c.action || '') && st.ch && st.ch !== c.character ? `from <b>${esc(st.ch)}</b>` : '';
@@ -451,15 +462,39 @@ function render(){
   const st = trackState(sp.id, ai), aq = cs[ai];
   const spec = [st.frN ? `${sw(st.hex)}<span>${esc(frameParts({frame: st.fr, frameName: st.frN}).short)}</span>` : '', st.sz ? `<span>${esc(st.sz)}</span>` : '', st.int ? `<span>${esc(st.int)}</span>` : '']
     .filter(Boolean).join('<span class="dot">·</span>');
-  const cur = `<div class="cur"><div class="lbl">Current${aq ? ' · ' + qn(aq) : ''}</div><div class="row">${st.lit
+  const cur = `<div class="cur"><div class="lbl">Now${aq ? ' · ' + qn(aq) : ''}</div><div class="row">${st.lit
     ? `<span class="state">Up</span><span class="who">${esc(st.ch)}</span>${spec && `<span class="spec">${spec}</span>`}`
     : `<span class="state out">Out</span>`}</div></div>`;
   const fol = folRow >= 0 ? (() => { const c = cs[folRow].cells[sp.id], ch = c.character && focusOf(c, trackState(sp.id, folRow - 1)) === 'char' ? c.character : '';
-    return `<div class="fol"><span class="lbl">Following</span><span class="what"><span>${qn(cs[folRow])}</span><span class="dot">·</span>${actIco(c)}<span>${esc(c.action)}${ch ? ' · ' + esc(ch) : ''}</span></span></div>`; })()
-    : `<div class="fol"><span class="lbl">Following</span><span class="what"><span>—</span></span></div>`;
+    return `<div class="fol"><span class="lbl">Then</span><span class="what"><span>${qn(cs[folRow])}</span><span class="dot">·</span>${actIco(c)}<span>${esc(c.action)}${ch ? ' · ' + esc(ch) : ''}</span></span></div>`; })()
+    : `<div class="fol"><span class="lbl">Then</span><span class="what"><span>—</span></span></div>`;
   $('#main').innerHTML = `<div class="lcol">${main}<div class="foot">${cur}${fol}</div></div>` + cueList(sp, ai, ni, go);
+  fitNow();
   const rows = $('#main .cl .rows'), lv = rows && (rows.querySelector('.live') || rows.querySelector('.next'));
   if (rows && lv) rows.scrollTop = Math.max(0, lv.offsetTop - rows.clientHeight * .18); }   // live cue near the top, what is coming up fills the rest
+
+/* the card never cuts anything off: type that is too wide for its place, or a card too tall for the screen, gets smaller */
+function fitCard(){ const card = $('#main .card'), body = card?.querySelector('.body'), inner = card?.querySelector('.inner'); if (!inner) return;
+  const all = [...inner.querySelectorAll('.act,.hero .hv,.hero .hs,.bigsw,.facts i,.facts b,.facts small,.note')];
+  for (const e of all) e.style.fontSize = e.style.width = e.style.overflowWrap = e.style.whiteSpace = '';
+  inner.style.gap = '';
+  if (document.documentElement.classList.contains('spotgo-cam')) return;   // the iOS camera view lays the card out itself
+  const size = e => parseFloat(getComputedStyle(e).fontSize);
+  for (const e of inner.querySelectorAll('.hero .hv,.facts b')){
+    for (let s = size(e); s > 20 && e.scrollWidth > e.clientWidth + 1; s--) e.style.fontSize = (s - 1) + 'px';
+    if (e.scrollWidth > e.clientWidth + 1){ e.style.whiteSpace = 'normal'; e.style.overflowWrap = 'anywhere'; } }   // one enormous word
+  const least = e => e.matches('.hv') ? 30 : e.matches('.facts b') ? 20 : e.matches('.facts i') ? 11 : 14;
+  for (let k = 0; k < 40 && body.scrollHeight > body.clientHeight + 1; k++){
+    for (const e of all){
+      if (e.matches('.bigsw')) e.style.width = Math.max(48, e.offsetWidth * .93) + 'px';
+      else { const s = size(e); if (s > least(e)) e.style.fontSize = Math.max(least(e), s * .95) + 'px'; } }
+    inner.style.gap = Math.max(4, parseFloat(getComputedStyle(inner).rowGap) * .85) + 'px'; } }
+/* a long name in the Now box gets smaller type before it gets cut off */
+function fitNow(){ fitCard(); const w = $('#main .cur .who'); if (!w) return; w.style.fontSize = '';
+  for (let s = parseFloat(getComputedStyle(w).fontSize); s > 14 && w.scrollWidth > w.clientWidth; s--) w.style.fontSize = (s - 1) + 'px'; }
+addEventListener('resize', fitNow);
+new MutationObserver(fitNow).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});   // the camera view going on or off
+if (document.fonts) document.fonts.ready.then(fitNow);
 
 /* the whole cue sheet for this spot (iPad landscape): the live cue marked, this spot's own cues big, the rest small */
 function cueList(sp, ai, ni, go){

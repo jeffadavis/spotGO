@@ -13,6 +13,14 @@ How to add a release (read by .github/workflows/publish.yml and tools/release_no
 
 ## Unreleased
 
+## 0.41.1 (December 28, 2026)
+
+### Fixed
+- The operator card no longer cuts off long names or values: the type gets smaller to fit, on phones and iPads.
+
+### Improved
+- Operator screens read from the top: what you are doing now, then the card for the next cue, then the one after.
+
 ## 0.41.0 (December 27, 2026)
 
 ### New
